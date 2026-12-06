@@ -79,3 +79,11 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
 .site-foot a{color:var(--muted); text-decoration:underline}
 .site-foot p{margin:0 0 7px}
 [hidden]{display:none !important}
+@media(max-width:559px){
+  .offer{display:block}
+  .offer .amt{display:block; margin-top:5px; font-size:18px}
+  .filters{padding:11px}
+  .hero{padding:18px 0 4px}
+  .page{padding:15px}
+  th{width:42%}
+}
