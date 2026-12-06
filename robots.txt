@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ahmadkingaa888-cyber.github.io/nasihat-tech/sitemap.xml
