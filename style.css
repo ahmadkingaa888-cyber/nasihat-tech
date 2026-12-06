@@ -89,3 +89,12 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
 }
 
 .comments-thread{min-height:120px; border:1px dashed var(--line); border-radius:var(--radius); background:var(--bg); margin:0}
+
+.stores{width:100%; border-collapse:collapse; font-size:13.5px; margin-bottom:12px}
+.stores th{text-align:right; font-weight:600; color:var(--muted); font-size:12.5px; padding:7px 6px; border-bottom:1px solid var(--line)}
+.stores td{padding:9px 6px; border-bottom:1px solid var(--line); vertical-align:middle}
+.stores .amt{font-weight:700; white-space:nowrap}
+.stores .disc{white-space:nowrap; font-size:12.5px}
+.stores .disc s{color:var(--muted); margin-inline-end:4px}
+.stores .muted{color:var(--muted)}
+.btn{display:inline-block; padding:7px 11px; border-radius:9px; background:var(--accent); color:#08130d; font-size:12.5px; font-weight:700; text-decoration:none; white-space:nowrap}
