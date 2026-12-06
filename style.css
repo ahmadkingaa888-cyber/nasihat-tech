@@ -74,7 +74,7 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
 .tag{display:inline-block; font-size:12px; padding:2px 9px; border-radius:999px; background:var(--surface2); color:var(--muted); border:1px solid var(--line)}
 .tag.ok{color:#a9d6a5; border-color:#2f4a33}
 .tag.no{color:#e0a9a9; border-color:#4a2f2f}
-.ad-slot{min-height:96px; margin:18px 0; border-radius:var(--radius); background:repeating-linear-gradient(45deg,rgba(255,255,255,.012),rgba(255,255,255,.012) 10px,transparent 10px,transparent 20px); border:1px dashed #24303b}
+.ad-slot{display:none}
 .site-foot{border-top:1px solid var(--line); background:var(--bg2); margin-top:30px; padding:22px 0 30px; color:var(--muted); font-size:13.5px}
 .site-foot a{color:var(--muted); text-decoration:underline}
 .site-foot p{margin:0 0 7px}
@@ -88,7 +88,6 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
   th{width:42%}
 }
 
-.comments-thread{min-height:120px; border:1px dashed var(--line); border-radius:var(--radius); background:var(--bg); margin:0}
 
 .stores{width:100%; border-collapse:collapse; font-size:13.5px; margin-bottom:12px}
 .stores th{text-align:right; font-weight:600; color:var(--muted); font-size:12.5px; padding:7px 6px; border-bottom:1px solid var(--line)}
