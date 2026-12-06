@@ -87,3 +87,5 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
   .page{padding:15px}
   th{width:42%}
 }
+
+.comments-thread{min-height:120px; border:1px dashed var(--line); border-radius:var(--radius); background:var(--bg); margin:0}
