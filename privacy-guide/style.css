@@ -1,0 +1,33 @@
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;background:#f3f6f7;color:#16282d;line-height:1.75;font-size:18px}
+.top{position:sticky;top:0;background:#0f4c5c;color:#fff;padding:12px 16px;font-weight:700;display:flex;gap:10px;align-items:center;z-index:5}
+.logo{font-size:22px}
+main{max-width:640px;margin:0 auto;padding:16px 16px 40px;outline:none}
+.card{background:#fff;border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+h1{font-size:26px;line-height:1.4;margin:0 0 10px}
+h2{font-size:21px;margin:0 0 8px;line-height:1.5}
+h3{font-size:17px;margin:14px 0 2px;color:#0f4c5c}
+p{margin:6px 0}
+.notice{background:#fff6dd;border:2px solid #e0a800;border-radius:14px;padding:14px;margin:14px 0;font-weight:600}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:700;background:#0f4c5c;color:#fff;margin-top:12px;cursor:pointer}
+.btn.sec{background:#e3ecee;color:#0f4c5c}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid #e0a800;outline-offset:2px}
+.bar{height:10px;background:#d8e3e6;border-radius:6px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:#2a9d8f}
+.meta{color:#4a6168;font-size:15px}
+.tag{display:inline-block;background:#e3ecee;color:#0f4c5c;border-radius:20px;padding:2px 12px;font-size:14px;font-weight:700}
+.box{background:#f3f6f7;border-radius:12px;padding:10px 12px;margin-top:8px}
+.good{background:#e6f5ef}
+.opts{display:grid;gap:8px;margin-top:14px}
+.opt{border:2px solid #b9cdd2;background:#fff;border-radius:12px;padding:12px;font:inherit;font-weight:600;color:#16282d;text-align:start;cursor:pointer}
+.opt[aria-pressed=true]{border-color:#0f4c5c;background:#dcebee}
+.nav{display:flex;gap:10px}
+.nav .btn{margin-top:12px}
+.score{font-size:48px;font-weight:800;color:#0f4c5c;line-height:1.2}
+ol.fix{padding-inline-start:22px}
+ol.fix li{margin-bottom:12px}
+ul.list{padding-inline-start:20px}
+.pad{padding:16px}
+.small{font-size:14px;color:#4a6168}
+.grp{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #e3ecee}
