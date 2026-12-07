@@ -61,7 +61,7 @@ HEAD = """<!DOCTYPE html>
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#0e1318">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261207a">
 </head>
 <body>
 <header class="site-head"><div class="wrap">
