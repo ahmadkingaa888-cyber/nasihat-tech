@@ -27,6 +27,32 @@ def age_days(s):
     d = ar_date(s)
     return None if d is None else (_dt.date.today() - d).days
 
+# Jumia affiliate links: one jmia.io link per page, only where the JForce export
+# matched that exact model. No link, no button, no placeholder.
+JUMIA = {}
+_jp = os.path.join(ROOT, "data", "jumia_affiliate.json")
+if os.path.exists(_jp):
+    JUMIA = json.load(open(_jp, encoding="utf-8")).get("links", {})
+
+def jumia_cta(page_file, site_price):
+    rec = JUMIA.get(page_file)
+    if not rec or not rec.get("affiliate_link"):
+        return ""
+    href = html.escape(rec["affiliate_link"], quote=True)
+    jp = rec.get("jumia_price_egp")
+    sp = site_price if site_price is not None else rec.get("site_price_egp")
+    note = ""
+    if jp and sp and int(jp) != int(sp):
+        note = f'عندنا {money(int(sp))} · على جوميا {money(int(jp))} جنيه'
+    elif jp:
+        note = f'على جوميا {money(int(jp))} جنيه'
+    return ('<div style="margin:0 0 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">'
+            f'<a href="{href}" rel="nofollow sponsored noopener" target="_blank" '
+            'style="display:inline-block;padding:11px 16px;border-radius:11px;background:#f68b1e;'
+            'color:#1a1005;font-weight:800;font-size:14.5px;text-decoration:none;white-space:nowrap">'
+            'اشتريه من جوميا</a>'
+            f'<span style="font-size:13px;color:var(--muted)">{note}</span></div>')
+
 def fresh_line(offers):
     """Plain date while the price is current, explicit staleness once it is over a week old."""
     if not offers:
@@ -168,6 +194,9 @@ def page(slug, r):
     o.append(f'<div class="price" style="font-size:23px;margin-bottom:4px">يبدأ من {money(low)} <small>جنيه</small></div>')
     cheapest = min(offers, key=lambda o: o["price"])
     o.append(f'<p style="font-size:13.5px;color:var(--muted);margin-bottom:14px">أرخص سعر من {html.escape(cheapest["retailer"])} — {html.escape(fresh_line(offers))}</p>')
+    cta = jumia_cta(f"phone-{slug}.html", low)
+    if cta:
+        o.append(cta)
     o.append('<table class="stores"><thead><tr><th>المتجر</th><th>النسخة</th><th>السعر</th><th>الخصم</th><th></th></tr></thead><tbody>')
     for of in sorted(offers, key=lambda o: o["price"]):
         if of.get("old_price"):
