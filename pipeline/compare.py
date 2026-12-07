@@ -41,12 +41,18 @@ CSS = """<style>
 .cmp .model{white-space:normal;min-width:180px;font-weight:600}
 .cmp .amt{font-weight:700;color:#7fd6a4}
 .cmp-hint{display:none}
+.cmp-cards{display:none}
+.cmp-card{display:block;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);
+ border-radius:14px;padding:12px 14px;text-decoration:none;color:inherit}
+.cmp-card-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.cmp-card-name{font-weight:700;font-size:15px}
+.cmp-card-price{color:#7fd6a4;font-weight:700;white-space:nowrap}
+.cmp-card-specs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:13px;color:var(--muted)}
+.cmp-card-specs span{background:rgba(255,255,255,.06);border-radius:8px;padding:2px 8px}
+/* narrow screens: no table at all, one card per phone, cheapest first */
 @media (max-width:640px){
- .cmp{min-width:560px}.cmp td,.cmp th{padding:9px 10px;font-size:13px}
- .cmp-wrap{position:relative}
- .cmp-wrap::after{content:"";position:absolute;top:0;bottom:0;left:0;width:26px;pointer-events:none;
-   background:linear-gradient(to left,rgba(14,19,24,0) 0%,rgba(14,19,24,.95) 100%)}
- .cmp-hint{display:block;text-align:left;font-size:12px;color:var(--muted);margin:8px 2px 0}
+ .cmp-wrap,.cmp-hint{display:none}
+ .cmp-cards{display:grid;gap:10px}
 }
 </style>"""
 
@@ -54,6 +60,7 @@ def build():
     d = json.load(open(os.path.join(ROOT, 'data', 'phones.json'), encoding='utf-8'))
     rows = sorted((r['retailer_price'], s, r) for s, r in d.items() if r.get('retailer_price') and r['retailer_price'] < LIMIT)
     tr = []
+    cards = []
     for price, slug, r in rows:
         sp = r['specs']
         tr.append(f'<tr><td class="model"><a href="phone-{slug}.html">{html.escape(clean(r["name"]))}</a></td>'
@@ -61,11 +68,26 @@ def build():
                   f'<td>{html.escape(scr(sp.get("حجم الشاشة", "")))}</td>'
                   f'<td>{html.escape(chip(sp.get("المعالج", "")))}</td>'
                   f'<td dir="ltr" style="text-align:right">{html.escape(mAh(sp.get("قدرة البطارية", "")))}</td></tr>')
+        cam = re.match(r'([\d.]+)\s*(?:ميجا|MP|ميجابيكسل)', sp.get("الكاميرا الأولى + فتحة العدسة", "") or "", re.I)
+        cards.append(
+            f'<a class="cmp-card" href="phone-{slug}.html">'
+            f'<div class="cmp-card-top"><span class="cmp-card-name">{html.escape(clean(r["name"]))}</span>'
+            f'<span class="cmp-card-price">{money(price)} ج.م</span></div>'
+            f'<div class="cmp-card-specs">'
+            f'<span>{html.escape(scr(sp.get("حجم الشاشة", "")))}</span>'
+            f'<span>{"كاميرا " + cam.group(1) + " ميجا" if cam else "كاميرا —"}</span>'
+            f'<span dir="ltr">{html.escape(mAh(sp.get("قدرة البطارية", "")))}</span>'
+            f'</div></a>')
     hand = os.path.join(ROOT, 'phone-xiaomi-redmi-15-4g.html')
     if os.path.exists(hand):
         tr.append('<tr><td class="model"><a href="phone-xiaomi-redmi-15-4g.html">شاومي ريدمي 15 4G</a></td>'
                   '<td class="amt">14,440 ج.م</td><td>6.9 بوصة</td><td>Snapdragon 685</td>'
                   '<td dir="ltr" style="text-align:right">7000 mAh</td></tr>')
+        cards.append('<a class="cmp-card" href="phone-xiaomi-redmi-15-4g.html">'
+                     '<div class="cmp-card-top"><span class="cmp-card-name">شاومي ريدمي 15 4G</span>'
+                     '<span class="cmp-card-price">14,440 ج.م</span></div>'
+                     '<div class="cmp-card-specs"><span>6.9 بوصة</span><span>كاميرا 108 ميجا</span>'
+                     '<span dir="ltr">7000 mAh</span></div></a>')
     body = f"""<section class="hero"><h1>أفضل موبايل تحت 15 ألف جنيه في مصر ({TODAY_AR.split()[1]} {TODAY_AR.split()[2]})</h1>
 <p>الجدول ده فيه كل موبايل على الموقع سعره أقل من 15 ألف جنيه، والأسعار مسحوبة من متاجر مصرية يوم {TODAY_AR}. المقارنة على المواصفات المعلنة والأسعار، مش على تجربة عملية للأجهزة.</p></section>
 <div class="ad-slot" data-ad-slot="compare-top" aria-hidden="true"></div>
@@ -73,7 +95,8 @@ def build():
 <p style="font-size:13.5px;color:var(--muted)">مرتب من الأرخص للأغلى. السعر هو أقل سعر لقياه على متجر مصري، والنسخة والتاريخ مكتوبين على صفحة كل موبايل.</p>
 <div class="cmp-wrap"><table class="cmp">
 <thead><tr><th>الموبايل</th><th>أقل سعر</th><th>الشاشة</th><th>المعالج</th><th>البطارية</th></tr></thead>
-<tbody>{''.join(tr)}</tbody></table></div><div class="cmp-hint">اسحب ←</div></section>
+<tbody>{''.join(tr)}</tbody></table></div><div class="cmp-hint">اسحب ←</div>
+<div class="cmp-cards">{''.join(cards)}</div></section>
 <section class="page"><h2>اختيار سريع</h2>
 <p><b>أقل من 10 آلاف:</b> سامسونج جالاكسي A08 4G بـ9,320 جنيه، أرخص واحد في الجدول. ريلمي نوت 70 بـ9,999 جنيه بييجي بـ128 جيجا في نفس النطاق.</p>
 <p><b>من 10 لـ13 ألف:</b> شاومي ريدمي 17 4G بـ11,675 جنيه ببطارية 7,500 مللي أمبير و256 جيجا تخزين، وشاومي ريدمي 15 5G بـ12,454 جنيه هو الوحيد في النطاق ده اللي فيه 5G.</p>
