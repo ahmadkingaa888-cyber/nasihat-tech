@@ -8,7 +8,7 @@ type under 640px so it fits 360px with no sideways scroll.
 """
 import json, os, re, html, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build import clean, money, HEAD, FOOT, TODAY_AR
+from build import clean, money, HEAD, FOOT, TODAY_AR, public_url
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIMIT = 15000
@@ -89,7 +89,8 @@ def build():
 <p style="font-size:13.5px;color:var(--muted)">الأسعار بتتغير باستمرار. السعر المعتمد هو اللي على صفحة المتجر وقت الشراء، والتاريخ المكتوب جنب كل سعر على صفحة الموبايل هو آخر مرة اتأكدنا فيه.</p></section>
 <section class="page"><h2>شوف كمان</h2><ul><li><a href="index.html#phones">كل الموبايلات بأسعارها</a></li><li><a href="index.html">الرئيسية</a></li></ul></section>"""
     head = HEAD.format(title=f"أفضل موبايل تحت 15 ألف جنيه في مصر ({TODAY_AR.split()[1]} {TODAY_AR.split()[2]}) | نصيحة تك",
-                       desc="مقارنة كل الموبايلات اللي سعرها أقل من 15 ألف جنيه في مصر، بأسعار من متاجر مصرية ومواصفات معلنة.")
+                       desc="مقارنة كل الموبايلات اللي سعرها أقل من 15 ألف جنيه في مصر، بأسعار من متاجر مصرية ومواصفات معلنة.",
+                       canon=public_url("compare-best-under-15000.html"))
     head = head.replace('</head>', CSS + '\n</head>', 1)
     out = os.path.join(ROOT, 'compare-best-under-15000.html')
     open(out, 'w', encoding='utf-8').write(head + body + FOOT)
