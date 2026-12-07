@@ -8,7 +8,17 @@ import json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HIST = os.path.join(ROOT, "data", "price_history.json")
-TODAY = "2026-12-06"   # the date the current offers were read from the stores
+MONTHS = {"يناير":1,"فبراير":2,"مارس":3,"أبريل":4,"مايو":5,"يونيو":6,"يوليو":7,
+          "أغسطس":8,"سبتمبر":9,"أكتوبر":10,"نوفمبر":11,"ديسمبر":12}
+
+
+def iso(ar):
+    """'7 ديسمبر 2026' -> '2026-12-07'; falls back to the offer's own string."""
+    try:
+        d, m, y = ar.split()
+        return f"{int(y):04d}-{MONTHS[m]:02d}-{int(d):02d}"
+    except Exception:
+        return ar
 
 
 def main():
@@ -23,11 +33,12 @@ def main():
             continue
         rows = hist.setdefault(slug, [])
         for of in offers:
-            already = any((x["date"] == TODAY and x["retailer"] == of["retailer"]
+            day = iso(of.get("date", ""))
+            already = any((x["date"] == day and x["retailer"] == of["retailer"]
                            and x["variant"] == of["variant"]) for x in rows)
             if already:
                 continue
-            rows.append({"date": TODAY, "retailer": of["retailer"],
+            rows.append({"date": day, "retailer": of["retailer"],
                          "variant": of["variant"], "price": of["price"]})
             added += 1
         rows.sort(key=lambda x: (x["date"], x["retailer"]))
