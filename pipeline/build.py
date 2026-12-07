@@ -25,7 +25,7 @@ def ar_date(s):
 
 def age_days(s):
     d = ar_date(s)
-    return None if d is None else (_dt.date(2026, 12, 6) - d).days
+    return None if d is None else (_dt.date.today() - d).days
 
 def fresh_line(offers):
     """Plain date while the price is current, explicit staleness once it is over a week old."""
