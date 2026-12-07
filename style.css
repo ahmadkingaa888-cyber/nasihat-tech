@@ -120,3 +120,23 @@ img{max-width:100%; height:auto}
 .offer-card .offer-page{display:block; margin-top:9px; font-size:12.5px; color:var(--muted); text-decoration:none; overflow-wrap:anywhere}
 .offer-card .offer-page:hover{color:var(--accent)}
 .offer-card .sc-btn{margin-top:2px}
+
+
+
+/* hero product photo: still image, or a two-sided card when a back render exists */
+.phone3d-wrap{margin:12px auto 4px; width:min(300px, 62vw)}
+.phone3d-wrap img{display:block; width:100%; height:auto}
+.phone3d{display:block; margin:12px auto 4px; width:min(300px, 62vw); perspective:1200px; cursor:pointer}
+.phone3d-inner{position:relative; display:block; transform-style:preserve-3d; transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.phone3d .face{display:block; width:100%; height:auto; backface-visibility:hidden; -webkit-backface-visibility:hidden}
+.phone3d .face.back{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; transform:rotateY(180deg)}
+.phone3d:hover .phone3d-inner,.phone3d:focus-within .phone3d-inner,.flipbox:checked + .phone3d .phone3d-inner{transform:rotateY(180deg)}
+.hero .phone-credit{font-size:12px; color:var(--muted); margin:0 0 10px; text-align:center}
+@media (prefers-reduced-motion: reduce){
+  .phone3d-inner{transition:none}
+  .phone3d:hover .phone3d-inner,.phone3d:focus-within .phone3d-inner{transform:none}
+}
+
+/* the product photo sits on its own white card, so a studio-white render reads as deliberate */
+.phone3d-wrap,.phone3d{background:#fff; border-radius:16px; padding:10px; box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.phone3d-wrap img,.phone3d .face{border-radius:10px}
