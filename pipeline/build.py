@@ -8,9 +8,10 @@ import json, os, re, html
 from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# Single place the public base URL lives. Set SITE_BASE when the host changes
-# (moving to Cloudflare Pages: SITE_BASE=https://<project>.pages.dev/).
-SITE = os.environ.get("SITE_BASE", "https://ahmadkingaa888-cyber.github.io/nasihat-tech/")
+# Single place the public base URL lives. The site is published on Cloudflare
+# Pages; the old GitHub Pages address is only a mirror now. Set SITE_BASE to
+# override (e.g. SITE_BASE=https://<project>.pages.dev/ for a preview host).
+SITE = os.environ.get("SITE_BASE", "https://nasihat-tech.pages.dev/")
 TODAY_AR = "6 ديسمبر 2026"
 AR_MONTHS = {"يناير":1,"فبراير":2,"مارس":3,"أبريل":4,"مايو":5,"يونيو":6,"يوليو":7,
              "أغسطس":8,"سبتمبر":9,"أكتوبر":10,"نوفمبر":11,"ديسمبر":12}
@@ -87,6 +88,7 @@ HEAD = """<!DOCTYPE html>
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#0e1318">
+<link rel="canonical" href="{canon}">
 <link rel="stylesheet" href="style.css?v=20261207a">
 </head>
 <body>
@@ -159,7 +161,8 @@ def page(slug, r):
         desc = f"سعر {name} في مصر يبدأ من {money(low)} جنيه حسب {offers[0]['retailer']}، مع المتجر وتاريخ السعر والمواصفات الكاملة."
     else:
         desc = f"مواصفات {name} في مصر. المتجر مش عارض الموبايل دلوقتي، فمفيش سعر حالي على الصفحة."
-    o = [HEAD.format(title=html.escape(title), desc=html.escape(desc[:160]))]
+    o = [HEAD.format(title=html.escape(title), desc=html.escape(desc[:160]),
+                      canon=public_url(f"phone-{slug}.html"))]
     o.append(f'<div class="crumbs"><a href="index.html">الرئيسية</a><span>›</span>{html.escape(brand)}<span>›</span>{html.escape(name)}</div>')
     o.append(f'<section class="hero"><h1>سعر ومواصفات {html.escape(name)} في مصر</h1>{phone_img(slug, name)}<p>'
              f'{html.escape(s.get("حجم الشاشة",""))}{"، " if s.get("حجم الشاشة") else ""}'
@@ -265,7 +268,8 @@ def index(recs):
                     for b in sorted({BRANDS.get(r["brand"], r["brand"]) for _, r in recs}))
     bands = "".join(f'<option value="{k}">{v} جنيه</option>' for k, v in BANDS)
     o = [HEAD.format(title="نصيحة تك | أسعار ومواصفات الموبايلات في مصر",
-        desc="أسعار الموبايلات في مصر من متاجر مصرية، مع مصدر السعر وتاريخه ومواصفات كاملة لكل موبايل.")]
+        desc="أسعار الموبايلات في مصر من متاجر مصرية، مع مصدر السعر وتاريخه ومواصفات كاملة لكل موبايل.",
+        canon=public_url("index.html"))]
     o.append('<section class="hero"><h1>أسعار الموبايلات في مصر، ومعاها مصدر السعر</h1>'
              '<p>كل سعر على الموقع مأخوذ من متجر مصري، ومكتوب جنبه المتجر والنسخة وتاريخ آخر تحديث. '
              'الموبايلات اللي مفيش لها سعر متأكد مش بننشرها.</p></section>')
@@ -291,10 +295,18 @@ def index(recs):
     o.append(FOOT)
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write("\n".join(o))
 
+def public_url(p):
+    """The address the host actually serves. Cloudflare Pages redirects
+    /page.html to /page, so the sitemap lists the extensionless form, and the
+    home page as the bare root."""
+    if p.endswith(".html"):
+        p = p[:-5]
+    return SITE + ("" if p == "index" else p)
+
 def sitemap(pages):
     o = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for p, pri in pages:
-        o.append(f"  <url><loc>{SITE}{p}</loc><lastmod>{date.today().isoformat()}</lastmod><changefreq>daily</changefreq><priority>{pri}</priority></url>")
+        o.append(f"  <url><loc>{public_url(p)}</loc><lastmod>{date.today().isoformat()}</lastmod><changefreq>daily</changefreq><priority>{pri}</priority></url>")
     o.append("</urlset>")
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(o) + "\n")
     # robots.txt names the sitemap; the base URL stays in one place (SITE)
