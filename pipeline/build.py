@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+"""Render the site from data/phones.json.
+
+Only models with at least one retailer offer are published; anything else is
+skipped entirely, so no page ever shows a guessed or missing price.
+"""
+import json, os, re, html
+from datetime import date
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Single place the public base URL lives. Set SITE_BASE when the host changes
+# (moving to Cloudflare Pages: SITE_BASE=https://<project>.pages.dev/).
+SITE = os.environ.get("SITE_BASE", "https://ahmadkingaa888-cyber.github.io/nasihat-tech/")
+TODAY_AR = "6 ديسمبر 2026"
+AR_MONTHS = {"يناير":1,"فبراير":2,"مارس":3,"أبريل":4,"مايو":5,"يونيو":6,"يوليو":7,
+             "أغسطس":8,"سبتمبر":9,"أكتوبر":10,"نوفمبر":11,"ديسمبر":12}
+import datetime as _dt
+
+def ar_date(s):
+    try:
+        parts = s.replace("،", " ").split()
+        return _dt.date(int(parts[2]), AR_MONTHS[parts[1]], int(parts[0]))
+    except Exception:
+        return None
+
+def age_days(s):
+    d = ar_date(s)
+    return None if d is None else (_dt.date(2026, 12, 6) - d).days
+
+def fresh_line(offers):
+    """Plain date while the price is current, explicit staleness once it is over a week old."""
+    if not offers:
+        return ""
+    newest = max(offers, key=lambda o: ar_date(o["date"]) or _dt.date(1970,1,1))
+    age = age_days(newest["date"])
+    if age is not None and age > 7:
+        return (f'الأسعار آخر مرة اتأكدنا منها: {newest["date"]} '
+                f'(أقدم من أسبوع، وممكن تكون اتغيرت)')
+    return f'آخر تحديث للأسعار: {newest["date"]}'
+
+def seen_line(offers):
+    """When we last saw the handset actually listed for sale."""
+    if not offers:
+        return ""
+    newest = max(offers, key=lambda o: ar_date(o["date"]) or _dt.date(1970,1,1))
+    return f'آخر مرة شوفنا الموبايل ده معروض للبيع على {newest["retailer"]}: {newest["date"]}'
+LEGACY = ["compare-best-under-15000.html", "offers.html"]
+
+BRANDS = {"samsung": "سامسونج", "xiaomi": "شاومي", "infinix": "إنفينيكس", "tecno": "تكنو",
+          "realme": "ريلمي", "oppo": "أوبو", "vivo": "فيفو", "honor": "هونر",
+          "nokia": "نوكيا", "iphone": "آيفون", "apple": "آيفون", "redmi": "شاومي"}
+BANDS = [("0-9999", "أقل من 10,000"), ("10000-12999", "10,000 – 12,999"),
+         ("13000-14999", "13,000 – 14,999"), ("15000-24999", "15,000 – 24,999"),
+         ("25000-39999", "25,000 – 39,999"), ("40000+", "40,000 وأكثر")]
+
+HEAD = """<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta name="theme-color" content="#0e1318">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="index.html"><span class="mark">ن</span> نصيحة تك</a>
+  <nav class="nav"><a href="index.html">الرئيسية</a><a href="index.html#phones">الموبايلات</a>
+  <a href="offers.html">عروض</a><a href="compare-best-under-15000.html">مقارنات</a></nav>
+</div></header>
+<main class="wrap">
+"""
+FOOT = """</main>
+<footer class="site-foot"><div class="wrap">
+<p><strong style="color:var(--text)">نصيحة تك</strong> — أسعار ومواصفات الموبايلات في مصر.</p>
+<p>كل سعر مذكور جنبه المتجر وتاريخ آخر تحديث. الأسعار بتتغير، والسعر المعتمد هو اللي على صفحة المتجر وقت الشراء.</p>
+<p>الموقع لسه جديد ومش فيه إعلانات.</p>
+</div></footer>
+</body></html>
+"""
+AD = '<div class="ad-slot" data-ad-slot="{slot}" aria-hidden="true"></div>'
+
+def money(v): return f"{v:,}"
+def clean(n):
+    n = n or ""
+    for _ in range(4):
+        n = re.sub(r"^(سعر ومواصفات|وعيوب ومميزات|وعيوب|مميزات)\s*", "", n).strip()
+    return re.sub(r"\s*في مصر.*$", "", n).strip()
+
+
+def phone_img(slug, name):
+    """Hero product photo, only when the file exists. Never a placeholder.
+
+    With a real back render the photo is a two-sided CSS 3D card: hover on a
+    desktop, a tap on a phone (a label toggling a hidden checkbox, so no script).
+    Reduced motion gets the plain still image.
+    """
+    big = os.path.join(ROOT, "img", f"{slug}-front.webp")
+    if not os.path.exists(big):
+        return ""
+    try:
+        from PIL import Image
+        w, h = Image.open(big).size
+    except Exception:
+        w, h = None, None
+    alt = html.escape(name) + " — صورة المنتج من الأمام"
+    dims = f' width="{w}" height="{h}"' if w else ""
+    srcset = f'img/{slug}-front-450.webp 450w, img/{slug}-front.webp {w}w' if w else ""
+    front = ('<img class="face front" src="img/%s-front.webp"' % slug
+             + (f' srcset="{srcset}" sizes="(max-width:640px) 62vw, 300px"' if srcset else "")
+             + dims + f' loading="eager" decoding="async" alt="{alt}">')
+    credit = '<p class="phone-credit">صورة المنتج من نون مصر</p>'
+    back_file = os.path.join(ROOT, "img", f"{slug}-back.webp")
+    if not os.path.exists(back_file):
+        return f'<div class="phone3d-wrap">{front}</div>{credit}'
+    back = '<img class="face back" src="img/%s-back.webp"' % slug
+    if w:
+        back += f' srcset="img/{slug}-back-450.webp 450w, img/{slug}-back.webp {w}w" sizes="(max-width:640px) 62vw, 300px"'
+    back += f' loading="lazy" decoding="async" alt="{html.escape(name)} — صورة المنتج من الخلف">'
+    return (f'<input type="checkbox" class="flipbox" id="flip-{slug}" hidden>'
+            f'<label class="phone3d" for="flip-{slug}" title="اعرض الصورة من الخلف">'
+            f'<span class="phone3d-inner">{front}{back}</span></label>{credit}')
+
+
+def page(slug, r):
+    name = clean(r["name"]); brand = BRANDS.get(r["brand"], r["brand"])
+    s = r.get("specs") or {}; offers = r.get("offers") or []
+    unlisted = r.get("unlisted")
+    low = min(o["price"] for o in offers) if offers else None
+    title = f"سعر ومواصفات {name} في مصر | نصيحة تك"
+    if offers:
+        desc = f"سعر {name} في مصر يبدأ من {money(low)} جنيه حسب {offers[0]['retailer']}، مع المتجر وتاريخ السعر والمواصفات الكاملة."
+    else:
+        desc = f"مواصفات {name} في مصر. المتجر مش عارض الموبايل دلوقتي، فمفيش سعر حالي على الصفحة."
+    o = [HEAD.format(title=html.escape(title), desc=html.escape(desc[:160]))]
+    o.append(f'<div class="crumbs"><a href="index.html">الرئيسية</a><span>›</span>{html.escape(brand)}<span>›</span>{html.escape(name)}</div>')
+    o.append(f'<section class="hero"><h1>سعر ومواصفات {html.escape(name)} في مصر</h1>{phone_img(slug, name)}<p>'
+             f'{html.escape(s.get("حجم الشاشة",""))}{"، " if s.get("حجم الشاشة") else ""}'
+             f'{html.escape(s.get("المعالج",""))}{"، بطارية " if s.get("قدرة البطارية") else ""}'
+             f'{html.escape(s.get("قدرة البطارية",""))}.</p></section>')
+    if not offers:
+        o.append('<section class="page"><h2>السعر في مصر</h2>')
+        lp = unlisted.get("last_price") if unlisted else None
+        msg = "المتجر مش عارض الموبايل ده دلوقتي، فمفيش سعر حالي على الصفحة."
+        if lp:
+            msg += f" آخر سعر شوفناه كان {money(lp)} جنيه بتاريخ {unlisted['date']}، وده مش سعر حالي."
+        o.append(f'<p class="note">{html.escape(msg)}</p>')
+        o.append('<p style="font-size:13px;color:var(--muted)">مش بنكتب رقم من غير ما نشوفه على صفحة المتجر، '
+                 'وأول ما يرجع يتعرض تاني السعر هيرجع على الصفحة.</p></section>')
+        o.append(AD.format(slot="phone-top"))
+        if s:
+            o.append('<section class="page"><h2>المواصفات الكاملة</h2><table>')
+            for k, v in s.items():
+                o.append(f'<tr><th>{html.escape(k)}</th><td>{html.escape(v)}</td></tr>')
+            o.append('</table></section>')
+        o.append('<section class="page"><h2>شوف كمان</h2><ul><li><a href="compare-best-under-15000.html">أفضل موبايل تحت 15 ألف جنيه في مصر</a></li>'
+                 '<li><a href="index.html#phones">كل الموبايلات بأسعارها</a></li></ul></section>')
+        o.append('<section class="page" id="comments"><h2>التعليقات</h2>'
+                 '<div class="comments-section" dir="rtl"><div id="hakanai-connect"></div></div></section>')
+        o.append('<script async src="https://connect.hakanai.io/embed.js" '
+                 f'data-key="cdad63ce-0a7d-4ebc-b60d-4b6b93ad2c00" data-page-id="{slug}" data-theme="dark"></script>')
+        o.append('<script src="ar-comments.js" defer></script>')
+        o.append(FOOT)
+        open(os.path.join(ROOT, f"phone-{slug}.html"), "w", encoding="utf-8").write("\n".join(o))
+        return f"phone-{slug}.html"
+    o.append('<section class="page"><h2>السعر في مصر</h2>')
+    o.append(f'<div class="price" style="font-size:23px;margin-bottom:4px">يبدأ من {money(low)} <small>جنيه</small></div>')
+    cheapest = min(offers, key=lambda o: o["price"])
+    o.append(f'<p style="font-size:13.5px;color:var(--muted);margin-bottom:14px">أرخص سعر من {html.escape(cheapest["retailer"])} — {html.escape(fresh_line(offers))}</p>')
+    o.append('<table class="stores"><thead><tr><th>المتجر</th><th>النسخة</th><th>السعر</th><th>الخصم</th><th></th></tr></thead><tbody>')
+    for of in sorted(offers, key=lambda o: o["price"]):
+        if of.get("old_price"):
+            disc = f'<s>{money(of["old_price"])}</s> {html.escape(str(of.get("discount","")))}'
+        else:
+            disc = '<span class="muted">—</span>'
+        link = of.get("product_url") or of["url"]
+        label = "شوف عند المتجر" if of.get("product_url") else "صفحة المتجر"
+        o.append(f'<tr><td>{html.escape(of["retailer"])}</td><td>{html.escape(of["variant"])}</td>'
+                 f'<td class="amt">{money(of["price"])} ج.م</td><td class="disc">{disc}</td>'
+                 f'<td><a class="btn" href="{html.escape(link)}" rel="nofollow noopener" target="_blank">{label}</a></td></tr>')
+    o.append('</tbody></table>')
+    o.append('<div class="store-cards">')
+    for of in sorted(offers, key=lambda o: o["price"]):
+        if of.get("old_price"):
+            disc = f'<s>{money(of["old_price"])}</s> <span class="pc">{html.escape(str(of.get("discount","")))}</span>'
+        else:
+            disc = ''
+        link = of.get("product_url") or of["url"]
+        label = "شوف عند المتجر" if of.get("product_url") else "صفحة المتجر"
+        o.append('<div class="store-card">'
+                 f'<div class="sc-name">{html.escape(of["retailer"])}</div>'
+                 f'<div class="sc-var">{html.escape(of["variant"])}</div>'
+                 f'<div class="sc-price"><span class="amt">{money(of["price"])} ج.م</span>{disc}</div>'
+                 f'<a class="btn sc-btn" href="{html.escape(link)}" rel="nofollow noopener" target="_blank">{label}</a>'
+                 '</div>')
+    o.append('</div>')
+    o.append(f'<p style="font-size:13px;color:var(--muted);margin-top:6px">{html.escape(seen_line(offers))}</p>')
+    o.append('<p class="note" style="margin-top:14px"><b>عن الأسعار:</b> الأرقام دي من صفحات المتاجر وقت التحديث، '
+             'وبتتغير باستمرار. السعر المعتمد هو اللي على صفحة المتجر وقت الشراء.</p></section>')
+
+    o.append(AD.format(slot="phone-top"))
+    if s:
+        o.append('<section class="page"><h2>المواصفات الكاملة</h2><table>')
+        for k, v in s.items():
+            o.append(f'<tr><th>{html.escape(k)}</th><td>{html.escape(v)}</td></tr>')
+        o.append('</table><p style="font-size:13px;color:var(--muted);margin-top:10px">المواصفات من '
+                 f'<a href="{html.escape(r.get("spec_source",""))}" rel="nofollow noopener" target="_blank">المصدر</a> بتاريخ {TODAY_AR}.</p></section>')
+    o.append('<section class="page"><h2>عن التقييم</h2><p>المواصفات مكتوبة من المصدر المنشور، وإحنا لسه مجربناش الجهاز بنفسنا، '
+             'فأي حكم على الأداء أو الكاميرا يبقى «على الورق».</p></section>')
+    o.append(AD.format(slot="phone-mid"))
+    o.append('<section class="page"><h2>شوف كمان</h2><ul><li><a href="compare-best-under-15000.html">أفضل موبايل تحت 15 ألف جنيه في مصر</a></li>'
+             '<li><a href="index.html#phones">كل الموبايلات بأسعارها</a></li></ul></section>')
+    o.append('<section class="page" id="comments"><h2>التعليقات</h2>'
+             '<div class="comments-section" dir="rtl"><div id="hakanai-connect"></div></div></section>')
+    o.append('<script async src="https://connect.hakanai.io/embed.js" '
+             f'data-key="cdad63ce-0a7d-4ebc-b60d-4b6b93ad2c00" data-page-id="{slug}" data-theme="dark"></script>')
+    o.append('<script src="ar-comments.js" defer></script>')
+    o.append(FOOT)
+    open(os.path.join(ROOT, f"phone-{slug}.html"), "w", encoding="utf-8").write("\n".join(o))
+    return f"phone-{slug}.html"
+
+def index(recs):
+    cards = []
+    recs = [(sl, r) for sl, r in recs if r.get("retailer_price")]
+    for slug, r in recs:
+        low = r["retailer_price"]; name = clean(r["name"]); s = r.get("specs") or {}
+        brand = BRANDS.get(r["brand"], r["brand"])
+        cards.append(f"""<article class="card" data-price="{low}" data-brand="{html.escape(brand)}" data-name="{html.escape(name + ' ' + slug)}">
+<div class="brand">{html.escape(brand)}</div>
+<h3><a href="phone-{slug}.html">{html.escape(name)}</a></h3>
+<div class="price">يبدأ من {money(low)} <small>جنيه</small></div>
+<ul class="mini"><li>{html.escape(s.get('حجم الشاشة',''))}</li><li>{html.escape(s.get('المعالج',''))}</li><li>{html.escape(s.get('قدرة البطارية',''))}</li></ul>
+<div class="stamp">{html.escape(fresh_line(r["offers"]))}</div></article>""")
+    chips = "".join(f'<button class="chip" type="button" data-brand="{b}">{b}</button>'
+                    for b in sorted({BRANDS.get(r["brand"], r["brand"]) for _, r in recs}))
+    bands = "".join(f'<option value="{k}">{v} جنيه</option>' for k, v in BANDS)
+    o = [HEAD.format(title="نصيحة تك | أسعار ومواصفات الموبايلات في مصر",
+        desc="أسعار الموبايلات في مصر من متاجر مصرية، مع مصدر السعر وتاريخه ومواصفات كاملة لكل موبايل.")]
+    o.append('<section class="hero"><h1>أسعار الموبايلات في مصر، ومعاها مصدر السعر</h1>'
+             '<p>كل سعر على الموقع مأخوذ من متجر مصري، ومكتوب جنبه المتجر والنسخة وتاريخ آخر تحديث. '
+             'الموبايلات اللي مفيش لها سعر متأكد مش بننشرها.</p></section>')
+    o.append(AD.format(slot="home-top"))
+    o.append(f'''<section id="phones"><div class="filters">
+<div class="row2"><input type="search" id="q" placeholder="ابحث باسم الموبايل، مثال: A17" aria-label="بحث">
+<select id="band" aria-label="الفئة السعرية"><option value="">كل الأسعار</option>{bands}</select></div>
+<div class="chips">{chips}</div>
+<div style="font-size:13px;color:var(--muted)">ظاهر دلوقتي: <span id="count">{len(recs)}</span> موبايل</div>
+</div><div class="grid">{''.join(cards)}</div>
+<p id="empty" hidden class="note">مفيش موبايل مطابق للفلتر ده.</p></section>''')
+    o.append(AD.format(slot="home-bottom"))
+    o.append('<section class="page"><h2>مقارنة الفئة السعرية</h2>'
+             '<p><a href="compare-best-under-15000.html">أفضل موبايل تحت 15 ألف جنيه في مصر ←</a></p>'
+             '<p><a href="offers.html">عروض المتاجر على الموبايلات ←</a></p></section>')
+    o.append(FOOT)
+    open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write("\n".join(o))
+
+def sitemap(pages):
+    o = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for p, pri in pages:
+        o.append(f"  <url><loc>{SITE}{p}</loc><lastmod>{date.today().isoformat()}</lastmod><changefreq>daily</changefreq><priority>{pri}</priority></url>")
+    o.append("</urlset>")
+    open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(o) + "\n")
+    # robots.txt names the sitemap; the base URL stays in one place (SITE)
+    open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8").write(
+        "User-agent: *\nAllow: /\nSitemap: " + SITE + "sitemap.xml\n")
+
+if __name__ == "__main__":
+    data = json.load(open(os.path.join(ROOT, "data", "phones.json"), encoding="utf-8"))
+    priced = [(s, r) for s, r in data.items() if r.get("offers")]
+    priced.sort(key=lambda x: x[1]["retailer_price"])
+    unlisted = [(s, r) for s, r in data.items() if not r.get("offers") and r.get("unlisted")]
+    made = [page(s, r) for s, r in priced] + [page(s, r) for s, r in unlisted]
+    index(priced)
+    sitemap([("index.html", "1.0")] + [(m, "0.8") for m in made] +
+            [(l, "0.7") for l in LEGACY])
+    print("published", len(made), "phone pages")
