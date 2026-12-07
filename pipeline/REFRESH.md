@@ -1,0 +1,67 @@
+# Refreshing the prices (the nightly run)
+
+Everything the site shows comes from a store page that was actually loaded. Nothing is computed,
+guessed or carried forward from a search card. This file is the procedure, so a later run does not
+have to rediscover it.
+
+## Read noon in the cloud browser, never through the fetch tool
+
+The plain fetch tool serves cached copies of noon pages. Two fetches of the same product page come back
+with identical numbers even when the page has moved, and the numbers are old. On 7 December the Galaxy
+A36 product page fetched that way showed 21,499 with 2,149 ratings while the real page in a browser
+showed 20,999 with 2,217 ratings. A refresh built on the fetch tool reported "no changes" and would have
+left 17 stale prices live, which is worse than no refresh at all, because the site would keep claiming a
+fresh date.
+
+So: open each noon product page in the cloud browser and read the price, the old price, the store's own
+discount and the rating count off the rendered page. A rating or review count that does not move between
+two runs is a warning that the copy is cached, not proof that nothing changed.
+
+Take the browser in short windows and hand it back when the slice is done.
+
+## What can be fetched from where
+
+| Source | How to read it | Notes |
+| --- | --- | --- |
+| noon product page (`noon.com/egypt-ar/.../N.../p/`) | cloud browser only | the only reliable price source. Read the price, the old price and the store's own discount from the rendered page. |
+| noon search page | do not use for prices | cards lag the product page (proved on the Galaxy A16: card 10,899/17%, page 11,000/16%). |
+| Jumia | not readable | 403 on a plain fetch. Its figures stand on the last verified reading; never invent a new one. |
+| B.TECH | not readable | the catalog search returns its own "Page Not Found". Its offers are inline in `pipeline/prices.py` with their product URLs. |
+| Amazon.eg | not readable | renders nothing readable. |
+
+A plain fetch of a noon page from a local script also times out, so the refresh has to run where the
+cloud browser is available.
+
+## Steps
+
+1. Pick the models to refresh. All of them is fine, but a rolling slice keeps a run short.
+2. For each model, read `product_url` from its offer in `data/phones.json`. Only models that have one
+   can be refreshed.
+3. Open each product page in the cloud browser and read, in this order: the current price, the store's
+   own old price, its own discount percentage, and the rating count.
+4. Accept the reading only when all of these hold:
+   - the page title carries our variant's storage **and** RAM tokens (128 جيجا and 4 جيجا رام, and so on);
+   - exactly one offer matches the model, so no two pages can disagree about it;
+   - the page price is within 25% of the figure we already show;
+   - the page's old price is not below our current figure.
+   A mismatch means the page is a different variant, not that the price moved. Leave it alone and note it.
+5. Write accepted readings to `data/price_overrides.json` in the same shape as the existing entries
+   (retailer, variant, price, old_price, discount, product_url). Update the `_note` with the time and
+   say it was read in a browser. Never compute a percentage by comparing two stores; a discount is only
+   ever the store's own.
+6. Rebuild in this order:
+   `prices.py` then `build.py` then `offers.py` then `compare.py`, then `history.py` to append today's row.
+7. Publish the built files, then check one page by a content marker (a price string), not by file length.
+
+## Hours
+
+Do not publish new prices after 01:30 local time. A page-only or image-only publish is fine at any hour.
+
+## What must never happen
+
+- A page going live without at least one retailer price fetched and parsed in that run.
+- A store shown with a price that is not the one being displayed, or linked with a page that was not
+  loaded and confirmed to carry that model at that price.
+- A discount taken from a search card.
+- A percentage calculated by us from two stores' prices.
+- A refresh that reports "no changes" without a second, independent read to back it up.
