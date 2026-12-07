@@ -117,6 +117,46 @@ def clean(n):
     return re.sub(r"\s*في مصر.*$", "", n).strip()
 
 
+def webp_size(path):
+    """Width and height of a .webp file, read from its own header.
+
+    Pillow is not installed in the Cloudflare build image, and when the import
+    failed the image dimensions and the responsive srcset were silently dropped
+    from every phone page. This reads the same numbers without any dependency.
+    """
+    try:
+        with open(path, "rb") as fh:
+            head = fh.read(32)
+    except Exception:
+        return None
+    if len(head) < 30 or head[:4] != b"RIFF" or head[8:12] != b"WEBP":
+        return None
+    fmt = head[12:16]
+    if fmt == b"VP8X":                      # extended: 24-bit canvas size
+        return (int.from_bytes(head[24:27], "little") + 1,
+                int.from_bytes(head[27:30], "little") + 1)
+    if fmt == b"VP8 ":                      # lossy: 14-bit dimensions
+        if head[23:26] != b"\x9d\x01\x2a":
+            return None
+        return (int.from_bytes(head[26:28], "little") & 0x3FFF,
+                int.from_bytes(head[28:30], "little") & 0x3FFF)
+    if fmt == b"VP8L":                      # lossless: 14-bit minus one
+        if head[20] != 0x2F:
+            return None
+        bits = int.from_bytes(head[21:25], "little")
+        return ((bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1)
+    return None
+
+
+def img_size(path):
+    """Pillow when it is there, the WebP header when it is not."""
+    try:
+        from PIL import Image
+        return Image.open(path).size
+    except Exception:
+        return webp_size(path)
+
+
 def phone_img(slug, name):
     """Hero product photo, only when the file exists. Never a placeholder.
 
@@ -127,11 +167,7 @@ def phone_img(slug, name):
     big = os.path.join(ROOT, "img", f"{slug}-front.webp")
     if not os.path.exists(big):
         return ""
-    try:
-        from PIL import Image
-        w, h = Image.open(big).size
-    except Exception:
-        w, h = None, None
+    w, h = img_size(big)
     alt = html.escape(name) + " — صورة المنتج من الأمام"
     dims = f' width="{w}" height="{h}"' if w else ""
     srcset = f'img/{slug}-front-450.webp 450w, img/{slug}-front.webp {w}w' if w else ""
