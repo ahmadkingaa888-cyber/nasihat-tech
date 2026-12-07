@@ -47,6 +47,7 @@ CSS = """<style>
  .cmp th,.cmp td{padding:6px 4px;font-size:11px}
  .cmp th{font-size:10px}
  .cmp td{font-size:11px}
+ .cmp td.chipc{font-size:10.5px;overflow-wrap:break-word}
  .cmp .model{font-size:12.5px;line-height:1.35}
  .cmp .amt{font-size:12px}
 }
@@ -61,7 +62,7 @@ def build():
         tr.append(f'<tr><td class="model"><a href="phone-{slug}.html">{html.escape(clean(r["name"]))}</a></td>'
                   f'<td class="amt">{money(price)} ج.م</td>'
                   f'<td class="scr">{html.escape(scr(sp.get("حجم الشاشة", "")))}</td>'
-                  f'<td>{html.escape(chip(sp.get("المعالج", "")))}</td>'
+                  f'<td class="chipc">{html.escape(chip(sp.get("المعالج", "")))}</td>'
                   f'<td class="bat" dir="ltr" style="text-align:right">{html.escape(mAh(sp.get("قدرة البطارية", "")))}</td></tr>')
     hand = os.path.join(ROOT, 'phone-xiaomi-redmi-15-4g.html')
     if os.path.exists(hand):
