@@ -1,0 +1,290 @@
+{
+ "apple-iphone-17-pro": {
+  "file": "/tmp/imgs2/apple-iphone-17-pro-1.jpg",
+  "gallery_index": 1,
+  "size": 21492,
+  "dims": [
+   507,
+   747
+  ]
+ },
+ "apple-iphone-17-pro-max": {
+  "file": "/tmp/imgs2/apple-iphone-17-pro-max-3.jpg",
+  "gallery_index": 3,
+  "size": 12622,
+  "dims": [
+   275,
+   354
+  ]
+ },
+ "apple-iphone-17": {
+  "file": "/tmp/imgs2/apple-iphone-17-2.jpg",
+  "gallery_index": 2,
+  "size": 10670,
+  "dims": [
+   401,
+   598
+  ]
+ },
+ "honor-x7d-5g": {
+  "file": "/tmp/imgs2/honor-x7d-5g-1.jpg",
+  "gallery_index": 1,
+  "size": 11746,
+  "dims": [
+   354,
+   756
+  ]
+ },
+ "realme-c100": {
+  "file": "/tmp/imgs2/realme-c100-3.jpg",
+  "gallery_index": 3,
+  "size": 22498,
+  "dims": [
+   302,
+   900
+  ]
+ },
+ "realme-c85": {
+  "file": "/tmp/imgs2/realme-c85-1.jpg",
+  "gallery_index": 1,
+  "size": 38270,
+  "dims": [
+   366,
+   765
+  ]
+ },
+ "realme-c85-pro": {
+  "file": "/tmp/imgs2/realme-c85-pro-1.jpg",
+  "gallery_index": 1,
+  "size": 28186,
+  "dims": [
+   336,
+   702
+  ]
+ },
+ "redmi-note-15-pro-5g": {
+  "file": "/tmp/imgs2/redmi-note-15-pro-5g-1.jpg",
+  "gallery_index": 1,
+  "size": 16804,
+  "dims": [
+   363,
+   746
+  ]
+ },
+ "samsung-galaxy-a08-4g": {
+  "file": "/tmp/imgs2/samsung-galaxy-a08-4g-1.jpg",
+  "gallery_index": 1,
+  "size": 7758,
+  "dims": [
+   397,
+   844
+  ]
+ },
+ "samsung-galaxy-a16-4g": {
+  "file": "/tmp/imgs2/samsung-galaxy-a16-4g-2.jpg",
+  "gallery_index": 2,
+  "size": 9592,
+  "dims": [
+   434,
+   900
+  ]
+ },
+ "samsung-galaxy-a18": {
+  "file": "/tmp/imgs2/samsung-galaxy-a18-1.jpg",
+  "gallery_index": 1,
+  "size": 7932,
+  "dims": [
+   398,
+   830
+  ]
+ },
+ "samsung-galaxy-a56-5g": {
+  "file": "/tmp/imgs2/samsung-galaxy-a56-5g-1.jpg",
+  "gallery_index": 1,
+  "size": 36352,
+  "dims": [
+   697,
+   900
+  ]
+ },
+ "samsung-galaxy-s25-ultra": {
+  "file": "/tmp/imgs2/samsung-galaxy-s25-ultra-1.jpg",
+  "gallery_index": 1,
+  "size": 43872,
+  "dims": [
+   890,
+   900
+  ]
+ },
+ "samsung-galaxy-s26": {
+  "file": "/tmp/imgs2/samsung-galaxy-s26-1.jpg",
+  "gallery_index": 1,
+  "size": 27092,
+  "dims": [
+   465,
+   561
+  ]
+ },
+ "samsung-galaxy-s26-plus": {
+  "file": "/tmp/imgs2/samsung-galaxy-s26-plus-1.jpg",
+  "gallery_index": 1,
+  "size": 23868,
+  "dims": [
+   455,
+   555
+  ]
+ },
+ "samsung-galaxy-s26-ultra": {
+  "file": "/tmp/imgs2/samsung-galaxy-s26-ultra-1.jpg",
+  "gallery_index": 1,
+  "size": 30794,
+  "dims": [
+   554,
+   565
+  ]
+ },
+ "tecno-spark-50": {
+  "file": "/tmp/imgs2/tecno-spark-50-3.jpg",
+  "gallery_index": 3,
+  "size": 8536,
+  "dims": [
+   197,
+   584
+  ]
+ },
+ "tecno-spark-slim": {
+  "file": "/tmp/imgs2/tecno-spark-slim-1.jpg",
+  "gallery_index": 1,
+  "size": 11450,
+  "dims": [
+   451,
+   618
+  ]
+ },
+ "xiaomi-poco-x8-pro": {
+  "file": "/tmp/imgs2/xiaomi-poco-x8-pro-2.jpg",
+  "gallery_index": 2,
+  "size": 7258,
+  "dims": [
+   278,
+   568
+  ]
+ },
+ "xiaomi-redmi-15c-4g": {
+  "file": "/tmp/imgs2/xiaomi-redmi-15c-4g-1.jpg",
+  "gallery_index": 1,
+  "size": 19748,
+  "dims": [
+   337,
+   719
+  ]
+ },
+ "xiaomi-redmi-17-4g": {
+  "file": "/tmp/imgs2/xiaomi-redmi-17-4g-1.jpg",
+  "gallery_index": 1,
+  "size": 12926,
+  "dims": [
+   263,
+   565
+  ]
+ },
+ "xiaomi-redmi-17-5g": {
+  "file": "/tmp/imgs2/xiaomi-redmi-17-5g-1.jpg",
+  "gallery_index": 1,
+  "size": 9730,
+  "dims": [
+   263,
+   566
+  ]
+ },
+ "xiaomi-redmi-note-15-4g": {
+  "file": "/tmp/imgs2/xiaomi-redmi-note-15-4g-1.jpg",
+  "gallery_index": 1,
+  "size": 9138,
+  "dims": [
+   261,
+   566
+  ]
+ },
+ "honor-x7e-4g": {
+  "file": "/tmp/imgs2/honor-x7e-4g-2.jpg",
+  "gallery_index": 2,
+  "size": 11930,
+  "dims": [
+   314,
+   890
+  ]
+ },
+ "infinix-hot-60": {
+  "file": "/tmp/imgs2/infinix-hot-60-1.jpg",
+  "gallery_index": 1,
+  "size": 30820,
+  "dims": [
+   420,
+   900
+  ]
+ },
+ "infinix-hot-60-pro-4g": {
+  "file": "/tmp/imgs2/infinix-hot-60-pro-4g-1.jpg",
+  "gallery_index": 1,
+  "size": 63824,
+  "dims": [
+   421,
+   900
+  ]
+ },
+ "infinix-hot-60-pro-plus": {
+  "file": "/tmp/imgs2/infinix-hot-60-pro-plus-1.jpg",
+  "gallery_index": 1,
+  "size": 22902,
+  "dims": [
+   420,
+   900
+  ]
+ },
+ "infinix-hot-60i": {
+  "file": "/tmp/imgs2/infinix-hot-60i-1.jpg",
+  "gallery_index": 1,
+  "size": 28100,
+  "dims": [
+   419,
+   900
+  ]
+ },
+ "infinix-note-50s": {
+  "file": "/tmp/imgs2/infinix-note-50s-2.jpg",
+  "gallery_index": 2,
+  "size": 21160,
+  "dims": [
+   320,
+   692
+  ]
+ },
+ "infinix-note-60": {
+  "file": "/tmp/imgs2/infinix-note-60-2.jpg",
+  "gallery_index": 2,
+  "size": 11902,
+  "dims": [
+   256,
+   529
+  ]
+ },
+ "iphone-15": {
+  "file": "/tmp/imgs2/iphone-15-2.jpg",
+  "gallery_index": 2,
+  "size": 10072,
+  "dims": [
+   298,
+   845
+  ]
+ },
+ "realme-c100i": {
+  "file": "/tmp/imgs2/realme-c100i-3.jpg",
+  "gallery_index": 3,
+  "size": 12782,
+  "dims": [
+   303,
+   896
+  ]
+ }
+}
