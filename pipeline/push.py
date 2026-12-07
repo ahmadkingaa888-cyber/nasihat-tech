@@ -1,18 +1,23 @@
 #!/usr/bin/env python3
-"""Push files to the GitHub repo through the contents API, using a token file.
+"""Push files to the GitHub repo in a single commit, using a token file.
 
 The token is read from the file named by $GH_TOKEN_FILE, used in memory for the
-request, and never printed. One PUT per file; existing files are looked up first
-for the blob sha the API requires to replace them.
+request, and never printed.
+
+Why one commit: Cloudflare Pages builds the site once per push to main, and the
+free plan allows 500 builds a month. Pushing file by file made a nightly run of
+60 files 60 builds, which runs the quota out in about a week. So every file in
+a run becomes a blob, all the blobs go into one tree on top of the branch tip,
+one commit is created, and the branch ref is moved once.
 
 Usage: GH_TOKEN_FILE=<path> python3 pipeline/push.py <path> [<path> ...]
 """
-import base64, json, os, sys, urllib.parse, urllib.request
+import base64, json, os, sys, urllib.request
 
 REPO = "ahmadkingaa888-cyber/nasihat-tech"
 BRANCH = "main"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-API = f"https://api.github.com/repos/{REPO}/contents/"
+API = f"https://api.github.com/repos/{REPO}/git/"
 
 
 def token():
@@ -40,23 +45,63 @@ def call(method, url, tok, body=None):
         return {"_status": 0, "message": str(e)[:200]}
 
 
-def push(tok, path):
-    full = os.path.join(ROOT, path)
-    if not os.path.exists(full):
-        return f"{path}: missing locally"
-    content = base64.b64encode(open(full, "rb").read()).decode()
-    url = API + urllib.parse.quote(path)
-    body = {"message": f"Update {path}", "content": content, "branch": BRANCH}
-    existing = call("GET", f"{url}?ref={BRANCH}", tok)
-    if isinstance(existing, dict) and existing.get("sha"):
-        body["sha"] = existing["sha"]
-    res = call("PUT", url, tok, body)
-    if isinstance(res, dict) and (res.get("content") or {}).get("sha"):
-        return f"{path}: ok"
-    return f"{path}: FAILED {res.get('_status', '')} {res.get('message', '')}".strip()
+def err(res):
+    return f"{res.get('_status', '')} {res.get('message', '')}".strip()
+
+
+def push(tok, paths):
+    """One commit for the whole batch. Returns one line per file plus a summary."""
+    ref = call("GET", f"{API}ref/heads/{BRANCH}", tok)
+    tip = (ref.get("object") or {}).get("sha")
+    if not tip:
+        return f"FAILED to read the {BRANCH} tip: {err(ref)}"
+    commit = call("GET", f"{API}commits/{tip}", tok)
+    base_tree = (commit.get("tree") or {}).get("sha")
+    if not base_tree:
+        return f"FAILED to read the tree of {tip[:7]}: {err(commit)}"
+
+    entries, lines = [], []
+    for p in paths:
+        rel = p.replace(os.sep, "/")
+        while rel.startswith("./"):
+            rel = rel[2:]
+        full = os.path.join(ROOT, rel)
+        if not os.path.exists(full):
+            lines.append(f"{p}: missing locally")
+            continue
+        content = base64.b64encode(open(full, "rb").read()).decode()
+        blob = call("POST", f"{API}blobs", tok, {"content": content, "encoding": "base64"})
+        sha = blob.get("sha")
+        if not sha:
+            lines.append(f"{p}: FAILED blob {err(blob)}")
+            continue
+        entries.append({"path": rel, "mode": "100644", "type": "blob", "sha": sha})
+        lines.append(f"{p}: staged")
+
+    if not entries:
+        return "\n".join(lines) or "nothing to push"
+
+    tree = call("POST", f"{API}trees", tok, {"base_tree": base_tree, "tree": entries})
+    tree_sha = tree.get("sha")
+    if not tree_sha:
+        return "\n".join(lines + [f"FAILED tree: {err(tree)}"])
+
+    msg = f"Update {len(entries)} file(s)" if len(entries) > 1 else f"Update {entries[0]['path']}"
+    new = call("POST", f"{API}commits", tok,
+               {"message": msg, "tree": tree_sha, "parents": [tip]})
+    sha = new.get("sha")
+    if not sha:
+        return "\n".join(lines + [f"FAILED commit: {err(new)}"])
+
+    upd = call("PATCH", f"{API}refs/heads/{BRANCH}", tok, {"sha": sha, "force": False})
+    moved = (upd.get("object") or {}).get("sha") == sha
+    lines = [l.replace(": staged", ": ok") for l in lines]
+    lines.append(f"commit {sha[:7]} on {BRANCH}: "
+                 + ("pushed" if moved else f"FAILED ref {err(upd)}"))
+    return "\n".join(lines)
 
 
 if __name__ == "__main__":
-    tok = token()
-    for p in sys.argv[1:]:
-        print(push(tok, p), flush=True)
+    if len(sys.argv) < 2:
+        sys.exit("usage: GH_TOKEN_FILE=<path> python3 pipeline/push.py <path> [<path> ...]")
+    print(push(token(), sys.argv[1:]), flush=True)
