@@ -55,7 +55,10 @@ cloud browser is available.
 
 ## Hours
 
-Do not publish new prices after 01:30 local time. A page-only or image-only publish is fine at any hour.
+The nightly run is scheduled for 04:00 local time, and that schedule is the authorization to publish.
+Publish the verified readings in the same run that read them: a run that reads prices and then discards
+them is worse than useless, because the site keeps a fresh date on an old figure. Nothing else restricts
+the hour, and a page-only or image-only publish is fine at any time.
 
 ## What must never happen
 
