@@ -161,7 +161,7 @@ if __name__ == "__main__":
         for spec in OVERRIDES.get(slug, []):
             for o in rec["offers"]:
                 if o["retailer"] == spec["retailer"] and o["variant"] == spec["variant"]:
-                    for k in ("price", "old_price", "discount", "product_url"):
+                    for k in ("price", "old_price", "discount", "product_url", "date"):
                         if k in spec:
                             o[k] = spec[k]
                     break
