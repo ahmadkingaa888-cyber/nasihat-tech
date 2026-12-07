@@ -252,6 +252,13 @@ def index(recs):
     o.append('<section class="page"><h2>مقارنة الفئة السعرية</h2>'
              '<p><a href="compare-best-under-15000.html">أفضل موبايل تحت 15 ألف جنيه في مصر ←</a></p>'
              '<p><a href="offers.html">عروض المتاجر على الموبايلات ←</a></p></section>')
+    # the search, the price band and the brand chips only work if app.js is on the page
+    o.append('<script src="app.js" defer></script>')
+    o.append('<section class="page" id="comments"><h2>التعليقات</h2>'
+             '<div class="comments-section" dir="rtl"><div id="hakanai-connect"></div></div></section>')
+    o.append('<script async src="https://connect.hakanai.io/embed.js" '
+             'data-key="cdad63ce-0a7d-4ebc-b60d-4b6b93ad2c00" data-page-id="index" data-theme="dark"></script>')
+    o.append('<script src="ar-comments.js" defer></script>')
     o.append(FOOT)
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write("\n".join(o))
 
