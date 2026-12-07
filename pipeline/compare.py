@@ -41,8 +41,8 @@ CSS = """<style>
 .cmp th{font-size:12.5px;color:var(--muted);font-weight:600;background:rgba(255,255,255,.03)}
 .cmp td{font-size:14px}
 .cmp .model{white-space:normal;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
-.cmp .amt{font-weight:700;color:#7fd6a4;white-space:nowrap}
-.cmp .bat,.cmp .scr{white-space:nowrap}
+.cmp .amt{font-weight:700;color:#7fd6a4}
+.cmp .scr{white-space:nowrap}
 @media (max-width:640px){
  .cmp th,.cmp td{padding:6px 4px;font-size:11px}
  .cmp th{font-size:10px}
@@ -74,7 +74,7 @@ def build():
 <section class="page"><h2>الجدول</h2>
 <p style="font-size:13.5px;color:var(--muted)">مرتب من الأرخص للأغلى. السعر هو أقل سعر لقياه على متجر مصري، والنسخة والتاريخ مكتوبين على صفحة كل موبايل.</p>
 <div class="cmp-wrap"><table class="cmp">
-<colgroup><col style="width:28%"><col style="width:19%"><col style="width:15%"><col style="width:24%"><col style="width:14%"></colgroup>
+<colgroup><col style="width:27%"><col style="width:20%"><col style="width:14%"><col style="width:23%"><col style="width:16%"></colgroup>
 <thead><tr><th>الموبايل</th><th>أقل سعر</th><th>الشاشة</th><th>المعالج</th><th>البطارية</th></tr></thead>
 <tbody>{''.join(tr)}</tbody></table></div></section>
 <section class="page"><h2>اختيار سريع</h2>
