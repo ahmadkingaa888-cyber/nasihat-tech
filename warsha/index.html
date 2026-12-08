@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ورشة موبايل — باكات أعطال الموبايل، وموقع لورشة صيانة</title>
-<meta name="description" content="باكات للمصلح المصري: أعطال الموبايل، الشاشة واللمس، الشحن والبطارية، والسوفت وير. كل باك 34 صفحة و10 حالات ونسخة متختّمة باسمك. وموقع كامل لورشة صيانة في يومين. الطلب من تليجرام.">
+<meta name="description" content="باكات للمصلح المصري: أعطال الموبايل، الشاشة واللمس، الشحن والبطارية، السوفت وير، والمية والسوائل. كل باك 34 صفحة و10 حالات ونسخة متختّمة باسمك. وموقع كامل لورشة صيانة في يومين. الطلب من تليجرام.">
 <meta name="theme-color" content="#0F6A5F">
 <link rel="canonical" href="https://nasihat-tech.pages.dev/warsha/">
 <meta property="og:type" content="website">
@@ -210,8 +210,9 @@ h1 em{font-style:normal;color:var(--teal)}
 .band{background:var(--teal);color:#F2F7F5;padding-block:clamp(40px,6vw,76px)}
 .band h2{font-size:clamp(26px,4.4vw,44px);color:#fff;max-width:22ch}
 .band p{margin-top:14px;font-size:16px;color:#CFE0DC;max-width:52ch;line-height:1.8}
-.band .acts{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
-.band .btn{padding:15px 26px;font-size:16px}
+.band .acts{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.band .btn{padding:13px 10px;font-size:14.5px;justify-content:center;text-align:center}
+.band .btn.wh{grid-column:1/-1}
 
 /* faq */
 .faq{margin-top:clamp(24px,3vw,36px);border-top:1px solid var(--rule-2)}
@@ -255,6 +256,9 @@ h1 em{font-style:normal;color:var(--teal)}
   .head .btn{display:inline-flex;padding:9px 16px;font-size:14px}
   .index a{grid-template-columns:auto 1fr auto;grid-template-rows:auto auto}
   .index .p{grid-column:3;grid-row:1/span 2;align-self:center;margin-top:0}
+  .band .acts{display:flex;flex-wrap:wrap;gap:12px}
+  .band .btn{padding:15px 26px;font-size:16px}
+  .band .btn.wh{grid-column:auto}
   .pack{grid-template-columns:.85fr 1.15fr;gap:clamp(28px,4vw,60px);align-items:start}
   .clist{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,3vw,48px)}
   .citem:nth-last-child(-n+2){border-bottom:0}
@@ -291,7 +295,7 @@ h1 em{font-style:normal;color:var(--teal)}
       <div class="kick">منتجات ورشة موبايل</div>
       <div class="hgrid">
         <h1>باكات أعطال الموبايل، <em>وموقع لورشتك</em>.</h1>
-        <p class="lede">أربع باكات وموقع، معمولين من الصفر: الباكات بتحوّل شكوى العميل لقرار، والموقع بيطلّع ورشتك بشكل يليق بيها. كل حاجة بتتطلب من تليجرام، ومفيش دفع أونلاين على الصفحة دي.</p>
+        <p class="lede">خمس باكات وموقع، معمولين من الصفر: الباكات بتحوّل شكوى العميل لقرار، والموقع بيطلّع ورشتك بشكل يليق بيها. كل حاجة بتتطلب من تليجرام، ومفيش دفع أونلاين على الصفحة دي.</p>
       </div>
       <div class="index">
         <a href="#pack">
@@ -318,8 +322,14 @@ h1 em{font-style:normal;color:var(--teal)}
           <span class="s">34 صفحة، عشر حالات سوفت وير، ونسخة متختّمة باسمك</span>
           <span class="p">100 <i>جنيه</i></span>
         </a>
-        <a href="#site">
+        <a href="#pack">
           <span class="n">05</span>
+          <span class="t">باك المية والسوائل</span>
+          <span class="s">34 صفحة، عشر حالات مية وسوائل، ونسخة متختّمة باسمك</span>
+          <span class="p">100 <i>جنيه</i></span>
+        </a>
+        <a href="#site">
+          <span class="n">06</span>
           <span class="t">موقع لورشة صيانة</span>
           <span class="s">أربع صفحات، عربي، وبزرار واتساب، تسليم في يومين</span>
           <span class="p">2,500 <i>جنيه</i></span>
@@ -332,7 +342,7 @@ h1 em{font-style:normal;color:var(--teal)}
     <div class="spec">
       <ul>
         <li><span class="sl">الملف</span><b>34 صفحة</b>لكل باك، A4 وPDF</li>
-        <li><span class="sl">المحتوى</span><b>40 حالة</b>في الأربع باكات، من الشكوى للقرار</li>
+        <li><span class="sl">المحتوى</span><b>50 حالة</b>في الخمس باكات، من الشكوى للقرار</li>
         <li><span class="sl">التختيم</span><b>نسخة باسمك</b>ورقمك على كل نسخة</li>
         <li><span class="sl">التسليم</span><b>تليجرام</b>الطلب والتسليم في مكان واحد</li>
       </ul>
@@ -345,7 +355,7 @@ h1 em{font-style:normal;color:var(--teal)}
         <div class="snum">01</div>
         <div>
           <h2>الشكوى بتوصل بالعامية، والقرار محتاج حساب.</h2>
-          <p class="slede">أربع باكات مكتوبين بالمصري: الأعطال العامة، الشاشة واللمس، الشحن والبطارية، والسوفت وير. كل باك 34 صفحة و10 حالات، وكل نسخة بتتختّم باسم صاحبها ورقمه.</p>
+          <p class="slede">خمس باكات مكتوبين بالمصري: الأعطال العامة، الشاشة واللمس، الشحن والبطارية، السوفت وير، والمية والسوائل. كل باك 34 صفحة و10 حالات، وكل نسخة بتتختّم باسم صاحبها ورقمه.</p>
         </div>
       </div>
 
@@ -447,6 +457,31 @@ h1 em{font-style:normal;color:var(--teal)}
             <div class="citem"><span class="cn">08</span><div><div class="ct">الشاشة بتفضل سودا بعد المكالمة</div><div class="cd">بعد ما تقفل، الشاشة مش بترجع تاني.</div></div></div>
             <div class="citem"><span class="cn">09</span><div><div class="ct">البصمة مش شغالة بعد التحديث أو تغيير الشاشة</div><div class="cd">البصمة اختفت من الإعدادات أو بترفض.</div></div></div>
             <div class="citem"><span class="cn">10</span><div><div class="ct">الجهاز بطيء وبياخد دقيقة يفتح</div><div class="cd">بطء عام، وفتح بطيء من أول يوم.</div></div></div>
+          </div>
+        </article>
+
+        <article class="pack">
+          <div class="pack-head">
+            <div class="pk">باك 05</div>
+            <h3>باك المية والسوائل</h3>
+            <p class="pd">من «وقع في مية واتشحن بعدها» لحد «رجع بعد أسبوع وبيقطع». عشر حالات مية وسوائل، وكل حالة على ثلاث صفحات: العرض، المسار والقياسات، والسبب والإصلاح.</p>
+            <div class="pm"><span><b>34</b> صفحة</span><span><b>10</b> حالات</span><span>PDF · A4</span></div>
+            <div class="pack-buy">
+              <span class="amount">100<i>جنيه</i></span>
+              <a class="btn" href="https://t.me/nasiha_tech?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A8%D8%A7%D9%83%20%D8%A7%D9%84%D9%85%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D8%B3%D9%88%D8%A7%D8%A6%D9%84%20%2834%20%D8%B5%D9%81%D8%AD%D8%A9%29%20%D8%A8%D9%80%20100%20%D8%AC%D9%86%D9%8A%D9%87.">اطلب باك المية<svg class="ar" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </div>
+          <div class="clist">
+            <div class="citem"><span class="cn">01</span><div><div class="ct">وقع في مية واتشحن بعدها</div><div class="cd">اتشحن وهو لسه مبلول، والعرض بيبدأ بعد كده.</div></div></div>
+            <div class="citem"><span class="cn">02</span><div><div class="ct">وقع في مية وبيشتغل، أسيبه ولا أفتحه؟</div><div class="cd">شغال بعد الوقعة، والقرار: تسيبه ولا تفتحه.</div></div></div>
+            <div class="citem"><span class="cn">03</span><div><div class="ct">وقع في مية مالحة أو في البحر</div><div class="cd">مية مالحة أو بحر، والصدا بيبدأ من جوه.</div></div></div>
+            <div class="citem"><span class="cn">04</span><div><div class="ct">اللمس بيدوس لوحده بعد المية</div><div class="cd">اللمس بيستجيب لوحده من غير ما تلمسه.</div></div></div>
+            <div class="citem"><span class="cn">05</span><div><div class="ct">بقع ومية تحت الشاشة</div><div class="cd">خطوط وبقع مية تحت الزجاج.</div></div></div>
+            <div class="citem"><span class="cn">06</span><div><div class="ct">الكاميرا فيها بخار بعد المية</div><div class="cd">بخار جوه عدسة الكاميرا بعد الوقعة.</div></div></div>
+            <div class="citem"><span class="cn">07</span><div><div class="ct">السماعة بقت مكتومة أو بتسقّع</div><div class="cd">الصوت بقى مكتوم أو مشوّش بعد المية.</div></div></div>
+            <div class="citem"><span class="cn">08</span><div><div class="ct">بيشحن وبيقف بعد المية</div><div class="cd">بيبدأ يشحن وبيقف بعد شوية.</div></div></div>
+            <div class="citem"><span class="cn">09</span><div><div class="ct">بيسخن وهو مقفول بعد المية</div><div class="cd">سخونة وهو مقفول، من غير استخدام.</div></div></div>
+            <div class="citem"><span class="cn">10</span><div><div class="ct">رجع بعد أسبوع من وقعة المية</div><div class="cd">رجع يشتغل بعد أسبوع، وبعدها بيقطع.</div></div></div>
           </div>
         </article>
       </div>
@@ -557,10 +592,11 @@ h1 em{font-style:normal;color:var(--teal)}
       <h2>ابعت رسالة واحدة.</h2>
       <p>اختار اللي عايزه، والرسالة بتتجهّز لوحدها على تليجرام. مفيش فورم، ومفيش دفع على الصفحة.</p>
       <div class="acts">
-        <a class="btn gh" href="https://t.me/nasiha_tech?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A8%D8%A7%D9%83%20%D8%A3%D8%B9%D8%B7%D8%A7%D9%84%20%D8%A7%D9%84%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%20%2834%20%D8%B5%D9%81%D8%AD%D8%A9%29%20%D8%A8%D9%80%20100%20%D8%AC%D9%86%D9%8A%D9%87.">باك الأعطال — 100 جنيه</a>
-        <a class="btn gh" href="https://t.me/nasiha_tech?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A8%D8%A7%D9%83%20%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9%20%D9%88%D8%A7%D9%84%D9%84%D9%85%D8%B3%20%2834%20%D8%B5%D9%81%D8%AD%D8%A9%29%20%D8%A8%D9%80%20100%20%D8%AC%D9%86%D9%8A%D9%87.">باك الشاشة — 100 جنيه</a>
-        <a class="btn gh" href="https://t.me/nasiha_tech?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A8%D8%A7%D9%83%20%D8%A7%D9%84%D8%B4%D8%AD%D9%86%20%D9%88%D8%A7%D9%84%D8%A8%D8%B7%D8%A7%D8%B1%D9%8A%D8%A9%20%2834%20%D8%B5%D9%81%D8%AD%D8%A9%29%20%D8%A8%D9%80%20100%20%D8%AC%D9%86%D9%8A%D9%87.">باك الشحن — 100 جنيه</a>
-        <a class="btn gh" href="https://t.me/nasiha_tech?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A8%D8%A7%D9%83%20%D8%A7%D9%84%D8%B3%D9%88%D9%81%D8%AA%20%D9%88%D9%8A%D8%B1%20%2834%20%D8%B5%D9%81%D8%AD%D8%A9%29%20%D8%A8%D9%80%20100%20%D8%AC%D9%86%D9%8A%D9%87.">باك السوفت — 100 جنيه</a>
+        <a class="btn gh" href="https://t.me/nasiha_tech?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A8%D8%A7%D9%83%20%D8%A3%D8%B9%D8%B7%D8%A7%D9%84%20%D8%A7%D9%84%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%20%2834%20%D8%B5%D9%81%D8%AD%D8%A9%29%20%D8%A8%D9%80%20100%20%D8%AC%D9%86%D9%8A%D9%87.">باك الأعطال — 100</a>
+        <a class="btn gh" href="https://t.me/nasiha_tech?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A8%D8%A7%D9%83%20%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9%20%D9%88%D8%A7%D9%84%D9%84%D9%85%D8%B3%20%2834%20%D8%B5%D9%81%D8%AD%D8%A9%29%20%D8%A8%D9%80%20100%20%D8%AC%D9%86%D9%8A%D9%87.">باك الشاشة — 100</a>
+        <a class="btn gh" href="https://t.me/nasiha_tech?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A8%D8%A7%D9%83%20%D8%A7%D9%84%D8%B4%D8%AD%D9%86%20%D9%88%D8%A7%D9%84%D8%A8%D8%B7%D8%A7%D8%B1%D9%8A%D8%A9%20%2834%20%D8%B5%D9%81%D8%AD%D8%A9%29%20%D8%A8%D9%80%20100%20%D8%AC%D9%86%D9%8A%D9%87.">باك الشحن — 100</a>
+        <a class="btn gh" href="https://t.me/nasiha_tech?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A8%D8%A7%D9%83%20%D8%A7%D9%84%D8%B3%D9%88%D9%81%D8%AA%20%D9%88%D9%8A%D8%B1%20%2834%20%D8%B5%D9%81%D8%AD%D8%A9%29%20%D8%A8%D9%80%20100%20%D8%AC%D9%86%D9%8A%D9%87.">باك السوفت — 100</a>
+        <a class="btn gh" href="https://t.me/nasiha_tech?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A8%D8%A7%D9%83%20%D8%A7%D9%84%D9%85%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D8%B3%D9%88%D8%A7%D8%A6%D9%84%20%2834%20%D8%B5%D9%81%D8%AD%D8%A9%29%20%D8%A8%D9%80%20100%20%D8%AC%D9%86%D9%8A%D9%87.">باك المية — 100</a>
         <a class="btn wh" href="https://t.me/nasiha_tech?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%85%D9%88%D9%82%D8%B9%20%D9%84%D9%88%D8%B1%D8%B4%D8%A9%20%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%284%20%D8%B5%D9%81%D8%AD%D8%A7%D8%AA%29%20%D8%A8%D9%80%202500%20%D8%AC%D9%86%D9%8A%D9%87.">موقع الورشة — 2,500 جنيه</a>
       </div>
     </div>
@@ -574,8 +610,8 @@ h1 em{font-style:normal;color:var(--teal)}
       </div>
       <div class="faq">
         <details>
-          <summary>إيه الفرق بين الباكات الأربعة؟</summary>
-          <div class="a">كل باك بيغطي عشر حالات في مجاله: الأعطال العامة، الشاشة واللمس، الشحن والبطارية، والسوفت وير. كل واحد 34 صفحة لوحده، وتقدر تاخد واحد بس أو الأربعة.</div>
+          <summary>إيه الفرق بين الباكات الخمسة؟</summary>
+          <div class="a">كل باك بيغطي عشر حالات في مجاله: الأعطال العامة، الشاشة واللمس، الشحن والبطارية، السوفت وير، والمية والسوائل. كل واحد 34 صفحة لوحده، وتقدر تاخد واحد بس أو الخمسة.</div>
         </details>
         <details><summary>في دفع بالفيزا أو أونلاين؟</summary><div class="a">لأ. مفيش بوابة دفع على الصفحة دي. الباك بيتدفع فودافون كاش، والموقع بنتفق على الدفع في التليجرام قبل ما نبدأ.</div></details>
         <details><summary>الباك بيوصل إزاي؟</summary><div class="a">ملف PDF على تليجرام بعد التحويل، ومتختّم باسمك ورقمك على صفحاته.</div></details>
