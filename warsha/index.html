@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ورشة موبايل — باك أعطال الموبايل وموقع لورشة صيانة</title>
-<meta name="description" content="باك أعطال الموبايل: 34 صفحة، فهرس شكاوى بالمصري وقاعدة توقف لكل حالة، نسخة متختّمة باسمك. وموقع كامل لورشة صيانة في يومين. الطلب من تليجرام.">
+<title>ورشة موبايل — باكات أعطال الموبايل، وموقع لورشة صيانة</title>
+<meta name="description" content="باكات للمصلح المصري: أعطال الموبايل، الشاشة واللمس، والشحن والبطارية. كل باك 34 صفحة و10 حالات ونسخة متختّمة باسمك. وموقع كامل لورشة صيانة في يومين. الطلب من تليجرام.">
 <meta name="theme-color" content="#0F6A5F">
 <link rel="canonical" href="https://nasihat-tech.pages.dev/warsha/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ورشة موبايل — باك أعطال الموبايل وموقع لورشة صيانة">
-<meta property="og:description" content="باك 34 صفحة بيحوّل شكوى العميل لقرار، وموقع كامل لورشتك في يومين. الطلب من تليجرام.">
+<meta property="og:title" content="ورشة موبايل — باكات أعطال الموبايل، وموقع لورشة صيانة">
+<meta property="og:description" content="باكات، كل واحد 34 صفحة بيحوّل شكوى العميل لقرار، وموقع كامل لورشتك في يومين. الطلب من تليجرام.">
 <meta property="og:url" content="https://nasihat-tech.pages.dev/warsha/">
 <meta property="og:image" content="https://nasihat-tech.pages.dev/warsha/img/og.png">
 <meta property="og:locale" content="ar_EG">
@@ -108,6 +108,17 @@ h1 em{font-style:normal;color:var(--teal)}
 .slede{margin-top:14px;color:var(--muted);max-width:56ch;font-size:16.5px;line-height:1.8}
 
 /* cases */
+.packs{display:flex;flex-direction:column;margin-top:clamp(26px,4vw,44px)}
+.pack{display:grid;gap:clamp(18px,3vw,30px);padding-block:clamp(26px,4vw,40px);border-top:1px solid var(--rule-2)}
+.pack:first-child{border-top:0;padding-top:0}
+.pack-head .pk{font-family:"Alexandria";font-size:11.5px;font-weight:600;color:var(--teal)}
+.pack-head h3{font-size:clamp(21px,2.6vw,29px);margin:8px 0 10px}
+.pack-head .pd{font-size:15px;color:var(--muted);line-height:1.75;max-width:42ch}
+.pack-head .pm{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--muted)}
+.pack-head .pm b{font-family:"Alexandria";font-weight:600;color:var(--ink);font-size:13px}
+.pack-buy{margin-top:20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.pack-buy .amount{font-family:"Alexandria";font-size:clamp(26px,3.2vw,34px);font-weight:600;line-height:1}
+.pack-buy .amount i{font-style:normal;font-size:12.5px;font-weight:400;color:var(--muted);margin-inline-start:6px}
 .cases{margin-top:clamp(28px,4vw,44px)}
 .clist{columns:1;column-gap:clamp(24px,3vw,48px)}
 .cases .cap{font-size:12.5px;font-weight:600;color:var(--teal);margin-bottom:6px}
@@ -241,7 +252,8 @@ h1 em{font-style:normal;color:var(--teal)}
 @media (min-width:900px){
   .nav{display:flex}
   .head .btn{display:inline-flex;padding:9px 16px;font-size:14px}
-  .index{grid-template-columns:1fr 1fr;column-gap:clamp(28px,4vw,56px)}
+  .index{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));column-gap:clamp(18px,2.5vw,36px)}
+  .pack{grid-template-columns:.85fr 1.15fr;gap:clamp(28px,4vw,60px);align-items:start}
   .clist{columns:2}
   .mock{grid-template-columns:1fr 1fr;align-items:start;gap:clamp(28px,4vw,56px)}
   .offer2{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,64px);align-items:start}
@@ -261,7 +273,7 @@ h1 em{font-style:normal;color:var(--teal)}
       <span class="bt"><b>ورشة موبايل</b><span>من نصيحة تك</span></span>
     </a>
     <nav class="nav" aria-label="أقسام الصفحة">
-      <a href="#pack">باك الأعطال</a>
+      <a href="#pack">الباكات</a>
       <a href="#site">الموقع</a>
       <a href="#how">إزاي بنشتغل</a>
       <a href="#faq">أسئلة</a>
@@ -282,11 +294,23 @@ h1 em{font-style:normal;color:var(--teal)}
         <a href="#pack">
           <span class="n">01</span>
           <span class="t">باك أعطال الموبايل</span>
-          <span class="s">34 صفحة PDF، فهرس شكاوى بالمصري، ونسخة متختّمة باسمك ورقمك</span>
+          <span class="s">34 صفحة، فهرس شكاوى بالمصري، ونسخة متختّمة باسمك</span>
+          <span class="p">100 <i>جنيه</i></span>
+        </a>
+        <a href="#pack">
+          <span class="n">02</span>
+          <span class="t">باك الشاشة واللمس</span>
+          <span class="s">34 صفحة، عشر حالات شاشة ولمس، ونسخة متختّمة باسمك</span>
+          <span class="p">100 <i>جنيه</i></span>
+        </a>
+        <a href="#pack">
+          <span class="n">03</span>
+          <span class="t">باك الشحن والبطارية</span>
+          <span class="s">34 صفحة، عشر حالات شحن وبطارية، ونسخة متختّمة باسمك</span>
           <span class="p">100 <i>جنيه</i></span>
         </a>
         <a href="#site">
-          <span class="n">02</span>
+          <span class="n">04</span>
           <span class="t">موقع لورشة صيانة</span>
           <span class="s">أربع صفحات، عربي، وبزرار واتساب، تسليم في يومين</span>
           <span class="p">2,500 <i>جنيه</i></span>
@@ -298,8 +322,8 @@ h1 em{font-style:normal;color:var(--teal)}
   <div class="wrap">
     <div class="spec">
       <ul>
-        <li><span class="sl">الملف</span><b>34 صفحة</b> A4 وPDF</li>
-        <li><span class="sl">المحتوى</span><b>10 حالات</b>من الشكوى للقرار</li>
+        <li><span class="sl">الملف</span><b>34 صفحة</b>لكل باك، A4 وPDF</li>
+        <li><span class="sl">المحتوى</span><b>30 حالة</b>في التلات باكات، من الشكوى للقرار</li>
         <li><span class="sl">التختيم</span><b>نسخة باسمك</b>ورقمك على كل نسخة</li>
         <li><span class="sl">التسليم</span><b>تليجرام</b>الطلب والتسليم في مكان واحد</li>
       </ul>
@@ -312,31 +336,92 @@ h1 em{font-style:normal;color:var(--teal)}
         <div class="snum">01</div>
         <div>
           <h2>الشكوى بتوصل بالعامية، والقرار محتاج حساب.</h2>
-          <p class="slede">الباك مش نصايح عامة. ده فهرس شكاوى مكتوب بالمصري، وكل شكوى وراها حالة كاملة: السبب، القياس، الخطوات، وقاعدة توقف تقولك امتى تكمل وامتى تقف.</p>
+          <p class="slede">تلات باكات مكتوبين بالمصري: الأعطال العامة، الشاشة واللمس، والشحن والبطارية. كل باك 34 صفحة و10 حالات، وكل نسخة بتتختّم باسم صاحبها ورقمه.</p>
         </div>
       </div>
 
-      <div class="cases">
-        <div class="cap">فهرس الشكاوى</div>
-        <div class="clist">
-          <div class="citem"><span class="cn">01</span><div><div class="ct">مفيش إقلاع</div><div class="cd">الجهاز ميت خالص، ومش بيدي أي علامة إنه شغال.</div></div></div>
-          <div class="citem"><span class="cn">02</span><div><div class="ct">شاشة سودا</div><div class="cd">الجهاز شغال وبيشحن، بس الشاشة مش بتعرض حاجة.</div></div></div>
-          <div class="citem"><span class="cn">03</span><div><div class="ct">مش بيشحن</div><div class="cd">الوصلة والزرار والسوكت، والشحن الوهمي.</div></div></div>
-          <div class="citem"><span class="cn">04</span><div><div class="ct">اللمس</div><div class="cd">مش بيستجيب، أو بيضرب لوحده في نص الشاشة.</div></div></div>
-          <div class="citem"><span class="cn">05</span><div><div class="ct">الكاميرا</div><div class="cd">سودا، أو مش بتفتح، أو بتقفل لوحدها.</div></div></div>
-          <div class="citem"><span class="cn">06</span><div><div class="ct">الصوت والميك</div><div class="cd">الصوت واطي، الميك مش مسموع، أو مكتوم في المكالمة.</div></div></div>
-          <div class="citem"><span class="cn">07</span><div><div class="ct">مفيش شبكة</div><div class="cd">مفيش خدمة، أو الشريحة مش مقروءة.</div></div></div>
-          <div class="citem"><span class="cn">08</span><div><div class="ct">الجهاز وقع في مية</div><div class="cd">اتقفل بعد المية، أو شغال بحالة غريبة.</div></div></div>
-          <div class="citem"><span class="cn">09</span><div><div class="ct">بوت لووب</div><div class="cd">بيفضل يعيد التشغيل من غير ما يوصل للشاشة.</div></div></div>
-          <div class="citem"><span class="cn">10</span><div><div class="ct">سخونة</div><div class="cd">بيسخن من غير استخدام، والبطارية بتنزل بسرعة.</div></div></div>
-        </div>
+      <div class="packs">
+        <article class="pack">
+          <div class="pack-head">
+            <div class="pk">باك 01</div>
+            <h3>باك أعطال الموبايل</h3>
+            <p class="pd">من «مفيش إقلاع» لحد «سخونة». عشر شكاوى بتوصلك كل يوم في الورشة، وكل واحدة وراها مسار تشخيص وقاعدة توقف.</p>
+            <div class="pm"><span><b>34</b> صفحة</span><span><b>10</b> حالات</span><span>PDF · A4</span></div>
+            <div class="pack-buy">
+              <span class="amount">100<i>جنيه</i></span>
+              <a class="btn" href="https://t.me/nasiha_tech?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A8%D8%A7%D9%83%20%D8%A3%D8%B9%D8%B7%D8%A7%D9%84%20%D8%A7%D9%84%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%20%2834%20%D8%B5%D9%81%D8%AD%D8%A9%29%20%D8%A8%D9%80%20100%20%D8%AC%D9%86%D9%8A%D9%87.">اطلب باك الأعطال<svg class="ar" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </div>
+          <div class="clist">
+            <div class="citem"><span class="cn">01</span><div><div class="ct">مفيش إقلاع</div><div class="cd">الجهاز ميت خالص، ومش بيدي أي علامة إنه شغال.</div></div></div>
+            <div class="citem"><span class="cn">02</span><div><div class="ct">شاشة سودا</div><div class="cd">الجهاز شغال وبيشحن، بس الشاشة مش بتعرض حاجة.</div></div></div>
+            <div class="citem"><span class="cn">03</span><div><div class="ct">مش بيشحن</div><div class="cd">الوصلة والزرار والسوكت، والشحن الوهمي.</div></div></div>
+            <div class="citem"><span class="cn">04</span><div><div class="ct">اللمس</div><div class="cd">مش بيستجيب، أو بيضرب لوحده في نص الشاشة.</div></div></div>
+            <div class="citem"><span class="cn">05</span><div><div class="ct">الكاميرا</div><div class="cd">سودا، أو مش بتفتح، أو بتقفل لوحدها.</div></div></div>
+            <div class="citem"><span class="cn">06</span><div><div class="ct">الصوت والميك</div><div class="cd">الصوت واطي، الميك مش مسموع، أو مكتوم في المكالمة.</div></div></div>
+            <div class="citem"><span class="cn">07</span><div><div class="ct">مفيش شبكة</div><div class="cd">مفيش خدمة، أو الشريحة مش مقروءة.</div></div></div>
+            <div class="citem"><span class="cn">08</span><div><div class="ct">الجهاز وقع في مية</div><div class="cd">اتقفل بعد المية، أو شغال بحالة غريبة.</div></div></div>
+            <div class="citem"><span class="cn">09</span><div><div class="ct">بوت لووب</div><div class="cd">بيفضل يعيد التشغيل من غير ما يوصل للشاشة.</div></div></div>
+            <div class="citem"><span class="cn">10</span><div><div class="ct">سخونة</div><div class="cd">بيسخن من غير استخدام، والبطارية بتنزل بسرعة.</div></div></div>
+          </div>
+        </article>
+
+        <article class="pack">
+          <div class="pack-head">
+            <div class="pk">باك 02</div>
+            <h3>باك الشاشة واللمس</h3>
+            <p class="pd">الشاشة واللمس أكتر حاجة بتتغيّر في الورشة. عشر حالات من «الشاشة مكسورة» لحد «بقعة غامقة»، وكل حالة على ثلاث صفحات: العرض، المسار والقياسات، والسبب والإصلاح.</p>
+            <div class="pm"><span><b>34</b> صفحة</span><span><b>10</b> حالات</span><span>PDF · A4</span></div>
+            <div class="pack-buy">
+              <span class="amount">100<i>جنيه</i></span>
+              <a class="btn" href="https://t.me/nasiha_tech?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A8%D8%A7%D9%83%20%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9%20%D9%88%D8%A7%D9%84%D9%84%D9%85%D8%B3%20%2834%20%D8%B5%D9%81%D8%AD%D8%A9%29%20%D8%A8%D9%80%20100%20%D8%AC%D9%86%D9%8A%D9%87.">اطلب باك الشاشة<svg class="ar" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </div>
+          <div class="clist">
+            <div class="citem"><span class="cn">01</span><div><div class="ct">الشاشة مكسورة واللمس شغال</div><div class="cd">الزجاج متكسر، والصورة واللمس لسه شغالين.</div></div></div>
+            <div class="citem"><span class="cn">02</span><div><div class="ct">اللمس بيشتغل لوحده</div><div class="cd">الجهاز بيفتح حاجات لوحده من غير ما تلمسه.</div></div></div>
+            <div class="citem"><span class="cn">03</span><div><div class="ct">جزء من الشاشة مش بيستجيب</div><div class="cd">ركن أو شريط مش بياخد لمس خالص.</div></div></div>
+            <div class="citem"><span class="cn">04</span><div><div class="ct">اللمس بيستجيب في مكان غلط</div><div class="cd">بتدوس على حاجة ويفتح حاجة تانية.</div></div></div>
+            <div class="citem"><span class="cn">05</span><div><div class="ct">خطوط وألوان غلط على الشاشة</div><div class="cd">خطوط، ألوان مقلوبة، أو بقع لون.</div></div></div>
+            <div class="citem"><span class="cn">06</span><div><div class="ct">الشاشة بتلمع وتطفي</div><div class="cd">بتضيء وتطفي لوحدها، أو بترعش.</div></div></div>
+            <div class="citem"><span class="cn">07</span><div><div class="ct">الشاشة بيضاء أو باهتة</div><div class="cd">الإضاءة شغالة بس مفيش صورة واضحة.</div></div></div>
+            <div class="citem"><span class="cn">08</span><div><div class="ct">اللمس بيهنج الجهاز</div><div class="cd">أول ما تلمس الجهاز بيعلّق.</div></div></div>
+            <div class="citem"><span class="cn">09</span><div><div class="ct">اللمس بيشتغل بالراحة أو بيقطع</div><div class="cd">لازم تضغط جامد، أو يسيب في نص السحب.</div></div></div>
+            <div class="citem"><span class="cn">10</span><div><div class="ct">بقعة غامقة أو هالة على الشاشة</div><div class="cd">بقعة أو هالة تحت الزجاج.</div></div></div>
+          </div>
+        </article>
+
+        <article class="pack">
+          <div class="pack-head">
+            <div class="pk">باك 03</div>
+            <h3>باك الشحن والبطارية</h3>
+            <p class="pd">من «بيشتغل على الشاحن بس» لحد «بيسخن وقت الشحن». عشر حالات شحن وبطارية، وكل حالة على ثلاث صفحات: العرض، المسار والقياسات، والسبب والإصلاح.</p>
+            <div class="pm"><span><b>34</b> صفحة</span><span><b>10</b> حالات</span><span>PDF · A4</span></div>
+            <div class="pack-buy">
+              <span class="amount">100<i>جنيه</i></span>
+              <a class="btn" href="https://t.me/nasiha_tech?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A8%D8%A7%D9%83%20%D8%A7%D9%84%D8%B4%D8%AD%D9%86%20%D9%88%D8%A7%D9%84%D8%A8%D8%B7%D8%A7%D8%B1%D9%8A%D8%A9%20%2834%20%D8%B5%D9%81%D8%AD%D8%A9%29%20%D8%A8%D9%80%20100%20%D8%AC%D9%86%D9%8A%D9%87.">اطلب باك الشحن<svg class="ar" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </div>
+          <div class="clist">
+            <div class="citem"><span class="cn">01</span><div><div class="ct">الجهاز بيشتغل على الشاحن بس</div><div class="cd">بيقفل أول ما تشيل الشاحن.</div></div></div>
+            <div class="citem"><span class="cn">02</span><div><div class="ct">النسبة واقفة ومش بتزيد</div><div class="cd">واصل على الشاحن والنسبة ثابتة.</div></div></div>
+            <div class="citem"><span class="cn">03</span><div><div class="ct">الشحن بيقطع مع الحركة</div><div class="cd">بيشحن ويقطع لما تلمس الوصلة.</div></div></div>
+            <div class="citem"><span class="cn">04</span><div><div class="ct">شحن بطيء والمنفذ بيسخن</div><div class="cd">بياخد وقت طويل، والمنفذ سخن.</div></div></div>
+            <div class="citem"><span class="cn">05</span><div><div class="ct">الشحن اللاسلكي مش شغال</div><div class="cd">الشاحن اللاسلكي مش بيعمل حاجة.</div></div></div>
+            <div class="citem"><span class="cn">06</span><div><div class="ct">الجهاز بيفصل لما تحطه على الشاحن</div><div class="cd">بيقفل أو يهنج أول ما توصل الشاحن.</div></div></div>
+            <div class="citem"><span class="cn">07</span><div><div class="ct">البطارية بتفضى وهي مقفولة</div><div class="cd">نايم والجهاز مقفول، وتصحى تلاقيها ناقصة كتير.</div></div></div>
+            <div class="citem"><span class="cn">08</span><div><div class="ct">النسبة بتقفز وتطفي بدري</div><div class="cd">من 40% لصفر في لحظة.</div></div></div>
+            <div class="citem"><span class="cn">09</span><div><div class="ct">الجهاز بيسخن وقت الشحن بس</div><div class="cd">سخونة مرتبطة بالشاحن مش بالاستخدام.</div></div></div>
+            <div class="citem"><span class="cn">10</span><div><div class="ct">بيشحن وهو مقفول ومش بيشحن وهو شغال</div><div class="cd">العكس بالظبط، والنسبة ثابتة.</div></div></div>
+          </div>
+        </article>
       </div>
 
       <div class="parts">
         <div class="part"><h3><span>١</span>جدول قياسات</h3><p>الأرقام اللي المفروض تشوفها على الأفوميتر، واللي معناها إن العيب فين.</p></div>
         <div class="part"><h3><span>٢</span>مسار مرقّم</h3><p>خطوات بالترتيب من أول فك الغطا لحد آخر قياس، من غير قفز.</p></div>
         <div class="part"><h3><span>٣</span>شجرة عطل</h3><p>تفرعات توديك للسبب، بدل ما تجرب على جهاز العميل وتخمّن.</p></div>
-        <div class="part"><h3><span>٤</span>قاعدة توقف</h3><p>القرار: تكمل، تغيّر قطعة، أو تقول للعميل الحقيقة وتقف.</p></div>
+        <div class="part"><h3><span>٤</span>سبب وإصلاح</h3><p>السبب الجذري، القطعة اللي بتفشل، وخطوات الإصلاح بالترتيب.</p></div>
       </div>
 
       <div class="mock">
@@ -355,15 +440,8 @@ h1 em{font-style:normal;color:var(--teal)}
           </div>
         </div>
         <div>
-          <p class="slede" style="margin-top:0">الصفحة اللي بتشوفها دي هي شكل كل حالة في الباك: أربع خانات ثابتة، عشان عينك تعرف تلاقي اللي بتدور عليه وانت واقف في الورشة.</p>
+          <p class="slede" style="margin-top:0">الصفحة اللي بتشوفها دي هي شكل الحالة في الباك: خانات ثابتة، عشان عينك تعرف تلاقي اللي بتدور عليه وانت واقف في الورشة.</p>
           <p class="slede" style="margin-top:14px">وكل نسخة بتتختّم باسم صاحبها ورقمه، عشان اللي معاه الملف يبقى هو صاحبه.</p>
-        </div>
-        <div class="buy">
-            <div class="amount">100<i>جنيه</i></div>
-            <div>
-              <p class="pnote">PDF من 34 صفحة، بفودافون كاش، والتسليم على تليجرام بعد التحويل.</p>
-              <div class="pacts" style="margin-top:14px"><a class="btn" href="https://t.me/nasiha_tech?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A8%D8%A7%D9%83%20%D8%A3%D8%B9%D8%B7%D8%A7%D9%84%20%D8%A7%D9%84%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%20%2834%20%D8%B5%D9%81%D8%AD%D8%A9%29%20%D8%A8%D9%80%20100%20%D8%AC%D9%86%D9%8A%D9%87.">اطلب الباك على تليجرام<svg class="ar" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-            </div>
         </div>
       </div>
     </div>
@@ -475,7 +553,7 @@ h1 em{font-style:normal;color:var(--teal)}
     </a>
     <div class="links">
       <a href="https://t.me/nasiha_tech?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%B9%D9%86%20%D8%A8%D8%A7%D9%83%20%D8%A7%D9%84%D8%A3%D8%B9%D8%B7%D8%A7%D9%84%20%D9%88%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9.">تليجرام @nasiha_tech</a>
-      <a href="#pack">باك الأعطال</a>
+      <a href="#pack">الباكات</a>
       <a href="#site">موقع الورشة</a>
     </div>
     <p class="fine">الأسعار بالجنيه المصري. الصفحة دي اتصممت واتبرمجت مخصوص.</p>
