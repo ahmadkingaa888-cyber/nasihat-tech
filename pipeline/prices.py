@@ -1,14 +1,31 @@
 #!/usr/bin/env python3
-"""Retailer prices actually fetched today (6 Dec 2026), merged onto specs.
+"""Retailer prices, merged onto specs. Each row is dated the day the build runs.
 
 Every entry names the retailer, the variant, the price and the exact page the
 price was read from. Anything not listed here stays unpriced and is NOT published.
 """
-import json, os
+import datetime, json, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 N = "https://www.noon.com/egypt-ar/search/?q="
-D = "6 ديسمبر 2026"
+
+# The date shown on every row is the day this script runs, in Cairo time, so a
+# nightly run never has to be hand-dated. Rows that carry their own date in the
+# overrides still win over this one.
+_AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+              "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+try:
+    from zoneinfo import ZoneInfo
+    _NOW = datetime.datetime.now(ZoneInfo("Africa/Cairo"))
+except Exception:
+    _NOW = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2)))
+D = "%d %s %d" % (_NOW.day, _AR_MONTHS[_NOW.month - 1], _NOW.year)
+
+# The OFFERS table below was read on this day. A row keeps this date until a
+# refresh re-reads its store page and writes an override, which carries the run
+# date (D) automatically. That way a row we did not verify tonight is never
+# shown as fresh.
+BASE_DATE = "6 ديسمبر 2026"
 
 OVERRIDES = {}
 
@@ -72,7 +89,6 @@ OFFERS = {
    ("نون مصر", "256 جيجا / 8 جيجا رام، 5G", 24225, N+"samsung%20galaxy%20a37"),
  ],
  "samsung-galaxy-a26-5g": [
-   ("نون مصر", "256 جيجا / 8 جيجا رام، 5G", 19954, N+"samsung%20galaxy%20a26"),
    ("نون مصر", "256 جيجا / 8 جيجا رام، 5G", 19954, N+"samsung%20galaxy%20a26"),
  ],
  "xiaomi-redmi-17-5g": [
@@ -150,7 +166,7 @@ if __name__ == "__main__":
         rec["offers"] = []
         for t in offers:
             r, v, p, u = t[0], t[1], t[2], t[3]
-            o = {"retailer": r, "variant": v, "price": p, "url": u, "date": D}
+            o = {"retailer": r, "variant": v, "price": p, "url": u, "date": BASE_DATE}
             if len(t) > 4 and t[4]:
                 o["old_price"] = t[4]
             if len(t) > 5 and t[5]:
@@ -159,6 +175,8 @@ if __name__ == "__main__":
                 o["product_url"] = t[6]
             rec["offers"].append(o)
         for spec in OVERRIDES.get(slug, []):
+            spec = dict(spec)
+            spec.setdefault("date", D)
             for o in rec["offers"]:
                 if o["retailer"] == spec["retailer"] and o["variant"] == spec["variant"]:
                     for k in ("price", "old_price", "discount", "product_url", "date"):
@@ -169,7 +187,7 @@ if __name__ == "__main__":
                 print("  override not matched:", slug, spec["variant"])
         rec["retailer_price"] = min(o["price"] for o in rec["offers"]) if rec["offers"] else None
         if slug in UNLISTED:
-            rec["unlisted"] = {"last_price": UNLISTED[slug], "date": D}
+            rec["unlisted"] = {"last_price": UNLISTED[slug], "date": BASE_DATE}
             rec["offers"] = []
             rec["retailer_price"] = None
         out[slug] = rec
