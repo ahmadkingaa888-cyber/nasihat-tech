@@ -89,7 +89,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#0e1318">
 <link rel="canonical" href="{canon}">
-<link rel="stylesheet" href="style.css?v=20261207a">
+<link rel="stylesheet" href="style.css?v=20261208b">
 </head>
 <body>
 <header class="site-head"><div class="wrap">
