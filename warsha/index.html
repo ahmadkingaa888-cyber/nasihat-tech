@@ -74,9 +74,9 @@ img{max-width:100%;display:block}
 .kick{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;color:var(--teal)}
 .kick::before{content:"";width:26px;height:1px;background:var(--teal);display:block}
 .hgrid{margin-top:16px}
-h1{font-size:clamp(32px,6.2vw,66px);margin:0}
+h1{font-size:clamp(31px,6vw,70px);margin:0;max-width:19ch}
 h1 em{font-style:normal;color:var(--teal)}
-.lede{font-size:clamp(16px,1.55vw,18.5px);color:var(--muted);max-width:44ch;line-height:1.8;margin-top:18px}
+.lede{font-size:clamp(16px,1.5vw,18.5px);color:var(--muted);max-width:56ch;line-height:1.85;margin-top:20px}
 
 /* price index */
 .index{display:grid;grid-template-columns:1fr;margin-top:clamp(26px,4vw,44px);border-top:1px solid var(--rule-2)}
@@ -95,10 +95,12 @@ h1 em{font-style:normal;color:var(--teal)}
 .spec li:nth-child(odd){border-inline-end:1px solid var(--rule);padding-inline-end:14px}
 .spec li:nth-child(even){padding-inline-start:14px}
 .spec li:nth-child(n+3){border-bottom:0}
+.spec .sl{display:block;font-size:10.5px;color:var(--muted);margin-bottom:4px;font-weight:400}
 .spec b{display:block;font-family:"Alexandria";font-size:15.5px;font-weight:600;color:var(--ink);margin-bottom:2px}
 
 /* sections */
 .sec{padding-block:clamp(44px,7vw,96px);border-top:1px solid var(--rule)}
+.sec.tint{background:#F1F5F3;border-top:0}
 .sec:first-of-type{border-top:0}
 .shead{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start}
 .snum{font-family:"Alexandria";font-size:12px;font-weight:600;color:var(--teal);padding-top:8px}
@@ -131,18 +133,18 @@ h1 em{font-style:normal;color:var(--teal)}
 .sheet .sc{font-family:"Alexandria";font-size:10.5px;color:var(--muted)}
 .sheet h4{font-size:clamp(19px,2.4vw,23px);margin-block:14px 4px}
 .sheet .sub{font-size:11.5px;color:var(--muted);margin-bottom:16px}
-.blocks{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1}
-.blk{border:1px solid var(--rule);padding:10px 11px;display:flex;flex-direction:column;gap:6px;min-height:74px}
-.blk .bn{font-family:"Alexandria";font-size:9px;font-weight:600;color:var(--teal)}
-.blk .bl{font-size:11px;line-height:1.4;color:var(--ink)}
-.blk .bars{display:flex;flex-direction:column;gap:4px;margin-top:auto}
-.blk .bars i{display:block;height:2px;background:var(--rule-2);border-radius:2px}
-.blk .bars i:nth-child(2){width:78%}
-.blk .bars i:nth-child(3){width:52%}
-.tree{display:flex;flex-direction:column;gap:5px;margin-top:auto}
-.tree .tn{font-size:9.5px;color:var(--muted);display:flex;align-items:center;gap:5px}
-.tree .tn::before{content:"";width:10px;height:1px;background:var(--rule-2);display:block}
-.blk.fill{background:var(--tint);border-color:#CFE0DC}
+.rows{display:flex;flex-direction:column;margin-top:4px}
+.row{display:grid;grid-template-columns:14px 58px 1fr;gap:9px;align-items:start;padding:9px 0;border-top:1px solid var(--rule)}
+.row:first-child{border-top:1px solid var(--rule-2)}
+.rn{font-family:"Alexandria";font-size:9px;font-weight:600;color:var(--teal);line-height:1.6}
+.rl{font-size:10px;color:var(--muted);line-height:1.6}
+.rv{font-size:11px;line-height:1.6}
+.meas{display:flex;flex-direction:column;gap:6px;padding-top:4px}
+.meas i{display:block;height:2px;background:var(--rule-2);border-radius:2px}
+.tree{display:flex;flex-direction:column;gap:3px}
+.tree b{position:relative;font-size:10px;font-weight:400;color:var(--ink);padding-right:11px;line-height:1.5}
+.tree b::before{content:"";position:absolute;right:0;top:0;bottom:50%;width:7px;border-right:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
+.row.hl{background:#E9F0EE;margin-inline:-12px;padding-inline:12px;border-top-color:#D8E4E1}
 .sheet .foot{margin-top:14px;border-top:1px dashed var(--rule-2);padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .sheet .stamp{font-size:10px;color:var(--muted)}
 .sheet .seal{font-size:9px;font-weight:600;color:#fff;background:var(--teal);padding:3px 7px;white-space:nowrap}
@@ -233,16 +235,12 @@ h1 em{font-style:normal;color:var(--teal)}
 @media (min-width:900px){
   .nav{display:flex}
   .head .btn{display:inline-flex;padding:9px 16px;font-size:14px}
-  .hgrid{display:grid;grid-template-columns:1.45fr .85fr;align-items:end;gap:clamp(28px,4vw,64px)}
-  .lede{margin-top:0;padding-bottom:6px}
+  .hgrid{max-width:62ch}
   .index{grid-template-columns:1fr 1fr;column-gap:clamp(28px,4vw,56px)}
   .clist{columns:2}
   .mock{grid-template-columns:1fr 1fr;align-items:start;gap:clamp(28px,4vw,56px)}
-  .mock .cap{grid-column:2;margin-top:-8px}
   .offer2{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,5vw,64px);align-items:start}
   .phonewrap{margin-top:0}
-  .price{grid-template-columns:auto 1fr;align-items:center;gap:clamp(18px,3vw,40px)}
-  .price .pacts{grid-column:2}
   .shead{grid-template-columns:64px 1fr;gap:clamp(16px,3vw,40px)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -295,15 +293,15 @@ h1 em{font-style:normal;color:var(--teal)}
   <div class="wrap">
     <div class="spec">
       <ul>
-        <li><b>34 صفحة</b>في الباك، A4 وPDF</li>
-        <li><b>10 حالات</b>شكاوى متكررة، من الشكوى للقرار</li>
-        <li><b>نسخة متختّمة</b>باسم صاحبها ورقمه</li>
-        <li><b>تليجرام</b>الطلب والتسليم في نفس المكان</li>
+        <li><span class="sl">الملف</span><b>34 صفحة</b> A4 وPDF</li>
+        <li><span class="sl">المحتوى</span><b>10 حالات</b>من الشكوى للقرار</li>
+        <li><span class="sl">التختيم</span><b>نسخة باسمك</b>ورقمك على كل نسخة</li>
+        <li><span class="sl">التسليم</span><b>تليجرام</b>الطلب والتسليم في مكان واحد</li>
       </ul>
     </div>
   </div>
 
-  <section class="sec" id="pack">
+  <section class="sec tint" id="pack">
     <div class="wrap">
       <div class="shead">
         <div class="snum">01</div>
@@ -338,20 +336,19 @@ h1 em{font-style:normal;color:var(--teal)}
 
       <div class="mock">
         <div>
-          <div class="sheet" role="img" aria-label="شكل صفحة من الباك: عنوان الحالة، أربع خانات للشكوى والقياسات وشجرة العطل وقاعدة التوقف، وتحتهم سطر التختيم باسم صاحب النسخة ورقمه.">
+          <div class="sheet" role="img" aria-label="شكل صفحة من الباك: عنوان الحالة، ثم أربع خانات مرقّمة للشكوى والقياسات وشجرة العطل وقاعدة التوقف، وتحتهم سطر التختيم باسم صاحب النسخة ورقمه.">
             <div class="top"><span class="sk">باك أعطال الموبايل</span><span class="sc">الحالة 03 من 10</span></div>
             <h4>مش بيشحن</h4>
             <div class="sub">شكوى العميل، القياسات، والقرار</div>
-            <div class="blocks">
-              <div class="blk"><span class="bn">١</span><span class="bl">الشكوى بكلام العميل</span><span class="bars"><i></i><i></i><i></i></span></div>
-              <div class="blk"><span class="bn">٢</span><span class="bl">جدول القياسات</span><span class="bars"><i></i><i></i><i></i></span></div>
-              <div class="blk"><span class="bn">٣</span><span class="bl">شجرة العطل</span>
-                <span class="tree"><span class="tn">الوصلة</span><span class="tn">السوكت</span><span class="tn">آيسي الشحن</span></span>
-              </div>
-              <div class="blk fill"><span class="bn">٤</span><span class="bl">قاعدة التوقف</span><span class="bars"><i></i><i></i></span></div>
+            <div class="rows">
+              <div class="row"><span class="rn">١</span><span class="rl">الشكوى</span><span class="rv">«بيشحن ويقطع»</span></div>
+              <div class="row"><span class="rn">٢</span><span class="rl">القياسات</span><span class="meas"><i style="width:88%"></i><i style="width:64%"></i><i style="width:74%"></i></span></div>
+              <div class="row"><span class="rn">٣</span><span class="rl">شجرة العطل</span><span class="tree"><b>الوصلة</b><b>السوكت</b><b>آيسي الشحن</b></span></div>
+              <div class="row hl"><span class="rn">٤</span><span class="rl">قاعدة التوقف</span><span class="meas"><i style="width:92%"></i><i style="width:58%"></i></span></div>
             </div>
             <div class="foot"><span class="stamp">نسخة: اسم صاحبها، رقمه</span><span class="seal">ورشة موبايل</span></div>
           </div>
+        </div>
         </div>
         <div>
           <p class="slede" style="margin-top:0">الصفحة اللي بتشوفها دي هي شكل كل حالة في الباك: أربع خانات ثابتة، عشان عينك تعرف تلاقي اللي بتدور عليه وانت واقف في الورشة.</p>
