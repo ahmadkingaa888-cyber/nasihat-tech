@@ -66,14 +66,18 @@
     "variant": "128 جيجا / 6 جيجا رام",
     "price": 14420,
     "url": "https://www.noon.com/egypt-ar/search/?q=samsung%20galaxy%20a17%204g",
-    "date": "6 ديسمبر 2026"
+    "date": "8 ديسمبر 2026",
+    "product_url": "https://www.noon.com/egypt-ar/galaxy-a17-dual-sim-4g-black-6gb-ram-128gb-middle-east-version/N70214275V/p/"
    },
    {
     "retailer": "نون مصر",
     "variant": "256 جيجا / 8 جيجا رام",
-    "price": 16815,
+    "price": 16699,
     "url": "https://www.noon.com/egypt-ar/search/?q=samsung%20galaxy%20a17%204g",
-    "date": "6 ديسمبر 2026"
+    "date": "8 ديسمبر 2026",
+    "old_price": 18888,
+    "discount": "11%",
+    "product_url": "https://www.noon.com/egypt-ar/galaxy-a17-dual-sim-4g-light-blue-8gb-ram-256gb-middle-east-version/N70214292V/p/"
    }
   ],
   "retailer_price": 13499
@@ -736,12 +740,13 @@
    {
     "retailer": "نون مصر",
     "variant": "128 جيجا / 6 جيجا رام",
-    "price": 12280,
+    "price": 13585,
     "url": "https://www.noon.com/egypt-ar/search/?q=vivo%20y31d",
-    "date": "6 ديسمبر 2026"
+    "date": "8 ديسمبر 2026",
+    "product_url": "https://www.noon.com/egypt-ar/vivo-y31d-dual-sim-grey-6gb-ram-128gb-4g-middle-east-version/N70298844V/p/"
    }
   ],
-  "retailer_price": 12280
+  "retailer_price": 13585
  },
  "realme-c85": {
   "slug": "realme-c85",
@@ -912,12 +917,13 @@
    {
     "retailer": "نون مصر",
     "variant": "256 جيجا / 8 جيجا رام",
-    "price": 12309,
+    "price": 13001,
     "url": "https://www.noon.com/egypt-ar/search/?q=redmi%2015c",
-    "date": "6 ديسمبر 2026"
+    "date": "8 ديسمبر 2026",
+    "product_url": "https://www.noon.com/egypt-ar/redmi-15c-dual-sim-twilight-orange-8gb-ram-256gb-4g-middle-east-version/N70210569V/p/"
    }
   ],
-  "retailer_price": 12309
+  "retailer_price": 13001
  },
  "infinix-note-60": {
   "slug": "infinix-note-60",
@@ -1007,7 +1013,10 @@
     "variant": "64 جيجا / 4 جيجا رام",
     "price": 9888,
     "url": "https://www.noon.com/egypt-ar/search/?q=samsung%20galaxy%20a07",
-    "date": "6 ديسمبر 2026"
+    "date": "8 ديسمبر 2026",
+    "old_price": 11199,
+    "discount": "11%",
+    "product_url": "https://www.noon.com/egypt-ar/galaxy-a07-dual-sim-light-violet-4gb-64gb-4g-middle-east-version/N70202441V/p/"
    }
   ],
   "retailer_price": 9888
@@ -1135,9 +1144,10 @@
    {
     "retailer": "نون مصر",
     "variant": "128 جيجا / 8 جيجا رام",
-    "price": 12299,
+    "price": 12580,
     "url": "https://www.noon.com/egypt-ar/search/?q=tecno%20spark%2040%20pro",
-    "date": "6 ديسمبر 2026"
+    "date": "8 ديسمبر 2026",
+    "product_url": "https://www.noon.com/egypt-ar/tecno-spark-40-pro-8gb-ram-128gb-moon-titanium-middle-east-version/N70371739V/p/"
    },
    {
     "retailer": "نون مصر",
@@ -1147,7 +1157,7 @@
     "date": "6 ديسمبر 2026"
    }
   ],
-  "retailer_price": 12299
+  "retailer_price": 12580
  },
  "xiaomi-redmi-17-4g": {
   "slug": "xiaomi-redmi-17-4g",
@@ -1185,7 +1195,10 @@
     "variant": "256 جيجا / 4 جيجا رام",
     "price": 11675,
     "url": "https://www.noon.com/egypt-ar/search/?q=redmi%2017%204g",
-    "date": "6 ديسمبر 2026"
+    "date": "8 ديسمبر 2026",
+    "old_price": 12999,
+    "discount": "10%",
+    "product_url": "https://www.noon.com/egypt-ar/redmi-17-dual-sim-black-4gb-ram-256gb-4g-middle-east-version/N70431089V/p/"
    }
   ],
   "retailer_price": 11675
@@ -1229,9 +1242,10 @@
    {
     "retailer": "نون مصر",
     "variant": "256 جيجا / 8 جيجا رام",
-    "price": 16190,
+    "price": 16572,
     "url": "https://www.noon.com/egypt-ar/search/?q=redmi%20note%2017",
-    "date": "6 ديسمبر 2026"
+    "date": "8 ديسمبر 2026",
+    "product_url": "https://www.noon.com/egypt-ar/redmi-note-17-dual-sim-celestial-purple-8gb-ram-256gb-4g-middle-east-version/N72642770V/p/"
    }
   ],
   "retailer_price": 15150
@@ -1270,9 +1284,10 @@
    {
     "retailer": "نون مصر",
     "variant": "128 جيجا / 8 جيجا رام، 5G",
-    "price": 21127,
+    "price": 23000,
     "url": "https://www.noon.com/egypt-ar/search/?q=samsung%20galaxy%20a37",
-    "date": "6 ديسمبر 2026"
+    "date": "8 ديسمبر 2026",
+    "product_url": "https://www.noon.com/egypt-ar/galaxy-a37-dual-sim-awesome-charcoal-8gb-ram-128gb-5g-middle-east-version/N70320352V/p/"
    },
    {
     "retailer": "نون مصر",
@@ -1283,7 +1298,7 @@
     "product_url": "https://www.noon.com/egypt-ar/galaxy-a37-dual-sim-awesome-charcoal-8gb-ram-256gb-5g-middle-east-version/N70320356V/p//"
    }
   ],
-  "retailer_price": 21127
+  "retailer_price": 23000
  },
  "samsung-galaxy-a26-5g": {
   "slug": "samsung-galaxy-a26-5g",
@@ -1321,9 +1336,10 @@
    {
     "retailer": "نون مصر",
     "variant": "256 جيجا / 8 جيجا رام، 5G",
-    "price": 19954,
+    "price": 19955,
     "url": "https://www.noon.com/egypt-ar/search/?q=samsung%20galaxy%20a26",
-    "date": "6 ديسمبر 2026"
+    "date": "8 ديسمبر 2026",
+    "product_url": "https://www.noon.com/egypt-ar/galaxy-a26-5g-dual-sim-black-8gb-ram-256gb-middle-east-version/N70158913V/p/"
    },
    {
     "retailer": "نون مصر",
@@ -1420,7 +1436,8 @@
     "variant": "256 جيجا / 8 جيجا رام، 5G",
     "price": 20899,
     "url": "https://www.noon.com/egypt-ar/search/?q=honor%20x7d%205g",
-    "date": "6 ديسمبر 2026"
+    "date": "8 ديسمبر 2026",
+    "product_url": "https://www.noon.com/egypt-ar/x7d-5g-dual-sim-velvet-black-8gb-ram-256gb-middle-east-version/N70213113V/p/"
    }
   ],
   "retailer_price": 16999
@@ -1459,9 +1476,10 @@
    {
     "retailer": "نون مصر",
     "variant": "128 جيجا / 4 جيجا رام",
-    "price": 9999,
+    "price": 10050,
     "url": "https://www.noon.com/egypt-ar/search/?q=realme%20c100i",
-    "date": "6 ديسمبر 2026"
+    "date": "8 ديسمبر 2026",
+    "product_url": "https://www.noon.com/egypt-ar/c100i-dual-sim-4gb-ram-128gb-dusk-gray-4g-middle-east-version/N70405459V/p/"
    },
    {
     "retailer": "نون مصر",
@@ -1598,7 +1616,10 @@
     "variant": "256 جيجا / 8 جيجا رام",
     "price": 13999,
     "url": "https://www.noon.com/egypt-ar/search/?q=infinix%20hot%2070",
-    "date": "6 ديسمبر 2026"
+    "date": "8 ديسمبر 2026",
+    "old_price": 17999,
+    "discount": "22%",
+    "product_url": "https://www.noon.com/egypt-ar/hot-70-dual-sim-dive-blue-8gb-ram-256gb-middle-east-version/N70389539V/p/"
    }
   ],
   "retailer_price": 9799
@@ -1643,7 +1664,10 @@
     "variant": "128 جيجا / 6 جيجا رام",
     "price": 11775,
     "url": "https://www.noon.com/egypt-ar/search/?q=vivo%20y11d",
-    "date": "6 ديسمبر 2026"
+    "date": "8 ديسمبر 2026",
+    "old_price": 12499,
+    "discount": "5%",
+    "product_url": "https://www.noon.com/egypt-ar/vivo-y11d-dual-sim-sunrise-gold-6gb-ram-128gb-4g-middle-east-version/N70379180V/p/"
    }
   ],
   "retailer_price": 10429
@@ -1718,7 +1742,10 @@
     "variant": "128 جيجا / 4 جيجا رام",
     "price": 12999,
     "url": "https://www.noon.com/egypt-ar/search/?q=samsung%20galaxy%20a18",
-    "date": "6 ديسمبر 2026"
+    "date": "8 ديسمبر 2026",
+    "old_price": 15349,
+    "discount": "15%",
+    "product_url": "https://www.noon.com/egypt-ar/galaxy-a18-dual-sim-4g-silver-4gb-ram-128gb-middle-east-version/N72566353V/p/"
    },
    {
     "retailer": "نون مصر",
@@ -1764,19 +1791,21 @@
    {
     "retailer": "نون مصر",
     "variant": "256 جيجا / 8 جيجا رام، 5G",
-    "price": 17757,
+    "price": 18113,
     "url": "https://www.noon.com/egypt-ar/search/?q=redmi%20note%2017%205g",
-    "date": "6 ديسمبر 2026"
+    "date": "8 ديسمبر 2026",
+    "product_url": "https://www.noon.com/egypt-ar/redmi-note-17-dual-sim-black-8gb-ram-256gb-5g-middle-east-version/N72965091V/p/"
    },
    {
     "retailer": "نون مصر",
     "variant": "256 جيجا / 8 جيجا رام، 5G — أسود",
     "price": 18113,
     "url": "https://www.noon.com/egypt-ar/search/?q=redmi%20note%2017%205g",
-    "date": "6 ديسمبر 2026"
+    "date": "8 ديسمبر 2026",
+    "product_url": "https://www.noon.com/egypt-ar/redmi-note-17-dual-sim-black-8gb-ram-256gb-5g-middle-east-version/N72965091V/p/"
    }
   ],
-  "retailer_price": 17757
+  "retailer_price": 18113
  },
  "xiaomi-poco-x8-pro": {
   "slug": "xiaomi-poco-x8-pro",
@@ -2081,7 +2110,8 @@
     "variant": "512 جيجا / 12 جيجا رام، 5G",
     "price": 29285,
     "url": "https://www.noon.com/egypt-ar/search/?q=poco%20x7%20pro",
-    "date": "6 ديسمبر 2026"
+    "date": "8 ديسمبر 2026",
+    "product_url": "https://www.noon.com/egypt-ar/poco-x7-pro-dual-sim-black-12gb-ram-512gb-5g-global-version/N70135759V/p/"
    }
   ],
   "retailer_price": 29285
