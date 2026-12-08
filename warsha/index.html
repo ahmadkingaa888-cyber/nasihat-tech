@@ -70,21 +70,22 @@ img{max-width:100%;display:block}
 .btn.gh:hover{background:rgba(255,255,255,.1);border-color:#fff}
 
 /* hero */
-.hero{padding-block:clamp(36px,6vw,80px) clamp(30px,4vw,56px);display:grid;gap:clamp(26px,4vw,48px)}
+.hero{padding-block:clamp(34px,5.5vw,74px) clamp(26px,4vw,44px)}
 .kick{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;color:var(--teal)}
 .kick::before{content:"";width:26px;height:1px;background:var(--teal);display:block}
-h1{font-size:clamp(33px,6.6vw,64px);margin-block:16px 20px;letter-spacing:0}
+.hgrid{margin-top:16px}
+h1{font-size:clamp(32px,6.2vw,66px);margin:0}
 h1 em{font-style:normal;color:var(--teal)}
-.lede{font-size:clamp(16px,1.6vw,19px);color:var(--muted);max-width:46ch;line-height:1.8}
+.lede{font-size:clamp(16px,1.55vw,18.5px);color:var(--muted);max-width:44ch;line-height:1.8;margin-top:18px}
 
 /* price index */
-.index{border-top:1px solid var(--rule-2)}
-.index a{display:grid;grid-template-columns:22px 1fr auto;align-items:baseline;gap:14px;padding:20px 0;border-bottom:1px solid var(--rule);text-decoration:none;transition:color .16s}
-.index .n{font-family:"Alexandria";font-size:11.5px;font-weight:600;color:var(--teal);padding-top:5px}
-.index .t{display:block;font-family:"Alexandria";font-size:17.5px;font-weight:600;line-height:1.35}
-.index .s{display:block;font-size:13px;color:var(--muted);line-height:1.6;margin-top:5px}
-.index .p{font-family:"Alexandria";font-size:16.5px;font-weight:600;white-space:nowrap;line-height:1.35}
-.index .p i{font-style:normal;font-size:11.5px;font-weight:400;color:var(--muted)}
+.index{display:grid;grid-template-columns:1fr;margin-top:clamp(26px,4vw,44px);border-top:1px solid var(--rule-2)}
+.index a{display:grid;grid-template-columns:auto 1fr;gap:3px 16px;padding:22px 0 24px;border-bottom:1px solid var(--rule);text-decoration:none}
+.index .n{grid-column:1;grid-row:1;font-family:"Alexandria";font-size:11.5px;font-weight:600;color:var(--teal);padding-top:6px}
+.index .t{grid-column:2;grid-row:1;font-family:"Alexandria";font-size:clamp(17px,1.6vw,19.5px);font-weight:600;line-height:1.35}
+.index .s{grid-column:2;grid-row:2;font-size:13.5px;color:var(--muted);line-height:1.65}
+.index .p{grid-column:2;grid-row:3;font-family:"Alexandria";font-size:clamp(22px,2.4vw,27px);font-weight:600;line-height:1.2;margin-top:10px;color:var(--teal)}
+.index .p i{font-style:normal;font-size:12.5px;font-weight:400;color:var(--muted);margin-inline-start:6px}
 .index a:hover .t{color:var(--teal)}
 
 /* spec band */
@@ -124,7 +125,7 @@ h1 em{font-style:normal;color:var(--teal)}
 
 /* annotated pack page */
 .mock{margin-top:clamp(30px,4vw,48px);display:grid;gap:clamp(20px,3vw,34px)}
-.sheet{background:#fff;border:1px solid var(--rule-2);padding:clamp(18px,3vw,28px);position:relative;display:flex;flex-direction:column;min-height:390px}
+.sheet{background:#fff;border:1px solid var(--rule-2);padding:clamp(18px,2.6vw,30px);position:relative;display:flex;flex-direction:column;min-height:430px;box-shadow:-14px 14px 0 #E9EFED}
 .sheet .top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:10px}
 .sheet .sk{font-size:10px;font-weight:600;color:var(--teal)}
 .sheet .sc{font-family:"Alexandria";font-size:10.5px;color:var(--muted)}
@@ -156,7 +157,7 @@ h1 em{font-style:normal;color:var(--teal)}
 
 /* phone mockup */
 .phonewrap{margin-top:clamp(26px,4vw,40px);display:flex;flex-direction:column;align-items:center}
-.phone{width:min(300px,84vw);border:1px solid var(--rule-2);background:#fff;border-radius:26px;padding:9px;box-shadow:0 1px 0 rgba(13,27,24,.04)}
+.phone{width:min(320px,86vw);border:1px solid var(--rule-2);background:#fff;border-radius:28px;padding:10px;box-shadow:-14px 14px 0 #E9EFED}
 .screen{border-radius:19px;overflow:hidden;background:#fff;border:1px solid var(--rule);display:flex;flex-direction:column;min-height:436px}
 .sbar{background:var(--teal);color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between}
 .sbar .sb{font-family:"Alexandria";font-size:12px;font-weight:600}
@@ -195,11 +196,12 @@ h1 em{font-style:normal;color:var(--teal)}
 /* faq */
 .faq{margin-top:clamp(24px,3vw,36px);border-top:1px solid var(--rule-2)}
 .faq details{border-bottom:1px solid var(--rule)}
-.faq summary{list-style:none;cursor:pointer;padding:16px 0;font-size:16.5px;font-weight:500;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.faq summary{list-style:none;cursor:pointer;padding:17px 0;font-size:16.5px;font-weight:500;display:flex;align-items:baseline;gap:12px;transition:color .16s}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-family:"Alexandria";color:var(--teal);font-size:19px;line-height:1;flex:none}
-.faq details[open] summary::after{content:"−"}
-.faq .a{padding:0 0 18px;font-size:14.5px;color:var(--muted);line-height:1.8;max-width:62ch}
+.faq summary::before{content:"+";font-family:"Alexandria";color:var(--teal);font-size:18px;line-height:1;flex:none;width:14px}
+.faq summary:hover{color:var(--teal)}
+.faq details[open] summary::before{content:"−"}
+.faq .a{padding:0 26px 20px 0;font-size:14.5px;color:var(--muted);line-height:1.85;max-width:64ch}
 
 /* footer */
 .foot2{border-top:1px solid var(--rule);padding-block:30px 40px}
@@ -231,8 +233,9 @@ h1 em{font-style:normal;color:var(--teal)}
 @media (min-width:900px){
   .nav{display:flex}
   .head .btn{display:inline-flex;padding:9px 16px;font-size:14px}
-  .hero{grid-template-columns:1.3fr .95fr;align-items:start;gap:clamp(30px,5vw,64px)}
-  .hero .side{border-inline-start:1px solid var(--rule);padding-inline-start:clamp(24px,3vw,40px);margin-top:6px}
+  .hgrid{display:grid;grid-template-columns:1.45fr .85fr;align-items:end;gap:clamp(28px,4vw,64px)}
+  .lede{margin-top:0;padding-bottom:6px}
+  .index{grid-template-columns:1fr 1fr;column-gap:clamp(28px,4vw,56px)}
   .clist{columns:2}
   .mock{grid-template-columns:1fr 1fr;align-items:start;gap:clamp(28px,4vw,56px)}
   .mock .cap{grid-column:2;margin-top:-8px}
@@ -267,24 +270,24 @@ h1 em{font-style:normal;color:var(--teal)}
 <main id="main">
   <div class="wrap">
     <section class="hero">
-      <div>
-        <div class="kick">منتجات ورشة موبايل</div>
+      <div class="kick">منتجات ورشة موبايل</div>
+      <div class="hgrid">
         <h1>باك أعطال الموبايل، <em>وموقع لورشتك</em>.</h1>
         <p class="lede">حاجتين معمولين من الصفر: باك بيحوّل شكوى العميل لقرار، وموقع بيطلّع ورشتك بشكل يليق بيها. الاتنين بيتطلبوا من تليجرام، ومفيش دفع أونلاين على الصفحة دي.</p>
       </div>
-      <div class="side">
-        <div class="index">
-          <a href="#pack">
-            <span class="n">01</span>
-            <span><span class="t">باك أعطال الموبايل</span><span class="s">34 صفحة PDF، نسخة متختّمة باسمك ورقمك</span></span>
-            <span class="p">100 <i>جنيه</i></span>
-          </a>
-          <a href="#site">
-            <span class="n">02</span>
-            <span><span class="t">موقع لورشة صيانة</span><span class="s">أربع صفحات، عربي، تسليم في يومين</span></span>
-            <span class="p">2,500 <i>جنيه</i></span>
-          </a>
-        </div>
+      <div class="index">
+        <a href="#pack">
+          <span class="n">01</span>
+          <span class="t">باك أعطال الموبايل</span>
+          <span class="s">34 صفحة PDF، فهرس شكاوى بالمصري، ونسخة متختّمة باسمك ورقمك</span>
+          <span class="p">100 <i>جنيه</i></span>
+        </a>
+        <a href="#site">
+          <span class="n">02</span>
+          <span class="t">موقع لورشة صيانة</span>
+          <span class="s">أربع صفحات، عربي، وبزرار واتساب، تسليم في يومين</span>
+          <span class="p">2,500 <i>جنيه</i></span>
+        </a>
       </div>
     </section>
   </div>
@@ -432,8 +435,8 @@ h1 em{font-style:normal;color:var(--teal)}
 
   <section class="band">
     <div class="wrap">
-      <h2>ابعت رسالة واحدة، والباقي بنتفق عليه.</h2>
-      <p>مفيش فورم، ومفيش دفع على الصفحة. اختار اللي عايزه والرسالة بتتجهّز لوحدها.</p>
+      <h2>ابعت رسالة واحدة.</h2>
+      <p>اختار اللي عايزه، والرسالة بتتجهّز لوحدها على تليجرام. مفيش فورم، ومفيش دفع على الصفحة.</p>
       <div class="acts">
         <a class="btn wh" href="https://t.me/nasiha_tech?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A8%D8%A7%D9%83%20%D8%A3%D8%B9%D8%B7%D8%A7%D9%84%20%D8%A7%D9%84%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%20%2834%20%D8%B5%D9%81%D8%AD%D8%A9%29%20%D8%A8%D9%80%20100%20%D8%AC%D9%86%D9%8A%D9%87.">باك الأعطال — 100 جنيه</a>
         <a class="btn gh" href="https://t.me/nasiha_tech?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%85%D9%88%D9%82%D8%B9%20%D9%84%D9%88%D8%B1%D8%B4%D8%A9%20%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%284%20%D8%B5%D9%81%D8%AD%D8%A7%D8%AA%29%20%D8%A8%D9%80%202500%20%D8%AC%D9%86%D9%8A%D9%87.">موقع الورشة — 2,500 جنيه</a>
