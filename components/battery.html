@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>البطارية — طريقة التركيب والأعطال والاختبار | نصيحة تك القطع الإلكترونية</title>
+<meta name="description" content="البطارية: أنواعها، جهدها، أطرافها، دايرة الحماية، أعطالها الشائعة، وإزاي تختبرها بالأفوميتر بأمان.">
+<meta name="theme-color" content="#0f1210">
+<meta property="og:type" content="article">
+<meta property="og:title" content="البطارية — طريقة التركيب والأعطال والاختبار | نصيحة تك القطع الإلكترونية">
+<meta property="og:description" content="البطارية: أنواعها، جهدها، أطرافها، دايرة الحماية، أعطالها الشائعة، وإزاي تختبرها بالأفوميتر بأمان.">
+<meta property="og:locale" content="ar_EG">
+<link rel="canonical" href="https://nasihat-tech.pages.dev/components/battery">
+<meta property="og:url" content="https://nasihat-tech.pages.dev/components/battery">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mark">ن</span> نصيحة تك <span class="sub">— القطع الإلكترونية</span></a>
+  <nav class="topnav"><a href="index.html">الرئيسية</a><a href="../">الموبايلات</a><a href="../offers.html">عروض</a><a href="index.html#parts">كل القطع</a></nav>
+  <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="side"><span class="bars"></span> القطع</button>
+</div></header>
+<main class="wrap">
+
+<div class="crumbs"><a href="index.html">الرئيسية</a><span>›</span><a href="index.html#power">البطارية والتغذية</a><span>›</span>البطارية</div>
+<div class="layout">
+<aside class="side" id="side"><h2>كل القطع</h2><details class="grp" open><summary>البطارية والتغذية</summary><ul><li><a href="battery.html" aria-current="page">البطارية</a></li></ul></details><details class="grp"><summary>الشاشة واللمس والكاميرا</summary><ul><li><a href="display.html">الشاشة</a></li><li><a href="touch.html">اللمس (التاتش)</a></li><li><a href="camera.html">الكاميرا</a></li></ul></details><p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">القطع التانية هتنزل هنا بالتدريج. <a href="../">موقع الموبايلات ←</a></p></aside>
+<article class="doc">
+  <h1>البطارية</h1>
+  <p class="lead">البطارية مش خلية بس: جواها خلية ليثيوم وأغلبها فيه دايرة حماية صغيرة (BMS). عشان كده قراءة الجهد على أطرافها مش دايمًا بتحكي الحقيقة، ولازم تعرف إمتى تقيس وإزاي.</p>
+  <div class="doc-grid">
+    <aside class="infobox"><h2>بطاقة القطعة</h2><div class="ib-row"><div class="k">النوع</div><div class="v">خلية ليثيوم أيون / ليثيوم بوليمر</div></div><div class="ib-row"><div class="k">الجهد الاسمي</div><div class="v">3.7V أو 3.85V (وبعض الموبايلات 3.87V)</div></div><div class="ib-row"><div class="k">جهد الشحن الكامل</div><div class="v">4.2V أو 4.35V أو 4.4V حسب الخلية — مش رقم واحد لكل البطاريات</div></div><div class="ib-row"><div class="k">الأطراف</div><div class="v">موجب وسالب، وأحيانًا طرف ثالث للحرارة (NTC) أو تعريف (ID)</div></div><div class="ib-row"><div class="k">القطبية</div><div class="v">موجب وسالب — عكسها بيحرق البوردة</div></div><div class="ib-row"><div class="k">أشهر عطل</div><div class="v">خلية ميتة (جهد صفر)، أو دايرة حماية فاصلة، أو انتفاخ</div></div><div class="ib-row"><div class="k">إزاي تختبره</div><div class="v">جهد بدون حمل، وجهد تحت حمل بسيط، وتيار الشحن</div></div></aside>
+    <div class="art"><section class="sec"><h2><span class="n">صورة</span> شكل القطعة</h2><div class="figs"><figure class="fig"><img src="img/component-battery-1.jpg" alt="بطاريات ليثيوم أيون لموبايلات بأحجام مختلفة." width="760" height="654" loading="lazy" decoding="async"><figcaption><b>بطاريات ليثيوم أيون لموبايلات بأحجام مختلفة.</b><span class="credit">المصوّر: Phrontis — CC BY-SA 3.0 — ويكيميديا كومنز</span></figcaption></figure><figure class="fig"><img src="img/component-battery-2.jpg" alt="بطارية ليثيوم أيون لموبايل سامسونج، ومكتوب عليها السعة والجهد." width="760" height="570" loading="lazy" decoding="async"><figcaption><b>بطارية موبايل مكتوب عليها 800mAh و3.7V.</b><span class="credit">المصوّر: Raimond Spekking — CC BY-SA 4.0 — ويكيميديا كومنز</span></figcaption></figure></div></section><nav class="toc"><h2>المحتويات</h2><ol><li><a href="#s1">بتعمل إيه في الدايرة</a></li><li><a href="#s2">الأنواع والكتابة عليها</a></li><li><a href="#s3">الأطراف ودايرة الحماية</a></li><li><a href="#s4">التركيب والتغيير</a></li><li><a href="#s5">الأعطال</a></li><li><a href="#s6">اختبارها بالأفوميتر</a></li><li><a href="#s7">قطع بتتلخبط معاها</a></li></ol></nav><section class="sec" id="s1"><h2><span class="n">1</span> بتعمل إيه في الدايرة</h2>
+<p>البطارية هي مصدر الطاقة الوحيد في الموبايل. منها بيشتغل كل حاجة: المعالج، الشاشة، الشبكة، والكاميرا.</p>
+<ul>
+<li>بتدي جهد مستمر (DC) حوالي 3.7–4.4 فولت حسب حالة الشحن.</li>
+<li>بتغذي آيسي الباور (PMIC) اللي بيحوّل الجهد لخطوط تانية (1.8V، 3.3V، وهكذا).</li>
+<li>جواها دايرة حماية بتقطع التيار لو حصل شورت أو حرارة زيادة أو تفريغ كامل.</li>
+</ul>
+<p>لما البطارية تبقى ضعيفة، العطل بيظهر كوظايف غريبة: الموبايل بيفصل تحت الحمل، الشاشة بتعتّم، أو الجهاز بيعيد التشغيل لوحده.</p>
+</section>
+<section class="sec" id="s2"><h2><span class="n">2</span> الأنواع والكتابة عليها</h2>
+<table>
+<thead><tr><th>النوع</th><th>بيستخدم في</th><th>ملاحظات</th></tr></thead>
+<tbody>
+<tr><td>ليثيوم بوليمر (Li-Po)</td><td>الموبايلات والتابلت</td><td>شكل مسطح، وأكتر نوع شائع</td></tr>
+<tr><td>ليثيوم أيون (Li-ion)</td><td>بعض الأجهزة القديمة واللابتوب</td><td>شكل أسطواني أو علبة صلبة</td></tr>
+<tr><td>Li-ion عالي الجهد</td><td>موبايلات حديثة</td><td>بيتشحن لحد 4.35–4.4V بدل 4.2V</td></tr>
+</tbody></table>
+<p>الكتابة على البطارية فيها أهم رقمين: <b>السعة</b> بالملي أمبير/ساعة (mAh) و<b>الجهد</b> (V). وأحيانًا كود الشركة وتاريخ التصنيع.</p>
+<div class="note"><b>السعة:</b> 4000mAh معناها إنها تقدر تدي 4000 مللي أمبير لمدة ساعة (نظريًا). السعة مش بتحدد الجهد، والجهد مش بيحدد السعة.</div>
+</section>
+<section class="sec" id="s3"><h2><span class="n">3</span> الأطراف ودايرة الحماية</h2>
+<div class="rule"><b>القاعدة:</b> طرفين أساسيين بس: موجب (+) وسالب (−). أي طرف زيادة غالبًا حساس حرارة (NTC) أو طرف تعريف للجهاز. ممنوع تعكس الموجب والسالب.<span class="eq">B+ / B− = الخلية · P+ / P− = الخرج بعد الحماية</span></div>
+<ul>
+<li><b>BMS</b>: شريحة صغيرة على طرف البطارية بتفصل الخرج عند الشورت أو التفريغ الزيادة.</li>
+<li><b>NTC</b>: مقاومة حرارية بتتغير مع الحرارة، والجهاز بيقراها عشان يوقف الشحن لو البطارية سخنت.</li>
+<li><b>ID</b>: طرف تعريف في بعض البطاريات، من غيره الجهاز ممكن يرفض الشحن.</li>
+</ul>
+<div class="note warn"><b>أمان:</b> البطارية فيها طاقة كبيرة. متقصرش أطرافها بأي معدن، ومتفكش خلية منتفخة، ومتلحمش على أطرافها بمكواة سخنة وهي متوصلة بالجهاز.</div>
+</section>
+<section class="sec" id="s4"><h2><span class="n">4</span> التركيب والتغيير</h2>
+<ul>
+<li><b>قبل الفك</b>: افصل البطارية الأولى قبل أي شغل على البوردة.</li>
+<li><b>الكونكتور</b>: اسحب الكونكتور لفوق بمِسحب بلاستيك، مش بالحديدة، ومتشدهوش لبره.</li>
+<li><b>اللحام</b>: لو البطارية ملحومة مباشرة، استخدم مكواة سريعة وحرارة مناسبة، ومتسخنش الطرف كتير.</li>
+<li><b>البديل</b>: نفس الجهد ونفس نوع الليثيوم، وسعة مساوية أو أكبر شوية، وكونكتور مطابق.</li>
+</ul>
+<div class="note"><b>مهم:</b> بطارية بجهد مختلف (3.7V بدل 3.85V مثلًا) مش بديل آمن، حتى لو الكونكتور راكب.</div>
+</section>
+<section class="sec" id="s5"><h2><span class="n">5</span> الأعطال</h2>
+<table>
+<thead><tr><th>العطل</th><th>إزاي يبان</th><th>السبب الغالب</th></tr></thead>
+<tbody>
+<tr><td>خلية ميتة</td><td>جهد صفر أو أقل من 2.5V</td><td>تفريغ كامل مطوّل، أو خلية تالفة</td></tr>
+<tr><td>دايرة حماية فاصلة</td><td>جهد صفر على الأطراف، وجهد موجود على الخلية من جوه</td><td>شورت أو حمل زيادة</td></tr>
+<tr><td>انتفاخ</td><td>البطارية منفوخة أو رافعة الشاشة</td><td>غازات من تلف داخلي — خطر حريق</td></tr>
+<tr><td>تفريغ سريع</td><td>النسبة بتنزل بسرعة تحت الحمل</td><td>خلية قديمة أو استهلاك زيادة في البوردة</td></tr>
+<tr><td>سخونة وقت الشحن</td><td>سخن واضح في أول دقايق الشحن</td><td>خلية تالفة أو دايرة شحن</td></tr>
+</tbody></table>
+</section>
+<section class="sec" id="s6"><h2><span class="n">6</span> اختبارها بالأفوميتر</h2>
+<ol>
+<li><b>جهد بدون حمل</b>: وضع الفولت DC على أطراف البطارية. خلية سليمة مشحونة بتقرا حوالي 3.8–4.2V.</li>
+<li><b>جهد تحت حمل</b>: وصّل مقاومة صغيرة أو حمل بسيط وشوف الجهد بينزل قد إيه. النزول الكبير معناه خلية ضعيفة.</li>
+<li><b>تيار الشحن</b>: بجهاز قياس سلسلة أو بنش، شوف التيار وقت الشحن. صفر معناه دايرة حماية فاصلة أو مشكلة في البوردة.</li>
+<li><b>طرف الحرارة</b>: قيس مقاومة NTC — المفروض تبقى قيمة معقولة (غالبًا عشرات الكيلو أوم) وبتتغير مع الحرارة.</li>
+</ol>
+<div class="note warn"><b>متعملش:</b> متقيسش البطارية بوضع الأوم أو الاستمرارية. الأفوميتر بيبعت تيار صغير، والنتيجة مش مفيدة وممكن تضر.</div>
+</section>
+<section class="sec" id="s7"><h2><span class="n">7</span> قطع بتتلخبط معاها</h2>
+<ul>
+<li><b>آيسي الباور (PMIC)</b>: عطل شحن مش دايمًا بطارية. لو الجهد على أطراف البطارية سليم والجهاز مش بيشحن، الشك يروح للآيسي.</li>
+<li><b>الكونكتور</b>: كونكتور بطارية مهزوز أو مكبوس بيعمل نفس أعراض البطارية الميتة.</li>
+<li><b>الفيوز</b>: فيوز مفتوح على خط البطارية بيدي جهد صفر على البوردة مع بطارية سليمة.</li>
+</ul>
+</section><section class="rel"><h2>قطع مرتبطة</h2><ul><li><b>آيسي الباور (PMIC)</b> — آيسي واحد بيدير الشحن والبطارية وكل خطوط الباور في الموبايل. أكتر آيسي بيتشك فيه.</li><li><b>الكونكتور</b> — نقطة الوصل بين البوردة والعالم: شاشة، بطارية، شاحن، كاميرا. وأكتر حاجة بتتعرض للكسر.</li><li><b>الفيوز وأجزاء الحماية</b> — قطع بتضحي بنفسها: الفيوز، البولي فيوز، TVS، والفاريستور. بتقطع التيار قبل ما البوردة تحترق.</li></ul><p style="margin:9px 0 0;font-size:13px;color:var(--muted)">صفحات القطع التانية لسه مش منشورة، وهتنزل في نفس القسم بالتدريج.</p><p style="margin:9px 0 0"><a href="index.html#parts">كل القطع ←</a></p></section></div>
+  </div>
+</article>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><strong style="color:var(--text)">نصيحة تك — القطع الإلكترونية</strong>. صفحة لكل قطعة: وظيفتها، أنواعها وأكوادها، طريقة تركيبها، أعطالها، واختبارها بالأفوميتر.</p>
+<p>الأرقام والقواعد المكتوبة هنا هي القواعد القياسية (أكواد المقاومات والمكثفات، اتجاه أطراف الدايود، جدول مقاسات الـSMD). أي رقم خاص بقطعة معيّنة من نوع معيّن (أقصى جهد، أقصى تيار، قدرة، سرعة) لازم يتأكد من الداتاشيت بتاعها.</p>
+<p>الصور من ويكيميديا كومنز برخص حرة، ومكتوب تحت كل صورة اسم المصوّر والرخصة. الموقع لسه جديد ومش فيه إعلانات ولا تتبع.</p>
+<p><a href="../">نصيحة تك — أسعار ومواصفات الموبايلات ←</a></p>
+</div></footer>
+<script src="app.js"></script>
+</body></html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الكاميرا — طريقة التركيب والأعطال والاختبار | نصيحة تك القطع الإلكترونية</title>
+<meta name="description" content="الكاميرا: مكوناتها، خطوطها، تركيبها، أعطالها (سودا، مش مركزة، مش بتفتح)، وإزاي تفرّق بين عطل موديول وعطل بوردة.">
+<meta name="theme-color" content="#0f1210">
+<meta property="og:type" content="article">
+<meta property="og:title" content="الكاميرا — طريقة التركيب والأعطال والاختبار | نصيحة تك القطع الإلكترونية">
+<meta property="og:description" content="الكاميرا: مكوناتها، خطوطها، تركيبها، أعطالها (سودا، مش مركزة، مش بتفتح)، وإزاي تفرّق بين عطل موديول وعطل بوردة.">
+<meta property="og:locale" content="ar_EG">
+<link rel="canonical" href="https://nasihat-tech.pages.dev/components/camera">
+<meta property="og:url" content="https://nasihat-tech.pages.dev/components/camera">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mark">ن</span> نصيحة تك <span class="sub">— القطع الإلكترونية</span></a>
+  <nav class="topnav"><a href="index.html">الرئيسية</a><a href="../">الموبايلات</a><a href="../offers.html">عروض</a><a href="index.html#parts">كل القطع</a></nav>
+  <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="side"><span class="bars"></span> القطع</button>
+</div></header>
+<main class="wrap">
+
+<div class="crumbs"><a href="index.html">الرئيسية</a><span>›</span><a href="index.html#display">الشاشة واللمس والكاميرا</a><span>›</span>الكاميرا</div>
+<div class="layout">
+<aside class="side" id="side"><h2>كل القطع</h2><details class="grp"><summary>البطارية والتغذية</summary><ul><li><a href="battery.html">البطارية</a></li></ul></details><details class="grp" open><summary>الشاشة واللمس والكاميرا</summary><ul><li><a href="display.html">الشاشة</a></li><li><a href="touch.html">اللمس (التاتش)</a></li><li><a href="camera.html" aria-current="page">الكاميرا</a></li></ul></details><p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">القطع التانية هتنزل هنا بالتدريج. <a href="../">موقع الموبايلات ←</a></p></aside>
+<article class="doc">
+  <h1>الكاميرا</h1>
+  <p class="lead">الكاميرا موديول كامل: عدسة، حساس CMOS، وموتور فوكس في الكاميرا الخلفية، وكله على فليكس بيروح للبوردة. البيانات بتمشي على خطوط MIPI بسرعة عالية، عشان كده أي ضعف في الفليكس بيكسر الصورة.</p>
+  <div class="doc-grid">
+    <aside class="infobox"><h2>بطاقة القطعة</h2><div class="ib-row"><div class="k">النوع</div><div class="v">موديول كاميرا رقمي (CMOS)</div></div><div class="ib-row"><div class="k">الرمز على البوردة</div><div class="v">CAM / J</div></div><div class="ib-row"><div class="k">الأنواع</div><div class="v">أمامية، خلفية، واید، ماكرو، تيلي</div></div><div class="ib-row"><div class="k">القطبية</div><div class="v">فليكس له اتجاه — مش بيتقلب</div></div><div class="ib-row"><div class="k">أشهر عطل</div><div class="v">فليكس مقطوع أو كونكتور مهزوز</div></div><div class="ib-row"><div class="k">إزاي تختبره</div><div class="v">كاميرا سليمة بديلة + فحص الفليكس والكونكتور + خطوط التغذية</div></div></aside>
+    <div class="art"><section class="sec"><h2><span class="n">صورة</span> شكل القطعة</h2><div class="figs"><figure class="fig"><img src="img/component-camera-1.jpg" alt="موديول كاميرا موبايل صغير: العدسة والحساس في علبة واحدة." width="760" height="760" loading="lazy" decoding="async"><figcaption><b>موديول كاميرا صغير (٨ مم) — العدسة والحساس في علبة واحدة.</b><span class="credit">المصوّر: Bautsch — CC0 — ويكيميديا كومنز</span></figcaption></figure><figure class="fig"><img src="img/component-camera-2.jpg" alt="موديولات الكاميرا الخلفية في موبايل سامسونج S22 ألترا." width="760" height="1186" loading="lazy" decoding="async"><figcaption><b>كاميرات خلفية متعددة في موبايل واحد.</b><span class="credit">المصوّر: Dinkun Chen — CC BY-SA 4.0 — ويكيميديا كومنز</span></figcaption></figure></div></section><nav class="toc"><h2>المحتويات</h2><ol><li><a href="#s1">بتعمل إيه في الدايرة</a></li><li><a href="#s2">الخطوط والكتابة عليها</a></li><li><a href="#s3">التركيب</a></li><li><a href="#s4">الأعطال</a></li><li><a href="#s5">اختبارها</a></li><li><a href="#s6">قطع بتتلخبط معاها</a></li></ol></nav><section class="sec" id="s1"><h2><span class="n">1</span> بتعمل إيه في الدايرة</h2>
+<p>الكاميرا بتحوّل الضوء لإشارة رقمية، والمعالج بيرسمها على الشاشة.</p>
+<ul>
+<li><b>العدسة</b> بتجمع الضوء على الحساس.</li>
+<li><b>الحساس (Sensor)</b> بيحوّل الضوء لبيانات.</li>
+<li><b>موتور الفوكس (VCM)</b> بيحرك العدسة عشان التركيز — في الكاميرا الخلفية غالبًا.</li>
+<li><b>الفليكس</b> بيوصّل التغذية والبيانات والتحكم بين الموديول والبوردة.</li>
+</ul>
+</section>
+<section class="sec" id="s2"><h2><span class="n">2</span> الخطوط والكتابة عليها</h2>
+<table>
+<thead><tr><th>الخط</th><th>وظيفته</th><th>لو اتقطع</th></tr></thead>
+<tbody>
+<tr><td>VCAM (2.8V غالبًا)</td><td>تغذية الحساس التناظرية</td><td>كاميرا مش بتفتح</td></tr>
+<tr><td>VIO (1.8V) / VCORE (1.2V)</td><td>تغذية رقمية</td><td>كاميرا مش بتفتح أو صورة مشوهة</td></tr>
+<tr><td>MCLK</td><td>ساعة من المعالج للحساس</td><td>مفيش صورة</td></tr>
+<tr><td>MIPI (Data و Clock)</td><td>نقل الصورة</td><td>صورة سودا أو خطوط</td></tr>
+<tr><td>I2C (SCL/SDA)</td><td>تحكم وإعدادات</td><td>الكاميرا مش بتتعرف</td></tr>
+<tr><td>VCM</td><td>تحكم موتور الفوكس</td><td>الصورة مش بتركز</td></tr>
+</tbody></table>
+<div class="note"><b>الكتابة:</b> على الموديول نفسه تلاقي رقم الموديول أو الحساس. الرقم ده هو اللي تجيب بيه بديل مطابق.</div>
+</section>
+<section class="sec" id="s3"><h2><span class="n">3</span> التركيب</h2>
+<ul>
+<li>افصل البطارية قبل فك أو تركيب أي فليكس كاميرا.</li>
+<li>الفليكس رفيع جدًا: يتشال بالتوالي وبحنية، مش بالشد.</li>
+<li>الكونكتور بيتقفل لآخره — نص قفلة = صورة سودا أو تقطيع.</li>
+<li>بعد التركيب، نضّف العدسة من بره بقطنة ناعمة، ومتلمسش الحساس.</li>
+</ul>
+</section>
+<section class="sec" id="s4"><h2><span class="n">4</span> الأعطال</h2>
+<table>
+<thead><tr><th>العطل</th><th>إزاي يبان</th><th>السبب الغالب</th></tr></thead>
+<tbody>
+<tr><td>كاميرا مش بتفتح</td><td>شاشة سودا أو رسالة خطأ</td><td>فليكس، كونكتور، أو خط تغذية</td></tr>
+<tr><td>صورة سودا والكاميرا بتفتح</td><td>واجهة شغالة وصورة سودا</td><td>خطوط MIPI أو الحساس</td></tr>
+<tr><td>مش بتركز</td><td>صورة ضبابية دايماً</td><td>موتور الفوكس أو خط VCM</td></tr>
+<tr><td>بقع أو أتربة</td><td>نقط ثابتة في كل الصور</td><td>أتربة على العدسة أو الحساس</td></tr>
+<tr><td>كاميرا واحدة بس شغالة</td><td>التبديل بين الكاميرات بيفشل</td><td>موديول الكاميرا التانية أو كونكتورها</td></tr>
+</tbody></table>
+</section>
+<section class="sec" id="s5"><h2><span class="n">5</span> اختبارها</h2>
+<ol>
+<li><b>موديول بديل</b>: أسرع وأدق اختبار. لو البديل اشتغل، العطل في الموديول.</li>
+<li><b>الفليكس والكونكتور</b>: فحص بصري + إعادة ركب. أغلب أعطال الكاميرا بتتحل هنا.</li>
+<li><b>التغذية</b>: قيس خطوط التغذية على الكونكتور في وضع الفولت. الخط الغايب بيقولك المشكلة في البوردة.</li>
+<li><b>البرنامج</b>: جرّب تطبيق كاميرا تاني أو وضع آمن قبل ما تحكم إنها عطل هاردوير.</li>
+</ol>
+<div class="note"><b>تحذير:</b> خطوط MIPI حساسة للقياس. متلمسهاش بأطراف الأفوميتر وهي شغالة — القياس الغلط ممكن يضر الحساس أو المعالج.</div>
+</section>
+<section class="sec" id="s6"><h2><span class="n">6</span> قطع بتتلخبط معاها</h2>
+<ul>
+<li><b>آيسي الباور</b>: خطوط تغذية الكاميرا طالعة منه. غياب خط واحد معناه عطل بوردة مش موديول.</li>
+<li><b>الشاشة</b>: صورة سودا في الكاميرا مش عطل شاشة — الشاشة بتعرض الواجهة عادي.</li>
+<li><b>الكونكتور</b>: كونكتور كاميرا مكسور بيدي نفس أعراض الموديول التالف.</li>
+</ul>
+</section><section class="rel"><h2>قطع مرتبطة</h2><ul><li><a href="display.html">الشاشة</a> — الشاشة اللي المستخدم بيشوفها: LCD بإضاءة خلفية أو OLED كل بكسل بينوّر لوحده. وأكتر قطعة بتتكسر.</li><li><b>الكونكتور</b> — نقطة الوصل بين البوردة والعالم: شاشة، بطارية، شاحن، كاميرا. وأكتر حاجة بتتعرض للكسر.</li><li><b>آيسي الباور (PMIC)</b> — آيسي واحد بيدير الشحن والبطارية وكل خطوط الباور في الموبايل. أكتر آيسي بيتشك فيه.</li></ul><p style="margin:9px 0 0;font-size:13px;color:var(--muted)">صفحات القطع التانية لسه مش منشورة، وهتنزل في نفس القسم بالتدريج.</p><p style="margin:9px 0 0"><a href="index.html#parts">كل القطع ←</a></p></section></div>
+  </div>
+</article>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><strong style="color:var(--text)">نصيحة تك — القطع الإلكترونية</strong>. صفحة لكل قطعة: وظيفتها، أنواعها وأكوادها، طريقة تركيبها، أعطالها، واختبارها بالأفوميتر.</p>
+<p>الأرقام والقواعد المكتوبة هنا هي القواعد القياسية (أكواد المقاومات والمكثفات، اتجاه أطراف الدايود، جدول مقاسات الـSMD). أي رقم خاص بقطعة معيّنة من نوع معيّن (أقصى جهد، أقصى تيار، قدرة، سرعة) لازم يتأكد من الداتاشيت بتاعها.</p>
+<p>الصور من ويكيميديا كومنز برخص حرة، ومكتوب تحت كل صورة اسم المصوّر والرخصة. الموقع لسه جديد ومش فيه إعلانات ولا تتبع.</p>
+<p><a href="../">نصيحة تك — أسعار ومواصفات الموبايلات ←</a></p>
+</div></footer>
+<script src="app.js"></script>
+</body></html>

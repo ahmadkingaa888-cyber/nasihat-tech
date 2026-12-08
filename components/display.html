@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الشاشة — طريقة التركيب والأعطال والاختبار | نصيحة تك القطع الإلكترونية</title>
+<meta name="description" content="الشاشة: أنواعها (LCD وOLED)، أطرافها وفليكسها، تركيبها، أعطالها الشائعة، وإزاي تفرّق بين عطل شاشة وعطل بوردة.">
+<meta name="theme-color" content="#0f1210">
+<meta property="og:type" content="article">
+<meta property="og:title" content="الشاشة — طريقة التركيب والأعطال والاختبار | نصيحة تك القطع الإلكترونية">
+<meta property="og:description" content="الشاشة: أنواعها (LCD وOLED)، أطرافها وفليكسها، تركيبها، أعطالها الشائعة، وإزاي تفرّق بين عطل شاشة وعطل بوردة.">
+<meta property="og:locale" content="ar_EG">
+<link rel="canonical" href="https://nasihat-tech.pages.dev/components/display">
+<meta property="og:url" content="https://nasihat-tech.pages.dev/components/display">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mark">ن</span> نصيحة تك <span class="sub">— القطع الإلكترونية</span></a>
+  <nav class="topnav"><a href="index.html">الرئيسية</a><a href="../">الموبايلات</a><a href="../offers.html">عروض</a><a href="index.html#parts">كل القطع</a></nav>
+  <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="side"><span class="bars"></span> القطع</button>
+</div></header>
+<main class="wrap">
+
+<div class="crumbs"><a href="index.html">الرئيسية</a><span>›</span><a href="index.html#display">الشاشة واللمس والكاميرا</a><span>›</span>الشاشة</div>
+<div class="layout">
+<aside class="side" id="side"><h2>كل القطع</h2><details class="grp"><summary>البطارية والتغذية</summary><ul><li><a href="battery.html">البطارية</a></li></ul></details><details class="grp" open><summary>الشاشة واللمس والكاميرا</summary><ul><li><a href="display.html" aria-current="page">الشاشة</a></li><li><a href="touch.html">اللمس (التاتش)</a></li><li><a href="camera.html">الكاميرا</a></li></ul></details><p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">القطع التانية هتنزل هنا بالتدريج. <a href="../">موقع الموبايلات ←</a></p></aside>
+<article class="doc">
+  <h1>الشاشة</h1>
+  <p class="lead">الشاشة مش قطعة واحدة: بوليصة (Panel) وفليكس (Flex) وأحيانًا إضاءة خلفية وتاتش منفصل. عشان كده نص الأعطال في الفليكس والكونكتور، مش في البوليصة نفسها.</p>
+  <div class="doc-grid">
+    <aside class="infobox"><h2>بطاقة القطعة</h2><div class="ib-row"><div class="k">النوع</div><div class="v">شاشة عرض (LCD أو OLED)</div></div><div class="ib-row"><div class="k">الرمز على البوردة</div><div class="v">LCD / DISP / J</div></div><div class="ib-row"><div class="k">الأنواع</div><div class="v">TFT-LCD، IPS، OLED، AMOLED</div></div><div class="ib-row"><div class="k">القطبية</div><div class="v">فليكس له اتجاه — مش بيتقلب</div></div><div class="ib-row"><div class="k">أشهر عطل</div><div class="v">كسر، خطوط، شاشة سودا مع صوت شغال</div></div><div class="ib-row"><div class="k">إزاي تختبره</div><div class="v">فحص الفليكس والكونكتور، وجهد التغذية، وإضاءة خلفية</div></div></aside>
+    <div class="art"><section class="sec"><h2><span class="n">صورة</span> شكل القطعة</h2><div class="figs"><figure class="fig"><img src="img/component-display-1.jpg" alt="جهازين جانب بعض: واحد شاشته مكسورة والتاني شغال بيعرض صورة." width="760" height="1013" loading="lazy" decoding="async"><figcaption><b>شاشة مكسورة جنب شاشة سليمة — الفرق باين من بره.</b><span class="credit">المصوّر: Phonerepair1 — CC BY-SA 4.0 — ويكيميديا كومنز</span></figcaption></figure><figure class="fig"><img src="img/component-display-2.jpg" alt="موبايل مفكوك لأجزاء: الشاشة والوش والبطارية والبوردة منفصلين." width="760" height="506" loading="lazy" decoding="async"><figcaption><b>موبايل مفكوك: الشاشة منفصلة عن البوردة.</b><span class="credit">المصوّر: Medvedev — CC BY-SA 3.0 — ويكيميديا كومنز</span></figcaption></figure></div></section><nav class="toc"><h2>المحتويات</h2><ol><li><a href="#s1">بتعمل إيه في الدايرة</a></li><li><a href="#s2">الأنواع وقراءة الفليكس</a></li><li><a href="#s3">التركيب</a></li><li><a href="#s4">الأعطال</a></li><li><a href="#s5">إزاي تفرّق بين عطل شاشة وعطل بوردة</a></li><li><a href="#s6">قطع بتتلخبط معاها</a></li></ol></nav><section class="sec" id="s1"><h2><span class="n">1</span> بتعمل إيه في الدايرة</h2>
+<p>الشاشة بتعرض الصورة اللي المعالج بيرسمها. بتستقبل بيانات (Data) من المعالج وتغذية (Power) من آيسي الباور، وبتنوّر البكسلات.</p>
+<ul>
+<li><b>LCD</b>: طبقة بلور سائل بتتحكم في الضوء، ومحتاجة إضاءة خلفية (Backlight) عشان تنوّر.</li>
+<li><b>OLED</b>: كل بكسل بينوّر لوحده، فمش محتاج إضاءة خلفية، وبيدي أسود حقيقي.</li>
+<li><b>التاتش</b>: طبقة منفصلة فوق الشاشة، ليها فليكس وكونكتور خاص بيها في أغلب الأجهزة.</li>
+</ul>
+</section>
+<section class="sec" id="s2"><h2><span class="n">2</span> الأنواع وقراءة الفليكس</h2>
+<table>
+<thead><tr><th>النوع</th><th>إضاءة خلفية</th><th>ملاحظات</th></tr></thead>
+<tbody>
+<tr><td>TFT-LCD</td><td>آه</td><td>أرخص، أسود مش عميق</td></tr>
+<tr><td>IPS-LCD</td><td>آه</td><td>زوايا مشاهدة أحسن</td></tr>
+<tr><td>OLED</td><td>لأ</td><td>كل بكسل بينوّر لوحده</td></tr>
+<tr><td>AMOLED</td><td>لأ</td><td>شائع في الموبايلات الحديثة</td></tr>
+</tbody></table>
+<p>الفليكس فيه خطوط رفيعة جدًا: تغذية، أرضي، بيانات، وأحيانًا خطوط الإضاءة الخلفية. أي كسر أو التواء في الفليكس بيقطع خط أو أكتر.</p>
+<div class="note"><b>الكونكتور:</b> كونكتور الشاشة (FPC) بيتقفل بلسان صغير. القفل المكسور أو الكونكتور المهزوز بيعمل أعراض شاشة سودا أو خطوط، وبيتحل بإعادة ركب أو تغيير كونكتور.</div>
+</section>
+<section class="sec" id="s3"><h2><span class="n">3</span> التركيب</h2>
+<ul>
+<li><b>افصل البطارية</b> قبل فك أو تركيب أي فليكس.</li>
+<li><b>الفليكس</b>: يتثبت في الكونكتور لآخره، واللسان يتقفل بحنية.</li>
+<li><b>الحرارة</b>: فك الشاشة الملزوقة بيحتاج سخن معتدل من الحواف، والحرارة الزيادة بتضر البوليصة.</li>
+<li><b>اللحام</b>: لو الفليكس ملحوم على البوردة، استخدم هوت إير بحرارة منخفضة وحركة سريعة.</li>
+</ul>
+<div class="note warn"><b>غلطة شائعة:</b> تركيب فليكس بالعكس أو بإزاحة طرف واحد. الأعراض: خطوط، أو نصف شاشة شغال.</div>
+</section>
+<section class="sec" id="s4"><h2><span class="n">4</span> الأعطال</h2>
+<table>
+<thead><tr><th>العطل</th><th>معناه</th><th>فين تدور</th></tr></thead>
+<tbody>
+<tr><td>شاشة سودا والصوت شغال</td><td>الشاشة مش بتستقبل تغذية أو بيانات</td><td>الفليكس، الكونكتور، خط التغذية</td></tr>
+<tr><td>خطوط أو بقع</td><td>خط بيانات مقطوع</td><td>الفليكس أو لحام الكونكتور</td></tr>
+<tr><td>إضاءة خفيفة جدًا (LCD)</td><td>الإضاءة الخلفية مش شغالة</td><td>خط الإضاءة أو الآيسي المسؤول عنها</td></tr>
+<tr><td>نصف الشاشة شغال</td><td>مجموعة خطوط بيانات مقطوعة</td><td>الفليكس أو البوليصة</td></tr>
+<tr><td>شاشة شغالة والتاتش مش شغال</td><td>التاتش منفصل عن الشاشة</td><td>فليكس التاتش وكونكتوره</td></tr>
+</tbody></table>
+</section>
+<section class="sec" id="s5"><h2><span class="n">5</span> إزاي تفرّق بين عطل شاشة وعطل بوردة</h2>
+<ol>
+<li><b>جرّب شاشة سليمة</b> على نفس البوردة. لو اشتغلت، العطل في الشاشة.</li>
+<li><b>افحص الكونكتور</b> بالعين والمكبر: لسان مكسور، أطراف مرفوعة، أوساخ.</li>
+<li><b>قيس خطوط التغذية</b> على كونكتور الشاشة في وضع الفولت، والخطوط المشكوك فيها في وضع الدايود (بدون شاشة موصولة).</li>
+<li><b>افحص الفليكس</b> ضد الضوء: شق أو التواء حاد معناه استبدال.</li>
+</ol>
+<div class="note"><b>ملاحظة:</b> قياس خطوط بيانات الشاشة بالدايود بيدي قراءات متقاربة ومش حاسمة دايمًا. القرار النهائي بيجي من التجربة بشاشة سليمة.</div>
+</section>
+<section class="sec" id="s6"><h2><span class="n">6</span> قطع بتتلخبط معاها</h2>
+<ul>
+<li><b>التاتش</b>: عطل لمس مش عطل شاشة، وفليكس مختلف.</li>
+<li><b>آيسي الباور</b>: خط تغذية الشاشة طالع من الآيسي، فشاشة سودا ممكن تكون عطل بوردة.</li>
+<li><b>الكونكتور</b>: كونكتور FPC تالف بيدي نفس أعراض الشاشة التالفة.</li>
+</ul>
+</section><section class="rel"><h2>قطع مرتبطة</h2><ul><li><b>الكونكتور</b> — نقطة الوصل بين البوردة والعالم: شاشة، بطارية، شاحن، كاميرا. وأكتر حاجة بتتعرض للكسر.</li><li><b>آيسي الباور (PMIC)</b> — آيسي واحد بيدير الشحن والبطارية وكل خطوط الباور في الموبايل. أكتر آيسي بيتشك فيه.</li><li><b>الآيسي (الدائرة المتكاملة)</b> — شريحة فيها ملايين القطع. مش بيتقاس بالأفوميتر، بيتقاس بالتغذية والإشارات.</li></ul><p style="margin:9px 0 0;font-size:13px;color:var(--muted)">صفحات القطع التانية لسه مش منشورة، وهتنزل في نفس القسم بالتدريج.</p><p style="margin:9px 0 0"><a href="index.html#parts">كل القطع ←</a></p></section></div>
+  </div>
+</article>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><strong style="color:var(--text)">نصيحة تك — القطع الإلكترونية</strong>. صفحة لكل قطعة: وظيفتها، أنواعها وأكوادها، طريقة تركيبها، أعطالها، واختبارها بالأفوميتر.</p>
+<p>الأرقام والقواعد المكتوبة هنا هي القواعد القياسية (أكواد المقاومات والمكثفات، اتجاه أطراف الدايود، جدول مقاسات الـSMD). أي رقم خاص بقطعة معيّنة من نوع معيّن (أقصى جهد، أقصى تيار، قدرة، سرعة) لازم يتأكد من الداتاشيت بتاعها.</p>
+<p>الصور من ويكيميديا كومنز برخص حرة، ومكتوب تحت كل صورة اسم المصوّر والرخصة. الموقع لسه جديد ومش فيه إعلانات ولا تتبع.</p>
+<p><a href="../">نصيحة تك — أسعار ومواصفات الموبايلات ←</a></p>
+</div></footer>
+<script src="app.js"></script>
+</body></html>

@@ -95,7 +95,8 @@ HEAD = """<!DOCTYPE html>
 <header class="site-head"><div class="wrap">
   <a class="logo" href="index.html"><span class="mark">ن</span> نصيحة تك</a>
   <nav class="nav"><a href="index.html">الرئيسية</a><a href="index.html#phones">الموبايلات</a>
-  <a href="offers.html">عروض</a><a href="compare-best-under-15000.html">مقارنات</a></nav>
+  <a href="offers.html">عروض</a><a href="compare-best-under-15000.html">مقارنات</a>
+  <a href="components/index.html">القطع</a></nav>
 </div></header>
 <main class="wrap">
 """
@@ -357,5 +358,8 @@ if __name__ == "__main__":
     made = [page(s, r) for s, r in priced] + [page(s, r) for s, r in unlisted]
     index(priced)
     sitemap([("index.html", "1.0")] + [(m, "0.8") for m in made] +
-            [(l, "0.7") for l in LEGACY])
+            [(l, "0.7") for l in LEGACY] +
+            [("components/", "0.7")] +
+            [("components/" + c + ".html", "0.6")
+             for c in ("battery", "display", "touch", "camera")])
     print("published", len(made), "phone pages")

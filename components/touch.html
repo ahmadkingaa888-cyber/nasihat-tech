@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اللمس (التاتش) — طريقة التركيب والأعطال والاختبار | نصيحة تك القطع الإلكترونية</title>
+<meta name="description" content="التاتش: إزاي بيشتغل، فليكسه وآيسيه، أعطاله (شبح لمس، مناطق ميتة)، وإزاي تفرّق بين عطل تاتش وعطل شاشة أو شاحن.">
+<meta name="theme-color" content="#0f1210">
+<meta property="og:type" content="article">
+<meta property="og:title" content="اللمس (التاتش) — طريقة التركيب والأعطال والاختبار | نصيحة تك القطع الإلكترونية">
+<meta property="og:description" content="التاتش: إزاي بيشتغل، فليكسه وآيسيه، أعطاله (شبح لمس، مناطق ميتة)، وإزاي تفرّق بين عطل تاتش وعطل شاشة أو شاحن.">
+<meta property="og:locale" content="ar_EG">
+<link rel="canonical" href="https://nasihat-tech.pages.dev/components/touch">
+<meta property="og:url" content="https://nasihat-tech.pages.dev/components/touch">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mark">ن</span> نصيحة تك <span class="sub">— القطع الإلكترونية</span></a>
+  <nav class="topnav"><a href="index.html">الرئيسية</a><a href="../">الموبايلات</a><a href="../offers.html">عروض</a><a href="index.html#parts">كل القطع</a></nav>
+  <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="side"><span class="bars"></span> القطع</button>
+</div></header>
+<main class="wrap">
+
+<div class="crumbs"><a href="index.html">الرئيسية</a><span>›</span><a href="index.html#display">الشاشة واللمس والكاميرا</a><span>›</span>اللمس (التاتش)</div>
+<div class="layout">
+<aside class="side" id="side"><h2>كل القطع</h2><details class="grp"><summary>البطارية والتغذية</summary><ul><li><a href="battery.html">البطارية</a></li></ul></details><details class="grp" open><summary>الشاشة واللمس والكاميرا</summary><ul><li><a href="display.html">الشاشة</a></li><li><a href="touch.html" aria-current="page">اللمس (التاتش)</a></li><li><a href="camera.html">الكاميرا</a></li></ul></details><p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">القطع التانية هتنزل هنا بالتدريج. <a href="../">موقع الموبايلات ←</a></p></aside>
+<article class="doc">
+  <h1>اللمس (التاتش)</h1>
+  <p class="lead">التاتش طبقة منفصلة عن الشاشة: شبكة أقطاب شفافة، وآيسي بيقرا التغير في السعة ويبعته للمعالج. عشان كده عطل اللمس مش عطل شاشة، وطريقة تشخيصه مختلفة.</p>
+  <div class="doc-grid">
+    <aside class="infobox"><h2>بطاقة القطعة</h2><div class="ib-row"><div class="k">النوع</div><div class="v">طبقة لمس سعوية (Capacitive)</div></div><div class="ib-row"><div class="k">الرمز على البوردة</div><div class="v">TP / TCH / J</div></div><div class="ib-row"><div class="k">الأنواع</div><div class="v">سعوي (كل الموبايلات الحديثة)، مقاوم (أجهزة قديمة)</div></div><div class="ib-row"><div class="k">القطبية</div><div class="v">فليكس له اتجاه — مش بيتقلب</div></div><div class="ib-row"><div class="k">أشهر عطل</div><div class="v">شبح لمس، أو مناطق ميتة بعد كسر</div></div><div class="ib-row"><div class="k">إزاي تختبره</div><div class="v">اختبار اللمس في قائمة الخدمة + فحص الفليكس والكونكتور</div></div></aside>
+    <div class="art"><section class="sec"><h2><span class="n">صورة</span> شكل القطعة</h2><div class="figs"><figure class="fig"><img src="img/component-touch-1.jpg" alt="فيلم تاتش سعوي مرن، وشبكة الموصلات باينة عليه." width="760" height="570" loading="lazy" decoding="async"><figcaption><b>فيلم تاتش سعوي مرن — ده اللي تحت الزجاج.</b><span class="credit">المصوّر: Paul Rako — CC BY-SA 3.0 — ويكيميديا كومنز</span></figcaption></figure><figure class="fig"><img src="img/component-touch-2.jpg" alt="شاشة موبايل بتاتش سعوي، والخطوط الموصلة باينة على الأطراف." width="760" height="505" loading="lazy" decoding="async"><figcaption><b>طبقة التاتش السعوية والخطوط الموصلة.</b><span class="credit">المصوّر: Medvedev — CC BY 3.0 — ويكيميديا كومنز</span></figcaption></figure></div></section><nav class="toc"><h2>المحتويات</h2><ol><li><a href="#s1">بيعمل إيه في الدايرة</a></li><li><a href="#s2">الفليكس والكونكتور</a></li><li><a href="#s3">التركيب</a></li><li><a href="#s4">الأعطال</a></li><li><a href="#s5">اختباره</a></li><li><a href="#s6">قطع بتتلخبط معاها</a></li></ol></nav><section class="sec" id="s1"><h2><span class="n">1</span> بيعمل إيه في الدايرة</h2>
+<p>التاتش بيحوّل مكان صباعك لإحداثيات، والمعالج بيستخدمها كلمسة أو سحب.</p>
+<ul>
+<li>شبكة أقطاب شفافة فوق الشاشة، كل نقطة بتكوّن سعة كهربائية مع الأرضي.</li>
+<li>لما صباعك يقرب، السعة بتتغير، وآيسي التاتش بيحدد المكان.</li>
+<li>البيانات بتروح للمعالج على خط I2C أو SPI، ومعاها خط مقاطعة (INT) وخط تصفير (RESET).</li>
+</ul>
+</section>
+<section class="sec" id="s2"><h2><span class="n">2</span> الفليكس والكونكتور</h2>
+<table>
+<thead><tr><th>الخط</th><th>وظيفته</th><th>لو اتقطع</th></tr></thead>
+<tbody>
+<tr><td>VDD</td><td>تغذية آيسي التاتش (غالبًا 1.8V أو 2.8V أو 3.3V)</td><td>لمس مش شغال خالص</td></tr>
+<tr><td>GND</td><td>أرضي</td><td>قراءات عشوائية أو شبح لمس</td></tr>
+<tr><td>SCL / SDA أو SPI</td><td>بيانات التحكم</td><td>لمس مش شغال أو متقطع</td></tr>
+<tr><td>INT</td><td>إشارة إن فيه لمسة جديدة</td><td>لمس متأخر أو مش شغال</td></tr>
+<tr><td>RESET</td><td>تصفير آيسي التاتش</td><td>التاتش بيعلّق</td></tr>
+</tbody></table>
+<div class="note"><b>مهم:</b> في أجهزة كتير التاتش فليكس منفصل تمامًا عن فليكس الشاشة. في أجهزة تانية الاتنين على فليكس واحد — ساعتها تلف الفليكس بيضرب الاتنين مع بعض.</div>
+</section>
+<section class="sec" id="s3"><h2><span class="n">3</span> التركيب</h2>
+<ul>
+<li>افصل البطارية الأول قبل أي فليكس.</li>
+<li>الفليكس يتثبت لآخره في الكونكتور، واللسان يتقفل من غير قوة.</li>
+<li>الشاشة والتاتش الملزوقين بيتفكوا بسخن معتدل من الحواف.</li>
+<li>لو بتركّب زجاج بس (Glass only)، التأخير في التركيب أو فقاعة هوا بين الطبقتين بتعمل مناطق ميتة.</li>
+</ul>
+</section>
+<section class="sec" id="s4"><h2><span class="n">4</span> الأعطال</h2>
+<table>
+<thead><tr><th>العطل</th><th>إزاي يبان</th><th>السبب الغالب</th></tr></thead>
+<tbody>
+<tr><td>لمس مش شغال خالص</td><td>الشاشة شغالة واللمس ميت</td><td>فليكس تاتش، كونكتور، أو آيسي التاتش</td></tr>
+<tr><td>شبح لمس (Ghost touch)</td><td>الجهاز بيتحرك لوحده</td><td>شاحن رديء، أرضي ضعيف، فليكس مضغوط، أو تاتش تالف</td></tr>
+<tr><td>مناطق ميتة</td><td>جزء من الشاشة مش بيستجيب</td><td>كسر داخلي في الطبقة أو فقاعة هوا</td></tr>
+<tr><td>لمس بيشتغل ويقطع</td><td>بعد التسخين أو الضغط</td><td>لحام فليكس أو كونكتور مهزوز</td></tr>
+</tbody></table>
+<div class="note warn"><b>اختبار مهم:</b> لو الشبح بيظهر وقت الشحن بس، جرّب شاحن تاني وكابل تاني قبل ما تفك الجهاز. الشواحن الرديئة سبب شائع جدًا.</div>
+</section>
+<section class="sec" id="s5"><h2><span class="n">5</span> اختباره</h2>
+<ol>
+<li><b>قائمة الخدمة</b>: أغلب الأجهزة فيها اختبار لمس (Touch test) بيرسم شبكة. أي مربع مش بيتلوّن معناه منطقة ميتة.</li>
+<li><b>رسم بإيدك</b>: افتح تطبيق رسم واسحب خطوط على كل الشاشة — أسرع طريقة تكشف المناطق الميتة.</li>
+<li><b>الفليكس والكونكتور</b>: بص بالمكبر على أطراف الكونكتور، ودوس على الكونكتور وشوف اللمس بيرجع.</li>
+<li><b>التغذية</b>: قيس VDD على كونكتور التاتش. غياب التغذية معناه عطل في خط التغذية على البوردة مش في التاتش.</li>
+</ol>
+</section>
+<section class="sec" id="s6"><h2><span class="n">6</span> قطع بتتلخبط معاها</h2>
+<ul>
+<li><b>الشاشة</b>: شاشة سودا مش عطل تاتش. التاتش بيفضل شغال أحيانًا والشاشة مطفية.</li>
+<li><b>آيسي التاتش</b>: لو التغذية والبيانات واصلة والفليكس سليم واللمس ميت، الشك يروح للآيسي.</li>
+<li><b>الشاحن والكابل</b>: سبب شبح اللمس رقم واحد في الأجهزة السليمة.</li>
+</ul>
+</section><section class="rel"><h2>قطع مرتبطة</h2><ul><li><a href="display.html">الشاشة</a> — الشاشة اللي المستخدم بيشوفها: LCD بإضاءة خلفية أو OLED كل بكسل بينوّر لوحده. وأكتر قطعة بتتكسر.</li><li><b>الكونكتور</b> — نقطة الوصل بين البوردة والعالم: شاشة، بطارية، شاحن، كاميرا. وأكتر حاجة بتتعرض للكسر.</li><li><b>الآيسي (الدائرة المتكاملة)</b> — شريحة فيها ملايين القطع. مش بيتقاس بالأفوميتر، بيتقاس بالتغذية والإشارات.</li></ul><p style="margin:9px 0 0;font-size:13px;color:var(--muted)">صفحات القطع التانية لسه مش منشورة، وهتنزل في نفس القسم بالتدريج.</p><p style="margin:9px 0 0"><a href="index.html#parts">كل القطع ←</a></p></section></div>
+  </div>
+</article>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><strong style="color:var(--text)">نصيحة تك — القطع الإلكترونية</strong>. صفحة لكل قطعة: وظيفتها، أنواعها وأكوادها، طريقة تركيبها، أعطالها، واختبارها بالأفوميتر.</p>
+<p>الأرقام والقواعد المكتوبة هنا هي القواعد القياسية (أكواد المقاومات والمكثفات، اتجاه أطراف الدايود، جدول مقاسات الـSMD). أي رقم خاص بقطعة معيّنة من نوع معيّن (أقصى جهد، أقصى تيار، قدرة، سرعة) لازم يتأكد من الداتاشيت بتاعها.</p>
+<p>الصور من ويكيميديا كومنز برخص حرة، ومكتوب تحت كل صورة اسم المصوّر والرخصة. الموقع لسه جديد ومش فيه إعلانات ولا تتبع.</p>
+<p><a href="../">نصيحة تك — أسعار ومواصفات الموبايلات ←</a></p>
+</div></footer>
+<script src="app.js"></script>
+</body></html>
