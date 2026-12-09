@@ -297,6 +297,9 @@ details.clist>summary{cursor:pointer;list-style:none;display:flex;align-items:ce
 details.clist>summary::-webkit-details-marker{display:none}
 details.clist>summary .sm{font-size:11.5px;font-weight:400;color:var(--muted)}
 details.clist[open]>summary .sm{color:var(--teal)}
+.sm-c{display:none}
+details.clist[open] .sm-o{display:none}
+details.clist[open] .sm-c{display:inline}
 details.clist[open]>summary{border-bottom:0}
 </style>
 </head>
@@ -387,7 +390,7 @@ details.clist[open]>summary{border-bottom:0}
             </div>
           </div>
           <details class="clist">
-            <summary>الحالات العشر<span class="sm">افتح القائمة</span></summary>
+            <summary>الحالات العشر<span class="sm sm-o">افتح القائمة</span><span class="sm sm-c">اقفل القائمة</span></summary>
             <div class="cgrid">
             <div class="citem"><span class="cn">01</span><div><div class="ct">مفيش إقلاع</div><div class="cd">الجهاز ميت خالص، ومش بيدي أي علامة إنه شغال.</div></div></div>
             <div class="citem"><span class="cn">02</span><div><div class="ct">شاشة سودا</div><div class="cd">الجهاز شغال وبيشحن، بس الشاشة مش بتعرض حاجة.</div></div></div>
@@ -414,7 +417,7 @@ details.clist[open]>summary{border-bottom:0}
             </div>
           </div>
           <details class="clist">
-            <summary>الحالات العشر<span class="sm">افتح القائمة</span></summary>
+            <summary>الحالات العشر<span class="sm sm-o">افتح القائمة</span><span class="sm sm-c">اقفل القائمة</span></summary>
             <div class="cgrid">
             <div class="citem"><span class="cn">01</span><div><div class="ct">الشاشة مكسورة واللمس شغال</div><div class="cd">الزجاج متكسر، والصورة واللمس لسه شغالين.</div></div></div>
             <div class="citem"><span class="cn">02</span><div><div class="ct">اللمس بيشتغل لوحده</div><div class="cd">الجهاز بيفتح حاجات لوحده من غير ما تلمسه.</div></div></div>
@@ -441,7 +444,7 @@ details.clist[open]>summary{border-bottom:0}
             </div>
           </div>
           <details class="clist">
-            <summary>الحالات العشر<span class="sm">افتح القائمة</span></summary>
+            <summary>الحالات العشر<span class="sm sm-o">افتح القائمة</span><span class="sm sm-c">اقفل القائمة</span></summary>
             <div class="cgrid">
             <div class="citem"><span class="cn">01</span><div><div class="ct">الجهاز بيشتغل على الشاحن بس</div><div class="cd">بيقفل أول ما تشيل الشاحن.</div></div></div>
             <div class="citem"><span class="cn">02</span><div><div class="ct">النسبة واقفة ومش بتزيد</div><div class="cd">واصل على الشاحن والنسبة ثابتة.</div></div></div>
@@ -468,7 +471,7 @@ details.clist[open]>summary{border-bottom:0}
             </div>
           </div>
           <details class="clist">
-            <summary>الحالات العشر<span class="sm">افتح القائمة</span></summary>
+            <summary>الحالات العشر<span class="sm sm-o">افتح القائمة</span><span class="sm sm-c">اقفل القائمة</span></summary>
             <div class="cgrid">
             <div class="citem"><span class="cn">01</span><div><div class="ct">وقع في مية واتشحن بعدها</div><div class="cd">اتشحن وهو لسه مبلول، والعرض بيبدأ بعد كده.</div></div></div>
             <div class="citem"><span class="cn">02</span><div><div class="ct">وقع في مية وبيشتغل، أسيبه ولا أفتحه؟</div><div class="cd">شغال بعد الوقعة، والقرار: تسيبه ولا تفتحه.</div></div></div>
@@ -495,7 +498,7 @@ details.clist[open]>summary{border-bottom:0}
             </div>
           </div>
           <details class="clist">
-            <summary>الحالات العشر<span class="sm">افتح القائمة</span></summary>
+            <summary>الحالات العشر<span class="sm sm-o">افتح القائمة</span><span class="sm sm-c">اقفل القائمة</span></summary>
             <div class="cgrid">
             <div class="citem"><span class="cn">01</span><div><div class="ct">الصوت واطي في السماعة الخارجية</div><div class="cd">الصوت بيطلع، بس واطي حتى على الآخر.</div></div></div>
             <div class="citem"><span class="cn">02</span><div><div class="ct">الصوت بيسقّع على الآخر</div><div class="cd">الصوت بيشقّق وبيرعش مع أي حاجة بتتسمع.</div></div></div>
@@ -522,7 +525,7 @@ details.clist[open]>summary{border-bottom:0}
             </div>
           </div>
           <details class="clist">
-            <summary>الحالات العشر<span class="sm">افتح القائمة</span></summary>
+            <summary>الحالات العشر<span class="sm sm-o">افتح القائمة</span><span class="sm sm-c">اقفل القائمة</span></summary>
             <div class="cgrid">
             <div class="citem"><span class="cn">01</span><div><div class="ct">الصورة مش واضحة ومش بتتركز</div><div class="cd">الصور طالعة مهزوزة، والتركيز مش بيثبت.</div></div></div>
             <div class="citem"><span class="cn">02</span><div><div class="ct">الكاميرا بتفتح بعد وقت طويل</div><div class="cd">بتاخد ثواني لحد ما تفتح، وأحيانًا بتقفل.</div></div></div>
@@ -549,7 +552,7 @@ details.clist[open]>summary{border-bottom:0}
             </div>
           </div>
           <details class="clist">
-            <summary>الحالات العشر<span class="sm">افتح القائمة</span></summary>
+            <summary>الحالات العشر<span class="sm sm-o">افتح القائمة</span><span class="sm sm-c">اقفل القائمة</span></summary>
             <div class="cgrid">
             <div class="citem"><span class="cn">01</span><div><div class="ct">زرار الباور مش بيفتح</div><div class="cd">الزرار مش بيستجيب خالص.</div></div></div>
             <div class="citem"><span class="cn">02</span><div><div class="ct">زرار الباور بيلزق والجهاز بيفصل</div><div class="cd">بيلزق ويفصل الجهاز لوحده.</div></div></div>
@@ -579,7 +582,7 @@ details.clist[open]>summary{border-bottom:0}
             </div>
           </div>
           <details class="clist">
-            <summary>الحالات العشر<span class="sm">افتح القائمة</span></summary>
+            <summary>الحالات العشر<span class="sm sm-o">افتح القائمة</span><span class="sm sm-c">اقفل القائمة</span></summary>
             <div class="cgrid">
             <div class="citem"><span class="cn">01</span><div><div class="ct">مفيش داتا والاتصال شغال</div><div class="cd">الشريحة بتتقرا والمكالمات شغالة، بس مفيش إنترنت.</div></div></div>
             <div class="citem"><span class="cn">02</span><div><div class="ct">الشبكة بتقطع في المكالمات بس</div><div class="cd">المكالمة بتقطع في نصها، والنت شغال عادي.</div></div></div>
@@ -606,7 +609,7 @@ details.clist[open]>summary{border-bottom:0}
             </div>
           </div>
           <details class="clist">
-            <summary>الحالات العشر<span class="sm">افتح القائمة</span></summary>
+            <summary>الحالات العشر<span class="sm sm-o">افتح القائمة</span><span class="sm sm-c">اقفل القائمة</span></summary>
             <div class="cgrid">
             <div class="citem"><span class="cn">01</span><div><div class="ct">الواي فاي مش بيفتح</div><div class="cd">الزرار بيفتح وبيرجع لوحده، ومفيش شبكات.</div></div></div>
             <div class="citem"><span class="cn">02</span><div><div class="ct">متصل بالواي فاي ومفيش نت</div><div class="cd">متصل بالشبكة، والنت مش شغال.</div></div></div>
@@ -636,7 +639,7 @@ details.clist[open]>summary{border-bottom:0}
             </div>
           </div>
           <details class="clist">
-            <summary>الحالات العشر<span class="sm">افتح القائمة</span></summary>
+            <summary>الحالات العشر<span class="sm sm-o">افتح القائمة</span><span class="sm sm-c">اقفل القائمة</span></summary>
             <div class="cgrid">
             <div class="citem"><span class="cn">01</span><div><div class="ct">الجهاز بيهنج وبيقفل التطبيقات لوحده</div><div class="cd">التطبيقات بتقفل لوحدها من غير سبب واضح.</div></div></div>
             <div class="citem"><span class="cn">02</span><div><div class="ct">النسخة بتبوظ بعد فلاش أو روت</div><div class="cd">بعد الفلاش أو الروت الجهاز بقى بيعمل حاجات غريبة.</div></div></div>
