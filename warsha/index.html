@@ -274,14 +274,14 @@ h1 em{font-style:normal;color:var(--teal)}
 
 /* families + collapsible cases */
 .fams{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(22px,3vw,32px)}
+.famsel{display:none}
 @media (max-width:560px){
-  .fams{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:6px;padding-bottom:6px;margin-inline:-18px;padding-inline:18px;
-    -webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x proximity;
-    -webkit-mask-image:linear-gradient(to left,#000 calc(100% - 34px),rgba(0,0,0,.15));
-    mask-image:linear-gradient(to left,#000 calc(100% - 34px),rgba(0,0,0,.15))}
-  .fams::-webkit-scrollbar{display:none}
-  .fam-chip{flex:0 0 auto;font-size:12px;padding:7px 10px;gap:5px;scroll-snap-align:start}
-  .fam-chip b{font-size:10px}
+  .fams{display:none}
+  .famsel{display:flex;align-items:center;gap:10px;margin-top:clamp(20px,3vw,26px)}
+  .famsel label{font-size:12px;font-weight:600;color:var(--muted);flex:0 0 auto}
+  .famsel select{flex:1 1 auto;min-width:0;font:inherit;font-size:13.5px;font-weight:600;color:var(--teal);
+    background:#fff;border:1px solid var(--rule-2);border-radius:2px;padding:11px 12px;height:44px}
+  .famsel select:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 }
 section[id],#pack,#site,#how,#faq{scroll-margin-top:84px}
 .row>*{min-width:0}
@@ -380,7 +380,22 @@ details.clist[open]>summary{border-bottom:0}
         </div>
       </div>
 
-      <div class="packs"><!--PACKS-->      <div class="fams">
+      <div class="packs"><!--PACKS-->      <div class="famsel">
+        <label for="famsel">العائلة</label>
+        <select id="famsel">
+          <option value="all">كل الباكات (20)</option>
+          <option value="data">البيانات والاسترجاع (2)</option>
+          <option value="chg">الشواحن والباور بانك (1)</option>
+          <option value="gen">أعطال عامة (2)</option>
+          <option value="ui">الشاشة والصوت والكاميرا (6)</option>
+          <option value="sens">الحساسات والبصمة (1)</option>
+          <option value="pwr">الدائرة والتغذية والسوائل (4)</option>
+          <option value="net">الشبكة والاتصال (2)</option>
+          <option value="dev">الساعات والأجهزة (1)</option>
+          <option value="sw">السوفت وير والقفل (1)</option>
+        </select>
+      </div>
+      <div class="fams">
         <button class="fam-chip on" data-f="all" type="button">الكل <b>20</b></button>
         <button class="fam-chip" data-f="data" type="button">بيانات <b>2</b></button>
         <button class="fam-chip" data-f="chg" type="button">شواحن <b>1</b></button>
@@ -1113,11 +1128,13 @@ details.clist[open]>summary{border-bottom:0}
 (function(){
   var chips=[].slice.call(document.querySelectorAll('.fam-chip'));
   var fams=[].slice.call(document.querySelectorAll('.fam'));
-  chips.forEach(function(c){c.addEventListener('click',function(){
-    chips.forEach(function(x){x.classList.toggle('on',x===c)});
-    var f=c.getAttribute('data-f');
+  function applyFilter(f){
+    chips.forEach(function(x){x.classList.toggle('on',x.getAttribute('data-f')===f)});
     fams.forEach(function(g){g.hidden=!(f==='all'||g.getAttribute('data-fam')===f)});
-  })});
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){applyFilter(c.getAttribute('data-f'))})});
+  var sel=document.getElementById('famsel');
+  if(sel){sel.addEventListener('change',function(){applyFilter(sel.value)})}
   var dl=[].slice.call(document.querySelectorAll('details.clist'));
   function sync(){var wide=window.matchMedia('(min-width:900px)').matches;
     dl.forEach(function(x){x.open=wide})}
