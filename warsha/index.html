@@ -275,10 +275,13 @@ h1 em{font-style:normal;color:var(--teal)}
 /* families + collapsible cases */
 .fams{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(22px,3vw,32px)}
 @media (max-width:560px){
-  .fams{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding-bottom:4px;margin-inline:-18px;padding-inline:18px;
-    -webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .fams{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:6px;padding-bottom:6px;margin-inline:-18px;padding-inline:18px;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x proximity;
+    -webkit-mask-image:linear-gradient(to left,#000 calc(100% - 34px),rgba(0,0,0,.15));
+    mask-image:linear-gradient(to left,#000 calc(100% - 34px),rgba(0,0,0,.15))}
   .fams::-webkit-scrollbar{display:none}
-  .fam-chip{flex:0 0 auto}
+  .fam-chip{flex:0 0 auto;font-size:12px;padding:7px 10px;gap:5px;scroll-snap-align:start}
+  .fam-chip b{font-size:10px}
 }
 section[id],#pack,#site,#how,#faq{scroll-margin-top:84px}
 .row>*{min-width:0}
