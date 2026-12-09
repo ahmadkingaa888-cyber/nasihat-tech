@@ -621,6 +621,15 @@
    "read_in": "browser",
    "date": "9 ديسمبر 2026",
    "rating": "4.3 (12)"
+  },
+  {
+   "retailer": "نون مصر",
+   "variant": "256 جيجا / 6 جيجا رام",
+   "price": 15150,
+   "product_url": "https://www.noon.com/egypt-ar/redmi-17-note-dual-sim-black-6gb-ram-256gb-4g-middle-east-version/N72642771V/p/",
+   "read_in": "browser",
+   "date": "9 ديسمبر 2026",
+   "rating": "4.3 (12)"
   }
  ],
  "samsung-galaxy-a26-5g": [
@@ -663,6 +672,63 @@
    "read_in": "browser",
    "date": "9 ديسمبر 2026",
    "rating": "4.4 (1313)"
+  }
+ ],
+ "samsung-galaxy-a27-5g": [
+  {
+   "retailer": "نون مصر",
+   "variant": "128 جيجا / 8 جيجا رام",
+   "price": 17899,
+   "product_url": "https://www.noon.com/egypt-ar/galaxy-a27-dual-sim-5g-black-8gb-ram-128gb-middle-east-version/N70379504V/p/",
+   "read_in": "browser",
+   "date": "9 ديسمبر 2026",
+   "rating": "4.3 (339)",
+   "old_price": 22999,
+   "discount": "22%"
+  }
+ ],
+ "infinix-note-60-pro": [
+  {
+   "retailer": "نون مصر",
+   "variant": "256 جيجا / 12 جيجا رام، 5G",
+   "price": 24888,
+   "product_url": "https://www.noon.com/egypt-ar/note-60-pro-dual-sim-5g-smartphone-12gb-ram-256gb-mist-titanium-middle-east-version/N70358135V/p/",
+   "read_in": "browser",
+   "date": "9 ديسمبر 2026",
+   "rating": "4.3 (136)"
+  }
+ ],
+ "samsung-galaxy-z-fold-8-ultra": [
+  {
+   "retailer": "نون مصر",
+   "variant": "256 جيجا / 12 جيجا رام",
+   "price": 146666,
+   "product_url": "https://www.noon.com/egypt-ar/galaxy-z-fold-8-ultra-dual-sim-graphite-12gb-ram-256gb-5g-middle-east-version/N70395355V/p/",
+   "read_in": "browser",
+   "date": "9 ديسمبر 2026",
+   "rating": "4.6 (370)"
+  }
+ ],
+ "apple-iphone-18-pro": [
+  {
+   "retailer": "نون مصر",
+   "variant": "256 جيجا",
+   "price": 112423,
+   "product_url": "https://www.noon.com/egypt-ar/iphone-18-pro-256-gb-esim-only-burgundy-5g-middle-east-version/N70432469V/p/",
+   "read_in": "browser",
+   "date": "9 ديسمبر 2026",
+   "rating": "4.5 (6519)"
+  }
+ ],
+ "apple-iphone-17-pro-max": [
+  {
+   "retailer": "نون مصر",
+   "variant": "256 جيجا، نانو + eSIM",
+   "price": 101000,
+   "product_url": "https://www.noon.com/egypt-ar/iphone-17-pro-max-silver-256-gigabyte-nano-esim-5g-with-facetime-middle-east-version/N70386268V/p/",
+   "read_in": "browser",
+   "date": "9 ديسمبر 2026",
+   "rating": "5.0 (3)"
   }
  ]
 }

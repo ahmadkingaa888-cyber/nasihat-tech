@@ -205,12 +205,15 @@
    {
     "retailer": "نون مصر",
     "variant": "128 جيجا / 8 جيجا رام",
-    "price": 18100,
+    "price": 17899,
     "url": "https://www.noon.com/egypt-ar/search/?q=samsung%20galaxy%20a27",
-    "date": "6 ديسمبر 2026"
+    "date": "9 ديسمبر 2026",
+    "old_price": 22999,
+    "discount": "22%",
+    "product_url": "https://www.noon.com/egypt-ar/galaxy-a27-dual-sim-5g-black-8gb-ram-128gb-middle-east-version/N70379504V/p/"
    }
   ],
-  "retailer_price": 18100
+  "retailer_price": 17899
  },
  "infinix-hot-60": {
   "slug": "infinix-hot-60",
@@ -1237,7 +1240,8 @@
     "variant": "256 جيجا / 6 جيجا رام",
     "price": 15150,
     "url": "https://www.noon.com/egypt-ar/search/?q=redmi%20note%2017",
-    "date": "6 ديسمبر 2026"
+    "date": "9 ديسمبر 2026",
+    "product_url": "https://www.noon.com/egypt-ar/redmi-17-note-dual-sim-black-6gb-ram-256gb-4g-middle-east-version/N72642771V/p/"
    },
    {
     "retailer": "نون مصر",
@@ -1971,12 +1975,13 @@
    {
     "retailer": "نون مصر",
     "variant": "256 جيجا / 12 جيجا رام، 5G",
-    "price": 24999,
+    "price": 24888,
     "url": "https://www.noon.com/egypt-ar/search/?q=infinix%20note%2060%20pro",
-    "date": "6 ديسمبر 2026"
+    "date": "9 ديسمبر 2026",
+    "product_url": "https://www.noon.com/egypt-ar/note-60-pro-dual-sim-5g-smartphone-12gb-ram-256gb-mist-titanium-middle-east-version/N70358135V/p/"
    }
   ],
-  "retailer_price": 24999
+  "retailer_price": 24888
  },
  "honor-x6c": {
   "slug": "honor-x6c",
@@ -2378,12 +2383,13 @@
    {
     "retailer": "نون مصر",
     "variant": "256 جيجا / 12 جيجا رام",
-    "price": 144444,
+    "price": 146666,
     "url": "https://www.noon.com/egypt-ar/search/?q=galaxy%20z%20fold%208%20ultra",
-    "date": "6 ديسمبر 2026"
+    "date": "9 ديسمبر 2026",
+    "product_url": "https://www.noon.com/egypt-ar/galaxy-z-fold-8-ultra-dual-sim-graphite-12gb-ram-256gb-5g-middle-east-version/N70395355V/p/"
    }
   ],
-  "retailer_price": 144444
+  "retailer_price": 146666
  },
  "apple-iphone-18-pro": {
   "slug": "apple-iphone-18-pro",
@@ -2421,12 +2427,13 @@
    {
     "retailer": "نون مصر",
     "variant": "256 جيجا",
-    "price": 109999,
+    "price": 112423,
     "url": "https://www.noon.com/egypt-ar/search/?q=iphone%2018%20pro",
-    "date": "6 ديسمبر 2026"
+    "date": "9 ديسمبر 2026",
+    "product_url": "https://www.noon.com/egypt-ar/iphone-18-pro-256-gb-esim-only-burgundy-5g-middle-east-version/N70432469V/p/"
    }
   ],
-  "retailer_price": 109999
+  "retailer_price": 112423
  },
  "apple-iphone-17": {
   "slug": "apple-iphone-17",
@@ -2551,12 +2558,13 @@
    {
     "retailer": "نون مصر",
     "variant": "256 جيجا، نانو + eSIM",
-    "price": 89500,
+    "price": 101000,
     "url": "https://www.noon.com/egypt-ar/search/?q=iphone%2017%20pro",
-    "date": "6 ديسمبر 2026"
+    "date": "9 ديسمبر 2026",
+    "product_url": "https://www.noon.com/egypt-ar/iphone-17-pro-max-silver-256-gigabyte-nano-esim-5g-with-facetime-middle-east-version/N70386268V/p/"
    }
   ],
-  "retailer_price": 89500
+  "retailer_price": 101000
  },
  "samsung-galaxy-s26": {
   "slug": "samsung-galaxy-s26",
