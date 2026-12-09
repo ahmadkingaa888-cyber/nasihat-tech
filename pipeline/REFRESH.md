@@ -25,8 +25,8 @@ Take the browser in short windows and hand it back when the slice is done.
 | --- | --- | --- |
 | noon product page (`noon.com/egypt-ar/.../N.../p/`) | cloud browser only | the only reliable price source. Read the price, the old price and the store's own discount from the rendered page. |
 | noon search page | do not use for prices | cards lag the product page (proved on the Galaxy A16: card 10,899/17%, page 11,000/16%). |
-| Jumia | not readable | 403 on a plain fetch. Its figures stand on the last verified reading; never invent a new one. |
-| B.TECH | not readable | the catalog search returns its own "Page Not Found". Its offers are inline in `pipeline/prices.py` with their product URLs. |
+| Jumia | product pages readable in the cloud browser | 403 on a plain fetch, but a real product page loads in the browser and carries its price and stock state in `application/ld+json`. A category page like `/mlp-samsung-a17/` is a listing, not a product page, so it cannot verify a variant. An `OutOfStock` page keeps the last verified figure rather than a new one. |
+| B.TECH | product pages readable in the cloud browser | its own search returns "Page Not Found", but a product URL loads and carries the price and stock state in `application/ld+json`. Its offers are inline in `pipeline/prices.py` with their product URLs. |
 | Amazon.eg | not readable | renders nothing readable. |
 
 A plain fetch of a noon page from a local script also times out, so the refresh has to run where the

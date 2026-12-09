@@ -267,6 +267,14 @@
    "date": "9 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.3 (2085)"
+  },
+  {
+   "retailer": "B.TECH",
+   "variant": "256 جيجا / 8 جيجا رام",
+   "price": 18899,
+   "product_url": "https://btech.com/ar/p/06c3506c-6ec1-4190-8914-3cabaf71ebb3",
+   "read_in": "browser",
+   "date": "9 ديسمبر 2026"
   }
  ],
  "realme-c85": [
@@ -322,6 +330,14 @@
    "rating": "4.4 (5123)",
    "old_price": 18888,
    "discount": "11%"
+  },
+  {
+   "retailer": "B.TECH",
+   "variant": "نسخة 5G — 256 جيجا / 8 جيجا رام",
+   "price": 18899,
+   "product_url": "https://btech.com/ar/p/06c3506c-6ec1-4190-8914-3cabaf71ebb3",
+   "read_in": "browser",
+   "date": "9 ديسمبر 2026"
   }
  ],
  "samsung-galaxy-a18": [
