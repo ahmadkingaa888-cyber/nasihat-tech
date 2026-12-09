@@ -24,7 +24,7 @@
 
 <div class="crumbs"><a href="../">نصيحة تك</a><span>›</span>القطع الإلكترونية</div>
 <div class="layout">
-<aside class="side" id="side"><h2>كل القطع</h2><details class="grp"><summary>البطارية والتغذية</summary><ul><li><a href="battery.html">البطارية</a></li></ul></details><details class="grp"><summary>الشاشة واللمس والكاميرا</summary><ul><li><a href="display.html">الشاشة</a></li><li><a href="touch.html">اللمس (التاتش)</a></li><li><a href="camera.html">الكاميرا</a></li></ul></details><p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">القطع التانية هتنزل هنا بالتدريج. <a href="../">موقع الموبايلات ←</a></p></aside>
+<aside class="side" id="side"><h2>كل القطع</h2><details class="grp"><summary>البطارية والتغذية</summary><ul><li><a href="battery.html">البطارية</a></li></ul></details><details class="grp"><summary>الشاشة واللمس والكاميرا</summary><ul><li><a href="display.html">الشاشة</a></li><li><a href="touch.html">اللمس (التاتش)</a></li><li><a href="camera.html">الكاميرا</a></li></ul></details><details class="grp"><summary>المقاومات</summary><ul><li><a href="resistor.html">المقاومة</a></li><li><a href="resistor-smd.html">مقاومة SMD</a></li><li><a href="potentiometer.html">المقاومة المتغيرة</a></li></ul></details><details class="grp"><summary>المكثفات</summary><ul><li><a href="capacitor-ceramic.html">مكثف السيراميك</a></li><li><a href="capacitor-electrolytic.html">المكثف الإلكتروليتي</a></li><li><a href="capacitor-tantalum.html">مكثف التانتالوم</a></li></ul></details><details class="grp"><summary>الملفات والمحولات</summary><ul><li><a href="inductor.html">الملف (الإندكتور)</a></li><li><a href="transformer.html">المحول</a></li></ul></details><p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">القطع التانية هتنزل هنا بالتدريج. <a href="../">موقع الموبايلات ←</a></p><a class="packlink" href="../warsha/">باكات صيانة الموبايل ←</a></aside>
 <div class="doc">
 <section class="hero">
   <h1>القطع الإلكترونية</h1>
@@ -33,48 +33,105 @@
 </section>
 
 <h2 class="gtitle" id="parts">كل القطع</h2>
-<p class="glead">دلوقتي في أربع قطع منشورة، وكل أسبوع بتنزل قطع جديدة.</p>
+<p class="glead">دلوقتي في 12 قطعة منشورة، وكل أسبوع بتنزل قطع جديدة.</p>
 <div class="filters">
   <input type="search" id="q" placeholder="دوّر على قطعة…" aria-label="بحث في القطع" autocomplete="off">
   <div class="chips">
-    <button class="chip" type="button" data-group="power">البطارية والتغذية</button>
-    <button class="chip" type="button" data-group="display">الشاشة واللمس والكاميرا</button>
+    <button class="chip" type="button" data-group="power">البطارية والتغذية</button><button class="chip" type="button" data-group="display">الشاشة واللمس والكاميرا</button><button class="chip" type="button" data-group="res">المقاومات</button><button class="chip" type="button" data-group="caps">المكثفات</button><button class="chip" type="button" data-group="mag">الملفات والمحولات</button>
   </div>
-  <p style="margin:0;font-size:13px;color:var(--muted)">عدد القطع المعروضة: <b id="count">4</b></p>
+  <p style="margin:0;font-size:13px;color:var(--muted)">عدد القطع المعروضة: <b id="count">12</b></p>
 </div>
 
 <h2 class="gtitle" id="power">البطارية والتغذية</h2>
 <p class="glead">مصدر الطاقة في الجهاز: البطارية، ودايرة الحماية اللي جواها.</p>
 <div class="grid">
-  <article class="card" data-name="البطارية battery" data-group="power">
+<article class="card" data-name="البطارية battery" data-group="power">
     <img class="thumb" src="img/component-battery-2.jpg" alt="بطارية موبايل مكتوب عليها السعة والجهد." width="760" height="570" loading="lazy" decoding="async">
     <h3><a href="battery.html">البطارية</a></h3>
     <p>الأنواع، الأطراف ودايرة الحماية (BMS)، طريقة التغيير، والأعطال: خلية ميتة، انتفاخ، وتفريغ سريع.</p>
     <span class="code">BMS</span>
   </article>
 </div>
-
 <h2 class="gtitle" id="display">الشاشة واللمس والكاميرا</h2>
 <p class="glead">أكتر حاجة بتتفك وبتتبدل في الموبايل، وكل واحدة ليها طريقة اختبار مختلفة.</p>
 <div class="grid">
-  <article class="card" data-name="الشاشة display screen lcd oled" data-group="display">
+<article class="card" data-name="الشاشة display screen lcd oled" data-group="display">
     <img class="thumb" src="img/component-display-2.jpg" alt="شاشة موبايل." width="760" height="570" loading="lazy" decoding="async">
     <h3><a href="display.html">الشاشة</a></h3>
     <p>أنواعها، الكونكتور، خطوط الداتا، وأعطال الإضاءة والخطوط السودة.</p>
     <span class="code">LCD / OLED</span>
-  </article>
-  <article class="card" data-name="اللمس التاتش touch digitizer" data-group="display">
+  </article><article class="card" data-name="اللمس التاتش touch digitizer" data-group="display">
     <img class="thumb" src="img/component-touch-2.jpg" alt="طبقة تاتش." width="760" height="570" loading="lazy" decoding="async">
     <h3><a href="touch.html">اللمس (التاتش)</a></h3>
     <p>طبقة التاتش والكونترولر، وأعراض عدم الاستجابة في جزء من الشاشة.</p>
     <span class="code">Digitizer</span>
-  </article>
-  <article class="card" data-name="الكاميرا camera" data-group="display">
+  </article><article class="card" data-name="الكاميرا camera" data-group="display">
     <img class="thumb" src="img/component-camera-2.jpg" alt="موديول كاميرا." width="760" height="570" loading="lazy" decoding="async">
     <h3><a href="camera.html">الكاميرا</a></h3>
     <p>السنسور والعدسة والكونكتور، وأعطال الصورة المشوشة والفلاش اللي مش بيشتغل.</p>
     <span class="code">Sensor</span>
   </article>
+</div>
+<h2 class="gtitle" id="res">المقاومات</h2>
+<p class="glead">بتحدد التيار وتوزع الجهد. القيمة بتتقرا من الألوان أو من كود صغير جدًا.</p>
+<div class="grid">
+<article class="card" data-name="المقاومة مقاومة resistor R" data-group="res">
+    <img class="thumb" src="img/thumb-resistor.jpg" alt="مقاومات ثقب (Through-hole) بأشرطة ألوان." width="760" height="570" loading="lazy" decoding="async">
+    <h3><a href="resistor.html">المقاومة</a></h3>
+    <p>كود الألوان كامل، القدرة والحجم، والقراءة الغلط اللي بتحرق القطعة اللي بعدها.</p>
+    <span class="code">R · 1Ω–10MΩ</span>
+  </article><article class="card" data-name="مقاومة SMD resistor smd chip" data-group="res">
+    <img class="thumb" src="img/thumb-resistor-smd.jpg" alt="مقاومات ومكثفات SMD على بوردة، جنب آيسي صغير." width="760" height="570" loading="lazy" decoding="async">
+    <h3><a href="resistor-smd.html">مقاومة SMD</a></h3>
+    <p>كود التلات أرقام، حرف R، ونظام EIA-96، والأحجام من 0402 لـ2512.</p>
+    <span class="code">472 · 01C</span>
+  </article><article class="card" data-name="المقاومة المتغيرة بوتنشيومتر potentiometer trimmer" data-group="res">
+    <img class="thumb" src="img/thumb-potentiometer.jpg" alt="مقاومة متغيرة (بوتنشيومتر) بمحور دوّار وتلات أطراف." width="760" height="570" loading="lazy" decoding="async">
+    <h3><a href="potentiometer.html">المقاومة المتغيرة</a></h3>
+    <p>الأطراف التلاتة، B10K وA10K، وأعطال المسار اللي بتعمل صوت خشن.</p>
+    <span class="code">RV / VR</span>
+  </article>
+</div>
+<h2 class="gtitle" id="caps">المكثفات</h2>
+<p class="glead">بتخزن شحنة وبتفلتر. الشكل والعلامة هما اللي بيقولوا نوعها وقطبيتها.</p>
+<div class="grid">
+<article class="card" data-name="مكثف السيراميك capacitor ceramic mlcc" data-group="caps">
+    <img class="thumb" src="img/thumb-capacitor-ceramic.jpg" alt="مكثف سيراميك SMD (MLCC) ملحوم على بوردة." width="760" height="570" loading="lazy" decoding="async">
+    <h3><a href="capacitor-ceramic.html">مكثف السيراميك</a></h3>
+    <p>الـMLCC: قراءة الكود، أنواع C0G وX7R، والشورت اللي بيوقف البوردة كلها.</p>
+    <span class="code">MLCC · 104</span>
+  </article><article class="card" data-name="المكثف الإلكتروليتي capacitor electrolytic" data-group="caps">
+    <img class="thumb" src="img/thumb-capacitor-electrolytic.jpg" alt="مكثفات إلكتروليتية بأحجام وسعات مختلفة." width="760" height="570" loading="lazy" decoding="async">
+    <h3><a href="capacitor-electrolytic.html">المكثف الإلكتروليتي</a></h3>
+    <p>السعة والجهد والحرارة، القطبية، وجفاف الإلكتروليت وارتفاع ESR.</p>
+    <span class="code">470µF 25V</span>
+  </article><article class="card" data-name="مكثف التانتالوم tantalum capacitor" data-group="caps">
+    <img class="thumb" src="img/thumb-capacitor-tantalum.jpg" alt="مكثف تانتالوم بشكل حبة صفراء برجلين." width="760" height="570" loading="lazy" decoding="async">
+    <h3><a href="capacitor-tantalum.html">مكثف التانتالوم</a></h3>
+    <p>الكود والجهد، والشريط اللي بيعلّم الموجب — عكس الألومنيوم.</p>
+    <span class="code">107 · 16V</span>
+  </article>
+</div>
+<h2 class="gtitle" id="mag">الملفات والمحولات</h2>
+<p class="glead">بتشتغل بالمجال المغناطيسي: تخزين طاقة، فلترة، وتغيير جهد.</p>
+<div class="grid">
+<article class="card" data-name="الملف الإندكتور inductor coil" data-group="mag">
+    <img class="thumb" src="img/thumb-inductor.jpg" alt="ملف (إندكتور) راديالي مكتوب عليه 103." width="760" height="570" loading="lazy" decoding="async">
+    <h3><a href="inductor.html">الملف (الإندكتور)</a></h3>
+    <p>ملف الباور والفلترة، قراءة الكود، والتيار اللي بيسخّنه ويفتحه.</p>
+    <span class="code">L · µH</span>
+  </article><article class="card" data-name="المحول transformer" data-group="mag">
+    <img class="thumb" src="img/thumb-transformer.jpg" alt="محول على شاسيه، والملفين ظاهرين." width="760" height="570" loading="lazy" decoding="async">
+    <h3><a href="transformer.html">المحول</a></h3>
+    <p>الملفين ونسبة اللفات، العزل، وفرق المحول النبضي عن محول الشبكة.</p>
+    <span class="code">T · N1:N2</span>
+  </article>
+</div>
+
+<div class="packcta">
+  <div><p class="t">محتاج باك صيانة كامل؟</p>
+  <p class="d">باكات أعطال الموبايل: كل باك 34 صفحة و10 حالات ونسخة متختّمة باسمك، وموقع كامل لورشتك.</p></div>
+  <a class="btn" href="../warsha/">شوف الباكات ←</a>
 </div>
 
 <p id="empty" hidden style="color:var(--muted)">مفيش قطعة بالاسم ده لسه.</p>
@@ -83,7 +140,8 @@
 </main>
 <footer class="site-foot"><div class="wrap">
 <p><strong style="color:var(--text)">نصيحة تك — القطع الإلكترونية</strong>. صفحة لكل قطعة: وظيفتها، أنواعها وأكوادها، طريقة تركيبها، أعطالها، واختبارها بالأفوميتر.</p>
-<p>الأرقام والقواعد المكتوبة هنا هي القواعد القياسية. أي رقم خاص بقطعة معيّنة من نوع معيّن لازم يتأكد من الداتاشيت بتاعها.</p>
+<p>الأرقام والقواعد المكتوبة هنا هي القواعد القياسية (أكواد المقاومات والمكثفات، اتجاه أطراف الدايود، جدول مقاسات الـSMD). أي رقم خاص بقطعة معيّنة من نوع معيّن (أقصى جهد، أقصى تيار، قدرة، سرعة) لازم يتأكد من الداتاشيت بتاعها.</p>
+<p>الصور من ويكيميديا كومنز برخص حرة، ومكتوب تحت كل صورة اسم المصوّر والرخصة. الموقع لسه جديد ومش فيه إعلانات ولا تتبع.</p>
 <p><a href="../">نصيحة تك — أسعار ومواصفات الموبايلات ←</a></p>
 </div></footer>
 <script src="app.js"></script>

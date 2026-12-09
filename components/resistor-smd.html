@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مقاومة SMD — طريقة التركيب والأعطال والاختبار | نصيحة تك القطع الإلكترونية</title>
+<meta name="description" content="المقاومة الـSMD مالهاش أشرطة ألوان؛ عليها رقم صغير جدًا. الرقم ده مش القيمة نفسها، هو القيمة + عدد الأصفار. وهنا بيحصل أغلب الغلط.">
+<meta name="theme-color" content="#0f1210">
+<meta property="og:type" content="article">
+<meta property="og:title" content="مقاومة SMD — طريقة التركيب والأعطال والاختبار | نصيحة تك القطع الإلكترونية">
+<meta property="og:description" content="المقاومة الـSMD مالهاش أشرطة ألوان؛ عليها رقم صغير جدًا. الرقم ده مش القيمة نفسها، هو القيمة + عدد الأصفار. وهنا بيحصل أغلب الغلط.">
+<meta property="og:locale" content="ar_EG">
+<link rel="canonical" href="https://nasihat-tech.pages.dev/components/resistor-smd">
+<meta property="og:url" content="https://nasihat-tech.pages.dev/components/resistor-smd">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mark">ن</span> نصيحة تك <span class="sub">— القطع الإلكترونية</span></a>
+  <nav class="topnav"><a href="index.html">الرئيسية</a><a href="../">الموبايلات</a><a href="../offers.html">عروض</a><a href="index.html#parts">كل القطع</a></nav>
+  <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="side"><span class="bars"></span> القطع</button>
+</div></header>
+<main class="wrap">
+<div class="crumbs"><a href="index.html">الرئيسية</a><span>›</span><a href="index.html#res">المقاومات</a><span>›</span>مقاومة SMD</div>
+<div class="layout">
+<aside class="side" id="side"><h2>كل القطع</h2><details class="grp"><summary>البطارية والتغذية</summary><ul><li><a href="battery.html">البطارية</a></li></ul></details><details class="grp"><summary>الشاشة واللمس والكاميرا</summary><ul><li><a href="display.html">الشاشة</a></li><li><a href="touch.html">اللمس (التاتش)</a></li><li><a href="camera.html">الكاميرا</a></li></ul></details><details class="grp" open><summary>المقاومات</summary><ul><li><a href="resistor.html">المقاومة</a></li><li><a href="resistor-smd.html" aria-current="page">مقاومة SMD</a></li><li><a href="potentiometer.html">المقاومة المتغيرة</a></li></ul></details><details class="grp"><summary>المكثفات</summary><ul><li><a href="capacitor-ceramic.html">مكثف السيراميك</a></li><li><a href="capacitor-electrolytic.html">المكثف الإلكتروليتي</a></li><li><a href="capacitor-tantalum.html">مكثف التانتالوم</a></li></ul></details><details class="grp"><summary>الملفات والمحولات</summary><ul><li><a href="inductor.html">الملف (الإندكتور)</a></li><li><a href="transformer.html">المحول</a></li></ul></details><p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">القطع التانية هتنزل هنا بالتدريج. <a href="../">موقع الموبايلات ←</a></p><a class="packlink" href="../warsha/">باكات صيانة الموبايل ←</a></aside>
+<article class="doc">
+  <h1>مقاومة SMD</h1>
+  <p class="lead">المقاومة الـSMD مالهاش أشرطة ألوان؛ عليها رقم صغير جدًا. الرقم ده مش القيمة نفسها، هو القيمة + عدد الأصفار. وهنا بيحصل أغلب الغلط.</p>
+  <div class="doc-grid">
+    <aside class="infobox"><h2>بطاقة القطعة</h2><div class="ib-row"><div class="k">النوع</div><div class="v">مقاومة SMD (Chip resistor)</div></div><div class="ib-row"><div class="k">الرمز على البوردة</div><div class="v">R</div></div><div class="ib-row"><div class="k">القيم الشائعة</div><div class="v">0Ω إلى 10MΩ، وأكترها 10kΩ و1kΩ و100Ω</div></div><div class="ib-row"><div class="k">القطبية</div><div class="v">مفيش قطبية</div></div><div class="ib-row"><div class="k">أشهر عطل</div><div class="v">مفتوحة، أو تغير القيمة مع الحرارة</div></div><div class="ib-row"><div class="k">إزاي تختبرها</div><div class="v">وضع الأوم مع مقارنة بالكود</div></div></aside>
+    <div class="art"><section class="sec"><h2><span class="n">صورة</span> شكل القطعة</h2><div class="figs"><figure class="fig"><img src="img/component-resistor-smd-1.jpg" alt="مقاومات ومكثفات SMD على بوردة، جنب آيسي صغير." width="700" height="525" loading="lazy" decoding="async"><figcaption><b>مقاومات ومكثفات SMD على بوردة، جنب آيسي صغير.</b><span class="credit">المصوّر: DustyDingo — Public domain — ويكيميديا كومنز</span></figcaption></figure></div></section><nav class="toc"><h2>المحتويات</h2><ol><li><a href="#s1">ليه ليها كود مش ألوان</a></li><li><a href="#s2">التلات أرقام والقاعدة</a></li><li><a href="#s3">الأربع أرقام وحرف R</a></li><li><a href="#s4">كود EIA-96</a></li><li><a href="#s5">الأحجام والقدرة</a></li><li><a href="#s6">التركيب والأعطال</a></li><li><a href="#s7">الاختبار وإزاي تقراها</a></li><li><a href="#s8">قطع بتتلخبط معاها</a></li></ol></nav><section class="sec" id="s1"><h2><span class="n">1</span> ليه ليها كود مش ألوان</h2>
+<p>المقاومة الـSMD أصغر من إنها تشيل أشرطة ملونة، فبتتكتب عليها القيمة بأرقام مختصرة. فيه تلات أنظمة مستخدمة، ولازم تعرف أنهي واحد قدامك:</p>
+<table>
+<thead><tr><th>النظام</th><th>شكله</th><th>بيتستخدم فين</th></tr></thead>
+<tbody>
+<tr><td>3 أرقام</td><td><span class="mono">472</span></td><td>مقاومات ±5% (سلسلة E24)</td></tr>
+<tr><td>4 أرقام</td><td><span class="mono">4701</span></td><td>مقاومات ±1% من مقاس 0805 وطالع</td></tr>
+<tr><td>EIA-96</td><td><span class="mono">01C</span></td><td>مقاومات ±1% في مقاس 0603 و0402</td></tr>
+</tbody></table>
+</section><section class="sec" id="s2"><h2><span class="n">2</span> التلات أرقام والقاعدة</h2>
+<div class="rule"><b>القاعدة:</b> أول رقمين = القيمة، الرقم التالت = عدد الأصفار، والوحدة أوم.<span class="eq">472 = 47 × 100 = 4,700 Ω = 4.7 kΩ</span></div>
+<table>
+<thead><tr><th>الكود</th><th>الحساب</th><th>القيمة</th></tr></thead>
+<tbody>
+<tr><td><span class="mono">100</span></td><td>10 × 1</td><td>10 Ω</td></tr>
+<tr><td><span class="mono">101</span></td><td>10 × 10</td><td>100 Ω</td></tr>
+<tr><td><span class="mono">102</span></td><td>10 × 100</td><td>1 kΩ</td></tr>
+<tr><td><span class="mono">103</span></td><td>10 × 1,000</td><td>10 kΩ</td></tr>
+<tr><td><span class="mono">104</span></td><td>10 × 10,000</td><td>100 kΩ</td></tr>
+<tr><td><span class="mono">472</span></td><td>47 × 100</td><td>4.7 kΩ</td></tr>
+<tr><td><span class="mono">220</span></td><td>22 × 1</td><td>22 Ω</td></tr>
+</tbody></table>
+</section><section class="sec" id="s3"><h2><span class="n">3</span> الأربع أرقام وحرف R</h2>
+<p>في مقاومات ±1%، بيكتبوا تلات أرقام معنوية + رقم مضاعف:</p>
+<div class="rule"><b>القاعدة:</b> أول تلات أرقام = القيمة، الرقم الرابع = عدد الأصفار.<span class="eq">4701 = 470 × 10 = 4,700 Ω = 4.7 kΩ · 1002 = 100 × 100 = 10 kΩ</span></div>
+<p>القيم الصغيرة بتستخدم حرف <span class="mono">R</span> مكان العلامة العشرية:</p>
+<table>
+<thead><tr><th>الكود</th><th>القيمة</th></tr></thead>
+<tbody>
+<tr><td><span class="mono">4R7</span></td><td>4.7 Ω</td></tr>
+<tr><td><span class="mono">R47</span></td><td>0.47 Ω</td></tr>
+<tr><td><span class="mono">R010</span></td><td>0.010 Ω (10 ميللي أوم)</td></tr>
+<tr><td><span class="mono">0</span> أو <span class="mono">000</span></td><td>صفر أوم = وصلة (Jumper)</td></tr>
+</tbody></table>
+</section><section class="sec" id="s4"><h2><span class="n">4</span> كود EIA-96</h2>
+<p>في المقاسات الصغيرة جدًا، مكان الأربع أرقام مفيش. فبيستخدموا رقمين + حرف: الرقمين مش القيمة، هما <b>رقم ترتيب</b> في جدول قيم E96، والحرف هو المضاعف.</p>
+<div class="rule"><b>القاعدة:</b> القيمة = قيمة الجدول عند رقم الكود × مضاعف الحرف.<span class="eq">01C = 100 × 100 = 10,000 Ω = 10 kΩ · 68X = 499 × 0.1 = 49.9 Ω</span></div>
+<table>
+<thead><tr><th>الحرف</th><th>Z</th><th>Y/R</th><th>X/S</th><th>A</th><th>B/H</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+<tbody><tr><td>المضاعف</td><td>×0.001</td><td>×0.01</td><td>×0.1</td><td>×1</td><td>×10</td><td>×100</td><td>×1,000</td><td>×10,000</td><td>×100,000</td></tr></tbody>
+</table>
+<p>أول أرقام الجدول: <span class="mono">01</span> = 100، <span class="mono">02</span> = 102، <span class="mono">03</span> = 105، <span class="mono">04</span> = 107، <span class="mono">05</span> = 110… لحد <span class="mono">96</span>. الجدول ده هو سلسلة E96 القياسية (IEC 60063)، وموجود كامل في أي تطبيق أو جدول مرجعي. الحروف المتشابهة (Y وR، X وS، B وH) ليها نفس المعنى عند مصنّعين مختلفين.</p>
+</section><section class="sec" id="s5"><h2><span class="n">5</span> الأحجام والقدرة</h2>
+<p>حجم المقاومة بيديك فكرة عن قدرتها. المقاسات الشائعة (إمبراطوري):</p>
+<table>
+<thead><tr><th>المقاس</th><th>القدرة النموذجية</th></tr></thead>
+<tbody>
+<tr><td>0201</td><td>حوالي 1/20 وات</td></tr>
+<tr><td>0402</td><td>حوالي 1/16 وات</td></tr>
+<tr><td>0603</td><td>حوالي 1/10 وات</td></tr>
+<tr><td>0805</td><td>حوالي 1/8 وات</td></tr>
+<tr><td>1206</td><td>حوالي 1/4 وات</td></tr>
+</tbody></table>
+<p>الأرقام دي تقديرية وبتختلف من مصنع لمصنع ومن نوع لمصنع؛ الداتاشيت هو المرجع. لكن الترتيب ثابت: كل ما تكبر، تتحمل أكتر.</p>
+</section><section class="sec" id="s6"><h2><span class="n">6</span> التركيب والأعطال</h2>
+<ul>
+<li><b>التركيب</b>: مفيش قطبية. القطعة بتتلحم من الطرفين، والفلاكس بيقلل وقت اللحام.</li>
+<li><b>مقاس غلط</b> = قطعة مش بتقعد على المساحة، وده بيخلي اللحام ضعيف.</li>
+<li><b>الأعطال</b>: مفتوحة (أشهر عطل)، أو قيمة اتغيرت، أو القطعة اتشالت من مكانها بضربة.</li>
+<li><b>0Ω</b>: بيتحط كوصلة أو كفيوز. لو اتفتح، متعملهوش جسر بسلك قبل ما تعرف ليه اتفتح.</li>
+</ul>
+</section><section class="sec" id="s7"><h2><span class="n">7</span> الاختبار وإزاي تقراها</h2>
+<ol>
+<li><b>اقرا الكود</b> بمكبر أو كاميرا الموبايل (زوم). الأرقام بتتقري في اتجاه واحد بس؛ لو مش واضحة، جرب الاتجاه التاني.</li>
+<li><b>قارن بالكود</b> بعد ما تحسبه بالنظام الصح (3 أرقام / 4 أرقام / EIA-96).</li>
+<li><b>قيس بالأوم</b> بعد فك طرف لو القراءة مش واضحة على البوردة.</li>
+<li><b>القراءة صفر</b> على البوردة مش معناها شورت دايماً؛ ممكن مسار موازي أو مقاومة صغيرة جدًا (شنت).</li>
+</ol>
+</section><section class="sec" id="s8"><h2><span class="n">8</span> قطع بتتلخبط معاها</h2>
+<ul>
+<li><b>مكثف سيراميك</b>: نفس الشكل تقريبًا، بس لونه بني/رمادي ومفيش عليه كود في المقاسات الصغيرة. الكود لوحده مش دليل كافي.</li>
+<li><b>ملف SMD</b>: شكله أسود سميك، ومقاومته بالتيار المستمر قريبة من الصفر.</li>
+<li><b>البديل</b>: نفس القيمة، قدرة مساوية أو أعلى، ومقاس مناسب للمساحة. في مسارات القياس (شنت) لازم نفس القيمة بالظبط.</li>
+</ul>
+</section><section class="rel"><h2>قطع مرتبطة</h2><ul><li><b><a href="resistor.html">المقاومة</a></b> — القاعدة نفسها، بس القيمة بتتقرا من الألوان.</li><li><b><a href="capacitor-ceramic.html">مكثف السيراميك</a></b> — نفس المقاسات ونفس الشكل تقريبًا.</li><li><b><a href="inductor.html">الملف (الإندكتور)</a></b> — مقاومته بالتيار المستمر قريبة من الصفر — متخلطهمش.</li></ul><p style="margin:9px 0 0"><a href="index.html#parts">كل القطع ←</a></p></section></div>
+  </div>
+</article>
+<div class="packcta">
+  <div><p class="t">محتاج باك صيانة كامل؟</p>
+  <p class="d">باكات أعطال الموبايل: كل باك 34 صفحة و10 حالات ونسخة متختّمة باسمك، وموقع كامل لورشتك.</p></div>
+  <a class="btn" href="../warsha/">شوف الباكات ←</a>
+</div>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><strong style="color:var(--text)">نصيحة تك — القطع الإلكترونية</strong>. صفحة لكل قطعة: وظيفتها، أنواعها وأكوادها، طريقة تركيبها، أعطالها، واختبارها بالأفوميتر.</p>
+<p>الأرقام والقواعد المكتوبة هنا هي القواعد القياسية (أكواد المقاومات والمكثفات، اتجاه أطراف الدايود، جدول مقاسات الـSMD). أي رقم خاص بقطعة معيّنة من نوع معيّن (أقصى جهد، أقصى تيار، قدرة، سرعة) لازم يتأكد من الداتاشيت بتاعها.</p>
+<p>الصور من ويكيميديا كومنز برخص حرة، ومكتوب تحت كل صورة اسم المصوّر والرخصة. الموقع لسه جديد ومش فيه إعلانات ولا تتبع.</p>
+<p><a href="../">نصيحة تك — أسعار ومواصفات الموبايلات ←</a></p>
+</div></footer>
+<script src="app.js"></script>
+</body></html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المحول — طريقة التركيب والأعطال والاختبار | نصيحة تك القطع الإلكترونية</title>
+<meta name="description" content="المحول مش بيشتغل غير بالمتردد. في الشواحن والمحولات هو اللي بينزّل جهد الشبكة، وفي البوردات هو اللي بيعمل عزل بين جزء خطر وجزء آمن.">
+<meta name="theme-color" content="#0f1210">
+<meta property="og:type" content="article">
+<meta property="og:title" content="المحول — طريقة التركيب والأعطال والاختبار | نصيحة تك القطع الإلكترونية">
+<meta property="og:description" content="المحول مش بيشتغل غير بالمتردد. في الشواحن والمحولات هو اللي بينزّل جهد الشبكة، وفي البوردات هو اللي بيعمل عزل بين جزء خطر وجزء آمن.">
+<meta property="og:locale" content="ar_EG">
+<link rel="canonical" href="https://nasihat-tech.pages.dev/components/transformer">
+<meta property="og:url" content="https://nasihat-tech.pages.dev/components/transformer">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mark">ن</span> نصيحة تك <span class="sub">— القطع الإلكترونية</span></a>
+  <nav class="topnav"><a href="index.html">الرئيسية</a><a href="../">الموبايلات</a><a href="../offers.html">عروض</a><a href="index.html#parts">كل القطع</a></nav>
+  <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="side"><span class="bars"></span> القطع</button>
+</div></header>
+<main class="wrap">
+<div class="crumbs"><a href="index.html">الرئيسية</a><span>›</span><a href="index.html#mag">الملفات والمحولات</a><span>›</span>المحول</div>
+<div class="layout">
+<aside class="side" id="side"><h2>كل القطع</h2><details class="grp"><summary>البطارية والتغذية</summary><ul><li><a href="battery.html">البطارية</a></li></ul></details><details class="grp"><summary>الشاشة واللمس والكاميرا</summary><ul><li><a href="display.html">الشاشة</a></li><li><a href="touch.html">اللمس (التاتش)</a></li><li><a href="camera.html">الكاميرا</a></li></ul></details><details class="grp"><summary>المقاومات</summary><ul><li><a href="resistor.html">المقاومة</a></li><li><a href="resistor-smd.html">مقاومة SMD</a></li><li><a href="potentiometer.html">المقاومة المتغيرة</a></li></ul></details><details class="grp"><summary>المكثفات</summary><ul><li><a href="capacitor-ceramic.html">مكثف السيراميك</a></li><li><a href="capacitor-electrolytic.html">المكثف الإلكتروليتي</a></li><li><a href="capacitor-tantalum.html">مكثف التانتالوم</a></li></ul></details><details class="grp" open><summary>الملفات والمحولات</summary><ul><li><a href="inductor.html">الملف (الإندكتور)</a></li><li><a href="transformer.html" aria-current="page">المحول</a></li></ul></details><p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">القطع التانية هتنزل هنا بالتدريج. <a href="../">موقع الموبايلات ←</a></p><a class="packlink" href="../warsha/">باكات صيانة الموبايل ←</a></aside>
+<article class="doc">
+  <h1>المحول</h1>
+  <p class="lead">المحول مش بيشتغل غير بالمتردد. في الشواحن والمحولات هو اللي بينزّل جهد الشبكة، وفي البوردات هو اللي بيعمل عزل بين جزء خطر وجزء آمن.</p>
+  <div class="doc-grid">
+    <aside class="infobox"><h2>بطاقة القطعة</h2><div class="ib-row"><div class="k">النوع</div><div class="v">محول (Transformer) — ملفين مترابطين</div></div><div class="ib-row"><div class="k">الرمز على البوردة</div><div class="v">T (وأحيانًا TR)</div></div><div class="ib-row"><div class="k">القيم الشائعة</div><div class="v">نسبة لفات 1:1، 1:10، و220V→5V في الشواحن</div></div><div class="ib-row"><div class="k">القطبية</div><div class="v">الملفات نفسها ليها بداية ونهاية (نقطة بتحددها)</div></div><div class="ib-row"><div class="k">أشهر عطل</div><div class="v">ملف مفتوح، أو لحام حراري/حرارة زيادة</div></div><div class="ib-row"><div class="k">إزاي تختبره</div><div class="v">أوم لكل ملف + قياس الخرج AC + عزل بين الملفات</div></div></aside>
+    <div class="art"><section class="sec"><h2><span class="n">صورة</span> شكل القطعة</h2><div class="figs"><figure class="fig"><img src="img/component-transformer-1.jpg" alt="محول على شاسيه، والملفين ظاهرين." width="700" height="525" loading="lazy" decoding="async"><figcaption><b>محول على شاسيه، والملفين ظاهرين.</b><span class="credit">المصوّر: tony_duell — CC BY 2.0 — ويكيميديا كومنز</span></figcaption></figure></div></section><nav class="toc"><h2>المحتويات</h2><ol><li><a href="#s1">بيعمل إيه في الدايرة</a></li><li><a href="#s2">الأنواع</a></li><li><a href="#s3">التركيب واللحام</a></li><li><a href="#s4">الأعطال</a></li><li><a href="#s5">الاختبار بالأفوميتر</a></li><li><a href="#s6">قطع بتتلخبط معاها</a></li></ol></nav><section class="sec" id="s1"><h2><span class="n">1</span> بيعمل إيه في الدايرة</h2>
+<p>المحول ملفين (أو أكتر) على نفس القلب المغناطيسي. لما يعدي متردد في الملف الأول، بيتولد جهد في التاني بنسبة عدد اللفات.</p>
+<ul>
+<li><b>تغيير الجهد</b>: 220V إلى 12V أو 5V في الشواحن والمحولات.</li>
+<li><b>العزل الكهربائي</b>: مفيش اتصال مباشر بين الدخل والخرج، وده اللي بيحمي المستخدم.</li>
+<li><b>نقل الإشارة</b>: في دوائر الاتصال (Ethernet) والقياس.</li>
+</ul>
+<div class="rule"><b>القاعدة:</b> نسبة الجهد = نسبة عدد اللفات.<span class="eq">V2 / V1 = N2 / N1 → 220 V on 1000 turns, 10 turns secondary = 2.2 V</span></div>
+<p>والتيار بيمشي بالعكس: لو الجهد نزل، التيار بيطلع بنفس النسبة تقريبًا (مع خسائر).</p>
+</section><section class="sec" id="s2"><h2><span class="n">2</span> الأنواع</h2>
+<table>
+<thead><tr><th>النوع</th><th>شكله</th><th>فين</th></tr></thead>
+<tbody>
+<tr><td>محول شبكة (Mains)</td><td>حديدي ثقيل، ملفين ظاهرين</td><td>باور سبلاي قديم، أجهزة صوت</td></tr>
+<tr><td>محول نبضي (SMPS)</td><td>فيرايت صغير، ملفوف بسلك</td><td>الشواحن الحديثة، محولات الباور</td></tr>
+<tr><td>محول تيار</td><td>حلقة بتلف حوالين سلك</td><td>قياس التيار في الباور</td></tr>
+<tr><td>محول عزل</td><td>1:1</td><td>حماية وأمان في القياس</td></tr>
+</tbody></table>
+</section><section class="sec" id="s3"><h2><span class="n">3</span> التركيب واللحام</h2>
+<ul>
+<li><b>اتجاه الملفات</b>: فيه نقطة (dot) بتحدد بداية اللف. عكسها بيقلب طور الإشارة، وفي محولات الباور بيخلي الدايرة متذبذبة أو مش شغالة.</li>
+<li><b>الأطراف</b>: أطراف المحول بتتلحم في مساحات كبيرة بتسحب حرارة، فمحتاج مكواة أقوى ووقت أطول شوية، بس مش زيادة.</li>
+<li><b>التثبيت</b>: المحول تقيل، فلازم يتثبت كويس. الاهتزاز بيفك اللحام.</li>
+<li><b>العزل</b>: متلمسش بين ملف وملف بجسر قصدير، ده بيلغي الأمان.</li>
+</ul>
+</section><section class="sec" id="s4"><h2><span class="n">4</span> الأعطال</h2>
+<table>
+<thead><tr><th>العطل</th><th>بيحصل إمتى</th><th>الأعراض</th></tr></thead>
+<tbody>
+<tr><td>ملف مفتوح</td><td>حرارة، تيار زيادة، أو عيب تصنيع</td><td>مفيش خرج خالص</td></tr>
+<tr><td>قصر بين لفات</td><td>عزل تالف</td><td>سخونة، خرج أقل، صوت أزيز</td></tr>
+<tr><td>لحام طرف فاكك</td><td>اهتزاز أو حرارة</td><td>أعطال متقطعة، شرارة صغيرة</td></tr>
+<tr><td>تسريب بين الملفات</td><td>تلف العزل</td><td>خطر كهربائي — لازم يتغير</td></tr>
+</tbody></table>
+<div class="note warn"><b>أمان:</b> أي شك في عزل محول متصل بالشبكة = متستخدمهوش. جهد الشبكة على الخرج ممكن يقتل.</div>
+</section><section class="sec" id="s5"><h2><span class="n">5</span> الاختبار بالأفوميتر</h2>
+<ol>
+<li><b>الملفات مفصولة عن الدايرة</b>: قيس أوم كل ملف لوحده. المفروض قراءة صغيرة (أوم لأمبير قليلة حسب الملف)، و<span class="mono">OL</span> لو مفتوح.</li>
+<li><b>بين الملفات</b>: المفروض <span class="mono">OL</span> تمامًا. أي قراءة = عزل تالف.</li>
+<li><b>بين الملف والقلب/الهيكل</b>: المفروض <span class="mono">OL</span> كمان.</li>
+<li><b>الخرج AC</b>: شغّل الدخل وقيس الخرج في وضع <span class="mono">V~</span>. لو مفيش خرج، ارجع للدخل والفيوز الأول.</li>
+<li><b>سخونة</b>: محول بيسخن وهو مش محمّل = قصر بين لفات أو حمل زيادة على الخرج.</li>
+</ol>
+</section><section class="sec" id="s6"><h2><span class="n">6</span> قطع بتتلخبط معاها</h2>
+<ul>
+<li><b>ملف عادي</b>: ملف واحد مش ملفين، ومفيش عزل.</li>
+<li><b>محول نبضي ومحول شبكة</b>: مش بديل لبعض. النبضي بيشتغل على تردد عالي (عشرات الكيلوهيرتز)، والشبكة على 50 هرتز. لو حطيت واحد مكان التاني مش هيشتغل أو هيحرق.</li>
+<li><b>البديل</b>: نفس نسبة اللفات، نفس القدرة (VA) أو أعلى، ونفس التردد والجهد. الأطراف لازم تتطابق مع مساحات البوردة.</li>
+</ul>
+</section><section class="rel"><h2>قطع مرتبطة</h2><ul><li><b><a href="inductor.html">الملف (الإندكتور)</a></b> — المحول ملفين، والملف ملف واحد.</li><li><b><a href="capacitor-electrolytic.html">المكثف الإلكتروليتي</a></b> — على خرج المحول بعد التوحيد.</li></ul><p style="margin:9px 0 0"><a href="index.html#parts">كل القطع ←</a></p></section></div>
+  </div>
+</article>
+<div class="packcta">
+  <div><p class="t">محتاج باك صيانة كامل؟</p>
+  <p class="d">باكات أعطال الموبايل: كل باك 34 صفحة و10 حالات ونسخة متختّمة باسمك، وموقع كامل لورشتك.</p></div>
+  <a class="btn" href="../warsha/">شوف الباكات ←</a>
+</div>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><strong style="color:var(--text)">نصيحة تك — القطع الإلكترونية</strong>. صفحة لكل قطعة: وظيفتها، أنواعها وأكوادها، طريقة تركيبها، أعطالها، واختبارها بالأفوميتر.</p>
+<p>الأرقام والقواعد المكتوبة هنا هي القواعد القياسية (أكواد المقاومات والمكثفات، اتجاه أطراف الدايود، جدول مقاسات الـSMD). أي رقم خاص بقطعة معيّنة من نوع معيّن (أقصى جهد، أقصى تيار، قدرة، سرعة) لازم يتأكد من الداتاشيت بتاعها.</p>
+<p>الصور من ويكيميديا كومنز برخص حرة، ومكتوب تحت كل صورة اسم المصوّر والرخصة. الموقع لسه جديد ومش فيه إعلانات ولا تتبع.</p>
+<p><a href="../">نصيحة تك — أسعار ومواصفات الموبايلات ←</a></p>
+</div></footer>
+<script src="app.js"></script>
+</body></html>

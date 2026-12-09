@@ -1,0 +1,344 @@
+# -*- coding: utf-8 -*-
+"""Build the components section: one page per component + index + sitemap.
+
+Content for each component lives in components/data/parts.json (blocks of Arabic
+HTML). This script owns the shared shell (header, sidebar, footer), the index
+page and the sitemap entries, so every page keeps the same design.
+
+Run from the repo root:  python3 pipeline/components.py
+"""
+import json, os, re, html
+from PIL import Image, ImageOps
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+COMP = os.path.join(ROOT, 'components')
+DATA = os.path.join(COMP, 'data', 'parts.json')
+SITE = 'https://nasihat-tech.pages.dev/components/'
+LASTMOD = '2026-12-09'
+
+FAMILIES = [
+    ('power', 'البطارية والتغذية', 'مصدر الطاقة في الجهاز: البطارية، ودايرة الحماية اللي جواها.'),
+    ('display', 'الشاشة واللمس والكاميرا', 'أكتر حاجة بتتفك وبتتبدل في الموبايل، وكل واحدة ليها طريقة اختبار مختلفة.'),
+    ('res', 'المقاومات', 'بتحدد التيار وتوزع الجهد. القيمة بتتقرا من الألوان أو من كود صغير جدًا.'),
+    ('caps', 'المكثفات', 'بتخزن شحنة وبتفلتر. الشكل والعلامة هما اللي بيقولوا نوعها وقطبيتها.'),
+    ('mag', 'الملفات والمحولات', 'بتشتغل بالمجال المغناطيسي: تخزين طاقة، فلترة، وتغيير جهد.'),
+]
+FAM_TITLE = {f[0]: f[1] for f in FAMILIES}
+FAM_LEAD = {f[0]: f[2] for f in FAMILIES}
+
+# components already published before this builder (their pages are hand-written;
+# this registry only feeds the sidebar, the index cards and the sitemap)
+EXISTING = [
+    dict(slug='battery', title='البطارية', family='power', code='BMS',
+         blurb='الأنواع، الأطراف ودايرة الحماية (BMS)، طريقة التغيير، والأعطال: خلية ميتة، انتفاخ، وتفريغ سريع.',
+         names='البطارية battery', thumb='img/component-battery-2.jpg',
+         alt='بطارية موبايل مكتوب عليها السعة والجهد.'),
+    dict(slug='display', title='الشاشة', family='display', code='LCD / OLED',
+         blurb='أنواعها، الكونكتور، خطوط الداتا، وأعطال الإضاءة والخطوط السودة.',
+         names='الشاشة display screen lcd oled', thumb='img/component-display-2.jpg',
+         alt='شاشة موبايل.'),
+    dict(slug='touch', title='اللمس (التاتش)', family='display', code='Digitizer',
+         blurb='طبقة التاتش والكونترولر، وأعراض عدم الاستجابة في جزء من الشاشة.',
+         names='اللمس التاتش touch digitizer', thumb='img/component-touch-2.jpg',
+         alt='طبقة تاتش.'),
+    dict(slug='camera', title='الكاميرا', family='display', code='Sensor',
+         blurb='السنسور والعدسة والكونكتور، وأعطال الصورة المشوشة والفلاش اللي مش بيشتغل.',
+         names='الكاميرا camera', thumb='img/component-camera-2.jpg',
+         alt='موديول كاميرا.'),
+]
+
+META = {
+ 'resistor': dict(code='R · 1Ω–10MΩ', names='المقاومة مقاومة resistor R',
+   blurb='كود الألوان كامل، القدرة والحجم، والقراءة الغلط اللي بتحرق القطعة اللي بعدها.'),
+ 'resistor-smd': dict(code='472 · 01C', names='مقاومة SMD resistor smd chip',
+   blurb='كود التلات أرقام، حرف R، ونظام EIA-96، والأحجام من 0402 لـ2512.'),
+ 'potentiometer': dict(code='RV / VR', names='المقاومة المتغيرة بوتنشيومتر potentiometer trimmer',
+   blurb='الأطراف التلاتة، B10K وA10K، وأعطال المسار اللي بتعمل صوت خشن.'),
+ 'capacitor-ceramic': dict(code='MLCC · 104', names='مكثف السيراميك capacitor ceramic mlcc',
+   blurb='الـMLCC: قراءة الكود، أنواع C0G وX7R، والشورت اللي بيوقف البوردة كلها.'),
+ 'capacitor-electrolytic': dict(code='470µF 25V', names='المكثف الإلكتروليتي capacitor electrolytic',
+   blurb='السعة والجهد والحرارة، القطبية، وجفاف الإلكتروليت وارتفاع ESR.'),
+ 'capacitor-tantalum': dict(code='107 · 16V', names='مكثف التانتالوم tantalum capacitor',
+   blurb='الكود والجهد، والشريط اللي بيعلّم الموجب — عكس الألومنيوم.'),
+ 'inductor': dict(code='L · µH', names='الملف الإندكتور inductor coil',
+   blurb='ملف الباور والفلترة، قراءة الكود، والتيار اللي بيسخّنه ويفتحه.'),
+ 'transformer': dict(code='T · N1:N2', names='المحول transformer',
+   blurb='الملفين ونسبة اللفات، العزل، وفرق المحول النبضي عن محول الشبكة.'),
+}
+
+RELATED = {
+ 'resistor': [('resistor-smd', 'نفس الوظيفة بحجم أصغر وكود أرقام بدل الألوان.'),
+              ('potentiometer', 'مقاومة بتتغير باللف، مش بقيمة ثابتة.'),
+              ('capacitor-ceramic', 'بيتقاس بنفس الأفوميتر، وبيتلخبط معاها في الشكل.'),
+              ('battery', 'أول حاجة تتشك فيها لما الجهاز يفصل تحت الحمل.')],
+ 'resistor-smd': [('resistor', 'القاعدة نفسها، بس القيمة بتتقرا من الألوان.'),
+                  ('capacitor-ceramic', 'نفس المقاسات ونفس الشكل تقريبًا.'),
+                  ('inductor', 'مقاومته بالتيار المستمر قريبة من الصفر — متخلطهمش.')],
+ 'potentiometer': [('resistor', 'القيمة الثابتة اللي البوتنشيومتر بيعمل زيها.'),
+                   ('resistor-smd', 'الترايمر على البوردات الحديثة بقى SMD صغير.')],
+ 'capacitor-ceramic': [('capacitor-electrolytic', 'سعة أكبر بكتير، وقطبية لازم تتعرف.'),
+                       ('capacitor-tantalum', 'سعة كبيرة في حجم صغير، وشريط بيعلّم الموجب.'),
+                       ('inductor', 'مع المكثف بيعملوا فلتر الباور.'),
+                       ('resistor-smd', 'نفس الشكل ونفس الكود في المقاسات الصغيرة.')],
+ 'capacitor-electrolytic': [('capacitor-ceramic', 'أسرع وأصغر، وبياخد مكانه في الفلترة القريبة.'),
+                            ('capacitor-tantalum', 'قطبيته معكوسة في العلامة — أخطر غلطة.'),
+                            ('transformer', 'فلتر الخرج بعد التوحيد بيقعد جنبه.')],
+ 'capacitor-tantalum': [('capacitor-ceramic', 'أرخص وأصغر، وبيتحط مكانه في كتير من المسارات.'),
+                        ('capacitor-electrolytic', 'العلامة بتعلّم السالب عنده، والموجب عند التانتالوم.')],
+ 'inductor': [('transformer', 'ملفين على نفس القلب بدل ملف واحد.'),
+              ('capacitor-ceramic', 'الاتنين بيعملوا فلتر الباور مع بعض.'),
+              ('resistor-smd', 'مقاومة DC قريبة من الصفر، فالشكل بيلخبط.')],
+ 'transformer': [('inductor', 'المحول ملفين، والملف ملف واحد.'),
+                 ('capacitor-electrolytic', 'على خرج المحول بعد التوحيد.')],
+}
+
+
+
+CTA = ("""<div class="packcta">
+  <div><p class="t">محتاج باك صيانة كامل؟</p>
+  <p class="d">باكات أعطال الموبايل: كل باك 34 صفحة و10 حالات ونسخة متختّمة باسمك، وموقع كامل لورشتك.</p></div>
+  <a class="btn" href="../warsha/">شوف الباكات ←</a>
+</div>
+""")
+
+
+def esc(t):
+    return html.escape(t, quote=False)
+
+
+def sidebar(active_family, open_family):
+    out = ['<aside class="side" id="side"><h2>كل القطع</h2>']
+    for fid, ftitle, _ in FAMILIES:
+        parts = [p for p in ALL if p['family'] == fid]
+        if not parts:
+            continue
+        op = ' open' if fid == open_family else ''
+        items = []
+        for p in parts:
+            cur = ' aria-current="page"' if p['slug'] == ACTIVE_SLUG else ''
+            items.append('<li><a href="%s.html"%s>%s</a></li>' % (p['slug'], cur, esc(p['title'])))
+        out.append('<details class="grp"%s><summary>%s</summary><ul>%s</ul></details>'
+                   % (op, esc(ftitle), ''.join(items)))
+    out.append('<p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">'
+               'القطع التانية هتنزل هنا بالتدريج. <a href="../">موقع الموبايلات ←</a></p>'
+               '<a class="packlink" href="../warsha/">باكات صيانة الموبايل ←</a></aside>')
+    return ''.join(out)
+
+
+SECTION_RENAME = {'اللي بيتلخبط معاه والبدائل': 'قطع بتتلخبط معاها'}
+
+
+def page_head(title, desc, slug):
+    t = '%s — طريقة التركيب والأعطال والاختبار | نصيحة تك القطع الإلكترونية' % title
+    d = desc
+    return '''<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%(t)s</title>
+<meta name="description" content="%(d)s">
+<meta name="theme-color" content="#0f1210">
+<meta property="og:type" content="article">
+<meta property="og:title" content="%(t)s">
+<meta property="og:description" content="%(d)s">
+<meta property="og:locale" content="ar_EG">
+<link rel="canonical" href="%(canon)s">
+<meta property="og:url" content="%(canon)s">
+<link rel="stylesheet" href="style.css">
+</head>''' % dict(t=esc(t), d=esc(d), canon=SITE + slug)
+
+
+HEADER = '''<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mark">ن</span> نصيحة تك <span class="sub">— القطع الإلكترونية</span></a>
+  <nav class="topnav"><a href="index.html">الرئيسية</a><a href="../">الموبايلات</a><a href="../offers.html">عروض</a><a href="index.html#parts">كل القطع</a></nav>
+  <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="side"><span class="bars"></span> القطع</button>
+</div></header>
+<main class="wrap">
+'''
+
+FOOTER = '''<footer class="site-foot"><div class="wrap">
+<p><strong style="color:var(--text)">نصيحة تك — القطع الإلكترونية</strong>. صفحة لكل قطعة: وظيفتها، أنواعها وأكوادها، طريقة تركيبها، أعطالها، واختبارها بالأفوميتر.</p>
+<p>الأرقام والقواعد المكتوبة هنا هي القواعد القياسية (أكواد المقاومات والمكثفات، اتجاه أطراف الدايود، جدول مقاسات الـSMD). أي رقم خاص بقطعة معيّنة من نوع معيّن (أقصى جهد، أقصى تيار، قدرة، سرعة) لازم يتأكد من الداتاشيت بتاعها.</p>
+<p>الصور من ويكيميديا كومنز برخص حرة، ومكتوب تحت كل صورة اسم المصوّر والرخصة. الموقع لسه جديد ومش فيه إعلانات ولا تتبع.</p>
+<p><a href="../">نصيحة تك — أسعار ومواصفات الموبايلات ←</a></p>
+</div></footer>
+<script src="app.js"></script>
+</body></html>
+'''
+
+
+def render_part(p):
+    global ACTIVE_SLUG
+    ACTIVE_SLUG = p['slug']
+    title = p['title']
+    figs = ''
+    if p['figs']:
+        items = ''.join(
+            '<figure class="fig"><img src="%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async">'
+            '<figcaption><b>%s</b><span class="credit">%s</span></figcaption></figure>'
+            % (f['src'], esc(f['alt']), f['w'], f['h'], esc(f['caption']), esc(f['credit']))
+            for f in p['figs'])
+        figs = ('<section class="sec"><h2><span class="n">صورة</span> شكل القطعة</h2>'
+                '<div class="figs">%s</div></section>' % items)
+
+    toc = ''.join('<li><a href="#s%d">%s</a></li>' % (i + 1, esc(SECTION_RENAME.get(t, t)))
+                  for i, (t, _) in enumerate(p['sections']))
+    secs = ''.join('<section class="sec" id="s%d"><h2><span class="n">%d</span> %s</h2>\n%s\n</section>'
+                   % (i + 1, i + 1, esc(SECTION_RENAME.get(t, t)), b) for i, (t, b) in enumerate(p['sections']))
+
+    rel_items = []
+    for slug, desc in RELATED.get(p['slug'], []):
+        other = BY_SLUG.get(slug)
+        if other:
+            rel_items.append('<li><b><a href="%s.html">%s</a></b> — %s</li>' % (slug, esc(other['title']), esc(desc)))
+    rel = ''
+    if rel_items:
+        rel = ('<section class="rel"><h2>قطع مرتبطة</h2><ul>%s</ul>'
+               '<p style="margin:9px 0 0"><a href="index.html#parts">كل القطع ←</a></p></section>'
+               % ''.join(rel_items))
+
+    ib = ''.join('<div class="ib-row"><div class="k">%s</div><div class="v">%s</div></div>' % (k, v)
+                 for k, v in p['infobox'])
+
+    crumb_fam = 'index.html#%s' % p['family']
+    return (page_head(title, re.sub(r'<[^>]+>', '', p['lead'])[:150], p['slug']) + HEADER +
+            '<div class="crumbs"><a href="index.html">الرئيسية</a><span>›</span>'
+            '<a href="%s">%s</a><span>›</span>%s</div>\n' % (crumb_fam, esc(FAM_TITLE[p['family']]), esc(title)) +
+            '<div class="layout">\n' + sidebar(p['family'], p['family']) +
+            '\n<article class="doc">\n  <h1>%s</h1>\n  <p class="lead">%s</p>\n  <div class="doc-grid">\n' % (esc(title), p['lead']) +
+            '    <aside class="infobox"><h2>بطاقة القطعة</h2>%s</aside>\n' % ib +
+            '    <div class="art">%s<nav class="toc"><h2>المحتويات</h2><ol>%s</ol></nav>%s%s</div>\n' % (figs, toc, secs, rel) +
+            '  </div>\n</article>\n' + CTA + '</div>\n</main>\n' + FOOTER)
+
+
+def render_index():
+    global ACTIVE_SLUG
+    ACTIVE_SLUG = ''
+    n = len(ALL)
+    chips = ''.join('<button class="chip" type="button" data-group="%s">%s</button>' % (fid, esc(ft))
+                    for fid, ft, _ in FAMILIES)
+    blocks = []
+    for fid, ftitle, flead in FAMILIES:
+        parts = [p for p in ALL if p['family'] == fid]
+        if not parts:
+            continue
+        cards = ''.join(
+            '''<article class="card" data-name="%s" data-group="%s">
+    <img class="thumb" src="%s" alt="%s" width="760" height="570" loading="lazy" decoding="async">
+    <h3><a href="%s.html">%s</a></h3>
+    <p>%s</p>
+    <span class="code">%s</span>
+  </article>''' % (esc(p['names']), fid, p['thumb'], esc(p['alt']), p['slug'], esc(p['title']),
+                   esc(p['blurb']), esc(p['code']))
+            for p in parts)
+        blocks.append('<h2 class="gtitle" id="%s">%s</h2>\n<p class="glead">%s</p>\n<div class="grid">\n%s\n</div>\n'
+                      % (fid, esc(ftitle), esc(flead), cards))
+
+    return '''<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>القطع الإلكترونية — كل قطعة لوحدها | نصيحة تك</title>
+<meta name="description" content="كل قطعة إلكترونية لوحدها: وظيفتها، أنواعها، طريقة تركيبها بالقطبية الصح، أعطالها، وإزاي تختبرها بالأفوميتر.">
+<meta name="theme-color" content="#0f1210">
+<meta property="og:type" content="website">
+<meta property="og:title" content="القطع الإلكترونية — كل قطعة لوحدها | نصيحة تك">
+<meta property="og:description" content="كل قطعة إلكترونية لوحدها: وظيفتها، أنواعها، طريقة تركيبها بالقطبية الصح، أعطالها، وإزاي تختبرها بالأفوميتر.">
+<meta property="og:locale" content="ar_EG">
+<link rel="canonical" href="%(site)s">
+<meta property="og:url" content="%(site)s">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mark">ن</span> نصيحة تك <span class="sub">— القطع الإلكترونية</span></a>
+  <nav class="topnav"><a href="index.html" aria-current="page">الرئيسية</a><a href="../">الموبايلات</a><a href="../offers.html">عروض</a><a href="index.html#parts">كل القطع</a></nav>
+  <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="side"><span class="bars"></span> القطع</button>
+</div></header>
+<main class="wrap">
+
+<div class="crumbs"><a href="../">نصيحة تك</a><span>›</span>القطع الإلكترونية</div>
+<div class="layout">
+%(side)s
+<div class="doc">
+<section class="hero">
+  <h1>القطع الإلكترونية</h1>
+  <p>كل قطعة لوحدها: وظيفتها في الدايرة، أنواعها والكتابة عليها، طريقة تركيبها بالقطبية الصح، أعطالها الشائعة، وإزاي تختبرها بالأفوميتر. المحتوى بالمصري، لفنيي الصيانة والطلبة.</p>
+  <p>الصور من ويكيميديا كومنز برخص حرة، ومكتوب تحت كل صورة اسم المصوّر والرخصة. مفيش إعلانات ولا تتبع.</p>
+</section>
+
+<h2 class="gtitle" id="parts">كل القطع</h2>
+<p class="glead">دلوقتي في %(n)d قطعة منشورة، وكل أسبوع بتنزل قطع جديدة.</p>
+<div class="filters">
+  <input type="search" id="q" placeholder="دوّر على قطعة…" aria-label="بحث في القطع" autocomplete="off">
+  <div class="chips">
+    %(chips)s
+  </div>
+  <p style="margin:0;font-size:13px;color:var(--muted)">عدد القطع المعروضة: <b id="count">%(n)d</b></p>
+</div>
+
+%(blocks)s
+%(cta)s
+<p id="empty" hidden style="color:var(--muted)">مفيش قطعة بالاسم ده لسه.</p>
+</div>
+</div>
+</main>
+%(footer)s''' % dict(site=SITE, side=sidebar('', ''), n=n, chips=chips, blocks=''.join(blocks), footer=FOOTER, cta=CTA)
+
+
+def update_sitemap(slugs):
+    path = os.path.join(ROOT, 'sitemap.xml')
+    s = open(path, encoding='utf-8').read()
+    entries = ['  <url><loc>%s</loc><lastmod>%s</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>'
+               % (SITE, LASTMOD)]
+    entries += ['  <url><loc>%s%s</loc><lastmod>%s</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>'
+                % (SITE, slug, LASTMOD) for slug in slugs]
+    block = '\n'.join(entries)
+    new, n = re.subn(r'(?:  <url><loc>https://nasihat-tech\.pages\.dev/components[^\n]*\n)+', block + '\n', s)
+    if n == 0:
+        new = s.replace('</urlset>', block + '\n</urlset>')
+    open(path, 'w', encoding='utf-8').write(new)
+    return len(entries)
+
+
+def make_thumb(p):
+    src = os.path.join(COMP, p['figs'][0]['src'])
+    out = os.path.join(COMP, 'img', 'thumb-%s.jpg' % p['slug'])
+    im = Image.open(src).convert('RGB')
+    im = ImageOps.fit(im, (760, 570), Image.LANCZOS, centering=(0.5, 0.5))
+    im.save(out, 'JPEG', quality=82, optimize=True)
+    return 'img/thumb-%s.jpg' % p['slug']
+
+
+PARTS = json.load(open(DATA, encoding='utf-8'))
+for p in PARTS:
+    p.update(META[p['slug']])
+    p['thumb'] = make_thumb(p)
+    p['alt'] = p['figs'][0]['caption'] or p['title']
+ALL = EXISTING + PARTS
+# keep families in order: existing first inside their family (as published)
+BY_SLUG = {p['slug']: p for p in ALL}
+ACTIVE_SLUG = ''
+
+for p in PARTS:
+    open(os.path.join(COMP, p['slug'] + '.html'), 'w', encoding='utf-8').write(render_part(p))
+
+open(os.path.join(COMP, 'index.html'), 'w', encoding='utf-8').write(render_index())
+
+# refresh the sidebar of the pages written before this builder
+for p in EXISTING:
+    path = os.path.join(COMP, p['slug'] + '.html')
+    s = open(path, encoding='utf-8').read()
+    ACTIVE_SLUG = p['slug']
+    s2, n = re.subn(r'<aside class="side" id="side">.*?</aside>', sidebar(p['family'], p['family']), s, flags=re.S)
+    if n == 1:
+        if 'packcta' not in s2:
+            s2 = s2.replace('</main>', CTA + '</main>', 1)
+        open(path, 'w', encoding='utf-8').write(s2)
+    else:
+        print('WARN sidebar not patched:', p['slug'], n)
+
+print('pages:', len(PARTS), 'sitemap entries:', update_sitemap([p['slug'] for p in ALL]))

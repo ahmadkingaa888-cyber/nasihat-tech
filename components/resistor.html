@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المقاومة — طريقة التركيب والأعطال والاختبار | نصيحة تك القطع الإلكترونية</title>
+<meta name="description" content="المقاومة بتقاوم مرور التيار. بسيطة الشكل، لكن قراءة ألوانها غلط بتخليك تحط قيمة مش صح وتحرق حاجة بعدها. الصفحة دي فيها القاعدة كاملة بأمثلة محسوبة.">
+<meta name="theme-color" content="#0f1210">
+<meta property="og:type" content="article">
+<meta property="og:title" content="المقاومة — طريقة التركيب والأعطال والاختبار | نصيحة تك القطع الإلكترونية">
+<meta property="og:description" content="المقاومة بتقاوم مرور التيار. بسيطة الشكل، لكن قراءة ألوانها غلط بتخليك تحط قيمة مش صح وتحرق حاجة بعدها. الصفحة دي فيها القاعدة كاملة بأمثلة محسوبة.">
+<meta property="og:locale" content="ar_EG">
+<link rel="canonical" href="https://nasihat-tech.pages.dev/components/resistor">
+<meta property="og:url" content="https://nasihat-tech.pages.dev/components/resistor">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mark">ن</span> نصيحة تك <span class="sub">— القطع الإلكترونية</span></a>
+  <nav class="topnav"><a href="index.html">الرئيسية</a><a href="../">الموبايلات</a><a href="../offers.html">عروض</a><a href="index.html#parts">كل القطع</a></nav>
+  <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="side"><span class="bars"></span> القطع</button>
+</div></header>
+<main class="wrap">
+<div class="crumbs"><a href="index.html">الرئيسية</a><span>›</span><a href="index.html#res">المقاومات</a><span>›</span>المقاومة</div>
+<div class="layout">
+<aside class="side" id="side"><h2>كل القطع</h2><details class="grp"><summary>البطارية والتغذية</summary><ul><li><a href="battery.html">البطارية</a></li></ul></details><details class="grp"><summary>الشاشة واللمس والكاميرا</summary><ul><li><a href="display.html">الشاشة</a></li><li><a href="touch.html">اللمس (التاتش)</a></li><li><a href="camera.html">الكاميرا</a></li></ul></details><details class="grp" open><summary>المقاومات</summary><ul><li><a href="resistor.html" aria-current="page">المقاومة</a></li><li><a href="resistor-smd.html">مقاومة SMD</a></li><li><a href="potentiometer.html">المقاومة المتغيرة</a></li></ul></details><details class="grp"><summary>المكثفات</summary><ul><li><a href="capacitor-ceramic.html">مكثف السيراميك</a></li><li><a href="capacitor-electrolytic.html">المكثف الإلكتروليتي</a></li><li><a href="capacitor-tantalum.html">مكثف التانتالوم</a></li></ul></details><details class="grp"><summary>الملفات والمحولات</summary><ul><li><a href="inductor.html">الملف (الإندكتور)</a></li><li><a href="transformer.html">المحول</a></li></ul></details><p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">القطع التانية هتنزل هنا بالتدريج. <a href="../">موقع الموبايلات ←</a></p><a class="packlink" href="../warsha/">باكات صيانة الموبايل ←</a></aside>
+<article class="doc">
+  <h1>المقاومة</h1>
+  <p class="lead">المقاومة بتقاوم مرور التيار. بسيطة الشكل، لكن قراءة ألوانها غلط بتخليك تحط قيمة مش صح وتحرق حاجة بعدها. الصفحة دي فيها القاعدة كاملة بأمثلة محسوبة.</p>
+  <div class="doc-grid">
+    <aside class="infobox"><h2>بطاقة القطعة</h2><div class="ib-row"><div class="k">النوع</div><div class="v">مقاومة ثابتة (كربون، معدنية، سلكية)</div></div><div class="ib-row"><div class="k">الرمز على البوردة</div><div class="v">R</div></div><div class="ib-row"><div class="k">القيم الشائعة</div><div class="v">1Ω إلى 10MΩ — والأكتر 1kΩ و10kΩ و100Ω</div></div><div class="ib-row"><div class="k">القطبية</div><div class="v">مفيش قطبية</div></div><div class="ib-row"><div class="k">أشهر عطل</div><div class="v">مفتوحة (بتزيد قيمتها أو تقطع)</div></div><div class="ib-row"><div class="k">إزاي تختبرها</div><div class="v">وضع الأوم، ومقارنة القراءة بالقيمة المكتوبة</div></div></aside>
+    <div class="art"><section class="sec"><h2><span class="n">صورة</span> شكل القطعة</h2><div class="figs"><figure class="fig"><img src="img/component-resistor-1.jpg" alt="مقاومات ثقب (Through-hole) بأشرطة ألوان." width="700" height="490" loading="lazy" decoding="async"><figcaption><b>مقاومات ثقب (Through-hole) بأشرطة ألوان.</b><span class="credit">المصوّر: Evan-Amos — Public domain — ويكيميديا كومنز</span></figcaption></figure><figure class="fig"><img src="img/component-resistor-2.jpg" alt="مقاومات بأشرطة ألوان مقرّبة، وده اللي بتقرا منه القيمة." width="700" height="516" loading="lazy" decoding="async"><figcaption><b>مقاومات بأشرطة ألوان مقرّبة، وده اللي بتقرا منه القيمة.</b><span class="credit">المصوّر: Afrank99 — CC BY-SA 2.5 — ويكيميديا كومنز</span></figcaption></figure></div></section><nav class="toc"><h2>المحتويات</h2><ol><li><a href="#s1">بيعمل إيه في الدايرة</a></li><li><a href="#s2">الأنواع</a></li><li><a href="#s3">كود الألوان: القاعدة كاملة</a></li><li><a href="#s4">القدرة والحجم</a></li><li><a href="#s5">التركيب واللحام</a></li><li><a href="#s6">الأعطال</a></li><li><a href="#s7">الاختبار بالأفوميتر</a></li><li><a href="#s8">قطع بتتلخبط معاها</a></li></ol></nav><section class="sec" id="s1"><h2><span class="n">1</span> بيعمل إيه في الدايرة</h2>
+<p>المقاومة بتحدد كمية التيار اللي بتعدي، وبتوزع الجهد بين نقطتين. من هنا استخداماتها:</p>
+<ul>
+<li><b>تحديد تيار الليد</b>: مقاومة على التوالي مع الليد عشان التيار ميحرقهوش.</li>
+<li><b>مقسّم جهد</b>: مقاومتين على التوالي بيدّوا جهد أقل في النص.</li>
+<li><b>سحب/رفع (Pull-up / Pull-down)</b>: بتثبت خط الإشارة على مستوى معروف لما مفيش حاجة بتقوده.</li>
+<li><b>حساس تيار (Shunt)</b>: مقاومة صغيرة جدًا بيتقاس عليها الجهد لمعرفة التيار.</li>
+<li><b>تحديد تيار قاعدة الترانزستور</b> وتفريغ شحنة الموسفت.</li>
+</ul>
+</section><section class="sec" id="s2"><h2><span class="n">2</span> الأنواع</h2>
+<table>
+<thead><tr><th>النوع</th><th>شكله</th><th>ملاحظات</th></tr></thead>
+<tbody>
+<tr><td>كربون (Carbon film)</td><td>ثقب، أشرطة ألوان</td><td>الأرخص والأشهر، دقة ±5%</td></tr>
+<tr><td>معدني (Metal film)</td><td>ثقب، أشرطة، غالبًا أزرق</td><td>دقة أعلى (±1%) وضوضاء أقل</td></tr>
+<tr><td>سلكي (Wirewound)</td><td>مستطيل أو أسطواني كبير</td><td>قدرة عالية، بيتسخدم في الباور</td></tr>
+<tr><td>SMD</td><td>مستطيل أسود بكتابة</td><td>مفيش ألوان، ليه كود أرقام (<a href="resistor-smd.html">صفحة لوحده</a>)</td></tr>
+<tr><td>شبكة (Network/Array)</td><td>علبة بأطراف كتير</td><td>مقاومات متعددة في علبة واحدة</td></tr>
+</tbody></table>
+</section><section class="sec" id="s3"><h2><span class="n">3</span> كود الألوان: القاعدة كاملة</h2>
+<p>المقاومة الثقب بتقرا قيمتها من أشرطة ملونة. كل لون = رقم، والشريط الأخير = التسامح.</p>
+<table>
+<thead><tr><th>اللون</th><th>الرقم</th><th>كمضاعف</th><th>كتسامح</th></tr></thead>
+<tbody>
+<tr><td>أسود</td><td>0</td><td>×1</td><td>—</td></tr>
+<tr><td>بني</td><td>1</td><td>×10</td><td>±1%</td></tr>
+<tr><td>أحمر</td><td>2</td><td>×100</td><td>±2%</td></tr>
+<tr><td>برتقالي</td><td>3</td><td>×1,000</td><td>—</td></tr>
+<tr><td>أصفر</td><td>4</td><td>×10,000</td><td>—</td></tr>
+<tr><td>أخضر</td><td>5</td><td>×100,000</td><td>±0.5%</td></tr>
+<tr><td>أزرق</td><td>6</td><td>×1,000,000</td><td>±0.25%</td></tr>
+<tr><td>بنفسجي</td><td>7</td><td>×10,000,000</td><td>±0.1%</td></tr>
+<tr><td>رمادي</td><td>8</td><td>×100,000,000</td><td>±0.05%</td></tr>
+<tr><td>أبيض</td><td>9</td><td>×1,000,000,000</td><td>—</td></tr>
+<tr><td>ذهبي</td><td>—</td><td>×0.1</td><td>±5%</td></tr>
+<tr><td>فضي</td><td>—</td><td>×0.01</td><td>±10%</td></tr>
+</tbody></table>
+<div class="rule"><b>القاعدة (4 أشرطة):</b> رقم، رقم، مضاعف (عدد الأصفار)، تسامح. مفيش شريط تسامح = ±20%.<span class="eq">brown black red gold = 1 0 ×100 = 1,000 Ω = 1 kΩ ±5%</span></div>
+<div class="rule"><b>القاعدة (5 أشرطة):</b> تلات أرقام، مضاعف، تسامح — للمقاومات الدقيقة.<span class="eq">brown black black brown brown = 1 0 0 ×10 = 1,000 Ω = 1 kΩ ±1%</span></div>
+<p><b>إزاي تعرف تبدأ منين؟</b> الشريط الأخير (التسامح) عادة بعيد عن التلاتة التانية بمسافة أكبر، ولونه غالبًا ذهبي أو فضي أو بني. لو الشريط الذهبي/الفضي على الشمال، اقرا من اليمين.</p>
+<div class="note"><b>مثال تاني:</b> أحمر، بنفسجي، أصفر، ذهبي = 2 7 ×10,000 = 270,000Ω = 270kΩ ±5%. ولو الشريط التالت ذهبي (زي 4.7Ω) يبقى المضاعف ×0.1.</div>
+</section><section class="sec" id="s4"><h2><span class="n">4</span> القدرة والحجم</h2>
+<p>المقاومة ليها قدرة بالوات، ولو عديتها بتسخن وتتفحم أو تفتح. القدرة بتتقاس من الحجم في الغالب:</p>
+<table>
+<thead><tr><th>القدرة الشائعة</th><th>الشكل التقريبي</th></tr></thead>
+<tbody>
+<tr><td>1/8 و1/4 وات</td><td>صغيرة، القياسية في البوردات</td></tr>
+<tr><td>1/2 وات</td><td>أطول وأتخن</td></tr>
+<tr><td>1 وات وأكثر</td><td>كبيرة، غالبًا مستطيلة أو سلكية</td></tr>
+</tbody></table>
+<p>القاعدة العملية: استخدم مقاومة بقدرة أعلى من المحسوب (ضعف القدرة كهامش أمان) في مسارات الباور، وخليها بعيدة عن البلاستيك والقطع الحساسة.</p>
+</section><section class="sec" id="s5"><h2><span class="n">5</span> التركيب واللحام</h2>
+<ul>
+<li><b>مفيش قطبية</b>: أي اتجاه ينفع.</li>
+<li><b>ارفعها شوية عن البوردة</b> في المقاومات اللي بتسخن، عشان الهوا يعدي واللحام ميسيحش.</li>
+<li><b>متعصرهاش</b> ولا تشد أطرافها، الجسم بيتشرخ والقيمة بتتغير.</li>
+<li><b>قص الأطراف بعد اللحام</b>، مش قبله، عشان تمسكها صح.</li>
+</ul>
+</section><section class="sec" id="s6"><h2><span class="n">6</span> الأعطال</h2>
+<table>
+<thead><tr><th>العطل</th><th>بيحصل إمتى</th><th>الأعراض</th></tr></thead>
+<tbody>
+<tr><td>مفتوحة (Open)</td><td>حمل زيادة، حرارة، صدمة</td><td>الدايرة بتفصل خالص، مفيش تيار</td></tr>
+<tr><td>قيمة اتغيرت</td><td>حرارة وسخونة مستمرة</td><td>قراءة أعلى بكتير من المكتوب، أعطال متقطعة</td></tr>
+<tr><td>متفحمة</td><td>قدرة أقل من المطلوب</td><td>بقعة سودا وريحة، غالبًا معاها قطع تاني بايظ</td></tr>
+<tr><td>شورت</td><td>نادر جدًا</td><td>غالبًا مش المقاومة، دوّر على حاجة تانية</td></tr>
+</tbody></table>
+</section><section class="sec" id="s7"><h2><span class="n">7</span> الاختبار بالأفوميتر</h2>
+<ol>
+<li><b>اقرا الكود</b> أو شوف المخطط، واعرف القيمة المتوقعة.</li>
+<li><b>افك طرف</b> من البوردة لو الشك كبير، لأن المسارات الموازية بتنزّل القراءة.</li>
+<li><b>وضع الأوم</b>: قارن القراءة بالقيمة. الفرق المسموح حسب التسامح (5% مثلًا).</li>
+<li><b>قراءة OL</b> = مفتوحة، وقراءة صفر = شورت (أو مسار موازي).</li>
+<li><b>سخونة غير طبيعية</b> على مقاومة شغالة = في حاجة بعدها بتسحب تيار زيادة، مش المقاومة نفسها.</li>
+</ol>
+</section><section class="sec" id="s8"><h2><span class="n">8</span> قطع بتتلخبط معاها</h2>
+<ul>
+<li><b>مقاومة 0 أوم</b>: شكلها مقاومة لكنها وصلة (Jumper). بتتقري بأسود واحد، أو مكتوب عليها <span class="mono">0</span> أو <span class="mono">000</span>. بتستخدم كفيوز أو كخيار توصيل.</li>
+<li><b>فيوز</b>: ممكن يبقى شكله قريب، لكنه بيتقطع عند تيار معين ومكتوب عليه الرقم. متحطش مقاومة مكان فيوز.</li>
+<li><b>ملف (إندكتور)</b>: لونه أحيانًا أزرق/أخضر وليه كود أرقام، لكن مقاومته بالتيار المستمر قريبة من الصفر.</li>
+<li><b>البديل</b>: نفس القيمة، قدرة مساوية أو أعلى، وتسامح مساوي أو أفضل. في دوائر دقيقة (مقسّم جهد، حساس) استخدم نفس التسامح.</li>
+</ul>
+</section><section class="rel"><h2>قطع مرتبطة</h2><ul><li><b><a href="resistor-smd.html">مقاومة SMD</a></b> — نفس الوظيفة بحجم أصغر وكود أرقام بدل الألوان.</li><li><b><a href="potentiometer.html">المقاومة المتغيرة</a></b> — مقاومة بتتغير باللف، مش بقيمة ثابتة.</li><li><b><a href="capacitor-ceramic.html">مكثف السيراميك</a></b> — بيتقاس بنفس الأفوميتر، وبيتلخبط معاها في الشكل.</li><li><b><a href="battery.html">البطارية</a></b> — أول حاجة تتشك فيها لما الجهاز يفصل تحت الحمل.</li></ul><p style="margin:9px 0 0"><a href="index.html#parts">كل القطع ←</a></p></section></div>
+  </div>
+</article>
+<div class="packcta">
+  <div><p class="t">محتاج باك صيانة كامل؟</p>
+  <p class="d">باكات أعطال الموبايل: كل باك 34 صفحة و10 حالات ونسخة متختّمة باسمك، وموقع كامل لورشتك.</p></div>
+  <a class="btn" href="../warsha/">شوف الباكات ←</a>
+</div>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><strong style="color:var(--text)">نصيحة تك — القطع الإلكترونية</strong>. صفحة لكل قطعة: وظيفتها، أنواعها وأكوادها، طريقة تركيبها، أعطالها، واختبارها بالأفوميتر.</p>
+<p>الأرقام والقواعد المكتوبة هنا هي القواعد القياسية (أكواد المقاومات والمكثفات، اتجاه أطراف الدايود، جدول مقاسات الـSMD). أي رقم خاص بقطعة معيّنة من نوع معيّن (أقصى جهد، أقصى تيار، قدرة، سرعة) لازم يتأكد من الداتاشيت بتاعها.</p>
+<p>الصور من ويكيميديا كومنز برخص حرة، ومكتوب تحت كل صورة اسم المصوّر والرخصة. الموقع لسه جديد ومش فيه إعلانات ولا تتبع.</p>
+<p><a href="../">نصيحة تك — أسعار ومواصفات الموبايلات ←</a></p>
+</div></footer>
+<script src="app.js"></script>
+</body></html>
