@@ -138,7 +138,7 @@ tbody tr:last-child td{border-bottom:0}
   .infobox .ib-row{font-size:13px}
 }
 /* figures */
-.figs{display:grid;gap:10px;grid-template-columns:1fr}
+.figs{display:grid;gap:10px;grid-template-columns:1fr;align-items:start}
 @media(min-width:560px){.figs{grid-template-columns:repeat(2,1fr)}}
 .fig{margin:0;background:var(--bg2);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .fig img{width:100%;height:auto;background:#0b0d0b;object-fit:contain;max-height:220px}
