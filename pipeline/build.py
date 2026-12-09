@@ -340,15 +340,73 @@ def public_url(p):
         p = p[:-5]
     return SITE + ("" if p == "index" else p)
 
-def sitemap(pages):
+# Section directories and the priority their index / child pages get. Anything
+# not listed falls back to DEFAULT_PRI.
+SECTION_PRI = {"components": ("0.7", "0.6"), "warsha": ("0.8", "0.6"),
+               "design": ("0.6", "0.6"), "privacy-guide": ("0.4", "0.6")}
+DEFAULT_PRI = ("0.5", "0.5")
+
+def is_indexable(path):
+    """A page belongs in the sitemap when it names itself as canonical on this
+    host and does not ask robots to stay out. Nothing here changes a page: the
+    sitemap follows whatever the page already says."""
+    try:
+        s = open(path, encoding="utf-8", errors="ignore").read()
+    except OSError:
+        return False
+    if re.search(r'<meta[^>]+name=["\']robots["\'][^>]*noindex', s, re.I):
+        return False
+    m = re.search(r'<link[^>]+rel=["\']canonical["\'][^>]+href=["\']([^"\']+)', s, re.I)
+    return bool(m) and m.group(1).startswith(SITE)
+
+def discover_pages():
+    """Every page the host serves that asks to be indexed, found on disk, so a
+    new phone, component or section lands in the sitemap without a list edit."""
+    pages = [("index.html", "1.0")]
+    for name in sorted(os.listdir(ROOT)):
+        f = os.path.join(ROOT, name)
+        if not name.endswith(".html") or name == "index.html" or not os.path.isfile(f):
+            continue
+        if name.startswith("google"):      # search-console verification file, not a page
+            continue
+        if not is_indexable(f):
+            continue
+        pri = "0.8" if name.startswith("phone-") else ("0.7" if name in LEGACY else "0.6")
+        pages.append((name, pri))
+    for sub in sorted(os.listdir(ROOT)):
+        d = os.path.join(ROOT, sub)
+        if sub.startswith(".") or not os.path.isdir(d):
+            continue
+        pri_index, pri_child = SECTION_PRI.get(sub, DEFAULT_PRI)
+        f = os.path.join(d, "index.html")
+        if os.path.isfile(f) and is_indexable(f):
+            pages.append((sub + "/", pri_index))
+        for name in sorted(os.listdir(d)):
+            cf = os.path.join(d, name)
+            if name.endswith(".html") and name != "index.html" and os.path.isfile(cf) and is_indexable(cf):
+                pages.append((sub + "/" + name, pri_child))
+    return pages
+
+def sitemap(pages=None):
+    pages = discover_pages() if pages is None else pages
     o = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    seen = set()
     for p, pri in pages:
-        o.append(f"  <url><loc>{public_url(p)}</loc><lastmod>{date.today().isoformat()}</lastmod><changefreq>daily</changefreq><priority>{pri}</priority></url>")
+        u = public_url(p)
+        if u in seen:
+            continue
+        seen.add(u)
+        o.append(f"  <url><loc>{u}</loc><lastmod>{date.today().isoformat()}</lastmod><changefreq>daily</changefreq><priority>{pri}</priority></url>")
     o.append("</urlset>")
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(o) + "\n")
     # robots.txt names the sitemap; the base URL stays in one place (SITE)
     open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8").write(
         "User-agent: *\nAllow: /\nSitemap: " + SITE + "sitemap.xml\n")
+    return len(seen)
+
+def write_sitemap():
+    """Refresh sitemap.xml + robots.txt without rebuilding any page."""
+    return sitemap()
 
 if __name__ == "__main__":
     data = json.load(open(os.path.join(ROOT, "data", "phones.json"), encoding="utf-8"))
@@ -357,9 +415,5 @@ if __name__ == "__main__":
     unlisted = [(s, r) for s, r in data.items() if not r.get("offers") and r.get("unlisted")]
     made = [page(s, r) for s, r in priced] + [page(s, r) for s, r in unlisted]
     index(priced)
-    sitemap([("index.html", "1.0")] + [(m, "0.8") for m in made] +
-            [(l, "0.7") for l in LEGACY] +
-            [("components/", "0.7")] +
-            [("components/" + c + ".html", "0.6")
-             for c in ("battery", "display", "touch", "camera")])
-    print("published", len(made), "phone pages")
+    n = sitemap()
+    print("published", len(made), "phone pages,", n, "sitemap urls")

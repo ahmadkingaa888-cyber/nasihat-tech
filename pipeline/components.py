@@ -7,7 +7,7 @@ page and the sitemap entries, so every page keeps the same design.
 
 Run from the repo root:  python3 pipeline/components.py
 """
-import json, os, re, html
+import json, os, re, html, sys
 from PIL import Image, ImageOps
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -289,21 +289,6 @@ def render_index():
 %(footer)s''' % dict(site=SITE, side=sidebar('', ''), n=n, chips=chips, blocks=''.join(blocks), footer=FOOTER, cta=CTA)
 
 
-def update_sitemap(slugs):
-    path = os.path.join(ROOT, 'sitemap.xml')
-    s = open(path, encoding='utf-8').read()
-    entries = ['  <url><loc>%s</loc><lastmod>%s</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>'
-               % (SITE, LASTMOD)]
-    entries += ['  <url><loc>%s%s</loc><lastmod>%s</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>'
-                % (SITE, slug, LASTMOD) for slug in slugs]
-    block = '\n'.join(entries)
-    new, n = re.subn(r'(?:  <url><loc>https://nasihat-tech\.pages\.dev/components[^\n]*\n)+', block + '\n', s)
-    if n == 0:
-        new = s.replace('</urlset>', block + '\n</urlset>')
-    open(path, 'w', encoding='utf-8').write(new)
-    return len(entries)
-
-
 def make_thumb(p):
     src = os.path.join(COMP, p['figs'][0]['src'])
     out = os.path.join(COMP, 'img', 'thumb-%s.jpg' % p['slug'])
@@ -341,4 +326,7 @@ for p in EXISTING:
     else:
         print('WARN sidebar not patched:', p['slug'], n)
 
-print('pages:', len(PARTS), 'sitemap entries:', update_sitemap([p['slug'] for p in ALL]))
+# the sitemap is discovered from the files by build.py, so new pages land in it
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build as _site  # noqa: E402
+print('pages:', len(PARTS), 'sitemap urls:', _site.write_sitemap())
