@@ -285,6 +285,12 @@ h1 em{font-style:normal;color:var(--teal)}
 .famh h3{font-family:"Alexandria";font-size:14px;font-weight:600;margin:0;color:var(--ink)}
 .famh span{font-size:12px;color:var(--muted)}
 .fam:first-child .famh{margin-top:clamp(24px,3vw,32px)}
+details.clist{display:block;columns:auto}
+.cgrid{columns:1}
+@media (min-width:900px){
+  .cgrid{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,3vw,48px)}
+  .cgrid .citem:nth-last-child(-n+2){border-bottom:0}
+}
 details.clist{border-top:1px solid var(--rule-2)}
 details.clist>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;
   font-size:13px;font-weight:600;color:var(--teal);padding:13px 0;border-bottom:1px solid var(--rule)}
@@ -382,6 +388,7 @@ details.clist[open]>summary{border-bottom:0}
           </div>
           <details class="clist">
             <summary>الحالات العشر<span class="sm">افتح القائمة</span></summary>
+            <div class="cgrid">
             <div class="citem"><span class="cn">01</span><div><div class="ct">مفيش إقلاع</div><div class="cd">الجهاز ميت خالص، ومش بيدي أي علامة إنه شغال.</div></div></div>
             <div class="citem"><span class="cn">02</span><div><div class="ct">شاشة سودا</div><div class="cd">الجهاز شغال وبيشحن، بس الشاشة مش بتعرض حاجة.</div></div></div>
             <div class="citem"><span class="cn">03</span><div><div class="ct">مش بيشحن</div><div class="cd">الوصلة والزرار والسوكت، والشحن الوهمي.</div></div></div>
@@ -392,6 +399,7 @@ details.clist[open]>summary{border-bottom:0}
             <div class="citem"><span class="cn">08</span><div><div class="ct">الجهاز وقع في مية</div><div class="cd">اتقفل بعد المية، أو شغال بحالة غريبة.</div></div></div>
             <div class="citem"><span class="cn">09</span><div><div class="ct">بوت لووب</div><div class="cd">بيفضل يعيد التشغيل من غير ما يوصل للشاشة.</div></div></div>
             <div class="citem"><span class="cn">10</span><div><div class="ct">سخونة</div><div class="cd">بيسخن من غير استخدام، والبطارية بتنزل بسرعة.</div></div></div>
+            </div>
           </details>
         </article>
         <article class="pack" id="p02">
@@ -407,6 +415,7 @@ details.clist[open]>summary{border-bottom:0}
           </div>
           <details class="clist">
             <summary>الحالات العشر<span class="sm">افتح القائمة</span></summary>
+            <div class="cgrid">
             <div class="citem"><span class="cn">01</span><div><div class="ct">الشاشة مكسورة واللمس شغال</div><div class="cd">الزجاج متكسر، والصورة واللمس لسه شغالين.</div></div></div>
             <div class="citem"><span class="cn">02</span><div><div class="ct">اللمس بيشتغل لوحده</div><div class="cd">الجهاز بيفتح حاجات لوحده من غير ما تلمسه.</div></div></div>
             <div class="citem"><span class="cn">03</span><div><div class="ct">جزء من الشاشة مش بيستجيب</div><div class="cd">ركن أو شريط مش بياخد لمس خالص.</div></div></div>
@@ -417,6 +426,7 @@ details.clist[open]>summary{border-bottom:0}
             <div class="citem"><span class="cn">08</span><div><div class="ct">اللمس بيهنج الجهاز</div><div class="cd">أول ما تلمس الجهاز بيعلّق.</div></div></div>
             <div class="citem"><span class="cn">09</span><div><div class="ct">اللمس بيشتغل بالراحة أو بيقطع</div><div class="cd">لازم تضغط جامد، أو يسيب في نص السحب.</div></div></div>
             <div class="citem"><span class="cn">10</span><div><div class="ct">بقعة غامقة أو هالة على الشاشة</div><div class="cd">بقعة أو هالة تحت الزجاج.</div></div></div>
+            </div>
           </details>
         </article>
         <article class="pack" id="p03">
@@ -432,6 +442,7 @@ details.clist[open]>summary{border-bottom:0}
           </div>
           <details class="clist">
             <summary>الحالات العشر<span class="sm">افتح القائمة</span></summary>
+            <div class="cgrid">
             <div class="citem"><span class="cn">01</span><div><div class="ct">الجهاز بيشتغل على الشاحن بس</div><div class="cd">بيقفل أول ما تشيل الشاحن.</div></div></div>
             <div class="citem"><span class="cn">02</span><div><div class="ct">النسبة واقفة ومش بتزيد</div><div class="cd">واصل على الشاحن والنسبة ثابتة.</div></div></div>
             <div class="citem"><span class="cn">03</span><div><div class="ct">الشحن بيقطع مع الحركة</div><div class="cd">بيشحن ويقطع لما تلمس الوصلة.</div></div></div>
@@ -442,6 +453,7 @@ details.clist[open]>summary{border-bottom:0}
             <div class="citem"><span class="cn">08</span><div><div class="ct">النسبة بتقفز وتطفي بدري</div><div class="cd">من 40% لصفر في لحظة.</div></div></div>
             <div class="citem"><span class="cn">09</span><div><div class="ct">الجهاز بيسخن وقت الشحن بس</div><div class="cd">سخونة مرتبطة بالشاحن مش بالاستخدام.</div></div></div>
             <div class="citem"><span class="cn">10</span><div><div class="ct">بيشحن وهو مقفول ومش بيشحن وهو شغال</div><div class="cd">العكس بالظبط، والنسبة ثابتة.</div></div></div>
+            </div>
           </details>
         </article>
         <article class="pack" id="p05">
@@ -457,6 +469,7 @@ details.clist[open]>summary{border-bottom:0}
           </div>
           <details class="clist">
             <summary>الحالات العشر<span class="sm">افتح القائمة</span></summary>
+            <div class="cgrid">
             <div class="citem"><span class="cn">01</span><div><div class="ct">وقع في مية واتشحن بعدها</div><div class="cd">اتشحن وهو لسه مبلول، والعرض بيبدأ بعد كده.</div></div></div>
             <div class="citem"><span class="cn">02</span><div><div class="ct">وقع في مية وبيشتغل، أسيبه ولا أفتحه؟</div><div class="cd">شغال بعد الوقعة، والقرار: تسيبه ولا تفتحه.</div></div></div>
             <div class="citem"><span class="cn">03</span><div><div class="ct">وقع في مية مالحة أو في البحر</div><div class="cd">مية مالحة أو بحر، والصدا بيبدأ من جوه.</div></div></div>
@@ -467,6 +480,7 @@ details.clist[open]>summary{border-bottom:0}
             <div class="citem"><span class="cn">08</span><div><div class="ct">بيشحن وبيقف بعد المية</div><div class="cd">بيبدأ يشحن وبيقف بعد شوية.</div></div></div>
             <div class="citem"><span class="cn">09</span><div><div class="ct">بيسخن وهو مقفول بعد المية</div><div class="cd">سخونة وهو مقفول، من غير استخدام.</div></div></div>
             <div class="citem"><span class="cn">10</span><div><div class="ct">رجع بعد أسبوع من وقعة المية</div><div class="cd">رجع يشتغل بعد أسبوع، وبعدها بيقطع.</div></div></div>
+            </div>
           </details>
         </article>
         <article class="pack" id="p07">
@@ -482,6 +496,7 @@ details.clist[open]>summary{border-bottom:0}
           </div>
           <details class="clist">
             <summary>الحالات العشر<span class="sm">افتح القائمة</span></summary>
+            <div class="cgrid">
             <div class="citem"><span class="cn">01</span><div><div class="ct">الصوت واطي في السماعة الخارجية</div><div class="cd">الصوت بيطلع، بس واطي حتى على الآخر.</div></div></div>
             <div class="citem"><span class="cn">02</span><div><div class="ct">الصوت بيسقّع على الآخر</div><div class="cd">الصوت بيشقّق وبيرعش مع أي حاجة بتتسمع.</div></div></div>
             <div class="citem"><span class="cn">03</span><div><div class="ct">سماعة الأذن واطية في المكالمة</div><div class="cd">في المكالمة بس، والسماعة الخارجية تمام.</div></div></div>
@@ -492,6 +507,7 @@ details.clist[open]>summary{border-bottom:0}
             <div class="citem"><span class="cn">08</span><div><div class="ct">السماعة بتفصل مع الضغط</div><div class="cd">الصوت بيقطع لما تضغط على الضهر أو الجناب.</div></div></div>
             <div class="citem"><span class="cn">09</span><div><div class="ct">الميك بيسجل وشوشة</div><div class="cd">تسجيل فيه وشوشة وطنين بدل الكلام.</div></div></div>
             <div class="citem"><span class="cn">10</span><div><div class="ct">المكالمة بتفتح على السماعة لوحدها</div><div class="cd">كل مكالمة بتفتح على السماعة الخارجية.</div></div></div>
+            </div>
           </details>
         </article>
         </div>
@@ -510,6 +526,7 @@ details.clist[open]>summary{border-bottom:0}
           </div>
           <details class="clist">
             <summary>الحالات العشر<span class="sm">افتح القائمة</span></summary>
+            <div class="cgrid">
             <div class="citem"><span class="cn">01</span><div><div class="ct">مفيش داتا والاتصال شغال</div><div class="cd">الشريحة بتتقرا والمكالمات شغالة، بس مفيش إنترنت.</div></div></div>
             <div class="citem"><span class="cn">02</span><div><div class="ct">الشبكة بتقطع في المكالمات بس</div><div class="cd">المكالمة بتقطع في نصها، والنت شغال عادي.</div></div></div>
             <div class="citem"><span class="cn">03</span><div><div class="ct">الإشارة ضعيفة جوه البيت</div><div class="cd">بره البيت تمام، وجوه البيت الإشارة بتقع.</div></div></div>
@@ -520,6 +537,7 @@ details.clist[open]>summary{border-bottom:0}
             <div class="citem"><span class="cn">08</span><div><div class="ct">المكالمات بتفصل بعد دقيقة</div><div class="cd">كل مكالمة بتقفل بعد حوالي دقيقة.</div></div></div>
             <div class="citem"><span class="cn">09</span><div><div class="ct">التجوال مش شغال</div><div class="cd">بره البلد مفيش شبكة خالص.</div></div></div>
             <div class="citem"><span class="cn">10</span><div><div class="ct">الجهاز بيلقط 2G بس</div><div class="cd">بيلقط شبكة قديمة، ومش بيدخل 4G.</div></div></div>
+            </div>
           </details>
         </article>
         </div>
@@ -538,6 +556,7 @@ details.clist[open]>summary{border-bottom:0}
           </div>
           <details class="clist">
             <summary>الحالات العشر<span class="sm">افتح القائمة</span></summary>
+            <div class="cgrid">
             <div class="citem"><span class="cn">01</span><div><div class="ct">الجهاز بيهنج وبيقفل التطبيقات لوحده</div><div class="cd">التطبيقات بتقفل لوحدها من غير سبب واضح.</div></div></div>
             <div class="citem"><span class="cn">02</span><div><div class="ct">النسخة بتبوظ بعد فلاش أو روت</div><div class="cd">بعد الفلاش أو الروت الجهاز بقى بيعمل حاجات غريبة.</div></div></div>
             <div class="citem"><span class="cn">03</span><div><div class="ct">الجهاز واقف على شاشة التحديث</div><div class="cd">عالق على شاشة التحديث ومش بيكمّل.</div></div></div>
@@ -548,6 +567,7 @@ details.clist[open]>summary{border-bottom:0}
             <div class="citem"><span class="cn">08</span><div><div class="ct">الشاشة بتفضل سودا بعد المكالمة</div><div class="cd">بعد ما تقفل، الشاشة مش بترجع تاني.</div></div></div>
             <div class="citem"><span class="cn">09</span><div><div class="ct">البصمة مش شغالة بعد التحديث أو تغيير الشاشة</div><div class="cd">البصمة اختفت من الإعدادات أو بترفض.</div></div></div>
             <div class="citem"><span class="cn">10</span><div><div class="ct">الجهاز بطيء وبياخد دقيقة يفتح</div><div class="cd">بطء عام، وفتح بطيء من أول يوم.</div></div></div>
+            </div>
           </details>
         </article>
         </div>
