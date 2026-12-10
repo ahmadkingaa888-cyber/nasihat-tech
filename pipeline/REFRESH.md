@@ -68,3 +68,5 @@ the hour, and a page-only or image-only publish is fine at any time.
 - A discount taken from a search card.
 - A percentage calculated by us from two stores' prices.
 - A refresh that reports "no changes" without a second, independent read to back it up.
+
+<!-- 2026-12-10 05:11 EET: retrigger a deployment after the previous upload hung at the deploy step. No content change. -->
