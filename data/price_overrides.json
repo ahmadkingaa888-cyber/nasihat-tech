@@ -74,6 +74,16 @@
    "rating": "4.5 (8)",
    "old_price": 17999,
    "discount": "24%"
+  },
+  {
+   "retailer": "نون مصر",
+   "variant": "128 جيجا / 6+6 جيجا رام",
+   "product_url": "https://www.noon.com/egypt-ar/hot-70-ai-dual-sim-night-pulse-12gb-6-6-ram-128gb-4g-lte-middle-east-version/N70380847V/p/",
+   "price": 11499,
+   "date": "10 ديسمبر 2026",
+   "read_in": "browser",
+   "old_price": 16699,
+   "discount": "31%"
   }
  ],
  "infinix-note-50s": [
@@ -100,6 +110,15 @@
    "rating": "4.6 (127)",
    "old_price": 20999,
    "discount": "10%"
+  },
+  {
+   "retailer": "نون مصر",
+   "variant": "256 جيجا / 8+8 جيجا رام، 4G",
+   "product_url": "https://www.noon.com/egypt-ar/infinix-note-60-smartphone-dual-sim-256gb-storage-8-8gb-ram-4g-mist-titanium/N70375691V/p/",
+   "price": 19999,
+   "date": "10 ديسمبر 2026",
+   "read_in": "browser",
+   "old_price": 20999
   }
  ],
  "realme-note-70": [
@@ -631,6 +650,15 @@
    "read_in": "browser",
    "rating": "4.0 (22)",
    "old_price": 12771
+  },
+  {
+   "retailer": "نون مصر",
+   "variant": "256 جيجا / 8 جيجا رام",
+   "product_url": "https://www.noon.com/egypt-ar/tecno-spark-40-pro-8gb-ram-256gb-moon-titanium-middle-east-version/N70371740V/p/",
+   "price": 13800,
+   "date": "10 ديسمبر 2026",
+   "read_in": "browser",
+   "old_price": 14999
   }
  ],
  "xiaomi-redmi-17-4g": [
@@ -765,6 +793,26 @@
    "date": "10 ديسمبر 2026",
    "read_in": "browser",
    "rating": "5.0 (3)"
+  }
+ ],
+ "tecno-camon-40": [
+  {
+   "retailer": "نون مصر",
+   "variant": "256 جيجا / 8 جيجا رام",
+   "product_url": "https://www.noon.com/egypt-ar/camon-40-dual-sim-galaxy-black-8gb-ram-256gb-4g-middle-east-version/N70169680V/p/",
+   "price": 14900,
+   "date": "10 ديسمبر 2026",
+   "read_in": "browser"
+  }
+ ],
+ "apple-iphone-17-pro": [
+  {
+   "retailer": "نون مصر",
+   "variant": "256 جيجا، نانو + eSIM",
+   "product_url": "https://www.noon.com/egypt-ar/iphone-17-pro-256gb-cosmic-orange-5g-nano-sim-esim-with-facetime-middle-east-version/N70277521V/p/",
+   "price": 87449.4,
+   "date": "10 ديسمبر 2026",
+   "read_in": "browser"
   }
  ]
 }

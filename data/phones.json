@@ -988,7 +988,9 @@
     "variant": "256 جيجا / 8+8 جيجا رام، 4G",
     "price": 19999,
     "url": "https://www.noon.com/egypt-ar/search/?q=infinix%20hot%2060%20pro",
-    "date": "6 ديسمبر 2026"
+    "date": "10 ديسمبر 2026",
+    "old_price": 20999,
+    "product_url": "https://www.noon.com/egypt-ar/infinix-note-60-smartphone-dual-sim-256gb-storage-8-8gb-ram-4g-mist-titanium/N70375691V/p/"
    }
   ],
   "retailer_price": 18699
@@ -1167,9 +1169,11 @@
    {
     "retailer": "نون مصر",
     "variant": "256 جيجا / 8 جيجا رام",
-    "price": 13912,
+    "price": 13800,
     "url": "https://www.noon.com/egypt-ar/search/?q=tecno%20spark%2040%20pro",
-    "date": "6 ديسمبر 2026"
+    "date": "10 ديسمبر 2026",
+    "old_price": 14999,
+    "product_url": "https://www.noon.com/egypt-ar/tecno-spark-40-pro-8gb-ram-256gb-moon-titanium-middle-east-version/N70371740V/p/"
    }
   ],
   "retailer_price": 12770.8
@@ -1536,12 +1540,13 @@
    {
     "retailer": "نون مصر",
     "variant": "256 جيجا / 8 جيجا رام",
-    "price": 14684,
+    "price": 14900,
     "url": "https://www.noon.com/egypt-ar/search/?q=tecno%20camon%2040",
-    "date": "6 ديسمبر 2026"
+    "date": "10 ديسمبر 2026",
+    "product_url": "https://www.noon.com/egypt-ar/camon-40-dual-sim-galaxy-black-8gb-ram-256gb-4g-middle-east-version/N70169680V/p/"
    }
   ],
-  "retailer_price": 14684
+  "retailer_price": 14900
  },
  "tecno-spark-slim": {
   "slug": "tecno-spark-slim",
@@ -1623,7 +1628,10 @@
     "variant": "128 جيجا / 6+6 جيجا رام",
     "price": 11499,
     "url": "https://www.noon.com/egypt-ar/search/?q=infinix%20hot%2070",
-    "date": "6 ديسمبر 2026"
+    "date": "10 ديسمبر 2026",
+    "old_price": 16699,
+    "discount": "31%",
+    "product_url": "https://www.noon.com/egypt-ar/hot-70-ai-dual-sim-night-pulse-12gb-6-6-ram-128gb-4g-lte-middle-east-version/N70380847V/p/"
    },
    {
     "retailer": "نون مصر",
@@ -2534,12 +2542,13 @@
    {
     "retailer": "نون مصر",
     "variant": "256 جيجا، نانو + eSIM",
-    "price": 85768,
+    "price": 87449.4,
     "url": "https://www.noon.com/egypt-ar/search/?q=iphone%2017%20pro",
-    "date": "6 ديسمبر 2026"
+    "date": "10 ديسمبر 2026",
+    "product_url": "https://www.noon.com/egypt-ar/iphone-17-pro-256gb-cosmic-orange-5g-nano-sim-esim-with-facetime-middle-east-version/N70277521V/p/"
    }
   ],
-  "retailer_price": 85768
+  "retailer_price": 87449.4
  },
  "apple-iphone-17-pro-max": {
   "slug": "apple-iphone-17-pro-max",
