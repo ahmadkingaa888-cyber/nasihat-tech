@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الترانزستور (BJT) — طريقة التركيب والأعطال والاختبار | نصيحة تك القطع الإلكترونية</title>
+<meta name="description" content="الترانزستور هو اللي بيخلي الإشارة الصغيرة تتحكم في تيار كبير. في البوردات بيعمل وظايف كتير: مفتاح، مكبر، أو جزء من دايرة حماية.">
+<meta name="theme-color" content="#0f1210">
+<meta property="og:type" content="article">
+<meta property="og:title" content="الترانزستور (BJT) — طريقة التركيب والأعطال والاختبار | نصيحة تك القطع الإلكترونية">
+<meta property="og:description" content="الترانزستور هو اللي بيخلي الإشارة الصغيرة تتحكم في تيار كبير. في البوردات بيعمل وظايف كتير: مفتاح، مكبر، أو جزء من دايرة حماية.">
+<meta property="og:locale" content="ar_EG">
+<link rel="canonical" href="https://nasihat-tech.pages.dev/components/transistor-bjt">
+<meta property="og:url" content="https://nasihat-tech.pages.dev/components/transistor-bjt">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mark">ن</span> نصيحة تك <span class="sub">— القطع الإلكترونية</span></a>
+  <nav class="topnav"><a href="index.html">الرئيسية</a><a href="../">الموبايلات</a><a href="../offers.html">عروض</a><a href="index.html#parts">كل القطع</a></nav>
+  <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="side"><span class="bars"></span> القطع</button>
+</div></header>
+<main class="wrap">
+<div class="crumbs"><a href="index.html">الرئيسية</a><span>›</span><a href="index.html#trans">الترانزستورات والموسفتات</a><span>›</span>الترانزستور (BJT)</div>
+<div class="layout">
+<aside class="side" id="side"><h2>كل القطع</h2><details class="grp"><summary>البطارية والتغذية</summary><ul><li><a href="battery.html">البطارية</a></li></ul></details><details class="grp"><summary>الشاشة واللمس والكاميرا</summary><ul><li><a href="display.html">الشاشة</a></li><li><a href="touch.html">اللمس (التاتش)</a></li><li><a href="camera.html">الكاميرا</a></li></ul></details><details class="grp"><summary>المقاومات</summary><ul><li><a href="resistor.html">المقاومة</a></li><li><a href="resistor-smd.html">مقاومة SMD</a></li><li><a href="potentiometer.html">المقاومة المتغيرة</a></li></ul></details><details class="grp"><summary>المكثفات</summary><ul><li><a href="capacitor-ceramic.html">مكثف السيراميك</a></li><li><a href="capacitor-electrolytic.html">المكثف الإلكتروليتي</a></li><li><a href="capacitor-tantalum.html">مكثف التانتالوم</a></li></ul></details><details class="grp"><summary>الملفات والمحولات</summary><ul><li><a href="inductor.html">الملف (الإندكتور)</a></li><li><a href="transformer.html">المحول</a></li></ul></details><details class="grp"><summary>الدايودات والليد</summary><ul><li><a href="diode.html">الدايود</a></li><li><a href="diode-schottky.html">دايود شوتكي</a></li><li><a href="diode-zener.html">دايود الزينر</a></li><li><a href="led.html">الليد (LED)</a></li></ul></details><details class="grp" open><summary>الترانزستورات والموسفتات</summary><ul><li><a href="transistor-bjt.html" aria-current="page">الترانزستور (BJT)</a></li><li><a href="mosfet.html">الموسفت (MOSFET)</a></li></ul></details><details class="grp"><summary>الآيسيهات</summary><ul><li><a href="ic.html">الآيسي (الدائرة المتكاملة)</a></li><li><a href="pmic.html">آيسي الباور (PMIC)</a></li></ul></details><p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">القطع التانية هتنزل هنا بالتدريج. <a href="../">موقع الموبايلات ←</a></p><a class="packlink" href="../warsha/">باكات صيانة الموبايل ←</a></aside>
+<article class="doc">
+  <h1>الترانزستور (BJT)</h1>
+  <p class="lead">الترانزستور هو اللي بيخلي الإشارة الصغيرة تتحكم في تيار كبير. في البوردات بيعمل وظايف كتير: مفتاح، مكبر، أو جزء من دايرة حماية.</p>
+  <div class="doc-grid">
+    <aside class="infobox"><h2>بطاقة القطعة</h2><div class="ib-row"><div class="k">النوع</div><div class="v">ترانزستور ثنائي القطب (BJT)</div></div><div class="ib-row"><div class="k">الرمز على البوردة</div><div class="v">Q (وأحيانًا T)</div></div><div class="ib-row"><div class="k">القيم الشائعة</div><div class="v">2N3904 (NPN)، 2N3906 (PNP)، S8050، BC547</div></div><div class="ib-row"><div class="k">القطبية</div><div class="v">له اتجاه — NPN أو PNP وترتيب أرجل مختلف</div></div><div class="ib-row"><div class="k">أشهر عطل</div><div class="v">شورت بين الأرجل أو مفتوح</div></div><div class="ib-row"><div class="k">إزاي تختبره</div><div class="v">وضع الدايود: وصفتين أماميتين من القاعدة</div></div></aside>
+    <div class="art"><section class="sec"><h2><span class="n">صورة</span> شكل القطعة</h2><div class="figs"><figure class="fig"><img src="img/component-transistor-bjt-1.jpg" alt="ترانزستورات في علبة TO-92 (تلات أرجل)." width="700" height="315" loading="lazy" decoding="async"><figcaption><b>ترانزستورات في علبة TO-92 (تلات أرجل).</b><span class="credit">المصوّر: Drahtlos — CC BY-SA 4.0 — ويكيميديا كومنز</span></figcaption></figure></div></section><nav class="toc"><h2>المحتويات</h2><ol><li><a href="#s1">بيعمل إيه في الدايرة</a></li><li><a href="#s2">NPN و PNP</a></li><li><a href="#s3">ترتيب الأرجل: متخمنش</a></li><li><a href="#s4">التركيب والأعطال</a></li><li><a href="#s5">الاختبار بالأفوميتر</a></li><li><a href="#s6">قطع بتتلخبط معاها</a></li></ol></nav><section class="sec" id="s1"><h2><span class="n">1</span> بيعمل إيه في الدايرة</h2>
+<p>الترانزستور تلات أرجل: القاعدة (Base) والمجمع (Collector) والمشع (Emitter). تيار صغير على القاعدة بيفتح طريق تيار كبير بين المجمع والمشع.</p>
+<ul>
+<li><b>مفتاح</b>: يشغّل ليد أو ريلاي أو بوردة تانية بإشارة من المعالج.</li>
+<li><b>مكبر إشارة</b>: في الصوت والحساسات.</li>
+<li><b>تنظيم جهد</b>: في دوائر الريجوليتور القديمة.</li>
+<li><b>حماية</b>: جزء من دوائر القفل والحماية في الباور.</li>
+</ul>
+</section><section class="sec" id="s2"><h2><span class="n">2</span> NPN و PNP</h2>
+<table>
+<thead><tr><th></th><th>NPN</th><th>PNP</th></tr></thead>
+<tbody>
+<tr><td>التيار بيدخل من</td><td>القاعدة (Base) ليدخل تيار من المجمع للمشع</td><td>القاعدة تخرج منها ليفتح من المشع للمجمع</td></tr>
+<tr><td>الاستخدام الشائع</td><td>مفتاح على الأرضي (Low-side)</td><td>مفتاح على الموجب (High-side)</td></tr>
+<tr><td>قياس الأفوميتر</td><td>الأحمر على القاعدة يعطي قراءتين</td><td>الأسود على القاعدة يعطي قراءتين</td></tr>
+</tbody></table>
+<div class="rule"><b>القاعدة:</b> الترانزستور بيتصرف زي دايودين متصلين من القاعدة. NPN: القاعدة أنود. PNP: القاعدة كاثود.<span class="eq">NPN: B→E and B→C forward (red on B) · PNP: reversed</span></div>
+</section><section class="sec" id="s3"><h2><span class="n">3</span> ترتيب الأرجل: متخمنش</h2>
+<p>ترتيب الأرجل (E-B-C أو C-B-E أو غيرها) بيختلف من طراز لطراز، وحتى بين طرازات بنفس الشكل. <b>الترتيب مش قاعدة عامة</b>: لازم ترجع للداتاشيت أو تقيس.</p>
+<ul>
+<li><b>TO-92</b> (العلبة البلاستيكية النص دائرية): أشهر ترتيب E-B-C أو C-B-E حسب الطراز.</li>
+<li><b>SOT-23</b> (SMD): طرف واحد في ناحية واتنين في الناحية التانية؛ لازم الداتاشيت.</li>
+<li><b>TO-220</b>: غالبًا B-C-E، لكن مش دايماً.</li>
+</ul>
+<div class="note warn"><b>مهم:</b> لو ركّبت ترانزستور بترتيب أرجل غلط، الدايرة مش هتشتغل وممكن تحرق الترانزستور أو اللي بعده. دقيقة في الداتاشيت بتوفر عليك قطعة وبوردة.</div>
+</section><section class="sec" id="s4"><h2><span class="n">4</span> التركيب والأعطال</h2>
+<ul>
+<li><b>الحرارة</b>: لحام طويل بيرفع تسريب الترانزستور أو بيبوّظه.</li>
+<li><b>التشبع</b>: في وضع المفتاح لازم تيار قاعدة كافي عشان الترانزستور يوصل للتشبع، وإلا هيسخن.</li>
+<li><b>الأعطال</b>: شورت بين المجمع والمشع (الأشهر)، أو مفتوح، أو تسريب عالي.</li>
+<li><b>أعراض</b>: مفتاح مش بيشتغل، ليد ضعيف، سخونة، أو الجهاز مش بيفتح لو الترانزستور في مسار الباور.</li>
+</ul>
+</section><section class="sec" id="s5"><h2><span class="n">5</span> الاختبار بالأفوميتر</h2>
+<ol>
+<li><b>افك الترانزستور</b> أو افصل طرفين على الأقل.</li>
+<li><b>وضع الدايود، NPN</b>: الأحمر على القاعدة، والأسود على المشع ثم المجمع = قراءتين حوالي 0.6–0.7 فولت.</li>
+<li><b>اعكس</b>: المفروض <span class="mono">OL</span> في الاتجاهين.</li>
+<li><b>بين المجمع والمشع</b>: <span class="mono">OL</span> في الاتجاهين. أي قراءة صغيرة = شورت.</li>
+<li><b>PNP</b>: نفس الاختبار لكن بالعكس (الأسود على القاعدة).</li>
+</ol>
+<div class="note"><b>ملاحظة:</b> الاختبار ده بيكشف الشورت والمفتوح. الترانزستور اللي بيفقد تكبيره بس (تسريب) ممكن يعدي الاختبار، وساعتها محتاج جهاز قياس hFE أو تجربة استبدال.</div>
+</section><section class="sec" id="s6"><h2><span class="n">6</span> قطع بتتلخبط معاها</h2>
+<ul>
+<li><b>موسفت</b>: نفس الشكل أحيانًا (SOT-23)، لكن اختباره مختلف تمامًا.</li>
+<li><b>ريجوليتور</b>: في علبة TO-92 بتلات أرجل، لكنه مش ترانزستور.</li>
+<li><b>البديل</b>: نفس النوع (NPN مكان NPN)، وتيار/جهد مساوي أو أعلى، ونفس ترتيب الأرجل. الطراز الأقوى عادة ينفع، لكن لازم تراجع الترتيب والتيار.</li>
+</ul>
+</section><section class="rel"><h2>قطع مرتبطة</h2><ul><li><b><a href="mosfet.html">الموسفت (MOSFET)</a></b> — نفس فكرة المفتاح، لكن بيتحكم بجهد مش بتيار.</li><li><b><a href="resistor.html">المقاومة</a></b> — مقاومة القاعدة هي اللي بتحدد تيار التشغيل.</li><li><b><a href="led.html">الليد (LED)</a></b> — أشهر حمل بيشتغل بالترانزستور.</li></ul><p style="margin:9px 0 0"><a href="index.html#parts">كل القطع ←</a></p></section></div>
+  </div>
+</article>
+<div class="packcta">
+  <div><p class="t">محتاج باك صيانة كامل؟</p>
+  <p class="d">باكات أعطال الموبايل: كل باك 34 صفحة و10 حالات ونسخة متختّمة باسمك، وموقع كامل لورشتك.</p></div>
+  <a class="btn" href="../warsha/">شوف الباكات ←</a>
+</div>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><strong style="color:var(--text)">نصيحة تك — القطع الإلكترونية</strong>. صفحة لكل قطعة: وظيفتها، أنواعها وأكوادها، طريقة تركيبها، أعطالها، واختبارها بالأفوميتر.</p>
+<p>الأرقام والقواعد المكتوبة هنا هي القواعد القياسية (أكواد المقاومات والمكثفات، اتجاه أطراف الدايود، جدول مقاسات الـSMD). أي رقم خاص بقطعة معيّنة من نوع معيّن (أقصى جهد، أقصى تيار، قدرة، سرعة) لازم يتأكد من الداتاشيت بتاعها.</p>
+<p>الصور من ويكيميديا كومنز برخص حرة، ومكتوب تحت كل صورة اسم المصوّر والرخصة. الموقع لسه جديد ومش فيه إعلانات ولا تتبع.</p>
+<p><a href="../">نصيحة تك — أسعار ومواصفات الموبايلات ←</a></p>
+</div></footer>
+<script src="app.js"></script>
+</body></html>

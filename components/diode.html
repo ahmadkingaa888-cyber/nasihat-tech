@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدايود — طريقة التركيب والأعطال والاختبار | نصيحة تك القطع الإلكترونية</title>
+<meta name="description" content="الدايود أبسط قطعة إلكترونية بعد المقاومة، وأهم قطعة في فهم اتجاه التيار. قاعدة واحدة بتحل معظم أسئلته: الشريط = الكاثود = الجهة اللي التيار بيخرج منها">
+<meta name="theme-color" content="#0f1210">
+<meta property="og:type" content="article">
+<meta property="og:title" content="الدايود — طريقة التركيب والأعطال والاختبار | نصيحة تك القطع الإلكترونية">
+<meta property="og:description" content="الدايود أبسط قطعة إلكترونية بعد المقاومة، وأهم قطعة في فهم اتجاه التيار. قاعدة واحدة بتحل معظم أسئلته: الشريط = الكاثود = الجهة اللي التيار بيخرج منها">
+<meta property="og:locale" content="ar_EG">
+<link rel="canonical" href="https://nasihat-tech.pages.dev/components/diode">
+<meta property="og:url" content="https://nasihat-tech.pages.dev/components/diode">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mark">ن</span> نصيحة تك <span class="sub">— القطع الإلكترونية</span></a>
+  <nav class="topnav"><a href="index.html">الرئيسية</a><a href="../">الموبايلات</a><a href="../offers.html">عروض</a><a href="index.html#parts">كل القطع</a></nav>
+  <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="side"><span class="bars"></span> القطع</button>
+</div></header>
+<main class="wrap">
+<div class="crumbs"><a href="index.html">الرئيسية</a><span>›</span><a href="index.html#diodes">الدايودات والليد</a><span>›</span>الدايود</div>
+<div class="layout">
+<aside class="side" id="side"><h2>كل القطع</h2><details class="grp"><summary>البطارية والتغذية</summary><ul><li><a href="battery.html">البطارية</a></li></ul></details><details class="grp"><summary>الشاشة واللمس والكاميرا</summary><ul><li><a href="display.html">الشاشة</a></li><li><a href="touch.html">اللمس (التاتش)</a></li><li><a href="camera.html">الكاميرا</a></li></ul></details><details class="grp"><summary>المقاومات</summary><ul><li><a href="resistor.html">المقاومة</a></li><li><a href="resistor-smd.html">مقاومة SMD</a></li><li><a href="potentiometer.html">المقاومة المتغيرة</a></li></ul></details><details class="grp"><summary>المكثفات</summary><ul><li><a href="capacitor-ceramic.html">مكثف السيراميك</a></li><li><a href="capacitor-electrolytic.html">المكثف الإلكتروليتي</a></li><li><a href="capacitor-tantalum.html">مكثف التانتالوم</a></li></ul></details><details class="grp"><summary>الملفات والمحولات</summary><ul><li><a href="inductor.html">الملف (الإندكتور)</a></li><li><a href="transformer.html">المحول</a></li></ul></details><details class="grp" open><summary>الدايودات والليد</summary><ul><li><a href="diode.html" aria-current="page">الدايود</a></li><li><a href="diode-schottky.html">دايود شوتكي</a></li><li><a href="diode-zener.html">دايود الزينر</a></li><li><a href="led.html">الليد (LED)</a></li></ul></details><details class="grp"><summary>الترانزستورات والموسفتات</summary><ul><li><a href="transistor-bjt.html">الترانزستور (BJT)</a></li><li><a href="mosfet.html">الموسفت (MOSFET)</a></li></ul></details><details class="grp"><summary>الآيسيهات</summary><ul><li><a href="ic.html">الآيسي (الدائرة المتكاملة)</a></li><li><a href="pmic.html">آيسي الباور (PMIC)</a></li></ul></details><p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">القطع التانية هتنزل هنا بالتدريج. <a href="../">موقع الموبايلات ←</a></p><a class="packlink" href="../warsha/">باكات صيانة الموبايل ←</a></aside>
+<article class="doc">
+  <h1>الدايود</h1>
+  <p class="lead">الدايود أبسط قطعة إلكترونية بعد المقاومة، وأهم قطعة في فهم اتجاه التيار. قاعدة واحدة بتحل معظم أسئلته: الشريط = الكاثود = الجهة اللي التيار بيخرج منها.</p>
+  <div class="doc-grid">
+    <aside class="infobox"><h2>بطاقة القطعة</h2><div class="ib-row"><div class="k">النوع</div><div class="v">دايود تقويم/إشارة (سيليكون)</div></div><div class="ib-row"><div class="k">الرمز على البوردة</div><div class="v">D (وأحيانًا CR)</div></div><div class="ib-row"><div class="k">القيم الشائعة</div><div class="v">1N4001–1N4007 للتقويم، 1N4148 للإشارة</div></div><div class="ib-row"><div class="k">القطبية</div><div class="v">له اتجاه — الشريط = كاثود (سالب)</div></div><div class="ib-row"><div class="k">أشهر عطل</div><div class="v">مفتوح، أو شورت</div></div><div class="ib-row"><div class="k">إزاي تختبره</div><div class="v">وضع الدايود: 0.4–0.7V في اتجاه وOL في العكس</div></div></aside>
+    <div class="art"><section class="sec"><h2><span class="n">صورة</span> شكل القطعة</h2><div class="figs"><figure class="fig"><img src="img/component-diode-1.jpg" alt="دايود ثقب (Axial) — الشريط على الجسم بيحدد الكاثود." width="700" height="466" loading="lazy" decoding="async"><figcaption><b>دايود ثقب (Axial) — الشريط على الجسم بيحدد الكاثود.</b><span class="credit">المصوّر: oomlout — CC BY-SA 2.0 — ويكيميديا كومنز</span></figcaption></figure><figure class="fig"><img src="img/component-diode-2.jpg" alt="دايودات على شريط تغليف، بنفس الشكل والشريط." width="700" height="1050" loading="lazy" decoding="async"><figcaption><b>دايودات على شريط تغليف، بنفس الشكل والشريط.</b><span class="credit">المصوّر: Nevit Dilmen (talk) — CC BY-SA 3.0 — ويكيميديا كومنز</span></figcaption></figure></div></section><nav class="toc"><h2>المحتويات</h2><ol><li><a href="#s1">بيعمل إيه في الدايرة</a></li><li><a href="#s2">الأنواع الشائعة</a></li><li><a href="#s3">الاتجاه: الأنود والكاثود</a></li><li><a href="#s4">التركيب واللحام</a></li><li><a href="#s5">الأعطال</a></li><li><a href="#s6">الاختبار بالأفوميتر</a></li><li><a href="#s7">قطع بتتلخبط معاها</a></li></ol></nav><section class="sec" id="s1"><h2><span class="n">1</span> بيعمل إيه في الدايرة</h2>
+<p>الدايود بيسمح للتيار يعدي من الأنود (A) للكاثود (K) بس، وبيقف في طريقه في الاتجاه العكسي. استخداماته:</p>
+<ul>
+<li><b>تقويم التيار المتردد</b>: تحويل AC إلى DC في الشواحن والباور سبلاي (دايود واحد أو جسر تقويم).</li>
+<li><b>حماية عكس القطبية</b>: بيمنع التيار لو البطارية أو الشاحن اتعكسوا.</li>
+<li><b>حماية الملفات والترانزستورات</b>: دايود مجاني (Flyback) بيفرغ طاقة الملف لما يفصل، فيحمي المفتاح.</li>
+<li><b>تثبيت جهد بسيط</b>: كل دايود سيليكون بينزل حوالي 0.6–0.7 فولت.</li>
+</ul>
+</section><section class="sec" id="s2"><h2><span class="n">2</span> الأنواع الشائعة</h2>
+<table>
+<thead><tr><th>النوع</th><th>الاستخدام</th><th>ملاحظات</th></tr></thead>
+<tbody>
+<tr><td>تقويم (1N400x)</td><td>تحويل AC إلى DC</td><td>بيتحمل تيار أعلى، بطيء</td></tr>
+<tr><td>إشارة (1N4148)</td><td>حماية وتوجيه إشارات</td><td>صغير وسريع، تيار قليل</td></tr>
+<tr><td>شوتكي</td><td>هبوط أقل وسرعة أعلى</td><td>صفحة لوحده</td></tr>
+<tr><td>زينر</td><td>تثبيت جهد عكسي</td><td>صفحة لوحده</td></tr>
+<tr><td>جسر تقويم</td><td>أربع دايودات في علبة واحدة</td><td>أربع أرجل: ~ ~ + −</td></tr>
+</tbody></table>
+<p>الأرقام اللي زي 1N4007 هي طرازات معروفة، وأقصى جهد وتيار بيختلفوا من طراز للتاني. الرقم لوحده مش معناه حاجة؛ لازم تقرا الداتاشيت لو هتستبدل.</p>
+</section><section class="sec" id="s3"><h2><span class="n">3</span> الاتجاه: الأنود والكاثود</h2>
+<div class="rule"><b>القاعدة:</b> الشريط الملوّن على جسم الدايود هو <b>الكاثود</b>. في رمز الدايرة، الخط العمودي في آخر السهم هو الكاثود، والتيار بيمشي من الأنود للكاثود.<span class="eq">anode (A) →|— cathode (K) · band = K · current flows A → K</span></div>
+<ul>
+<li><b>ثقب (Axial)</b>: الشريط على الجسم، والرجل اللي تحت الشريط هي الكاثود.</li>
+<li><b>SMD</b>: خط أو شريط على أحد الطرفين = كاثود.</li>
+<li><b>على البوردة</b>: المسار اللي جنبه خط أو علامة بيحدد الكاثود. ركّب الشريط في نفس الاتجاه.</li>
+</ul>
+<div class="note warn"><b>غلطة شائعة:</b> عكس الدايود في دايرة تقويم بيخلي الخرج مش موجود أو بيسخن الدايود. في دايرة حماية، العكس بيلغي الحماية كلها.</div>
+</section><section class="sec" id="s4"><h2><span class="n">4</span> التركيب واللحام</h2>
+<ul>
+<li><b>اتجاه</b>: الشريط ناحية الكاثود زي البوردة بالظبط.</li>
+<li><b>الحرارة</b>: الدايود بيتأثر بالحرارة الزيادة. لحام سريع مع ملقط معدني ماسك الرجل بيسحب الحرارة.</li>
+<li><b>الدايودات الكبيرة</b> (تقويم) بتسخن، فبتتحط بعيدة عن البلاستيك وبمسافة عن البوردة.</li>
+<li><b>متشدش الأطراف</b>: الجسم الزجاجي بيتشرخ.</li>
+</ul>
+</section><section class="sec" id="s5"><h2><span class="n">5</span> الأعطال</h2>
+<table>
+<thead><tr><th>العطل</th><th>الأعراض</th></tr></thead>
+<tbody>
+<tr><td>مفتوح</td><td>مفيش خرج، أو دايرة حماية بقت مفتوحة على طول</td></tr>
+<tr><td>شورت</td><td>التيار بيعدي في الاتجاهين، الباور بيفصل أو الفيوز بيضرب</td></tr>
+<tr><td>تسريب عكسي</td><td>سحب تيار خفيف، سخونة، أعطال متقطعة</td></tr>
+<tr><td>متفحم/متشقق</td><td>حمل زيادة أو حرارة — غيّره مع سبب العطل</td></tr>
+</tbody></table>
+</section><section class="sec" id="s6"><h2><span class="n">6</span> الاختبار بالأفوميتر</h2>
+<ol>
+<li><b>افصل الدايرة</b> أو افك طرف من الدايود، عشان المسارات الموازية متأثرش على القراءة.</li>
+<li><b>وضع الدايود</b>: الطرف الأحمر على الأنود والأسود على الكاثود = قراءة <span class="mono">0.4–0.7 V</span> للسيليكون.</li>
+<li><b>اعكس الأطراف</b>: المفروض <span class="mono">OL</span>.</li>
+<li><b>الحكم</b>: قراءة في الاتجاهين = شورت. <span class="mono">OL</span> في الاتجاهين = مفتوح. قراءة عالية في الاتجاه الصح = تسريب أو دايود تعبان.</li>
+</ol>
+<div class="note"><b>ملاحظة:</b> بعض الأفوميترات بتدي قراءة مختلفة شوية حسب التيار اللي بتستخدمه. المهم هو الفرق بين الاتجاهين، مش الرقم بالظبط.</div>
+</section><section class="sec" id="s7"><h2><span class="n">7</span> قطع بتتلخبط معاها</h2>
+<ul>
+<li><b>زينر وشوتكي</b>: كلهم عليهم شريط. الزينر بيتحط في الاتجاه العكسي عمدًا لتثبيت الجهد، والشوتكي بيستخدم في التقويم بهبوط أقل.</li>
+<li><b>مقاومة</b>: المقاومة مالهاش شريط عند طرف واحد ولا اتجاه.</li>
+<li><b>البديل</b>: نفس النوع، وجهد عكسي مساوي أو أعلى، وتيار مساوي أو أعلى. دايود تقويم مكان دايود إشارة سريع مش بديل في الدوائر السريعة.</li>
+</ul>
+</section><section class="rel"><h2>قطع مرتبطة</h2><ul><li><b><a href="diode-schottky.html">دايود شوتكي</a></b> — نفس الوظيفة بهبوط جهد أقل وسرعة أعلى.</li><li><b><a href="diode-zener.html">دايود الزينر</a></b> — بيشتغل في الاتجاه العكسي على جهد محدد.</li><li><b><a href="led.html">الليد (LED)</a></b> — دايود بيطلّع نور بدل ما يسخن.</li><li><b><a href="resistor.html">المقاومة</a></b> — مقاومة على التوالي مع الدايود هي اللي بتحدد التيار.</li></ul><p style="margin:9px 0 0"><a href="index.html#parts">كل القطع ←</a></p></section></div>
+  </div>
+</article>
+<div class="packcta">
+  <div><p class="t">محتاج باك صيانة كامل؟</p>
+  <p class="d">باكات أعطال الموبايل: كل باك 34 صفحة و10 حالات ونسخة متختّمة باسمك، وموقع كامل لورشتك.</p></div>
+  <a class="btn" href="../warsha/">شوف الباكات ←</a>
+</div>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><strong style="color:var(--text)">نصيحة تك — القطع الإلكترونية</strong>. صفحة لكل قطعة: وظيفتها، أنواعها وأكوادها، طريقة تركيبها، أعطالها، واختبارها بالأفوميتر.</p>
+<p>الأرقام والقواعد المكتوبة هنا هي القواعد القياسية (أكواد المقاومات والمكثفات، اتجاه أطراف الدايود، جدول مقاسات الـSMD). أي رقم خاص بقطعة معيّنة من نوع معيّن (أقصى جهد، أقصى تيار، قدرة، سرعة) لازم يتأكد من الداتاشيت بتاعها.</p>
+<p>الصور من ويكيميديا كومنز برخص حرة، ومكتوب تحت كل صورة اسم المصوّر والرخصة. الموقع لسه جديد ومش فيه إعلانات ولا تتبع.</p>
+<p><a href="../">نصيحة تك — أسعار ومواصفات الموبايلات ←</a></p>
+</div></footer>
+<script src="app.js"></script>
+</body></html>

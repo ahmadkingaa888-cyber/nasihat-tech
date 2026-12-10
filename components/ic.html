@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الآيسي (الدائرة المتكاملة) — طريقة التركيب والأعطال والاختبار | نصيحة تك القطع الإلكترونية</title>
+<meta name="description" content="الآيسي مش قطعة واحدة، هو دايرة كاملة على شريحة. عشان كده اختباره مختلف: مش بتدور على قيمة، بتدور على تغذية سليمة وإشارات موجودة ومفيش شورت.">
+<meta name="theme-color" content="#0f1210">
+<meta property="og:type" content="article">
+<meta property="og:title" content="الآيسي (الدائرة المتكاملة) — طريقة التركيب والأعطال والاختبار | نصيحة تك القطع الإلكترونية">
+<meta property="og:description" content="الآيسي مش قطعة واحدة، هو دايرة كاملة على شريحة. عشان كده اختباره مختلف: مش بتدور على قيمة، بتدور على تغذية سليمة وإشارات موجودة ومفيش شورت.">
+<meta property="og:locale" content="ar_EG">
+<link rel="canonical" href="https://nasihat-tech.pages.dev/components/ic">
+<meta property="og:url" content="https://nasihat-tech.pages.dev/components/ic">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mark">ن</span> نصيحة تك <span class="sub">— القطع الإلكترونية</span></a>
+  <nav class="topnav"><a href="index.html">الرئيسية</a><a href="../">الموبايلات</a><a href="../offers.html">عروض</a><a href="index.html#parts">كل القطع</a></nav>
+  <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="side"><span class="bars"></span> القطع</button>
+</div></header>
+<main class="wrap">
+<div class="crumbs"><a href="index.html">الرئيسية</a><span>›</span><a href="index.html#ics">الآيسيهات</a><span>›</span>الآيسي (الدائرة المتكاملة)</div>
+<div class="layout">
+<aside class="side" id="side"><h2>كل القطع</h2><details class="grp"><summary>البطارية والتغذية</summary><ul><li><a href="battery.html">البطارية</a></li></ul></details><details class="grp"><summary>الشاشة واللمس والكاميرا</summary><ul><li><a href="display.html">الشاشة</a></li><li><a href="touch.html">اللمس (التاتش)</a></li><li><a href="camera.html">الكاميرا</a></li></ul></details><details class="grp"><summary>المقاومات</summary><ul><li><a href="resistor.html">المقاومة</a></li><li><a href="resistor-smd.html">مقاومة SMD</a></li><li><a href="potentiometer.html">المقاومة المتغيرة</a></li></ul></details><details class="grp"><summary>المكثفات</summary><ul><li><a href="capacitor-ceramic.html">مكثف السيراميك</a></li><li><a href="capacitor-electrolytic.html">المكثف الإلكتروليتي</a></li><li><a href="capacitor-tantalum.html">مكثف التانتالوم</a></li></ul></details><details class="grp"><summary>الملفات والمحولات</summary><ul><li><a href="inductor.html">الملف (الإندكتور)</a></li><li><a href="transformer.html">المحول</a></li></ul></details><details class="grp"><summary>الدايودات والليد</summary><ul><li><a href="diode.html">الدايود</a></li><li><a href="diode-schottky.html">دايود شوتكي</a></li><li><a href="diode-zener.html">دايود الزينر</a></li><li><a href="led.html">الليد (LED)</a></li></ul></details><details class="grp"><summary>الترانزستورات والموسفتات</summary><ul><li><a href="transistor-bjt.html">الترانزستور (BJT)</a></li><li><a href="mosfet.html">الموسفت (MOSFET)</a></li></ul></details><details class="grp" open><summary>الآيسيهات</summary><ul><li><a href="ic.html" aria-current="page">الآيسي (الدائرة المتكاملة)</a></li><li><a href="pmic.html">آيسي الباور (PMIC)</a></li></ul></details><p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">القطع التانية هتنزل هنا بالتدريج. <a href="../">موقع الموبايلات ←</a></p><a class="packlink" href="../warsha/">باكات صيانة الموبايل ←</a></aside>
+<article class="doc">
+  <h1>الآيسي (الدائرة المتكاملة)</h1>
+  <p class="lead">الآيسي مش قطعة واحدة، هو دايرة كاملة على شريحة. عشان كده اختباره مختلف: مش بتدور على قيمة، بتدور على تغذية سليمة وإشارات موجودة ومفيش شورت.</p>
+  <div class="doc-grid">
+    <aside class="infobox"><h2>بطاقة القطعة</h2><div class="ib-row"><div class="k">النوع</div><div class="v">دائرة متكاملة (IC)</div></div><div class="ib-row"><div class="k">الرمز على البوردة</div><div class="v">U (وأحيانًا IC)</div></div><div class="ib-row"><div class="k">العلب الشائعة</div><div class="v">DIP، SOIC، TSSOP، QFN، BGA</div></div><div class="ib-row"><div class="k">القطبية</div><div class="v">له اتجاه — الطرف الأول (Pin 1) محدد</div></div><div class="ib-row"><div class="k">أشهر عطل</div><div class="v">شورت على خط التغذية، أو خرج ميت</div></div><div class="ib-row"><div class="k">إزاي تختبره</div><div class="v">تغذية + شورت على الخطوط + إشارة، مش أوم</div></div></aside>
+    <div class="art"><section class="sec"><h2><span class="n">صورة</span> شكل القطعة</h2><div class="figs"><figure class="fig"><img src="img/component-ic-1.jpg" alt="آيسي في علبة DIP — الأرجل على الجانبين." width="700" height="466" loading="lazy" decoding="async"><figcaption><b>آيسي في علبة DIP — الأرجل على الجانبين.</b><span class="credit">المصوّر: Retired electrician — CC0 — ويكيميديا كومنز</span></figcaption></figure><figure class="fig"><img src="img/component-ic-2.jpg" alt="آيسيان DIP بكتابة الطراز على الوش." width="700" height="700" loading="lazy" decoding="async"><figcaption><b>آيسيان DIP بكتابة الطراز على الوش.</b><span class="credit">المصوّر: Retired electrician — CC0 — ويكيميديا كومنز</span></figcaption></figure></div></section><nav class="toc"><h2>المحتويات</h2><ol><li><a href="#s1">بيعمل إيه في الدايرة</a></li><li><a href="#s2">قراءة الطراز والعلبة</a></li><li><a href="#s3">اتجاه الطرف الأول</a></li><li><a href="#s4">التركيب واللحام</a></li><li><a href="#s5">الأعطال</a></li><li><a href="#s6">الاختبار: منهج مختلف</a></li><li><a href="#s7">قطع بتتلخبط معاها</a></li></ol></nav><section class="sec" id="s1"><h2><span class="n">1</span> بيعمل إيه في الدايرة</h2>
+<p>الآيسي بيجمع وظايف كتير في شريحة واحدة: معالج، مكبر صوت، متحكم شحن، ذاكرة، حساس، أو دائرة تحكم كاملة.</p>
+<ul>
+<li>بيتحكم في أجزاء البوردة وبيوصل بينها.</li>
+<li>بيحوّل الإشارات (تناظري ↔ رقمي).</li>
+<li>بيشيل وظايف الحماية والقياس.</li>
+</ul>
+<p>عشان كده الأعطال فيه بتظهر كوظايف ناقصة: صوت مش شغال، شاشة مش بتنوّر، شحن مش بيدخل، حساس مش بيقرا.</p>
+</section><section class="sec" id="s2"><h2><span class="n">2</span> قراءة الطراز والعلبة</h2>
+<p>الكتابة على الآيسي هي الطراز، وهي مفتاح كل حاجة: منها بتجيب الداتاشيت (ترتيب الأرجل، الجهد، الوظيفة).</p>
+<table>
+<thead><tr><th>العلبة</th><th>شكلها</th><th>ملاحظات</th></tr></thead>
+<tbody>
+<tr><td>DIP</td><td>أرجل على جانبين، بتدخل في ثقوب</td><td>سهلة الفك والتركيب</td></tr>
+<tr><td>SOIC / SOP</td><td>أرجل قصيرة على جانبين</td><td>أشهر علبة SMD للآيسيهات البسيطة</td></tr>
+<tr><td>TSSOP</td><td>أرجل أدق وأقرب</td><td>محتاجة مكبر ويد ثابتة</td></tr>
+<tr><td>QFN / DFN</td><td>مفيش أرجل بارزة، لحام تحت الجسم</td><td>أشهر علبة في آيسيهات الباور</td></tr>
+<tr><td>BGA</td><td>كرات لحام تحت الشريحة</td><td>محتاجة شغل متخصص</td></tr>
+</tbody></table>
+<div class="note"><b>الكتابة المختصرة:</b> الآيسيهات الصغيرة بيكتبوا عليها جزء من الطراز أو كود مصنع. نفس الكود ممكن يتكرر بين مصنعين، فلازم ترجع للمخطط أو تبحث بالكود كامل مع اسم البوردة.</div>
+</section><section class="sec" id="s3"><h2><span class="n">3</span> اتجاه الطرف الأول</h2>
+<div class="rule"><b>القاعدة:</b> فيه علامة على الآيسي بتحدد الطرف الأول: نقطة، أو خط، أو حرف في ركن، أو شق (Notch) في نهاية العلبة. الأرجل بتتقري عكس عقارب الساعة من الطرف الأول.<span class="eq">pin 1 marker → numbering counter-clockwise (top view)</span></div>
+<ul>
+<li><b>DIP</b>: شق في نص العلبة من ناحية، والطرف الأول جنبه.</li>
+<li><b>SOIC</b>: نقطة أو خط على أحد الأركان.</li>
+<li><b>QFN</b>: نقطة على الركن + مساحة معدنية للطرف الأول.</li>
+<li><b>على البوردة</b>: علامة أو نقطة على السلك سكرين في نفس الركن.</li>
+</ul>
+<div class="note warn"><b>غلطة مكلفة:</b> تركيب آيسي بالعكس بيحرقه في ثواني، وممكن يحرق اللي حواليه كمان. اتأكد من الطرف الأول مرتين قبل اللحام.</div>
+</section><section class="sec" id="s4"><h2><span class="n">4</span> التركيب واللحام</h2>
+<ul>
+<li><b>DIP</b>: سوكت أو لحام مباشر. السوكت بيخلي التغيير سهل.</li>
+<li><b>SOIC/TSSOP</b>: فلاكس + هوت إير أو مكواة برأس رفيع، وتنضيف الأرجل الزيادة بمكواة وشريط نحاس (Wick).</li>
+<li><b>QFN</b>: الهوت إير ضروري غالبًا، والمساحة اللي تحت الجسم محتاجة قصدير معجون أو طبقة قصدير رقيقة.</li>
+<li><b>الحرارة</b>: الآيسي بيتحمل حرارة محدودة. الحرارة الزيادة بتفك اللحام الداخلي (خصوصًا في BGA) وبتخلي الشريحة تبوظ.</li>
+</ul>
+</section><section class="sec" id="s5"><h2><span class="n">5</span> الأعطال</h2>
+<table>
+<thead><tr><th>العطل</th><th>إزاي بيبان</th></tr></thead>
+<tbody>
+<tr><td>شورت على خط التغذية</td><td>الخط مقفول على الأرضي، سخونة موضعية، سحب تيار عالي</td></tr>
+<tr><td>مفيش خرج</td><td>الآيسي واخد تغذية لكن مفيش إشارة خارجة</td></tr>
+<tr><td>لحام فاكك</td><td>أعطال متقطعة مع الحرارة أو الضغط</td></tr>
+<tr><td>تلف داخلي</td><td>وظيفة واحدة ناقصة (صوت، شحن، إضاءة) مع تغذية سليمة</td></tr>
+</tbody></table>
+</section><section class="sec" id="s6"><h2><span class="n">6</span> الاختبار: منهج مختلف</h2>
+<ol>
+<li><b>اتأكد من التغذية</b>: قيس الفولت على أرجل التغذية (VCC وGND) في وضع الفولت. مفيش تغذية = المشكلة قبل الآيسي.</li>
+<li><b>شورت على الخطوط</b>: في وضع الدايود، قيس من أرجل الآيسي للأرضي وقارن ببوردة سليمة. القراءة القريبة من الصفر على خط تغذية = شورت.</li>
+<li><b>الإشارات</b>: وجود إشارة على الدخل وغيابها على الخرج = الآيسي مش شغال (أو حاجة قبله زي مقاومة أو مكثف).</li>
+<li><b>الحرارة</b>: آيسي بيسخن بسرعة من غير حمل = مشتبه قوي.</li>
+<li><b>الاستبدال</b>: الطريقة الأخيرة، وبعد التأكد من التغذية والشورت والإشارات.</li>
+</ol>
+<div class="note"><b>مهم:</b> الأفوميتر مش هيقولك إن الآيسي سليم. هو بيقولك إن التغذية موجودة ومفيش شورت. الحكم النهائي من الإشارة أو من الاستبدال.</div>
+</section><section class="sec" id="s7"><h2><span class="n">7</span> قطع بتتلخبط معاها</h2>
+<ul>
+<li><b>ريجوليتور وموسفت في نفس العلبة</b>: شكل TO-220 أو SOT-23 متشابه جدًا.</li>
+<li><b>آيسيهات بنفس العلبة وطرازات مختلفة</b>: مش بديل لبعض. الطراز لازم يطابق أو يكون بديل معلن في الداتاشيت.</li>
+<li><b>البديل</b>: نفس الطراز بالظبط، أو بديل مذكور رسميًا في الداتاشيت (Pin-compatible).</li>
+</ul>
+</section><section class="rel"><h2>قطع مرتبطة</h2><ul><li><b><a href="pmic.html">آيسي الباور (PMIC)</a></b> — آيسي باور: نفس الشكل، ووظيفة محددة في التغذية.</li><li><b><a href="mosfet.html">الموسفت (MOSFET)</a></b> — مفاتيح الباور اللي بتغذي الآيسي.</li><li><b><a href="capacitor-ceramic.html">مكثف السيراميك</a></b> — مكثفات الفصل حواليه هي اللي بتحافظ على استقراره.</li></ul><p style="margin:9px 0 0"><a href="index.html#parts">كل القطع ←</a></p></section></div>
+  </div>
+</article>
+<div class="packcta">
+  <div><p class="t">محتاج باك صيانة كامل؟</p>
+  <p class="d">باكات أعطال الموبايل: كل باك 34 صفحة و10 حالات ونسخة متختّمة باسمك، وموقع كامل لورشتك.</p></div>
+  <a class="btn" href="../warsha/">شوف الباكات ←</a>
+</div>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><strong style="color:var(--text)">نصيحة تك — القطع الإلكترونية</strong>. صفحة لكل قطعة: وظيفتها، أنواعها وأكوادها، طريقة تركيبها، أعطالها، واختبارها بالأفوميتر.</p>
+<p>الأرقام والقواعد المكتوبة هنا هي القواعد القياسية (أكواد المقاومات والمكثفات، اتجاه أطراف الدايود، جدول مقاسات الـSMD). أي رقم خاص بقطعة معيّنة من نوع معيّن (أقصى جهد، أقصى تيار، قدرة، سرعة) لازم يتأكد من الداتاشيت بتاعها.</p>
+<p>الصور من ويكيميديا كومنز برخص حرة، ومكتوب تحت كل صورة اسم المصوّر والرخصة. الموقع لسه جديد ومش فيه إعلانات ولا تتبع.</p>
+<p><a href="../">نصيحة تك — أسعار ومواصفات الموبايلات ←</a></p>
+</div></footer>
+<script src="app.js"></script>
+</body></html>

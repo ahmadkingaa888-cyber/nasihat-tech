@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الموسفت (MOSFET) — طريقة التركيب والأعطال والاختبار | نصيحة تك القطع الإلكترونية</title>
+<meta name="description" content="الموسفت هو المفتاح اللي بيفتح بجهد مش بتيار، وده اللي بيخليه مناسب للباور. في البوردات الحديثة بقى بديل الترانزستور في معظم مسارات التبديل.">
+<meta name="theme-color" content="#0f1210">
+<meta property="og:type" content="article">
+<meta property="og:title" content="الموسفت (MOSFET) — طريقة التركيب والأعطال والاختبار | نصيحة تك القطع الإلكترونية">
+<meta property="og:description" content="الموسفت هو المفتاح اللي بيفتح بجهد مش بتيار، وده اللي بيخليه مناسب للباور. في البوردات الحديثة بقى بديل الترانزستور في معظم مسارات التبديل.">
+<meta property="og:locale" content="ar_EG">
+<link rel="canonical" href="https://nasihat-tech.pages.dev/components/mosfet">
+<meta property="og:url" content="https://nasihat-tech.pages.dev/components/mosfet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mark">ن</span> نصيحة تك <span class="sub">— القطع الإلكترونية</span></a>
+  <nav class="topnav"><a href="index.html">الرئيسية</a><a href="../">الموبايلات</a><a href="../offers.html">عروض</a><a href="index.html#parts">كل القطع</a></nav>
+  <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="side"><span class="bars"></span> القطع</button>
+</div></header>
+<main class="wrap">
+<div class="crumbs"><a href="index.html">الرئيسية</a><span>›</span><a href="index.html#trans">الترانزستورات والموسفتات</a><span>›</span>الموسفت (MOSFET)</div>
+<div class="layout">
+<aside class="side" id="side"><h2>كل القطع</h2><details class="grp"><summary>البطارية والتغذية</summary><ul><li><a href="battery.html">البطارية</a></li></ul></details><details class="grp"><summary>الشاشة واللمس والكاميرا</summary><ul><li><a href="display.html">الشاشة</a></li><li><a href="touch.html">اللمس (التاتش)</a></li><li><a href="camera.html">الكاميرا</a></li></ul></details><details class="grp"><summary>المقاومات</summary><ul><li><a href="resistor.html">المقاومة</a></li><li><a href="resistor-smd.html">مقاومة SMD</a></li><li><a href="potentiometer.html">المقاومة المتغيرة</a></li></ul></details><details class="grp"><summary>المكثفات</summary><ul><li><a href="capacitor-ceramic.html">مكثف السيراميك</a></li><li><a href="capacitor-electrolytic.html">المكثف الإلكتروليتي</a></li><li><a href="capacitor-tantalum.html">مكثف التانتالوم</a></li></ul></details><details class="grp"><summary>الملفات والمحولات</summary><ul><li><a href="inductor.html">الملف (الإندكتور)</a></li><li><a href="transformer.html">المحول</a></li></ul></details><details class="grp"><summary>الدايودات والليد</summary><ul><li><a href="diode.html">الدايود</a></li><li><a href="diode-schottky.html">دايود شوتكي</a></li><li><a href="diode-zener.html">دايود الزينر</a></li><li><a href="led.html">الليد (LED)</a></li></ul></details><details class="grp" open><summary>الترانزستورات والموسفتات</summary><ul><li><a href="transistor-bjt.html">الترانزستور (BJT)</a></li><li><a href="mosfet.html" aria-current="page">الموسفت (MOSFET)</a></li></ul></details><details class="grp"><summary>الآيسيهات</summary><ul><li><a href="ic.html">الآيسي (الدائرة المتكاملة)</a></li><li><a href="pmic.html">آيسي الباور (PMIC)</a></li></ul></details><p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">القطع التانية هتنزل هنا بالتدريج. <a href="../">موقع الموبايلات ←</a></p><a class="packlink" href="../warsha/">باكات صيانة الموبايل ←</a></aside>
+<article class="doc">
+  <h1>الموسفت (MOSFET)</h1>
+  <p class="lead">الموسفت هو المفتاح اللي بيفتح بجهد مش بتيار، وده اللي بيخليه مناسب للباور. في البوردات الحديثة بقى بديل الترانزستور في معظم مسارات التبديل.</p>
+  <div class="doc-grid">
+    <aside class="infobox"><h2>بطاقة القطعة</h2><div class="ib-row"><div class="k">النوع</div><div class="v">موسفت (MOSFET) — N أو P</div></div><div class="ib-row"><div class="k">الرمز على البوردة</div><div class="v">Q</div></div><div class="ib-row"><div class="k">القيم الشائعة</div><div class="v">مقاومة توصيل من ميللي أوم لأوم، وجهد 20–100V</div></div><div class="ib-row"><div class="k">القطبية</div><div class="v">له اتجاه — N-channel أو P-channel</div></div><div class="ib-row"><div class="k">أشهر عطل</div><div class="v">شورت بين المصرف والمصدر</div></div><div class="ib-row"><div class="k">إزاي تختبره</div><div class="v">دايود الجسم بين D وS + بوابة معزولة</div></div></aside>
+    <div class="art"><section class="sec"><h2><span class="n">صورة</span> شكل القطعة</h2><div class="figs"><figure class="fig"><img src="img/component-mosfet-1.jpg" alt="موسفت في علبة TO-220." width="700" height="1050" loading="lazy" decoding="async"><figcaption><b>موسفت في علبة TO-220.</b><span class="credit">المصوّر: Retired electrician — CC0 — ويكيميديا كومنز</span></figcaption></figure><figure class="fig"><img src="img/component-mosfet-2.jpg" alt="موسفت TO-220 مركب على مبرد." width="700" height="933" loading="lazy" decoding="async"><figcaption><b>موسفت TO-220 مركب على مبرد.</b><span class="credit">المصوّر: Raimond Spekking — CC BY-SA 4.0 — ويكيميديا كومنز</span></figcaption></figure></div></section><nav class="toc"><h2>المحتويات</h2><ol><li><a href="#s1">بيعمل إيه في الدايرة</a></li><li><a href="#s2">N-channel و P-channel</a></li><li><a href="#s3">الأرجل والاتجاه</a></li><li><a href="#s4">التركيب والأعطال</a></li><li><a href="#s5">الاختبار بالأفوميتر</a></li><li><a href="#s6">قطع بتتلخبط معاها</a></li></ol></nav><section class="sec" id="s1"><h2><span class="n">1</span> بيعمل إيه في الدايرة</h2>
+<p>الموسفت تلات أرجل: البوابة (Gate) والمصدر (Source) والمصرف (Drain). جهد على البوابة بيفتح قناة بين المصرف والمصدر.</p>
+<ul>
+<li><b>مفتاح باور</b>: في محولات الباور ومسارات الشحن.</li>
+<li><b>تحكم في الحمل</b>: ليدات، موتورات، سخانات.</li>
+<li><b>حماية</b>: قطع التيار عند عطل أو جهد زيادة.</li>
+<li><b>تبديل سريع</b>: في الـPWM والإنفرتر.</li>
+</ul>
+</section><section class="sec" id="s2"><h2><span class="n">2</span> N-channel و P-channel</h2>
+<table>
+<thead><tr><th></th><th>N-channel</th><th>P-channel</th></tr></thead>
+<tbody>
+<tr><td>بيفتح إمتى</td><td>لما البوابة تبقى أعلى من المصدر</td><td>لما البوابة تبقى أقل من المصدر</td></tr>
+<tr><td>مكانه</td><td>على الأرضي (Low-side)</td><td>على الموجب (High-side)</td></tr>
+<tr><td>البديل الأشهر</td><td>أرخص وأقل مقاومة</td><td>أغلى، بيتحط في مسار الموجب</td></tr>
+</tbody></table>
+<div class="rule"><b>القاعدة:</b> الموسفت بيتحكم بالجهد مش بالتيار. البوابة معزولة، فأي شحنة عليها بتفضل. ده السبب في مقاومة تفريغ البوابة في معظم الدوائر.<span class="eq">Vgs(th) = voltage where the channel starts to conduct</span></div>
+</section><section class="sec" id="s3"><h2><span class="n">3</span> الأرجل والاتجاه</h2>
+<ul>
+<li><b>TO-220</b>: غالبًا G-D-S، لكن مش دايماً. الداتاشيت هو المرجع.</li>
+<li><b>SOT-23</b>: طرف واحد في ناحية (البوابة عادة)، واتنين في الناحية التانية.</li>
+<li><b>QFN / DFN</b>: البوابة والمصدر تحت الجسم، والمصرف على مساحة كبيرة.</li>
+</ul>
+<div class="note warn"><b>حساسية الكهربا الساكنة:</b> البوابة معزولة بطبقة رقيقة جدًا، وأي شحنة ساكنة من إيدك ممكن تخرقها. استخدم سوار أرضي أو المس البوردة قبل ما تلمس الموسفت.</div>
+</section><section class="sec" id="s4"><h2><span class="n">4</span> التركيب والأعطال</h2>
+<ul>
+<li><b>الحرارة</b>: الموسفت بيسخن، ومحتاج مساحة نحاس أو مبرد. تركيب موصفت أقوى من غير تحسين التبريد بيخليه يسخن أكتر.</li>
+<li><b>مقاومة البوابة</b>: لازم تكون موجودة زي التصميم؛ من غيرها الموسفت بيتذبذب أو بيتحرق.</li>
+<li><b>الأعطال</b>: شورت بين D وS (الأشهر)، أو البوابة بقت موصلة (بيبقى مفتوح على طول)، أو مفتوح.</li>
+<li><b>الأعراض</b>: الباور مش بيشتغل، سخونة، سحب تيار، أو الجهاز بيفصل بعد شوية.</li>
+</ul>
+</section><section class="sec" id="s5"><h2><span class="n">5</span> الاختبار بالأفوميتر</h2>
+<ol>
+<li><b>افك الموسفت</b> من البوردة (أو افصل طرفين على الأقل).</li>
+<li><b>بين المصرف والمصدر</b>: فيه دايود جسم (Body diode) جوه الموسفت، فهتقرا حوالي 0.4–0.6 فولت في اتجاه، و<span class="mono">OL</span> في العكس. ده طبيعي.</li>
+<li><b>قراءة قريبة من الصفر في الاتجاهين بين D وS</b> = شورت، الموسفت بايظ.</li>
+<li><b>بين البوابة وأي طرف تاني</b>: المفروض <span class="mono">OL</span> (البوابة معزولة). أي قراءة = تلف في العزل.</li>
+<li><b>اختبار الفتح</b>: بعض الأفوميترات في وضع الدايود بتشحن البوابة، فالموسفت بيفتح وبيبان كأنه شورت لثواني. ده مش عطل.</li>
+</ol>
+</section><section class="sec" id="s6"><h2><span class="n">6</span> قطع بتتلخبط معاها</h2>
+<ul>
+<li><b>ترانزستور BJT</b>: نفس الشكل، لكن BJT بيتحكم فيه بالتيار واختباره مختلف.</li>
+<li><b>ريجوليتور</b>: شكل TO-220 بنفس التلات أرجل، لكن وظيفته تثبيت جهد مش تبديل.</li>
+<li><b>البديل</b>: نفس القناة (N مكان N)، وجهد Vds مساوي أو أعلى، وتيار مساوي أو أعلى، ومقاومة توصيل (Rds(on)) مساوية أو أقل. تغيير الموسفت لموسفت أضعف بيحرقه.</li>
+</ul>
+</section><section class="rel"><h2>قطع مرتبطة</h2><ul><li><b><a href="transistor-bjt.html">الترانزستور (BJT)</a></b> — الترانزستور العادي بديله في الإشارات الصغيرة.</li><li><b><a href="ic.html">الآيسي (الدائرة المتكاملة)</a></b> — الموسفت بيقعد جنب الآيسي في دوائر الباور.</li><li><b><a href="inductor.html">الملف (الإندكتور)</a></b> — مفتاح الموسفت هو اللي بيدير طاقة الملف في محول الباور.</li></ul><p style="margin:9px 0 0"><a href="index.html#parts">كل القطع ←</a></p></section></div>
+  </div>
+</article>
+<div class="packcta">
+  <div><p class="t">محتاج باك صيانة كامل؟</p>
+  <p class="d">باكات أعطال الموبايل: كل باك 34 صفحة و10 حالات ونسخة متختّمة باسمك، وموقع كامل لورشتك.</p></div>
+  <a class="btn" href="../warsha/">شوف الباكات ←</a>
+</div>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><strong style="color:var(--text)">نصيحة تك — القطع الإلكترونية</strong>. صفحة لكل قطعة: وظيفتها، أنواعها وأكوادها، طريقة تركيبها، أعطالها، واختبارها بالأفوميتر.</p>
+<p>الأرقام والقواعد المكتوبة هنا هي القواعد القياسية (أكواد المقاومات والمكثفات، اتجاه أطراف الدايود، جدول مقاسات الـSMD). أي رقم خاص بقطعة معيّنة من نوع معيّن (أقصى جهد، أقصى تيار، قدرة، سرعة) لازم يتأكد من الداتاشيت بتاعها.</p>
+<p>الصور من ويكيميديا كومنز برخص حرة، ومكتوب تحت كل صورة اسم المصوّر والرخصة. الموقع لسه جديد ومش فيه إعلانات ولا تتبع.</p>
+<p><a href="../">نصيحة تك — أسعار ومواصفات الموبايلات ←</a></p>
+</div></footer>
+<script src="app.js"></script>
+</body></html>

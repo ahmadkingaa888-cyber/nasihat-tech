@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دايود الزينر — طريقة التركيب والأعطال والاختبار | نصيحة تك القطع الإلكترونية</title>
+<meta name="description" content="الزينر بيشتغل في الاتجاه العكسي: لما الجهد يوصل لقيمته، بيبدأ يعدي تيار ويحافظ على الجهد ثابت. ده اللي بيخليه منظم جهد بسيط وحامي خطوط.">
+<meta name="theme-color" content="#0f1210">
+<meta property="og:type" content="article">
+<meta property="og:title" content="دايود الزينر — طريقة التركيب والأعطال والاختبار | نصيحة تك القطع الإلكترونية">
+<meta property="og:description" content="الزينر بيشتغل في الاتجاه العكسي: لما الجهد يوصل لقيمته، بيبدأ يعدي تيار ويحافظ على الجهد ثابت. ده اللي بيخليه منظم جهد بسيط وحامي خطوط.">
+<meta property="og:locale" content="ar_EG">
+<link rel="canonical" href="https://nasihat-tech.pages.dev/components/diode-zener">
+<meta property="og:url" content="https://nasihat-tech.pages.dev/components/diode-zener">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mark">ن</span> نصيحة تك <span class="sub">— القطع الإلكترونية</span></a>
+  <nav class="topnav"><a href="index.html">الرئيسية</a><a href="../">الموبايلات</a><a href="../offers.html">عروض</a><a href="index.html#parts">كل القطع</a></nav>
+  <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="side"><span class="bars"></span> القطع</button>
+</div></header>
+<main class="wrap">
+<div class="crumbs"><a href="index.html">الرئيسية</a><span>›</span><a href="index.html#diodes">الدايودات والليد</a><span>›</span>دايود الزينر</div>
+<div class="layout">
+<aside class="side" id="side"><h2>كل القطع</h2><details class="grp"><summary>البطارية والتغذية</summary><ul><li><a href="battery.html">البطارية</a></li></ul></details><details class="grp"><summary>الشاشة واللمس والكاميرا</summary><ul><li><a href="display.html">الشاشة</a></li><li><a href="touch.html">اللمس (التاتش)</a></li><li><a href="camera.html">الكاميرا</a></li></ul></details><details class="grp"><summary>المقاومات</summary><ul><li><a href="resistor.html">المقاومة</a></li><li><a href="resistor-smd.html">مقاومة SMD</a></li><li><a href="potentiometer.html">المقاومة المتغيرة</a></li></ul></details><details class="grp"><summary>المكثفات</summary><ul><li><a href="capacitor-ceramic.html">مكثف السيراميك</a></li><li><a href="capacitor-electrolytic.html">المكثف الإلكتروليتي</a></li><li><a href="capacitor-tantalum.html">مكثف التانتالوم</a></li></ul></details><details class="grp"><summary>الملفات والمحولات</summary><ul><li><a href="inductor.html">الملف (الإندكتور)</a></li><li><a href="transformer.html">المحول</a></li></ul></details><details class="grp" open><summary>الدايودات والليد</summary><ul><li><a href="diode.html">الدايود</a></li><li><a href="diode-schottky.html">دايود شوتكي</a></li><li><a href="diode-zener.html" aria-current="page">دايود الزينر</a></li><li><a href="led.html">الليد (LED)</a></li></ul></details><details class="grp"><summary>الترانزستورات والموسفتات</summary><ul><li><a href="transistor-bjt.html">الترانزستور (BJT)</a></li><li><a href="mosfet.html">الموسفت (MOSFET)</a></li></ul></details><details class="grp"><summary>الآيسيهات</summary><ul><li><a href="ic.html">الآيسي (الدائرة المتكاملة)</a></li><li><a href="pmic.html">آيسي الباور (PMIC)</a></li></ul></details><p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">القطع التانية هتنزل هنا بالتدريج. <a href="../">موقع الموبايلات ←</a></p><a class="packlink" href="../warsha/">باكات صيانة الموبايل ←</a></aside>
+<article class="doc">
+  <h1>دايود الزينر</h1>
+  <p class="lead">الزينر بيشتغل في الاتجاه العكسي: لما الجهد يوصل لقيمته، بيبدأ يعدي تيار ويحافظ على الجهد ثابت. ده اللي بيخليه منظم جهد بسيط وحامي خطوط.</p>
+  <div class="doc-grid">
+    <aside class="infobox"><h2>بطاقة القطعة</h2><div class="ib-row"><div class="k">النوع</div><div class="v">دايود زينر (انهيار عكسي محكوم)</div></div><div class="ib-row"><div class="k">الرمز على البوردة</div><div class="v">D أو ZD</div></div><div class="ib-row"><div class="k">القيم الشائعة</div><div class="v">3.3V، 5.1V، 12V، 24V — وقدرة 0.5W أو 1W</div></div><div class="ib-row"><div class="k">القطبية</div><div class="v">له اتجاه — بيتركب عكسي (الشريط ناحية الموجب)</div></div><div class="ib-row"><div class="k">أشهر عطل</div><div class="v">شورت، أو فقد تنظيم الجهد</div></div><div class="ib-row"><div class="k">إزاي تختبره</div><div class="v">وضع الدايود للأمام + مصدر ومقاومة لقياس جهد الانهيار</div></div></aside>
+    <div class="art"><section class="sec"><h2><span class="n">صورة</span> شكل القطعة</h2><div class="figs"><figure class="fig"><img src="img/component-diode-zener-1.jpg" alt="دايود زينر زجاجي مقرّب." width="700" height="359" loading="lazy" decoding="async"><figcaption><b>دايود زينر زجاجي مقرّب.</b><span class="credit">المصوّر: Mister rf — CC BY-SA 4.0 — ويكيميديا كومنز</span></figcaption></figure><figure class="fig"><img src="img/component-diode-zener-2.jpg" alt="شريط دايودات زينر زجاجية." width="700" height="466" loading="lazy" decoding="async"><figcaption><b>شريط دايودات زينر زجاجية.</b><span class="credit">المصوّر: Retired electrician — CC0 — ويكيميديا كومنز</span></figcaption></figure></div></section><nav class="toc"><h2>المحتويات</h2><ol><li><a href="#s1">بيعمل إيه في الدايرة</a></li><li><a href="#s2">قراءة جهد الزينر</a></li><li><a href="#s3">الاتجاه: عكس الدايود العادي</a></li><li><a href="#s4">التركيب والأعطال</a></li><li><a href="#s5">الاختبار: ليه الأفوميتر مش كفاية</a></li><li><a href="#s6">قطع بتتلخبط معاها</a></li></ol></nav><section class="sec" id="s1"><h2><span class="n">1</span> بيعمل إيه في الدايرة</h2>
+<p>الزينر دايود عادي في الاتجاه الأمامي، لكن في الاتجاه العكسي بيبدأ يوصل تيار عند جهد معين (جهد الانهيار) ويثبت الجهد عنده.</p>
+<ul>
+<li><b>تثبيت جهد</b>: خط 5 فولت محمي بزينر 5.1 فولت، لو الجهد طلع فوق بيسحب تيار ويثبته.</li>
+<li><b>حماية من الجهد الزيادة</b>: على دخل الشاحن أو خط البيانات.</li>
+<li><b>مرجع جهد</b> في دوائر التنظيم والقياس.</li>
+<li><b>حماية البوابة (Gate)</b> في الموسفتات: زينر بين البوابة والمصدر بيمنع الجهد الزيادة.</li>
+</ul>
+</section><section class="sec" id="s2"><h2><span class="n">2</span> قراءة جهد الزينر</h2>
+<p>الزينر بيتكتب عليه جهده: <span class="mono">5V1</span> يعني 5.1 فولت، <span class="mono">12V</span> يعني 12 فولت، <span class="mono">3V3</span> يعني 3.3 فولت. أحيانًا بيبقى كود طراز زي <span class="mono">BZX55C5V1</span> أو <span class="mono">1N4733</span>.</p>
+<div class="rule"><b>القاعدة:</b> الرقم اللي فيه V هو جهد الانهيار. الحرف بعد الرقم بيدي التسامح، والقدرة بتتحدد من العلبة والداتاشيت.<span class="eq">5V1 = 5.1 V · 12V = 12 V · 3V3 = 3.3 V</span></div>
+<div class="note"><b>مهم:</b> جهد الزينر بيتقاس عند تيار معين (غالبًا بضعة ميللي أمبير). لو التيار قليل جدًا، الجهد المقاس هيطلع أقل من المكتوب. متحكمش على الزينر من قراءة أفوميتر عادي.</div>
+</section><section class="sec" id="s3"><h2><span class="n">3</span> الاتجاه: عكس الدايود العادي</h2>
+<div class="rule"><b>القاعدة:</b> الزينر بيتركب <b>عكسي</b>: الكاثود (الشريط) ناحية الموجب، والأنود ناحية السالب. كده بيشتغل كمنظم.<span class="eq">normal diode: band toward negative · zener: band toward positive rail</span></div>
+<p>في الاتجاه الأمامي هو دايود عادي (0.6–0.7 فولت). القيمة اللي بيهمك هي في العكس.</p>
+<div class="note warn"><b>غلطة شائعة:</b> تركيب الزينر بنفس اتجاه الدايود العادي في دايرة حماية بيخلي الجهد يعدي عادي ويضرب اللي بعده.</div>
+</section><section class="sec" id="s4"><h2><span class="n">4</span> التركيب والأعطال</h2>
+<ul>
+<li><b>القدرة</b>: الزينر اللي بيسحب تيار كبير بيسخن. 0.5 وات في علبة زجاجية صغيرة مش هتستحمل تيار كبير.</li>
+<li><b>مقاومة على التوالي</b>: الزينر لوحده على خط باور بيسحب تيار كبير ويحرق نفسه؛ لازم مقاومة أو مصدر تيار محدود.</li>
+<li><b>الأعطال</b>: شورت (أشهر عطل)، أو جهد انهيار اتغير، أو مفتوح.</li>
+<li><b>على البوردة</b>: زينر مقفول بيقفل الخط اللي هو عليه، والجهاز مش بيفتح.</li>
+</ul>
+</section><section class="sec" id="s5"><h2><span class="n">5</span> الاختبار: ليه الأفوميتر مش كفاية</h2>
+<ol>
+<li><b>وضع الدايود</b>: في الاتجاه الأمامي هتقرا 0.6–0.7 فولت (زي أي دايود سيليكون).</li>
+<li><b>العكس</b>: الأفوميتر بيدي جهد صغير (حوالي 2–3 فولت في أغلب الأجهزة)، فمش هيقدر يوصل لجهد انهيار زينر 5 فولت. هتقرا <span class="mono">OL</span> حتى لو الزينر سليم.</li>
+<li><b>الاختبار الحقيقي</b>: مصدر جهد متغير + مقاومة (1 كيلو أوم مثلًا) على التوالي، وقيس الجهد على الزينر. هتلاقيه بيثبت عند قيمته.</li>
+<li><b>على البوردة</b>: لو الزينر شورت، الخط هيبقى مقفول في الاتجاهين. افكه واختبر الخط تاني.</li>
+</ol>
+<div class="note"><b>ملخص:</b> قراءة OL في العكس معناها إن الأفوميتر مش قادر يوصل لجهد الانهيار — مش دليل على إن الزينر سليم.</div>
+</section><section class="sec" id="s6"><h2><span class="n">6</span> قطع بتتلخبط معاها</h2>
+<ul>
+<li><b>دايود عادي</b>: نفس الشكل، بس مفيهوش جهد انهيار محدد. لو ركبته مكان زينر، الحماية بتختفي.</li>
+<li><b>TVS</b>: شكله قريب، لكنه أسرع في الامتصاص ومصمم للنبضات، ومش بديل مباشر في تثبيت الجهد المستمر.</li>
+<li><b>البديل</b>: نفس جهد الانهيار، وقدرة مساوية أو أعلى. جهد أعلى شوية (5.1 مكان 5.0) مقبول في الحماية، لكن مش في مرجع جهد دقيق.</li>
+</ul>
+</section><section class="rel"><h2>قطع مرتبطة</h2><ul><li><b><a href="diode.html">الدايود</a></b> — الزينر بيتقاس عكسي، والدايود العادي أمامي.</li><li><b><a href="diode-schottky.html">دايود شوتكي</a></b> — شكل قريب وجهد أمامي مختلف — متخلطهمش.</li><li><b><a href="resistor.html">المقاومة</a></b> — مقاومة السلسلة هي اللي بتحمي الزينر من الحرق.</li></ul><p style="margin:9px 0 0"><a href="index.html#parts">كل القطع ←</a></p></section></div>
+  </div>
+</article>
+<div class="packcta">
+  <div><p class="t">محتاج باك صيانة كامل؟</p>
+  <p class="d">باكات أعطال الموبايل: كل باك 34 صفحة و10 حالات ونسخة متختّمة باسمك، وموقع كامل لورشتك.</p></div>
+  <a class="btn" href="../warsha/">شوف الباكات ←</a>
+</div>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><strong style="color:var(--text)">نصيحة تك — القطع الإلكترونية</strong>. صفحة لكل قطعة: وظيفتها، أنواعها وأكوادها، طريقة تركيبها، أعطالها، واختبارها بالأفوميتر.</p>
+<p>الأرقام والقواعد المكتوبة هنا هي القواعد القياسية (أكواد المقاومات والمكثفات، اتجاه أطراف الدايود، جدول مقاسات الـSMD). أي رقم خاص بقطعة معيّنة من نوع معيّن (أقصى جهد، أقصى تيار، قدرة، سرعة) لازم يتأكد من الداتاشيت بتاعها.</p>
+<p>الصور من ويكيميديا كومنز برخص حرة، ومكتوب تحت كل صورة اسم المصوّر والرخصة. الموقع لسه جديد ومش فيه إعلانات ولا تتبع.</p>
+<p><a href="../">نصيحة تك — أسعار ومواصفات الموبايلات ←</a></p>
+</div></footer>
+<script src="app.js"></script>
+</body></html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آيسي الباور (PMIC) — طريقة التركيب والأعطال والاختبار | نصيحة تك القطع الإلكترونية</title>
+<meta name="description" content="في الموبايل، آيسي الباور هو مدير الكهربا: بياخد من الشاحن، بيشحن البطارية، وبيطلع خطوط جهد مختلفة لكل جزء. لما يبوظ، الجهاز بيموت أو بيسخن أو مش بيشحن">
+<meta name="theme-color" content="#0f1210">
+<meta property="og:type" content="article">
+<meta property="og:title" content="آيسي الباور (PMIC) — طريقة التركيب والأعطال والاختبار | نصيحة تك القطع الإلكترونية">
+<meta property="og:description" content="في الموبايل، آيسي الباور هو مدير الكهربا: بياخد من الشاحن، بيشحن البطارية، وبيطلع خطوط جهد مختلفة لكل جزء. لما يبوظ، الجهاز بيموت أو بيسخن أو مش بيشحن">
+<meta property="og:locale" content="ar_EG">
+<link rel="canonical" href="https://nasihat-tech.pages.dev/components/pmic">
+<meta property="og:url" content="https://nasihat-tech.pages.dev/components/pmic">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mark">ن</span> نصيحة تك <span class="sub">— القطع الإلكترونية</span></a>
+  <nav class="topnav"><a href="index.html">الرئيسية</a><a href="../">الموبايلات</a><a href="../offers.html">عروض</a><a href="index.html#parts">كل القطع</a></nav>
+  <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="side"><span class="bars"></span> القطع</button>
+</div></header>
+<main class="wrap">
+<div class="crumbs"><a href="index.html">الرئيسية</a><span>›</span><a href="index.html#ics">الآيسيهات</a><span>›</span>آيسي الباور (PMIC)</div>
+<div class="layout">
+<aside class="side" id="side"><h2>كل القطع</h2><details class="grp"><summary>البطارية والتغذية</summary><ul><li><a href="battery.html">البطارية</a></li></ul></details><details class="grp"><summary>الشاشة واللمس والكاميرا</summary><ul><li><a href="display.html">الشاشة</a></li><li><a href="touch.html">اللمس (التاتش)</a></li><li><a href="camera.html">الكاميرا</a></li></ul></details><details class="grp"><summary>المقاومات</summary><ul><li><a href="resistor.html">المقاومة</a></li><li><a href="resistor-smd.html">مقاومة SMD</a></li><li><a href="potentiometer.html">المقاومة المتغيرة</a></li></ul></details><details class="grp"><summary>المكثفات</summary><ul><li><a href="capacitor-ceramic.html">مكثف السيراميك</a></li><li><a href="capacitor-electrolytic.html">المكثف الإلكتروليتي</a></li><li><a href="capacitor-tantalum.html">مكثف التانتالوم</a></li></ul></details><details class="grp"><summary>الملفات والمحولات</summary><ul><li><a href="inductor.html">الملف (الإندكتور)</a></li><li><a href="transformer.html">المحول</a></li></ul></details><details class="grp"><summary>الدايودات والليد</summary><ul><li><a href="diode.html">الدايود</a></li><li><a href="diode-schottky.html">دايود شوتكي</a></li><li><a href="diode-zener.html">دايود الزينر</a></li><li><a href="led.html">الليد (LED)</a></li></ul></details><details class="grp"><summary>الترانزستورات والموسفتات</summary><ul><li><a href="transistor-bjt.html">الترانزستور (BJT)</a></li><li><a href="mosfet.html">الموسفت (MOSFET)</a></li></ul></details><details class="grp" open><summary>الآيسيهات</summary><ul><li><a href="ic.html">الآيسي (الدائرة المتكاملة)</a></li><li><a href="pmic.html" aria-current="page">آيسي الباور (PMIC)</a></li></ul></details><p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">القطع التانية هتنزل هنا بالتدريج. <a href="../">موقع الموبايلات ←</a></p><a class="packlink" href="../warsha/">باكات صيانة الموبايل ←</a></aside>
+<article class="doc">
+  <h1>آيسي الباور (PMIC)</h1>
+  <p class="lead">في الموبايل، آيسي الباور هو مدير الكهربا: بياخد من الشاحن، بيشحن البطارية، وبيطلع خطوط جهد مختلفة لكل جزء. لما يبوظ، الجهاز بيموت أو بيسخن أو مش بيشحن.</p>
+  <div class="doc-grid">
+    <aside class="infobox"><h2>بطاقة القطعة</h2><div class="ib-row"><div class="k">النوع</div><div class="v">آيسي إدارة باور (PMIC / Charger IC)</div></div><div class="ib-row"><div class="k">الرمز على البوردة</div><div class="v">U</div></div><div class="ib-row"><div class="k">العلب الشائعة</div><div class="v">QFN وBGA صغيرة</div></div><div class="ib-row"><div class="k">القطبية</div><div class="v">له اتجاه — الطرف الأول محدد بنقطة</div></div><div class="ib-row"><div class="k">أشهر عطل</div><div class="v">شورت على خط البطارية أو خط الشحن</div></div><div class="ib-row"><div class="k">إزاي تختبره</div><div class="v">قيس خطوط الجهد والسحب، مش أوم على الأرجل</div></div></aside>
+    <div class="art"><section class="sec"><h2><span class="n">صورة</span> شكل القطعة</h2><div class="figs"><figure class="fig"><img src="img/component-pmic-1.jpg" alt="آيسي في علبة QFN بدون أطراف بارزة، وهو المقاس الشائع لآيسيهات الباور." width="700" height="700" loading="lazy" decoding="async"><figcaption><b>آيسي في علبة QFN بدون أطراف بارزة، وهو المقاس الشائع لآيسيهات الباور.</b><span class="credit">المصوّر: User Mike1024 — Public domain — ويكيميديا كومنز</span></figcaption></figure></div></section><nav class="toc"><h2>المحتويات</h2><ol><li><a href="#s1">بيعمل إيه</a></li><li><a href="#s2">قراءة الطراز والعلاقة بالبوردة</a></li><li><a href="#s3">التركيب</a></li><li><a href="#s4">الأعطال الشائعة</a></li><li><a href="#s5">منهج الاختبار</a></li><li><a href="#s6">قطع بتتلخبط معاها</a></li></ol></nav><section class="sec" id="s1"><h2><span class="n">1</span> بيعمل إيه</h2>
+<p>آيسي الباور بيجمع وظايف كتير في شريحة واحدة:</p>
+<ul>
+<li><b>إدارة الشحن</b>: بيحدد تيار الشحن، وبيوقف عند امتلاء البطارية.</li>
+<li><b>محولات جهد</b>: بينزل جهد البطارية لخطوط 1.8V و3.3V وغيرها (Buck/Boost/LDO).</li>
+<li><b>ترتيب التشغيل</b>: بيشغّل خطوط الباور بترتيب معين عند الضغط على الزرار.</li>
+<li><b>حماية</b>: من التيار الزيادة والحرارة والجهد الزيادة.</li>
+</ul>
+</section><section class="sec" id="s2"><h2><span class="n">2</span> قراءة الطراز والعلاقة بالبوردة</h2>
+<p>آيسي الباور بيتكتب عليه طراز قصير. عشان تعرف وظايفه وأرجله، لازم المخطط (Schematic) أو الداتاشيت، وده الفرق بين فني بيخمن وفني بيصلح.</p>
+<ul>
+<li>الطراز + اسم الموبايل = الطريق الأسرع للمخطط.</li>
+<li>لو مفيش مخطط: اتبع الخطوط النحاس من أرجل الآيسي للمكثفات والملفات، وده بيديك صورة عن خطوط الخرج.</li>
+<li>الملفات والمكثفات الكبيرة حواليه بتحدد خطوط المحولات (Buck).</li>
+</ul>
+</section><section class="sec" id="s3"><h2><span class="n">3</span> التركيب</h2>
+<ul>
+<li><b>الاتجاه</b>: النقطة أو الميل على الوش بتحدد الطرف الأول (Pin 1)، ولازم يطابق النقطة اللي على البوردة. العكس بيلغي خط التغذية أو بيعمل شورت.</li>
+<li><b>العلبة</b>: أغلب PMIC في الموبايل QFN أو BGA بأطراف تحت الجسم، فالفك والتركيب محتاج هوت إير بنوزل مناسب (غالبًا 8–12 مم) وحرارة 350–380° لوقت قصير.</li>
+<li><b>حمي اللي حواليه</b>: غطي الكونكتورات والشاشة والبطارية بورق حراري أو ألومنيوم قبل الهوت إير.</li>
+<li><b>اللحام</b>: نضّف المساحة من القصدير القديم، حط معجون لحام جديد، ثبّت الآيسي، وبعد اللحام افحص الأطراف تحت الميكروسكوب.</li>
+<li><b>الثقوب الحرارية</b>: لو تحت الآيسي ثقوب حرارية، لازم تتلحم صح، وإلا بيسخن ويبوظ تاني.</li>
+</ul>
+<div class="note warn"><b>أمان:</b> افصل البطارية قبل أي شغل على مسار الباور، وافحص الشورت على الخط بعد اللحام قبل ما توصلها تاني.</div>
+</section><section class="sec" id="s4"><h2><span class="n">4</span> الأعطال الشائعة</h2>
+<table>
+<thead><tr><th>العطل</th><th>الأعراض</th></tr></thead>
+<tbody>
+<tr><td>شورت على خط البطارية</td><td>الجهاز مش بيفتح، سخونة عند توصيل الشاحن، سحب تيار كبير</td></tr>
+<tr><td>مفيش شحن</td><td>الجهاز شغال على البطارية بس مش بيشحن</td></tr>
+<tr><td>خط جهد ناقص</td><td>جزء من الجهاز مش شغال (شاشة، كاميرا، صوت)</td></tr>
+<tr><td>تسريب</td><td>البطارية بتفضى والجهاز مقفول</td></tr>
+</tbody></table>
+<div class="note warn"><b>أمان:</b> متحقنش جهد على خط باور عشان "تجرب". ده بيحرق الآيسي والبوردة. أي حقن جهد لازم يكون بجهد الخط نفسه وبمصدر محدود التيار، وبعد ما تتأكد من المخطط.</div>
+</section><section class="sec" id="s5"><h2><span class="n">5</span> منهج الاختبار</h2>
+<ol>
+<li><b>ابدأ من الشاحن</b>: هل فيه جهد واصل للبوردة؟ الشاحن والكابل والكونكتور قبل الآيسي.</li>
+<li><b>قيس خط البطارية</b> في وضع الدايود من الموجب للأرضي، وقارن ببوردة سليمة. قراءة قريبة من الصفر = شورت (غالبًا مكثف أو الآيسي).</li>
+<li><b>افصل المشتبه</b>: شيل المكثفات على الخط واحد واحد، وبعدها الآيسي لو لزم.</li>
+<li><b>السحب</b>: مصدر باور محدود التيار بيوريك السحب الحقيقي. سحب عالي = شورت، سحب صفر = دايرة مفتوحة.</li>
+<li><b>الحرارة</b>: كاميرا حرارية أو لمس حذر (بعد الفصل) بتوريك المكان السخن.</li>
+</ol>
+</section><section class="sec" id="s6"><h2><span class="n">6</span> قطع بتتلخبط معاها</h2>
+<ul>
+<li><b>آيسي الشحن وPMIC</b>: في أجهزة كتير بقوا شريحة واحدة، وفي أجهزة تانية منفصلين. لازم المخطط يحدد.</li>
+<li><b>موسفت الباور</b>: قريب منه على نفس الخطوط، وبيبقى هو السبب أحيانًا بدل الآيسي.</li>
+<li><b>البديل</b>: نفس الطراز بالظبط. الآيسيهات دي مش بتتبدل ببعض حتى لو الشكل واحد.</li>
+</ul>
+</section><section class="rel"><h2>قطع مرتبطة</h2><ul><li><b><a href="ic.html">الآيسي (الدائرة المتكاملة)</a></b> — الآيسي العادي: منطق وإشارة، مش إدارة باور.</li><li><b><a href="battery.html">البطارية</a></b> — خط البطارية هو أول حاجة يتشك فيها في عطل الشحن.</li><li><b><a href="capacitor-ceramic.html">مكثف السيراميك</a></b> — مكثفات الخط بتخفف التموج قبل الآيسي وبعده.</li><li><b><a href="inductor.html">الملف (الإندكتور)</a></b> — في محولات الرفع والخفض اللي الآيسي بيديرها.</li></ul><p style="margin:9px 0 0"><a href="index.html#parts">كل القطع ←</a></p></section></div>
+  </div>
+</article>
+<div class="packcta">
+  <div><p class="t">محتاج باك صيانة كامل؟</p>
+  <p class="d">باكات أعطال الموبايل: كل باك 34 صفحة و10 حالات ونسخة متختّمة باسمك، وموقع كامل لورشتك.</p></div>
+  <a class="btn" href="../warsha/">شوف الباكات ←</a>
+</div>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><strong style="color:var(--text)">نصيحة تك — القطع الإلكترونية</strong>. صفحة لكل قطعة: وظيفتها، أنواعها وأكوادها، طريقة تركيبها، أعطالها، واختبارها بالأفوميتر.</p>
+<p>الأرقام والقواعد المكتوبة هنا هي القواعد القياسية (أكواد المقاومات والمكثفات، اتجاه أطراف الدايود، جدول مقاسات الـSMD). أي رقم خاص بقطعة معيّنة من نوع معيّن (أقصى جهد، أقصى تيار، قدرة، سرعة) لازم يتأكد من الداتاشيت بتاعها.</p>
+<p>الصور من ويكيميديا كومنز برخص حرة، ومكتوب تحت كل صورة اسم المصوّر والرخصة. الموقع لسه جديد ومش فيه إعلانات ولا تتبع.</p>
+<p><a href="../">نصيحة تك — أسعار ومواصفات الموبايلات ←</a></p>
+</div></footer>
+<script src="app.js"></script>
+</body></html>
