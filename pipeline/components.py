@@ -8,7 +8,7 @@ page and the sitemap entries, so every page keeps the same design.
 Run from the repo root:  python3 pipeline/components.py
 """
 import json, os, re, html, sys
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMP = os.path.join(ROOT, 'components')
@@ -25,6 +25,12 @@ FAMILIES = [
     ('diodes', 'الدايودات والليد', 'بتعدّي التيار في اتجاه واحد بس، والشريط على الجسم هو اللي بيقول الاتجاه.'),
     ('trans', 'الترانزستورات والموسفتات', 'مفتاح إلكتروني بيتحكم فيه بإشارة صغيرة، وبيوصّل حمل كبير.'),
     ('ics', 'الآيسيهات', 'دايرة كاملة في علبة صغيرة. الطراز والاتجاه أهم حاجة قبل أي شغل.'),
+    ('protect', 'الحماية والفيوزات', 'بتضحي بنفسها عشان تحمي البوردة: الفيوز، البولي فيوز، ودايودات الحماية.'),
+    ('conn', 'الكونكتورات والمنافذ', 'نقطة الوصل بين البوردة والعالم: شاشة، بطارية، شاحن، كاميرا.'),
+    ('timing', 'الكريستالات والتوقيت', 'الكريستالة بتحدد إيقاع الدايرة، والمذبذب بيطلّع التردد بنفسه.'),
+    ('audio', 'الصوت والسماعات', 'السماعة بتطلّع الصوت والمايك بيدخّله. أشهر أعطالها ميكانيكية: شبكة مسدودة أو حشوة ناقصة.'),
+    ('mech', 'الميكانيكا والاهتزاز', 'اللي بيتحرك في الجهاز: الهزاز، الأزرار، وموتور الاهتزاز.'),
+    ('rf', 'الشبكة والهوائيات', 'بتوصّل الإشارة من البوردة للهوا: شبكة، واي فاي، NFC، وGPS.'),
 ]
 FAM_TITLE = {f[0]: f[1] for f in FAMILIES}
 FAM_LEAD = {f[0]: f[2] for f in FAMILIES}
@@ -83,6 +89,22 @@ META = {
    blurb='العلب والطرازات، اتجاه الطرف الأول، ومنهج اختبار مختلف عن باقي القطع.'),
  'pmic': dict(code='U · PMIC', names='آيسي الباور PMIC charger ic',
    blurb='إدارة الشحن وخطوط الجهد، وأعطاله وطريقة تتبعه على البوردة.'),
+ 'fuse': dict(en='FUSE', code='F · 1A', names='الفيوز فيوز fuse حماية protection',
+   blurb='قراءة الفيوز والبولي فيوز، والفرق بينه وبين مقاومة 0Ω، وإزاي تختبره.'),
+ 'connector': dict(en='FPC CONNECTOR', code='J / CN', names='الكونكتور كونكتور connector FPC USB',
+   blurb='أنواع الكونكتور، الفك والتركيب، والأعطال: طرف مكسور ولحام فاكك.'),
+ 'crystal': dict(en='CRYSTAL', code='Y · 32.768kHz', names='الكريستالة كريستال crystal مذبذب oscillator',
+   blurb='الكريستالة والمذبذب، قراءة التردد، وليه الأفوميتر مش بيفيد هنا.'),
+ 'speaker': dict(en='LOUDSPEAKER', code='SPK · 8Ω', names='السماعة سماعة speaker loudspeaker',
+   blurb='المقاومة والقدرة، القطبية، والشبكة المسدودة اللي بتعمل صوت واطي.'),
+ 'earpiece': dict(en='EARPIECE', code='REC · 32Ω', names='سماعة المكالمات ايربيس earpiece receiver',
+   blurb='الفرق بينها وبين السماعة الخارجية، وأعطال الصوت الواطي والتسريب.'),
+ 'microphone': dict(en='MICROPHONE', code='MIC', names='المايك مايكروفون microphone mic',
+   blurb='إلكترت وMEMS، اتجاه الفتحة، وليه المايك بيسكت من غير ما يبوظ.'),
+ 'vibrator': dict(en='VIBRATOR', code='VIB · 3V', names='الهزاز موتور اهتزاز vibrator motor',
+   blurb='ERM وLRA، القطبية، والدرايفر اللي بيتلخبط مع عطل الهزاز.'),
+ 'antenna': dict(en='ANTENNA', code='ANT', names='الأنتينا هوائي antenna',
+   blurb='أنواع الأنتينا، التلامس، وليه «لا خدمة» مش دايمًا أنتينا.'),
 }
 
 RELATED = {
@@ -136,6 +158,32 @@ RELATED = {
           ('battery', 'خط البطارية هو أول حاجة يتشك فيها في عطل الشحن.'),
           ('capacitor-ceramic', 'مكثفات الخط بتخفف التموج قبل الآيسي وبعده.'),
           ('inductor', 'في محولات الرفع والخفض اللي الآيسي بيديرها.')],
+ 'fuse': [('battery', 'خط البطارية أول خط بيتحمي بفيوز.'),
+          ('connector', 'كونكتور شاحن بيعمل شورت بيحرق الفيوز اللي قبله.'),
+          ('resistor', 'مقاومة 0Ω شكلها فيوز، ومينفعش تتحط مكانه.')],
+ 'connector': [('display', 'كونكتور الشاشة أول كونكتور بيتفك ويتكسر.'),
+               ('camera', 'كونكتور الكاميرا صغير جدًا وحساس للكبس.'),
+               ('fuse', 'كونكتور شاحن بايظ بيسحب تيار ويحرق الفيوز.'),
+               ('battery', 'كونكتور البطارية أول حاجة بتتفصل قبل أي شغل.')],
+ 'crystal': [('ic', 'الكريستالة بتغذي الآيسي بالساعة، ومن غيرها مش بيقلع.'),
+             ('pmic', 'مذبذب الباور جزء من دايرة التغذية.'),
+             ('capacitor-ceramic', 'مكثفات الرنين بتقعد جنب الكريستالة وبتحدد ترددها.')],
+ 'speaker': [('earpiece', 'سماعة المكالمة: أصغر، ومقاومتها أعلى.'),
+             ('vibrator', 'نفس شكل البودي تقريبًا، لكن بموتور مش غشاء.'),
+             ('connector', 'كونكتور سماعة مهزوز بيدي نفس أعراض السماعة الميتة.'),
+             ('ic', 'الآمب أو الكودك هو اللي بيغذي السماعة.')],
+ 'earpiece': [('speaker', 'السماعة الخارجية: أكبر، ومقاومتها أقل.'),
+              ('vibrator', 'بيتقعد في نفس المنطقة، وبيتلخبط معاها في الفك.'),
+              ('microphone', 'الاتنين على نفس مسار الصوت في المكالمة.')],
+ 'microphone': [('speaker', 'المايك بيدخّل الصوت والسماعة بتطلّعه.'),
+                ('earpiece', 'نفس مسار المكالمة، وعطلهم بيتلخبط في التشخيص.'),
+                ('connector', 'كونكتور فليكس مهزوز بيدي صوت متقطع في المكالمة.')],
+ 'vibrator': [('speaker', 'شكل قريب، ووظيفة مختلفة تمامًا.'),
+              ('ic', 'الدرايفر اللي بيشغل الهزاز بيقعد جنب الآيسيهات.'),
+              ('battery', 'موتور مقصور بيفضّي البطارية من غير ما تحس.')],
+ 'antenna': [('connector', 'كونكتور فليكس مهزوز بيقطع مسار الأنتينا.'),
+             ('ic', 'الـPA والفلاتر بيغذوا الأنتينا، وعطلهم بيبان زي عطلها.'),
+             ('battery', 'NFC كتير بيلزق على البطارية أو جنبها.')],
 }
 
 
@@ -336,10 +384,25 @@ def render_index():
 
 
 def make_thumb(p):
-    src = os.path.join(COMP, p['figs'][0]['src'])
+    """Card image: the part's own photo, or a plain tile with its reference
+    letter for parts that have no photo yet."""
     out = os.path.join(COMP, 'img', 'thumb-%s.jpg' % p['slug'])
-    im = Image.open(src).convert('RGB')
-    im = ImageOps.fit(im, (760, 570), Image.LANCZOS, centering=(0.5, 0.5))
+    if p['figs']:
+        im = Image.open(os.path.join(COMP, p['figs'][0]['src'])).convert('RGB')
+        im = ImageOps.fit(im, (760, 570), Image.LANCZOS, centering=(0.5, 0.5))
+    else:
+        im = Image.new('RGB', (760, 570), (23, 31, 26))
+        d = ImageDraw.Draw(im)
+        d.rectangle([10, 10, 749, 559], outline=(42, 54, 46), width=2)
+        code = p['code'].split('·')[0].strip()
+        f1 = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 132)
+        w1 = d.textlength(code, font=f1)
+        d.text(((760 - w1) / 2, 200), code, font=f1, fill=(240, 179, 87))
+        en = p.get('en') or ''
+        if en:
+            f2 = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 40)
+            w2 = d.textlength(en, font=f2)
+            d.text(((760 - w2) / 2, 372), en, font=f2, fill=(159, 174, 159))
     im.save(out, 'JPEG', quality=82, optimize=True)
     return 'img/thumb-%s.jpg' % p['slug']
 
@@ -348,7 +411,7 @@ PARTS = json.load(open(DATA, encoding='utf-8'))
 for p in PARTS:
     p.update(META[p['slug']])
     p['thumb'] = make_thumb(p)
-    p['alt'] = p['figs'][0]['caption'] or p['title']
+    p['alt'] = (p['figs'][0]['caption'] if p['figs'] else '') or p['title']
 ALL = EXISTING + PARTS
 # keep families in order: existing first inside their family (as published)
 BY_SLUG = {p['slug']: p for p in ALL}
