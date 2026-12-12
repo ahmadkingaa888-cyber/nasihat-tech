@@ -8,7 +8,7 @@ type under 640px so it fits 360px with no sideways scroll.
 """
 import json, os, re, html, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build import clean, money, HEAD, FOOT, TODAY_AR, public_url
+from build import clean, money, HEAD, FOOT, TODAY_AR, public_url, fix_links
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIMIT = 15000
@@ -93,7 +93,7 @@ def build():
                        canon=public_url("compare-best-under-15000.html"))
     head = head.replace('</head>', CSS + '\n</head>', 1)
     out = os.path.join(ROOT, 'compare-best-under-15000.html')
-    open(out, 'w', encoding='utf-8').write(head + body + FOOT)
+    open(out, 'w', encoding='utf-8').write(fix_links(head + body + FOOT))
     print('comparison rebuilt:', len(tr), 'phones under', LIMIT)
 
 if __name__ == '__main__':

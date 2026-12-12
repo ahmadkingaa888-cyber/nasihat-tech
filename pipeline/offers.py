@@ -80,7 +80,7 @@ def main():
              'data-key="cdad63ce-0a7d-4ebc-b60d-4b6b93ad2c00" data-page-id="offers" data-theme="dark"></script>')
     o.append('<script src="ar-comments.js" defer></script>')
     o.append(build.FOOT)
-    open(os.path.join(ROOT, "offers.html"), "w", encoding="utf-8").write("\n".join(o))
+    open(os.path.join(ROOT, "offers.html"), "w", encoding="utf-8").write(build.fix_links("\n".join(o)))
     print(f"offers.html: {len(rows)} offers")
 
 

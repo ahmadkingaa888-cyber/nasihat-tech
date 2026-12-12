@@ -228,7 +228,7 @@ def page(slug, r):
                  f'data-key="cdad63ce-0a7d-4ebc-b60d-4b6b93ad2c00" data-page-id="{slug}" data-theme="dark"></script>')
         o.append('<script src="ar-comments.js" defer></script>')
         o.append(FOOT)
-        open(os.path.join(ROOT, f"phone-{slug}.html"), "w", encoding="utf-8").write("\n".join(o))
+        open(os.path.join(ROOT, f"phone-{slug}.html"), "w", encoding="utf-8").write(fix_links("\n".join(o)))
         return f"phone-{slug}.html"
     o.append('<section class="page"><h2>السعر في مصر</h2>')
     o.append(f'<div class="price" style="font-size:23px;margin-bottom:4px">يبدأ من {money(low)} <small>جنيه</small></div>')
@@ -286,7 +286,7 @@ def page(slug, r):
              f'data-key="cdad63ce-0a7d-4ebc-b60d-4b6b93ad2c00" data-page-id="{slug}" data-theme="dark"></script>')
     o.append('<script src="ar-comments.js" defer></script>')
     o.append(FOOT)
-    open(os.path.join(ROOT, f"phone-{slug}.html"), "w", encoding="utf-8").write("\n".join(o))
+    open(os.path.join(ROOT, f"phone-{slug}.html"), "w", encoding="utf-8").write(fix_links("\n".join(o)))
     return f"phone-{slug}.html"
 
 def index(recs):
@@ -330,7 +330,19 @@ def index(recs):
              'data-key="cdad63ce-0a7d-4ebc-b60d-4b6b93ad2c00" data-page-id="index" data-theme="dark"></script>')
     o.append('<script src="ar-comments.js" defer></script>')
     o.append(FOOT)
-    open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write("\n".join(o))
+    open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(fix_links("\n".join(o)))
+
+def fix_links(s):
+    """Rewrite internal .html links to the address the host actually serves.
+    Cloudflare Pages 308-redirects /page.html to /page, so a link written as
+    page.html costs a redirect hop and points at a URL that is not canonical."""
+    s = s.replace('href="index.html#phones"', 'href="/#phones"')
+    s = s.replace('href="index.html"', 'href="/"')
+    s = s.replace('href="offers.html"', 'href="/offers"')
+    s = s.replace('href="compare-best-under-15000.html"', 'href="/compare-best-under-15000"')
+    s = s.replace('href="components/index.html"', 'href="/components/"')
+    s = re.sub(r'href="phone-([A-Za-z0-9\-]+)\.html"', r'href="/phone-\1"', s)
+    return s
 
 def public_url(p):
     """The address the host actually serves. Cloudflare Pages redirects
