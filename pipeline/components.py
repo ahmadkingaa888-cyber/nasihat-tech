@@ -234,9 +234,32 @@ RELATED = {
 CTA = ("""<div class="packcta">
   <div><p class="t">محتاج باك صيانة كامل؟</p>
   <p class="d">باكات أعطال الموبايل: كل باك 34 صفحة و10 حالات ونسخة متختّمة باسمك، وموقع كامل لورشتك.</p></div>
-  <a class="btn" href="../warsha/">شوف الباكات ←</a>
+  <a class="btn" href="/warsha/">شوف الباكات ←</a>
 </div>
 """)
+
+
+
+def fix_hrefs(s):
+    """Every internal link points at the address the host serves: extensionless
+    and root-relative, the same form the phone pages use. Assets (.css, .js,
+    .jpg) are left alone; only page links change."""
+    def repl(m):
+        h = m.group(1)
+        if '.html' not in h or h.startswith(('http://', 'https://', 'mailto:', 'tel:')):
+            return m.group(0)
+        frag = ''
+        if '#' in h:
+            h, frag = h.split('#', 1)
+            frag = '#' + frag
+        if h == 'index.html':
+            return 'href="/components/%s"' % frag
+        if h.startswith('../'):
+            name = h[3:]
+            return 'href="/%s%s"' % (name[:-5] if name.endswith('.html') else name, frag)
+        return 'href="/components/%s%s"' % (h[:-5], frag)
+    s = re.sub(r'href="([^"]+)"', repl, s)
+    return s.replace('href="../"', 'href="/"')
 
 
 def esc(t):
@@ -253,12 +276,12 @@ def sidebar(active_family, open_family):
         items = []
         for p in parts:
             cur = ' aria-current="page"' if p['slug'] == ACTIVE_SLUG else ''
-            items.append('<li><a href="%s.html"%s>%s</a></li>' % (p['slug'], cur, esc(p['title'])))
+            items.append('<li><a href="/components/%s"%s>%s</a></li>' % (p['slug'], cur, esc(p['title'])))
         out.append('<details class="grp"%s><summary>%s</summary><ul>%s</ul></details>'
                    % (op, esc(ftitle), ''.join(items)))
     out.append('<p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">'
-               'القطع التانية هتنزل هنا بالتدريج. <a href="../">موقع الموبايلات ←</a></p>'
-               '<a class="packlink" href="../warsha/">باكات صيانة الموبايل ←</a></aside>')
+               'القطع التانية هتنزل هنا بالتدريج. <a href="/">موقع الموبايلات ←</a></p>'
+               '<a class="packlink" href="/warsha/">باكات صيانة الموبايل ←</a></aside>')
     return ''.join(out)
 
 
@@ -288,8 +311,8 @@ def page_head(title, desc, slug):
 
 HEADER = '''<body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="index.html"><span class="mark">ن</span> نصيحة تك <span class="sub">— القطع الإلكترونية</span></a>
-  <nav class="topnav"><a href="index.html">الرئيسية</a><a href="../">الموبايلات</a><a href="../offers.html">عروض</a><a href="index.html#parts">كل القطع</a></nav>
+  <a class="brand" href="/components/"><span class="mark">ن</span> نصيحة تك <span class="sub">— القطع الإلكترونية</span></a>
+  <nav class="topnav"><a href="/components/">الرئيسية</a><a href="/">الموبايلات</a><a href="/offers">عروض</a><a href="/components/#parts">كل القطع</a></nav>
   <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="side"><span class="bars"></span> القطع</button>
 </div></header>
 <main class="wrap">
@@ -299,7 +322,7 @@ FOOTER = '''<footer class="site-foot"><div class="wrap">
 <p><strong style="color:var(--text)">نصيحة تك — القطع الإلكترونية</strong>. صفحة لكل قطعة: وظيفتها، أنواعها وأكوادها، طريقة تركيبها، أعطالها، واختبارها بالأفوميتر.</p>
 <p>الأرقام والقواعد المكتوبة هنا هي القواعد القياسية (أكواد المقاومات والمكثفات، اتجاه أطراف الدايود، جدول مقاسات الـSMD). أي رقم خاص بقطعة معيّنة من نوع معيّن (أقصى جهد، أقصى تيار، قدرة، سرعة) لازم يتأكد من الداتاشيت بتاعها.</p>
 <p>الصور من ويكيميديا كومنز برخص حرة، ومكتوب تحت كل صورة اسم المصوّر والرخصة. الموقع لسه جديد ومش فيه إعلانات ولا تتبع.</p>
-<p><a href="../">نصيحة تك — أسعار ومواصفات الموبايلات ←</a></p>
+<p><a href="/">نصيحة تك — أسعار ومواصفات الموبايلات ←</a></p>
 </div></footer>
 <script src="app.js"></script>
 </body></html>
@@ -329,19 +352,19 @@ def render_part(p):
     for slug, desc in RELATED.get(p['slug'], []):
         other = BY_SLUG.get(slug)
         if other:
-            rel_items.append('<li><b><a href="%s.html">%s</a></b> — %s</li>' % (slug, esc(other['title']), esc(desc)))
+            rel_items.append('<li><b><a href="/components/%s">%s</a></b> — %s</li>' % (slug, esc(other['title']), esc(desc)))
     rel = ''
     if rel_items:
         rel = ('<section class="rel"><h2>قطع مرتبطة</h2><ul>%s</ul>'
-               '<p style="margin:9px 0 0"><a href="index.html#parts">كل القطع ←</a></p></section>'
+               '<p style="margin:9px 0 0"><a href="/components/#parts">كل القطع ←</a></p></section>'
                % ''.join(rel_items))
 
     ib = ''.join('<div class="ib-row"><div class="k">%s</div><div class="v">%s</div></div>' % (k, v)
                  for k, v in p['infobox'])
 
-    crumb_fam = 'index.html#%s' % p['family']
+    crumb_fam = '/components/#%s' % p['family']
     return (page_head(title, re.sub(r'<[^>]+>', '', p['lead'])[:150], p['slug']) + HEADER +
-            '<div class="crumbs"><a href="index.html">الرئيسية</a><span>›</span>'
+            '<div class="crumbs"><a href="/components/">الرئيسية</a><span>›</span>'
             '<a href="%s">%s</a><span>›</span>%s</div>\n' % (crumb_fam, esc(FAM_TITLE[p['family']]), esc(title)) +
             '<div class="layout">\n' + sidebar(p['family'], p['family']) +
             '\n<article class="doc">\n  <h1>%s</h1>\n  <p class="lead">%s</p>\n  <div class="doc-grid">\n' % (esc(title), p['lead']) +
@@ -364,7 +387,7 @@ def render_index():
         cards = ''.join(
             '''<article class="card" data-name="%s" data-group="%s">
     <img class="thumb" src="%s" alt="%s" width="760" height="570" loading="lazy" decoding="async">
-    <h3><a href="%s.html">%s</a></h3>
+    <h3><a href="/components/%s">%s</a></h3>
     <p>%s</p>
     <span class="code">%s</span>
   </article>''' % (esc(p['names']), fid, p['thumb'], esc(p['alt']), p['slug'], esc(p['title']),
@@ -391,13 +414,13 @@ def render_index():
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="index.html"><span class="mark">ن</span> نصيحة تك <span class="sub">— القطع الإلكترونية</span></a>
-  <nav class="topnav"><a href="index.html" aria-current="page">الرئيسية</a><a href="../">الموبايلات</a><a href="../offers.html">عروض</a><a href="index.html#parts">كل القطع</a></nav>
+  <a class="brand" href="/components/"><span class="mark">ن</span> نصيحة تك <span class="sub">— القطع الإلكترونية</span></a>
+  <nav class="topnav"><a href="/components/" aria-current="page">الرئيسية</a><a href="/">الموبايلات</a><a href="/offers">عروض</a><a href="/components/#parts">كل القطع</a></nav>
   <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="side"><span class="bars"></span> القطع</button>
 </div></header>
 <main class="wrap">
 
-<div class="crumbs"><a href="../">نصيحة تك</a><span>›</span>القطع الإلكترونية</div>
+<div class="crumbs"><a href="/">نصيحة تك</a><span>›</span>القطع الإلكترونية</div>
 <div class="layout">
 %(side)s
 <div class="doc">
@@ -461,9 +484,9 @@ BY_SLUG = {p['slug']: p for p in ALL}
 ACTIVE_SLUG = ''
 
 for p in PARTS:
-    open(os.path.join(COMP, p['slug'] + '.html'), 'w', encoding='utf-8').write(render_part(p))
+    open(os.path.join(COMP, p['slug'] + '.html'), 'w', encoding='utf-8').write(fix_hrefs(render_part(p)))
 
-open(os.path.join(COMP, 'index.html'), 'w', encoding='utf-8').write(render_index())
+open(os.path.join(COMP, 'index.html'), 'w', encoding='utf-8').write(fix_hrefs(render_index()))
 
 # refresh the sidebar of the pages written before this builder
 for p in EXISTING:
@@ -474,6 +497,7 @@ for p in EXISTING:
     if n == 1:
         if 'packcta' not in s2:
             s2 = s2.replace('</main>', CTA + '</main>', 1)
+        s2 = fix_hrefs(s2)
         open(path, 'w', encoding='utf-8').write(s2)
     else:
         print('WARN sidebar not patched:', p['slug'], n)
