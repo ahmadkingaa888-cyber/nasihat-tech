@@ -188,10 +188,29 @@ def phone_img(slug, name):
             f'<span class="phone3d-inner">{front}{back}</span></label>{credit}')
 
 
+# A model whose sibling version has its own page: link the two so neither page is
+# an orphan. The line names the other version; it never carries a price.
+SIBLINGS = {
+    "xiaomi-redmi-15-4g": ("xiaomi-redmi-15-5g", "شاومي ريدمي 15 5G"),
+    "xiaomi-redmi-15-5g": ("xiaomi-redmi-15-4g", "شاومي ريدمي 15 4G"),
+    "xiaomi-redmi-17-4g": ("xiaomi-redmi-17-5g", "شاومي ريدمي 17 5G"),
+    "xiaomi-redmi-17-5g": ("xiaomi-redmi-17-4g", "شاومي ريدمي 17 4G"),
+    "samsung-galaxy-s26-fe": ("samsung-galaxy-s25-fe-5g", "سامسونج جلاكسي S25 FE 5G"),
+    "samsung-galaxy-s25-fe-5g": ("samsung-galaxy-s26-fe", "سامسونج جلاكسي S26 FE"),
+}
+
+def sibling_line(slug):
+    sib = SIBLINGS.get(slug)
+    if not sib:
+        return ""
+    other, label = sib
+    return f'<li><a href="/phone-{other}">{html.escape(label)}</a> — النسخة التانية</li>'
+
 def page(slug, r):
     name = clean(r["name"]); brand = BRANDS.get(r["brand"], r["brand"])
     s = r.get("specs") or {}; offers = r.get("offers") or []
     unlisted = r.get("unlisted")
+    sib = sibling_line(slug)
     low = min(o["price"] for o in offers) if offers else None
     title = f"سعر ومواصفات {name} في مصر | نصيحة تك"
     if offers:
@@ -221,7 +240,7 @@ def page(slug, r):
                 o.append(f'<tr><th>{html.escape(k)}</th><td>{html.escape(v)}</td></tr>')
             o.append('</table></section>')
         o.append('<section class="page"><h2>شوف كمان</h2><ul><li><a href="compare-best-under-15000.html">أفضل موبايل تحت 15 ألف جنيه في مصر</a></li>'
-                 '<li><a href="index.html#phones">كل الموبايلات بأسعارها</a></li></ul></section>')
+                 f'<li><a href="index.html#phones">كل الموبايلات بأسعارها</a></li>{sib}</ul></section>')
         o.append('<section class="page" id="comments"><h2>التعليقات</h2>'
                  '<div class="comments-section" dir="rtl"><div id="hakanai-connect"></div></div></section>')
         o.append('<script async src="https://connect.hakanai.io/embed.js" '
@@ -279,7 +298,7 @@ def page(slug, r):
              'فأي حكم على الأداء أو الكاميرا يبقى «على الورق».</p></section>')
     o.append(AD.format(slot="phone-mid"))
     o.append('<section class="page"><h2>شوف كمان</h2><ul><li><a href="compare-best-under-15000.html">أفضل موبايل تحت 15 ألف جنيه في مصر</a></li>'
-             '<li><a href="index.html#phones">كل الموبايلات بأسعارها</a></li></ul></section>')
+             f'<li><a href="index.html#phones">كل الموبايلات بأسعارها</a></li>{sib}</ul></section>')
     o.append('<section class="page" id="comments"><h2>التعليقات</h2>'
              '<div class="comments-section" dir="rtl"><div id="hakanai-connect"></div></div></section>')
     o.append('<script async src="https://connect.hakanai.io/embed.js" '
