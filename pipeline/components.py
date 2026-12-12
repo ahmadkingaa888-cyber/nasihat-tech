@@ -259,7 +259,8 @@ def fix_hrefs(s):
             return 'href="/%s%s"' % (name[:-5] if name.endswith('.html') else name, frag)
         return 'href="/components/%s%s"' % (h[:-5], frag)
     s = re.sub(r'href="([^"]+)"', repl, s)
-    return s.replace('href="../"', 'href="/"')
+    s = s.replace('href="../"', 'href="/"')
+    return s.replace('href="../warsha/"', 'href="/warsha/"')
 
 
 def esc(t):
