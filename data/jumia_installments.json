@@ -1,0 +1,223 @@
+{
+ "_note": "Which Jumia offer pages actually printed Jumia's own pay-later promotion, read on the product page in the cloud browser on 15 Dec 2026. promo_text is the store's own wording, copied; no amount, term or eligibility is computed here. A page absent from this file was not read, so nothing is claimed for it.",
+ "source": "https://www.jumia.com.eg product pages, PROMOTIONS block",
+ "pages": {
+  "phone-apple-iphone-17-pro-max.html": {
+   "shown": false,
+   "promo_text": null,
+   "jumia_url": "https://www.jumia.com.eg/apple-iphone-17-pro-max-256gb-cosmic-orange-134257833.html",
+   "read_at": "2026-12-15",
+   "read_in": "browser"
+  },
+  "phone-apple-iphone-17-pro.html": {
+   "shown": true,
+   "promo_text": "Buy now and pay later with 0% interest, 0% down payment, and 0% admin fees for up to 24 months.",
+   "jumia_url": "https://www.jumia.com.eg/apple-iphone-17-pro-256-gb-orange-5g-esim-only-with-facetime-133980601.html",
+   "read_at": "2026-12-15",
+   "read_in": "browser"
+  },
+  "phone-apple-iphone-17.html": {
+   "shown": true,
+   "promo_text": "Buy now and pay later with 0% interest, 0% down payment, and 0% admin fees for up to 24 months.",
+   "jumia_url": "https://www.jumia.com.eg/apple-iphone-17-single-sim-esim-256gb-5g-black-134842650.html",
+   "read_at": "2026-12-15",
+   "read_in": "browser"
+  },
+  "phone-apple-iphone-18-pro.html": {
+   "shown": true,
+   "promo_text": "Buy now and pay later with 0% interest, 0% down payment, and 0% admin fees for up to 24 months.",
+   "jumia_url": "https://www.jumia.com.eg/apple-iphone-18-pro-256gb-nano-sim-esim-5g-with-facetime-burgundy-135237058.html",
+   "read_at": "2026-12-15",
+   "read_in": "browser"
+  },
+  "phone-honor-x7d-4g.html": {
+   "shown": false,
+   "promo_text": null,
+   "jumia_url": "https://www.jumia.com.eg/honor-honor-x7d-dual-sim-4g-256gb8gb-meteor-silver..-133809675.html",
+   "read_at": "2026-12-15",
+   "read_in": "browser"
+  },
+  "phone-honor-x7d-5g.html": {
+   "shown": true,
+   "promo_text": "Buy now and pay later with 0% interest, 0% down payment, and 0% admin fees for up to 24 months.",
+   "jumia_url": "https://www.jumia.com.eg/x7d-dual-sim-5g-8gb-256gb-desert-gold-honor-mpg3967318.html",
+   "read_at": "2026-12-15",
+   "read_in": "browser"
+  },
+  "phone-honor-x7e-4g.html": {
+   "shown": true,
+   "promo_text": "Buy now and pay later with 0% interest, 0% down payment, and 0% admin fees for up to 24 months.",
+   "jumia_url": "https://www.jumia.com.eg/honor-x7e-6gb-128gb-4g-sunrise-orange-135063090.html",
+   "read_at": "2026-12-15",
+   "read_in": "browser"
+  },
+  "phone-infinix-hot-60-pro-4g.html": {
+   "shown": false,
+   "promo_text": null,
+   "jumia_url": "https://www.jumia.com.eg/infinix-hot-60-pro-dual-sim-4g-8gb-256gb-titanium-silver-135124357.html",
+   "read_at": "2026-12-15",
+   "read_in": "browser"
+  },
+  "phone-infinix-hot-60-pro-plus.html": {
+   "shown": true,
+   "promo_text": "Buy now and pay later with 0% interest, 0% down payment, and 0% admin fees for up to 24 months.",
+   "jumia_url": "https://www.jumia.com.eg/infinix-hot-60-pro-256gb8gb-sonic-yellow-134037412.html",
+   "read_at": "2026-12-15",
+   "read_in": "browser"
+  },
+  "phone-infinix-hot-60i.html": {
+   "shown": true,
+   "promo_text": "Buy now and pay later with 0% interest, 0% down payment, and 0% admin fees for up to 24 months.",
+   "jumia_url": "https://www.jumia.com.eg/infinix-hot-60i-128-6gb-mobile-phone-titanium-silver-134038832.html",
+   "read_at": "2026-12-15",
+   "read_in": "browser"
+  },
+  "phone-infinix-hot-70.html": {
+   "shown": true,
+   "promo_text": "Buy now and pay later with 0% interest, 0% down payment, and 0% admin fees for up to 24 months.",
+   "jumia_url": "https://www.jumia.com.eg/infinix-hot-70-dual-sim-4g-4gb-128gb-night-pulse-135261434.html",
+   "read_at": "2026-12-15",
+   "read_in": "browser"
+  },
+  "phone-infinix-note-50s.html": {
+   "shown": true,
+   "promo_text": "Buy now and pay later with 0% interest, 0% down payment, and 0% admin fees for up to 24 months.",
+   "jumia_url": "https://www.jumia.com.eg/infinix-note-50s-dual-sim-256gb-8gb-ram-5g-burgundy-red-135432342.html",
+   "read_at": "2026-12-15",
+   "read_in": "browser"
+  },
+  "phone-infinix-note-60-pro.html": {
+   "shown": true,
+   "promo_text": "Buy now and pay later with 0% interest, 0% down payment, and 0% admin fees for up to 24 months.",
+   "jumia_url": "https://www.jumia.com.eg/infinix-note-60-pro-dual-sim-256gb-12gb-5g-mist-titanium-135037034.html",
+   "read_at": "2026-12-15",
+   "read_in": "browser"
+  },
+  "phone-infinix-note-60.html": {
+   "shown": true,
+   "promo_text": "Buy now and pay later with 0% interest, 0% down payment, and 0% admin fees for up to 24 months.",
+   "jumia_url": "https://www.jumia.com.eg/infinix-note-60-mobile-phone-with-charger-256gb8gb-mist-titanium-134515924.html",
+   "read_at": "2026-12-15",
+   "read_in": "browser"
+  },
+  "phone-iphone-15.html": {
+   "shown": true,
+   "promo_text": "Buy now and pay later with 0% interest, 0% down payment, and 0% admin fees for up to 24 months.",
+   "jumia_url": "https://www.jumia.com.eg/apple-iphone-15-128gb-blue-tax-paid-warranty-2-years-134608812.html",
+   "read_at": "2026-12-15",
+   "read_in": "browser"
+  },
+  "phone-realme-15-pro.html": {
+   "shown": true,
+   "promo_text": "Buy now and pay later with 0% interest, 0% down payment, and 0% admin fees for up to 24 months.",
+   "jumia_url": "https://www.jumia.com.eg/realme-15-pro-5g-256gb12gb-flowing-silver-133900741.html",
+   "read_at": "2026-12-15",
+   "read_in": "browser"
+  },
+  "phone-realme-c100.html": {
+   "shown": true,
+   "promo_text": "Buy now and pay later with 0% interest, 0% down payment, and 0% admin fees for up to 24 months.",
+   "jumia_url": "https://www.jumia.com.eg/realme-c100-nfc-dual-sim-128gb-6gb-ram4g-glory-white-135283235.html",
+   "read_at": "2026-12-15",
+   "read_in": "browser"
+  },
+  "phone-realme-c100i.html": {
+   "shown": true,
+   "promo_text": "Buy now and pay later with 0% interest, 0% down payment, and 0% admin fees for up to 24 months.",
+   "jumia_url": "https://www.jumia.com.eg/c100i-dual-sim-4g-4gb-64gb-dusk-grey-realme-mpg3974683.html",
+   "read_at": "2026-12-15",
+   "read_in": "browser"
+  },
+  "phone-realme-c75x-4g.html": {
+   "shown": true,
+   "promo_text": "Buy now and pay later with 0% interest, 0% down payment, and 0% admin fees for up to 24 months.",
+   "jumia_url": "https://www.jumia.com.eg/c75x-dual-sim-4g-6gb-128gb-oceanic-blue-realme-mpg3969020.html",
+   "read_at": "2026-12-15",
+   "read_in": "browser"
+  },
+  "phone-realme-c85-pro.html": {
+   "shown": true,
+   "promo_text": "Buy now and pay later with 0% interest, 0% down payment, and 0% admin fees for up to 24 months.",
+   "jumia_url": "https://www.jumia.com.eg/realme-c85-pro-dual-sim-256gb-8gb-ram-4g-lte-peacock-green-134066744.html",
+   "read_at": "2026-12-15",
+   "read_in": "browser"
+  },
+  "phone-realme-c85.html": {
+   "shown": true,
+   "promo_text": "Buy now and pay later with 0% interest, 0% down payment, and 0% admin fees for up to 24 months.",
+   "jumia_url": "https://www.jumia.com.eg/realme-c85-dual-sim-256gb8gb-ram-4g-kingfisher-blue-134381247.html",
+   "read_at": "2026-12-15",
+   "read_in": "browser"
+  },
+  "phone-realme-note-70.html": {
+   "shown": true,
+   "promo_text": "Buy now and pay later with 0% interest, 0% down payment, and 0% admin fees for up to 24 months.",
+   "jumia_url": "https://www.jumia.com.eg/realme-note-70-6.74-inch-4gb-128gb-dual-sim-4g-mobile-phone-beach-gold-133840029.html",
+   "read_at": "2026-12-15",
+   "read_in": "browser"
+  },
+  "phone-redmi-note-15-pro-5g.html": {
+   "shown": true,
+   "promo_text": "Buy now and pay later with 0% interest, 0% down payment, and 0% admin fees for up to 24 months.",
+   "jumia_url": "https://www.jumia.com.eg/xiaomi-redmi-note-15-pro-5g-12gb-ram-256gb-black-135425377.html",
+   "read_at": "2026-12-15",
+   "read_in": "browser"
+  },
+  "phone-samsung-galaxy-a07.html": {
+   "shown": true,
+   "promo_text": "Buy now and pay later with 0% interest, 0% down payment, and 0% admin fees for up to 24 months.",
+   "jumia_url": "https://www.jumia.com.eg/samsung-galaxy-a07-dual-sim-4g-4gb-64gb-black-135124238.html",
+   "read_at": "2026-12-15",
+   "read_in": "browser"
+  },
+  "phone-samsung-galaxy-a08-4g.html": {
+   "shown": true,
+   "promo_text": "Buy now and pay later with 0% interest, 0% down payment, and 0% admin fees for up to 24 months.",
+   "jumia_url": "https://www.jumia.com.eg/samsung-samsung-galaxy-a08-dual-sim-4g-4gb-ram-64gb-dark-blue-135252096.html",
+   "read_at": "2026-12-15",
+   "read_in": "browser"
+  },
+  "phone-samsung-galaxy-a16-4g.html": {
+   "shown": true,
+   "promo_text": "Buy now and pay later with 0% interest, 0% down payment, and 0% admin fees for up to 24 months.",
+   "jumia_url": "https://www.jumia.com.eg/galaxy-a16-6.7-128gb4gb-dual-sim-4g-mobile-phone-black-samsung-mpg3850499.html",
+   "read_at": "2026-12-15",
+   "read_in": "browser"
+  },
+  "phone-samsung-galaxy-a17-4g.html": {
+   "shown": true,
+   "promo_text": "Buy now and pay later with 0% interest, 0% down payment, and 0% admin fees for up to 24 months.",
+   "jumia_url": "https://www.jumia.com.eg/samsung-galaxy-a17-dual-sim-4g-128gb4gb-light-blue-134674620.html",
+   "read_at": "2026-12-15",
+   "read_in": "browser"
+  },
+  "phone-samsung-galaxy-a17-5g.html": {
+   "shown": true,
+   "promo_text": "Buy now and pay later with 0% interest, 0% down payment, and 0% admin fees for up to 24 months.",
+   "jumia_url": "https://www.jumia.com.eg/samsung-galaxy-a17-dual-sim-128gb-6gb-ram-5g-lte-black-135209317.html",
+   "read_at": "2026-12-15",
+   "read_in": "browser"
+  },
+  "phone-samsung-galaxy-a18.html": {
+   "shown": true,
+   "promo_text": "Buy now and pay later with 0% interest, 0% down payment, and 0% admin fees for up to 24 months.",
+   "jumia_url": "https://www.jumia.com.eg/samsung-galaxy-a18-dual-sim-4g-4gb-128gb-silver-135337041.html",
+   "read_at": "2026-12-15",
+   "read_in": "browser"
+  },
+  "phone-samsung-galaxy-a27-5g.html": {
+   "shown": true,
+   "promo_text": "Buy now and pay later with 0% interest, 0% down payment, and 0% admin fees for up to 24 months.",
+   "jumia_url": "https://www.jumia.com.eg/samsung-galaxy-a27-dual-sim-5g-8gb128gb-black-134770243.html",
+   "read_at": "2026-12-15",
+   "read_in": "browser"
+  },
+  "phone-samsung-galaxy-a36-5g.html": {
+   "shown": true,
+   "promo_text": "Buy now and pay later with 0% interest, 0% down payment, and 0% admin fees for up to 24 months.",
+   "jumia_url": "https://www.jumia.com.eg/samsung-galaxy-a36-dual-sim-5g-8gb-128gb-awesome-white-135291428.html",
+   "read_at": "2026-12-15",
+   "read_in": "browser"
+  }
+ }
+}

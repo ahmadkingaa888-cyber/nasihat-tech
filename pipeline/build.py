@@ -35,6 +35,19 @@ _jp = os.path.join(ROOT, "data", "jumia_affiliate.json")
 if os.path.exists(_jp):
     JUMIA = json.load(open(_jp, encoding="utf-8")).get("links", {})
 
+# Jumia's own pay-later promotion, only on the offer pages where the store
+# printed it. The wording is the store's; nothing is computed and no amount,
+# term or eligibility is added here.
+INSTALLMENTS = {}
+_ip = os.path.join(ROOT, "data", "jumia_installments.json")
+if os.path.exists(_ip):
+    INSTALLMENTS = json.load(open(_ip, encoding="utf-8")).get("pages", {})
+
+INSTALLMENT_NOTE = ('<p style="margin:6px 0 16px;font-size:12.5px;color:var(--muted)">'
+                    'جوميا بتعلن على صفحة العرض عرض تقسيط: «فايدة 0%، ومقدم 0%، ومصاريف إدارة 0%، '
+                    'لحد 24 شهر». ده إعلان المتجر، والموافقة والشروط وطرق الدفع المتاحة بتتحدد من '
+                    'جوميا، ومش شرط إن كل حد مؤهل.</p>')
+
 def jumia_cta(page_file, site_price):
     rec = JUMIA.get(page_file)
     if not rec or not rec.get("affiliate_link"):
@@ -47,12 +60,15 @@ def jumia_cta(page_file, site_price):
         note = f'عندنا {money(int(sp))} · على جوميا {money(int(jp))} جنيه'
     elif jp:
         note = f'على جوميا {money(int(jp))} جنيه'
-    return ('<div style="margin:0 0 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">'
-            f'<a href="{href}" rel="nofollow sponsored noopener" target="_blank" '
-            'style="display:inline-block;padding:11px 16px;border-radius:11px;background:#f68b1e;'
-            'color:#1a1005;font-weight:800;font-size:14.5px;text-decoration:none;white-space:nowrap">'
-            'اشتريه من جوميا</a>'
-            f'<span style="font-size:13px;color:var(--muted)">{note}</span></div>')
+    out = ('<div style="margin:0 0 8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">'
+           f'<a href="{href}" rel="nofollow sponsored noopener" target="_blank" '
+           'style="display:inline-block;padding:11px 16px;border-radius:11px;background:#f68b1e;'
+           'color:#1a1005;font-weight:800;font-size:14.5px;text-decoration:none;white-space:nowrap">'
+           'اشتريه من جوميا</a>'
+           f'<span style="font-size:13px;color:var(--muted)">{note}</span></div>')
+    if INSTALLMENTS.get(page_file, {}).get("shown"):
+        out += INSTALLMENT_NOTE
+    return out
 
 def fresh_line(offers):
     """Plain date while the price is current, explicit staleness once it is over a week old."""
