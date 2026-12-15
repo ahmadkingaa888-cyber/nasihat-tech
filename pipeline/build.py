@@ -39,9 +39,21 @@ if os.path.exists(_jp):
 # printed it. The wording is the store's; nothing is computed and no amount,
 # term or eligibility is added here.
 INSTALLMENTS = {}
+# The store's promotion is only claimed while the reading is recent. After
+# FRESH_DAYS the line disappears until the offer page is read again; a stale
+# promotion is worse than none.
+FRESH_DAYS = 7
 _ip = os.path.join(ROOT, "data", "jumia_installments.json")
 if os.path.exists(_ip):
-    INSTALLMENTS = json.load(open(_ip, encoding="utf-8")).get("pages", {})
+    _raw = json.load(open(_ip, encoding="utf-8")).get("pages", {})
+    _today = _dt.date.today()
+    for _k, _v in _raw.items():
+        try:
+            _d = _dt.date.fromisoformat(str(_v.get("read_at", "")))
+        except ValueError:
+            continue
+        if (_today - _d).days <= FRESH_DAYS:
+            INSTALLMENTS[_k] = _v
 
 INSTALLMENT_NOTE = ('<p style="margin:6px 0 16px;font-size:12.5px;color:var(--muted)">'
                     'جوميا بتعلن على صفحة العرض عرض تقسيط: «فايدة 0%، ومقدم 0%، ومصاريف إدارة 0%، '
