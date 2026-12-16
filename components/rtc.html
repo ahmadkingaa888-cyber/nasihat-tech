@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ساعة الوقت (RTC) — طريقة التركيب والأعطال والاختبار | نصيحة تك القطع الإلكترونية</title>
+<meta name="description" content="الـRTC بتحفظ الوقت والتاريخ والجهاز مقفول. عطلها بيبان «الساعة بترجع سنة 2016 بعد كل فتح» أو «الجهاز بيسأل عن التاريخ كل مرة».">
+<meta name="theme-color" content="#0f1210">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ساعة الوقت (RTC) — طريقة التركيب والأعطال والاختبار | نصيحة تك القطع الإلكترونية">
+<meta property="og:description" content="الـRTC بتحفظ الوقت والتاريخ والجهاز مقفول. عطلها بيبان «الساعة بترجع سنة 2016 بعد كل فتح» أو «الجهاز بيسأل عن التاريخ كل مرة».">
+<meta property="og:locale" content="ar_EG">
+<link rel="canonical" href="https://nasihat-tech.pages.dev/components/rtc">
+<meta property="og:url" content="https://nasihat-tech.pages.dev/components/rtc">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/components/"><span class="mark">ن</span> نصيحة تك <span class="sub">— القطع الإلكترونية</span></a>
+  <nav class="topnav"><a href="/components/">الرئيسية</a><a href="/">الموبايلات</a><a href="/offers">عروض</a><a href="/components/#parts">كل القطع</a></nav>
+  <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="side"><span class="bars"></span> القطع</button>
+</div></header>
+<main class="wrap">
+<div class="crumbs"><a href="/components/">الرئيسية</a><span>›</span><a href="/components/#timing">الكريستالات والتوقيت</a><span>›</span>ساعة الوقت (RTC)</div>
+<div class="layout">
+<aside class="side" id="side"><h2>كل القطع</h2><details class="grp"><summary>البطارية والتغذية</summary><ul><li><a href="/components/battery">البطارية</a></li><li><a href="/components/wireless-coil">كويل الشحن اللاسلكي</a></li><li><a href="/components/supercapacitor">المكثف الفائق</a></li></ul></details><details class="grp"><summary>الشاشة واللمس والكاميرا</summary><ul><li><a href="/components/display">الشاشة</a></li><li><a href="/components/touch">اللمس (التاتش)</a></li><li><a href="/components/camera">الكاميرا</a></li><li><a href="/components/front-camera">الكاميرا الأمامية</a></li><li><a href="/components/backlight-ic">آيسي الإضاءة الخلفية</a></li></ul></details><details class="grp"><summary>المقاومات</summary><ul><li><a href="/components/resistor">المقاومة</a></li><li><a href="/components/resistor-smd">مقاومة SMD</a></li><li><a href="/components/potentiometer">المقاومة المتغيرة</a></li><li><a href="/components/shunt-resistor">مقاومة الشنت</a></li></ul></details><details class="grp"><summary>المكثفات</summary><ul><li><a href="/components/capacitor-ceramic">مكثف السيراميك</a></li><li><a href="/components/capacitor-electrolytic">المكثف الإلكتروليتي</a></li><li><a href="/components/capacitor-tantalum">مكثف التانتالوم</a></li></ul></details><details class="grp"><summary>الملفات والمحولات</summary><ul><li><a href="/components/inductor">الملف (الإندكتور)</a></li><li><a href="/components/transformer">المحول</a></li><li><a href="/components/ferrite-bead">الفرايت بيد</a></li></ul></details><details class="grp"><summary>الدايودات والليد</summary><ul><li><a href="/components/diode">الدايود</a></li><li><a href="/components/diode-schottky">دايود شوتكي</a></li><li><a href="/components/diode-zener">دايود الزينر</a></li><li><a href="/components/led">الليد (LED)</a></li><li><a href="/components/flash-led">فلاش الكاميرا</a></li></ul></details><details class="grp"><summary>الترانزستورات والموسفتات</summary><ul><li><a href="/components/transistor-bjt">الترانزستور (BJT)</a></li><li><a href="/components/mosfet">الموسفت (MOSFET)</a></li></ul></details><details class="grp"><summary>الآيسيهات</summary><ul><li><a href="/components/ic">الآيسي (الدائرة المتكاملة)</a></li><li><a href="/components/pmic">آيسي الباور (PMIC)</a></li><li><a href="/components/codec">آيسي الصوت (الكودك)</a></li><li><a href="/components/touch-controller">آيسي اللمس</a></li><li><a href="/components/eeprom">آيسي الذاكرة الصغيرة (EEPROM)</a></li><li><a href="/components/emmc">ذاكرة التخزين (eMMC/UFS)</a></li><li><a href="/components/soc">المعالج (SoC)</a></li><li><a href="/components/display-ic">آيسي العرض</a></li><li><a href="/components/ldo-regulator">منظم الجهد الخطي (LDO)</a></li><li><a href="/components/buck-converter">محول خفض الجهد (باك)</a></li><li><a href="/components/boost-converter">محول رفع الجهد (بوست)</a></li></ul></details><details class="grp"><summary>الحماية والفيوزات</summary><ul><li><a href="/components/fuse">الفيوز وأجزاء الحماية</a></li><li><a href="/components/tvs-diode">دايود الحماية (TVS)</a></li><li><a href="/components/varistor">الفاريستور</a></li><li><a href="/components/polyfuse">البولي فيوز (PTC)</a></li></ul></details><details class="grp"><summary>الكونكتورات والمنافذ</summary><ul><li><a href="/components/connector">الكونكتور</a></li><li><a href="/components/charging-port">منفذ الشحن</a></li><li><a href="/components/sim-reader">قاري الشريحة</a></li><li><a href="/components/main-flex">الفليكس الرئيسي</a></li><li><a href="/components/charging-flex">فليكس الشحن</a></li><li><a href="/components/audio-jack">منفذ السماعة (3.5mm)</a></li></ul></details><details class="grp" open><summary>الكريستالات والتوقيت</summary><ul><li><a href="/components/crystal">الكريستالة والمذبذب</a></li><li><a href="/components/rtc" aria-current="page">ساعة الوقت (RTC)</a></li></ul></details><details class="grp"><summary>الصوت والسماعات</summary><ul><li><a href="/components/speaker">السماعة (الخارجية)</a></li><li><a href="/components/earpiece">سماعة المكالمات (الإيربيس)</a></li><li><a href="/components/microphone">المايك (المايكروفون)</a></li></ul></details><details class="grp"><summary>الميكانيكا والاهتزاز</summary><ul><li><a href="/components/vibrator">الهزاز (موتور الاهتزاز)</a></li><li><a href="/components/buttons-flex">أزرار الباور والصوت</a></li><li><a href="/components/sim-tray">درج الشريحة</a></li><li><a href="/components/thermal-pad">الباد الحراري</a></li><li><a href="/components/graphite-sheet">شيت الجرافيت</a></li></ul></details><details class="grp"><summary>الشبكة والهوائيات</summary><ul><li><a href="/components/antenna">الأنتينا (هوائي الشبكة)</a></li><li><a href="/components/rf-filter">فلتر الشبكة (الدايوبلكسر)</a></li><li><a href="/components/power-amplifier">مكبر الشبكة (PA)</a></li><li><a href="/components/nfc-chip">آيسي NFC</a></li><li><a href="/components/wifi-chip">آيسي الواي فاي والبلوتوث</a></li><li><a href="/components/antenna-switch">سويتش الهوائي</a></li></ul></details><details class="grp"><summary>الحساسات</summary><ul><li><a href="/components/fingerprint">حساس البصمة</a></li><li><a href="/components/proximity-sensor">حساس القرب والضوء</a></li><li><a href="/components/imu">حساس الحركة (IMU)</a></li><li><a href="/components/hall-sensor">حساس القاعة (Hall)</a></li><li><a href="/components/thermistor">الثرمستور (حساس الحرارة)</a></li><li><a href="/components/magnetometer">البوصلة (حساس المغناطيسية)</a></li></ul></details><p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">القطع التانية هتنزل هنا بالتدريج. <a href="/">موقع الموبايلات ←</a></p><a class="packlink" href="/warsha/">باكات صيانة الموبايل ←</a></aside>
+<article class="doc">
+  <h1>ساعة الوقت (RTC)</h1>
+  <p class="lead">الـRTC بتحفظ الوقت والتاريخ والجهاز مقفول. عطلها بيبان «الساعة بترجع سنة 2016 بعد كل فتح» أو «الجهاز بيسأل عن التاريخ كل مرة».</p>
+  <div class="doc-grid">
+    <aside class="infobox"><h2>بطاقة القطعة</h2><div class="ib-row"><div class="k">النوع</div><div class="v">ساعة وقت حقيقي + كريستالة 32.768kHz</div></div><div class="ib-row"><div class="k">الرمز على البوردة</div><div class="v">U · RTC، والكريستالة X1/X2</div></div><div class="ib-row"><div class="k">القيم الشائعة</div><div class="v">32.768kHz، تغذية احتياطية 1.5–3V</div></div><div class="ib-row"><div class="k">القطبية</div><div class="v">له اتجاه — الأطراف والكريستالة مش متساويين</div></div><div class="ib-row"><div class="k">أشهر عطل</div><div class="v">كريستالة أو تغذية احتياطية فاككة</div></div><div class="ib-row"><div class="k">إزاي تختبره</div><div class="v">قياس الوقت بعد إعادة التشغيل + سكوب على 32k</div></div></aside>
+    <div class="art"><nav class="toc"><h2>المحتويات</h2><ol><li><a href="#s1">بيعمل إيه في الدايرة</a></li><li><a href="#s2">الأطراف والقراءة</a></li><li><a href="#s3">التركيب والاتجاه</a></li><li><a href="#s4">الأعطال</a></li><li><a href="#s5">الاختبار</a></li><li><a href="#s6">قطع بتتلخبط معاها</a></li></ol></nav><section class="sec" id="s1"><h2><span class="n">1</span> بيعمل إيه في الدايرة</h2>
+<p>الـRTC دايرة صغيرة بتعدّ الثواني من كريستالة 32.768 كيلو. بتفضل شغالة من تغذية احتياطية بسيطة، والمعالج بيقرا منها الوقت أول ما يقوم.</p>
+<ul>
+<li><b>الوقت</b>: الساعة والتاريخ في النظام.</li>
+<li><b>التنبيهات</b>: منبهات ومواعيد بتشتغل والجهاز مقفول.</li>
+<li><b>التسجيل</b>: تواريخ الملفات واللوجات.</li>
+</ul>
+<p>في أجهزة كتير الـRTC جوه الـPMIC نفسه، ومفيش آيسي منفصل. ساعتها العطل في الكريستالة أو التغذية الاحتياطية بس.</p>
+</section><section class="sec" id="s2"><h2><span class="n">2</span> الأطراف والقراءة</h2>
+<table>
+<thead><tr><th>الطرف</th><th>وظيفته</th><th>لو بايظ</th></tr></thead>
+<tbody>
+<tr><td>VDD</td><td>تغذية أساسية</td><td>الوقت بيقف والجهاز شغال</td></tr>
+<tr><td>VBAT</td><td>تغذية احتياطية</td><td>الوقت بيرجع لصفر بعد الفصل</td></tr>
+<tr><td>XIN / XOUT</td><td>طرفي الكريستالة</td><td>الوقت بيعدّ غلط أو بيقف</td></tr>
+<tr><td>SCL / SDA</td><td>اتصال I2C</td><td>الوقت مش بيتقرا خالص</td></tr>
+<tr><td>GND</td><td>مرجع</td><td>قراءة عشوائية</td></tr>
+</tbody></table>
+</section><section class="sec" id="s3"><h2><span class="n">3</span> التركيب والاتجاه</h2>
+<ul>
+<li><b>الكريستالة</b>: 32.768kHz، وبتتركب في اتجاه واحد بس. مقلوبة = الوقت مش بيمشي.</li>
+<li><b>التغذية الاحتياطية</b>: بطارية عملة أو مكثف فائق صغير. لو فاضي، الوقت بيرجع لصفر مع كل فتح.</li>
+<li><b>الحرارة</b>: مكواة ساخنة على الكريستالة بتغيّر ترددها. الحام السريع أنضف.</li>
+<li><b>التنظيف</b>: أي فلوكس أو أوساخ حوالين الكريستالة بتخلي التردد يتزحلق والوقت يتأخر.</li>
+</ul>
+</section><section class="sec" id="s4"><h2><span class="n">4</span> الأعطال</h2>
+<table>
+<thead><tr><th>العطل</th><th>إزاي يبان</th><th>السبب الغالب</th></tr></thead>
+<tbody>
+<tr><td>الوقت بيرجع لصفر</td><td>كل مرة البطارية تتشال</td><td>تغذية احتياطية ميتة</td></tr>
+<tr><td>الوقت بيتأخر يوميًا</td><td>دقايق فرق في اليوم</td><td>كريستالة تعبانة أو فلوكس</td></tr>
+<tr><td>الوقت واقف</td><td>نفس الرقم دايمًا</td><td>الكريستالة مفتوحة</td></tr>
+<tr><td>مفيش قراءة خالص</td><td>إعدادات الوقت مش بتتحفظ</td><td>خط I2C مقطوع أو الآيسي ميت</td></tr>
+</tbody></table>
+</section><section class="sec" id="s5"><h2><span class="n">5</span> الاختبار</h2>
+<ol>
+<li><b>السلوك</b>: اضبط الوقت، اقفل الجهاز، استنى 10 دقايق، افتح. الفرق بيقولك إذا كانت الكريستالة شغالة.</li>
+<li><b>التغذية الاحتياطية</b>: قيس جهدها. أقل من 1.5V غالبًا محتاجة تغيير.</li>
+<li><b>الكريستالة</b>: قيس مقاومتها. مفتوحة = اتحرقت.</li>
+<li><b>سكوب</b>: لو متاح، قيس 32.768kHz على طرف XOUT. الإشارة موجودة والوقت غلط = الكريستالة مش مضبوطة.</li>
+<li><b>بعد التغيير</b>: اضبط الوقت واعمل إعادة تشغيل كاملة للتأكد إنه محفوظ.</li>
+</ol>
+</section><section class="sec" id="s6"><h2><span class="n">6</span> قطع بتتلخبط معاها</h2>
+<ul>
+<li><b>الكريستالة الرئيسية</b>: بتغذي المعالج نفسه، مش الوقت. أعراضها إن الجهاز مش بيقلع.</li>
+<li><b>البطارية</b>: البطارية الرئيسية الضعيفة بتخلي الجهاز يفصل، وده مش عطل RTC.</li>
+<li><b>الـPMIC</b>: فيه الـRTC في أجهزة كتير، والكريستالة بتبقى طرفه.</li>
+</ul>
+</section><section class="rel"><h2>قطع مرتبطة</h2><ul><li><b><a href="/components/crystal">الكريستالة والمذبذب</a></b> — الكريستالة 32.768kHz اللي بتغذيه.</li><li><b><a href="/components/battery">البطارية</a></b> — التغذية الاحتياطية اللي بتحفظ الوقت.</li><li><b><a href="/components/pmic">آيسي الباور (PMIC)</a></b> — فيه الـRTC في أجهزة كتير.</li></ul><p style="margin:9px 0 0"><a href="/components/#parts">كل القطع ←</a></p></section></div>
+  </div>
+</article>
+<div class="packcta">
+  <div><p class="t">محتاج باك صيانة كامل؟</p>
+  <p class="d">باكات أعطال الموبايل: كل باك 34 صفحة و10 حالات ونسخة متختّمة باسمك، وموقع كامل لورشتك.</p></div>
+  <a class="btn" href="/warsha/">شوف الباكات ←</a>
+</div>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><strong style="color:var(--text)">نصيحة تك — القطع الإلكترونية</strong>. صفحة لكل قطعة: وظيفتها، أنواعها وأكوادها، طريقة تركيبها، أعطالها، واختبارها بالأفوميتر.</p>
+<p>الأرقام والقواعد المكتوبة هنا هي القواعد القياسية (أكواد المقاومات والمكثفات، اتجاه أطراف الدايود، جدول مقاسات الـSMD). أي رقم خاص بقطعة معيّنة من نوع معيّن (أقصى جهد، أقصى تيار، قدرة، سرعة) لازم يتأكد من الداتاشيت بتاعها.</p>
+<p>الصور من ويكيميديا كومنز برخص حرة، ومكتوب تحت كل صورة اسم المصوّر والرخصة. الموقع لسه جديد ومش فيه إعلانات ولا تتبع.</p>
+<p><a href="/">نصيحة تك — أسعار ومواصفات الموبايلات ←</a></p>
+</div></footer>
+<script src="app.js"></script>
+</body></html>

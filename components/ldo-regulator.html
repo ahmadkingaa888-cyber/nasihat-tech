@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منظم الجهد الخطي (LDO) — طريقة التركيب والأعطال والاختبار | نصيحة تك القطع الإلكترونية</title>
+<meta name="description" content="الـLDO بياخد جهد أعلى شوية ويطلّع جهد ثابت ونضيف لخط حساس. عطله بيبان «خط 1.8V ناقص» أو «الجهاز بيفصل مع الشحن».">
+<meta name="theme-color" content="#0f1210">
+<meta property="og:type" content="article">
+<meta property="og:title" content="منظم الجهد الخطي (LDO) — طريقة التركيب والأعطال والاختبار | نصيحة تك القطع الإلكترونية">
+<meta property="og:description" content="الـLDO بياخد جهد أعلى شوية ويطلّع جهد ثابت ونضيف لخط حساس. عطله بيبان «خط 1.8V ناقص» أو «الجهاز بيفصل مع الشحن».">
+<meta property="og:locale" content="ar_EG">
+<link rel="canonical" href="https://nasihat-tech.pages.dev/components/ldo-regulator">
+<meta property="og:url" content="https://nasihat-tech.pages.dev/components/ldo-regulator">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/components/"><span class="mark">ن</span> نصيحة تك <span class="sub">— القطع الإلكترونية</span></a>
+  <nav class="topnav"><a href="/components/">الرئيسية</a><a href="/">الموبايلات</a><a href="/offers">عروض</a><a href="/components/#parts">كل القطع</a></nav>
+  <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="side"><span class="bars"></span> القطع</button>
+</div></header>
+<main class="wrap">
+<div class="crumbs"><a href="/components/">الرئيسية</a><span>›</span><a href="/components/#ics">الآيسيهات</a><span>›</span>منظم الجهد الخطي (LDO)</div>
+<div class="layout">
+<aside class="side" id="side"><h2>كل القطع</h2><details class="grp"><summary>البطارية والتغذية</summary><ul><li><a href="/components/battery">البطارية</a></li><li><a href="/components/wireless-coil">كويل الشحن اللاسلكي</a></li><li><a href="/components/supercapacitor">المكثف الفائق</a></li></ul></details><details class="grp"><summary>الشاشة واللمس والكاميرا</summary><ul><li><a href="/components/display">الشاشة</a></li><li><a href="/components/touch">اللمس (التاتش)</a></li><li><a href="/components/camera">الكاميرا</a></li><li><a href="/components/front-camera">الكاميرا الأمامية</a></li><li><a href="/components/backlight-ic">آيسي الإضاءة الخلفية</a></li></ul></details><details class="grp"><summary>المقاومات</summary><ul><li><a href="/components/resistor">المقاومة</a></li><li><a href="/components/resistor-smd">مقاومة SMD</a></li><li><a href="/components/potentiometer">المقاومة المتغيرة</a></li><li><a href="/components/shunt-resistor">مقاومة الشنت</a></li></ul></details><details class="grp"><summary>المكثفات</summary><ul><li><a href="/components/capacitor-ceramic">مكثف السيراميك</a></li><li><a href="/components/capacitor-electrolytic">المكثف الإلكتروليتي</a></li><li><a href="/components/capacitor-tantalum">مكثف التانتالوم</a></li></ul></details><details class="grp"><summary>الملفات والمحولات</summary><ul><li><a href="/components/inductor">الملف (الإندكتور)</a></li><li><a href="/components/transformer">المحول</a></li><li><a href="/components/ferrite-bead">الفرايت بيد</a></li></ul></details><details class="grp"><summary>الدايودات والليد</summary><ul><li><a href="/components/diode">الدايود</a></li><li><a href="/components/diode-schottky">دايود شوتكي</a></li><li><a href="/components/diode-zener">دايود الزينر</a></li><li><a href="/components/led">الليد (LED)</a></li><li><a href="/components/flash-led">فلاش الكاميرا</a></li></ul></details><details class="grp"><summary>الترانزستورات والموسفتات</summary><ul><li><a href="/components/transistor-bjt">الترانزستور (BJT)</a></li><li><a href="/components/mosfet">الموسفت (MOSFET)</a></li></ul></details><details class="grp" open><summary>الآيسيهات</summary><ul><li><a href="/components/ic">الآيسي (الدائرة المتكاملة)</a></li><li><a href="/components/pmic">آيسي الباور (PMIC)</a></li><li><a href="/components/codec">آيسي الصوت (الكودك)</a></li><li><a href="/components/touch-controller">آيسي اللمس</a></li><li><a href="/components/eeprom">آيسي الذاكرة الصغيرة (EEPROM)</a></li><li><a href="/components/emmc">ذاكرة التخزين (eMMC/UFS)</a></li><li><a href="/components/soc">المعالج (SoC)</a></li><li><a href="/components/display-ic">آيسي العرض</a></li><li><a href="/components/ldo-regulator" aria-current="page">منظم الجهد الخطي (LDO)</a></li><li><a href="/components/buck-converter">محول خفض الجهد (باك)</a></li><li><a href="/components/boost-converter">محول رفع الجهد (بوست)</a></li></ul></details><details class="grp"><summary>الحماية والفيوزات</summary><ul><li><a href="/components/fuse">الفيوز وأجزاء الحماية</a></li><li><a href="/components/tvs-diode">دايود الحماية (TVS)</a></li><li><a href="/components/varistor">الفاريستور</a></li><li><a href="/components/polyfuse">البولي فيوز (PTC)</a></li></ul></details><details class="grp"><summary>الكونكتورات والمنافذ</summary><ul><li><a href="/components/connector">الكونكتور</a></li><li><a href="/components/charging-port">منفذ الشحن</a></li><li><a href="/components/sim-reader">قاري الشريحة</a></li><li><a href="/components/main-flex">الفليكس الرئيسي</a></li><li><a href="/components/charging-flex">فليكس الشحن</a></li><li><a href="/components/audio-jack">منفذ السماعة (3.5mm)</a></li></ul></details><details class="grp"><summary>الكريستالات والتوقيت</summary><ul><li><a href="/components/crystal">الكريستالة والمذبذب</a></li><li><a href="/components/rtc">ساعة الوقت (RTC)</a></li></ul></details><details class="grp"><summary>الصوت والسماعات</summary><ul><li><a href="/components/speaker">السماعة (الخارجية)</a></li><li><a href="/components/earpiece">سماعة المكالمات (الإيربيس)</a></li><li><a href="/components/microphone">المايك (المايكروفون)</a></li></ul></details><details class="grp"><summary>الميكانيكا والاهتزاز</summary><ul><li><a href="/components/vibrator">الهزاز (موتور الاهتزاز)</a></li><li><a href="/components/buttons-flex">أزرار الباور والصوت</a></li><li><a href="/components/sim-tray">درج الشريحة</a></li><li><a href="/components/thermal-pad">الباد الحراري</a></li><li><a href="/components/graphite-sheet">شيت الجرافيت</a></li></ul></details><details class="grp"><summary>الشبكة والهوائيات</summary><ul><li><a href="/components/antenna">الأنتينا (هوائي الشبكة)</a></li><li><a href="/components/rf-filter">فلتر الشبكة (الدايوبلكسر)</a></li><li><a href="/components/power-amplifier">مكبر الشبكة (PA)</a></li><li><a href="/components/nfc-chip">آيسي NFC</a></li><li><a href="/components/wifi-chip">آيسي الواي فاي والبلوتوث</a></li><li><a href="/components/antenna-switch">سويتش الهوائي</a></li></ul></details><details class="grp"><summary>الحساسات</summary><ul><li><a href="/components/fingerprint">حساس البصمة</a></li><li><a href="/components/proximity-sensor">حساس القرب والضوء</a></li><li><a href="/components/imu">حساس الحركة (IMU)</a></li><li><a href="/components/hall-sensor">حساس القاعة (Hall)</a></li><li><a href="/components/thermistor">الثرمستور (حساس الحرارة)</a></li><li><a href="/components/magnetometer">البوصلة (حساس المغناطيسية)</a></li></ul></details><p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">القطع التانية هتنزل هنا بالتدريج. <a href="/">موقع الموبايلات ←</a></p><a class="packlink" href="/warsha/">باكات صيانة الموبايل ←</a></aside>
+<article class="doc">
+  <h1>منظم الجهد الخطي (LDO)</h1>
+  <p class="lead">الـLDO بياخد جهد أعلى شوية ويطلّع جهد ثابت ونضيف لخط حساس. عطله بيبان «خط 1.8V ناقص» أو «الجهاز بيفصل مع الشحن».</p>
+  <div class="doc-grid">
+    <aside class="infobox"><h2>بطاقة القطعة</h2><div class="ib-row"><div class="k">النوع</div><div class="v">منظم جهد خطي (LDO)</div></div><div class="ib-row"><div class="k">الرمز على البوردة</div><div class="v">U (وأحيانًا LDO أو REG)</div></div><div class="ib-row"><div class="k">القيم الشائعة</div><div class="v">خرج 1.8V / 2.8V / 3.3V، تيار 150–500mA</div></div><div class="ib-row"><div class="k">القطبية</div><div class="v">له اتجاه — IN وGND وEN وOUT مش زي بعض</div></div><div class="ib-row"><div class="k">أشهر عطل</div><div class="v">خرج ناقص أو صفر مع سخونة</div></div><div class="ib-row"><div class="k">إزاي تختبره</div><div class="v">قياس الخرج تحت الحمل + استمرارية الأرضي</div></div></aside>
+    <div class="art"><nav class="toc"><h2>المحتويات</h2><ol><li><a href="#s1">بيعمل إيه في الدايرة</a></li><li><a href="#s2">الأطراف والقراءة</a></li><li><a href="#s3">التركيب والاتجاه</a></li><li><a href="#s4">الأعطال</a></li><li><a href="#s5">الاختبار</a></li><li><a href="#s6">قطع بتتلخبط معاها</a></li></ol></nav><section class="sec" id="s1"><h2><span class="n">1</span> بيعمل إيه في الدايرة</h2>
+<p>الـLDO منظم خطي: بيستقبل جهد أعلى شوية من اللي محتاجه ويطلّع جهد ثابت لخط واحد. مفيش ملف ولا ضوضاء سويتشنج، وده اللي بيخليه مناسب للإشارات الحساسة.</p>
+<ul>
+<li><b>الخطوط الحساسة</b>: تغذية الكاميرا والمايك واللمس، عشان الضوضاء بتأثر فيها.</li>
+<li><b>الثبات</b>: الخرج بيفضل ثابت حتى لو دخل البطارية نزل من 4.2V لـ3.6V.</li>
+<li><b>الحرارة</b>: الفرق بين الدخل والخرج بيتحول حرارة. لو الفرق كبير والتيار عالي، بيسخن.</li>
+</ul>
+<div class="note"><b>فرق مهم:</b> الـLDO بينزّل الجهد بس. لو محتاج جهد أعلى من البطارية، ده شغل الـboost مش الـLDO.</div>
+</section><section class="sec" id="s2"><h2><span class="n">2</span> الأطراف والقراءة</h2>
+<table>
+<thead><tr><th>الطرف</th><th>وظيفته</th><th>لو بايظ</th></tr></thead>
+<tbody>
+<tr><td>IN</td><td>دخل الجهد (من البطارية أو خط 3.3V)</td><td>مفيش خرج خالص</td></tr>
+<tr><td>GND</td><td>مرجع + مبدد حرارة</td><td>خرج مش مستقر أو بيسخن</td></tr>
+<tr><td>EN</td><td>تشغيل/إطفاء من المعالج</td><td>خرج صفر والجهاز شغال</td></tr>
+<tr><td>OUT</td><td>الجهد الناتج</td><td>خط ناقص وأعراض متفرقة</td></tr>
+<tr><td>BP / ADJ</td><td>مكثف تحسين أو ضبط الجهد</td><td>ضوضاء أو جهد غلط</td></tr>
+</tbody></table>
+<p>القراءة من الداتاشيت أهم من الشكل: نفس العلبة الخماسية بتشتغل بجهود مختلفة، والفرق في رقم الطراز بس. غالبًا مكتوب عليه كود قصير زي <b>LB</b> أو <b>5A</b>، ولازم تفك الكود من داتاشيت الشركة المصنعة.</p>
+</section><section class="sec" id="s3"><h2><span class="n">3</span> التركيب والاتجاه</h2>
+<ul>
+<li><b>الاتجاه</b>: طرف 1 معلم بنقطة أو شريط. تركيبه مقلوب بيدخل الجهد على الخرج ويحرق الحمل.</li>
+<li><b>الحرارة</b>: الأرضي هو المبدد. لازم لحام كامل على الباد الكبير، مش نقطة صغيرة.</li>
+<li><b>مكثفات الخرج</b>: مكثف سيراميك 1µF–4.7µF قريب من الطرف. من غيره الـLDO بيذبذب والخرج بيترعش.</li>
+<li><b>الباد الحراري</b>: في علب DFN الباد اللي تحت هو الأرضي. لحام ناقص تحته = خرج مش مستقر.</li>
+</ul>
+</section><section class="sec" id="s4"><h2><span class="n">4</span> الأعطال</h2>
+<table>
+<thead><tr><th>العطل</th><th>إزاي يبان</th><th>السبب الغالب</th></tr></thead>
+<tbody>
+<tr><td>خرج صفر</td><td>الخط ميت والجهاز واقف</td><td>قصر على الخط أو طرف EN مقطوع</td></tr>
+<tr><td>خرج أقل من المطلوب</td><td>1.2V بدل 1.8V</td><td>حمل زايد أو مكثف خرج تالف</td></tr>
+<tr><td>سخونة بدون حمل</td><td>بيسخن والجهاز مقفول</td><td>قصر داخلي أو قصر على الخط</td></tr>
+<tr><td>ترعش في القراءة</td><td>الرقم بيتنطط على الأفوميتر</td><td>مكثف خرج ناقص أو لحام فاكك</td></tr>
+</tbody></table>
+<div class="note"><b>قبل ما تبدله:</b> افصل الحمل (شيل المكون اللي على الخط أو ارفع كويل) وقيس. لو الخرج رجع طبيعي، العطل في الحمل مش في المنظم.</div>
+</section><section class="sec" id="s5"><h2><span class="n">5</span> الاختبار</h2>
+<ol>
+<li><b>الدخل</b>: قيس IN والأرضي. لازم يكون أعلى من الخرج بحوالي 0.2V على الأقل.</li>
+<li><b>الخرج</b>: قيس OUT من غير حمل، وبعدين مع الحمل. الفرق الكبير بينهم معناه المنظم تعبان.</li>
+<li><b>EN</b>: لازم يكون عالي (قريب من جهد الدخل) والجهاز شغال. لو صفر، المشكلة في المعالج أو خط الـEN.</li>
+<li><b>القصر</b>: قيس مقاومة OUT للأرضي. قراءة قريبة من صفر = قصر على الخط.</li>
+<li><b>بعد التغيير</b>: راجع إن الخط طلع بجهد ثابت لمدة دقيقة تحت الحمل، وإن مفيش سخونة غريبة.</li>
+</ol>
+</section><section class="sec" id="s6"><h2><span class="n">6</span> قطع بتتلخبط معاها</h2>
+<ul>
+<li><b>الـPMIC</b>: فيه LDOs جواه. لو خط واحد بس ناقص، غالبًا منظم خارجي مش الآيسي الكبير.</li>
+<li><b>الباك</b>: نفس الوظيفة بكفاءة أعلى وحجم أكبر، وبيميزه الملف جنبه.</li>
+<li><b>مكثف السيراميك</b>: مكثف خرج تالف بيخلي المنظم يترعش وتبدله من غير فايدة.</li>
+</ul>
+</section><section class="rel"><h2>قطع مرتبطة</h2><ul><li><b><a href="/components/pmic">آيسي الباور (PMIC)</a></b> — اللي بيوزّع الخطوط ويغذي المنظم.</li><li><b><a href="/components/capacitor-ceramic">مكثف السيراميك</a></b> — مكثف الخرج، ومن غيره المنظم بيترعش.</li><li><b><a href="/components/buck-converter">محول خفض الجهد (باك)</a></b> — نفس الوظيفة بكفاءة أعلى.</li><li><b><a href="/components/shunt-resistor">مقاومة الشنت</a></b> — مقاومة القياس على نفس الخط.</li></ul><p style="margin:9px 0 0"><a href="/components/#parts">كل القطع ←</a></p></section></div>
+  </div>
+</article>
+<div class="packcta">
+  <div><p class="t">محتاج باك صيانة كامل؟</p>
+  <p class="d">باكات أعطال الموبايل: كل باك 34 صفحة و10 حالات ونسخة متختّمة باسمك، وموقع كامل لورشتك.</p></div>
+  <a class="btn" href="/warsha/">شوف الباكات ←</a>
+</div>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<p><strong style="color:var(--text)">نصيحة تك — القطع الإلكترونية</strong>. صفحة لكل قطعة: وظيفتها، أنواعها وأكوادها، طريقة تركيبها، أعطالها، واختبارها بالأفوميتر.</p>
+<p>الأرقام والقواعد المكتوبة هنا هي القواعد القياسية (أكواد المقاومات والمكثفات، اتجاه أطراف الدايود، جدول مقاسات الـSMD). أي رقم خاص بقطعة معيّنة من نوع معيّن (أقصى جهد، أقصى تيار، قدرة، سرعة) لازم يتأكد من الداتاشيت بتاعها.</p>
+<p>الصور من ويكيميديا كومنز برخص حرة، ومكتوب تحت كل صورة اسم المصوّر والرخصة. الموقع لسه جديد ومش فيه إعلانات ولا تتبع.</p>
+<p><a href="/">نصيحة تك — أسعار ومواصفات الموبايلات ←</a></p>
+</div></footer>
+<script src="app.js"></script>
+</body></html>
