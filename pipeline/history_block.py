@@ -7,7 +7,7 @@ market price": if the file has one reading for a variant, that variant is not
 shown, and a variant with no movement is described as flat instead of being
 given a made-up trend.
 """
-import json, os
+import json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HIST = os.path.join(ROOT, "data", "price_history.json")
@@ -75,6 +75,40 @@ def variants(slug):
 
 
 NB = "\u00a0"
+
+# A page is about one generation of a handset, so a row from the other
+# generation is not one of its versions. The test runs on the variant label
+# itself, before anything is grouped by storage and RAM: a 4G page never lists
+# a 5G row, whatever the storage figure says.
+_G5 = re.compile(r"(?<![0-9A-Za-z])5G(?![0-9A-Za-z])", re.I)
+_G4 = re.compile(r"(?<![0-9A-Za-z])4G(?![0-9A-Za-z])", re.I)
+
+
+def generation(text):
+    """'5g', '4g', 'both' or None (the label says nothing about generation)."""
+    t = text or ""
+    five, four = bool(_G5.search(t)), bool(_G4.search(t))
+    if five and four:
+        return "both"
+    if five:
+        return "5g"
+    if four:
+        return "4g"
+    return None
+
+
+def page_generation(slug, name=None):
+    """The page's own generation, from the slug first, then the model name."""
+    g = generation((slug or "").replace("-", " "))
+    return g or generation(name)
+
+
+def same_generation(variant, page_gen):
+    """Keep neutral labels and the page's own generation; drop the other one."""
+    g = generation(variant)
+    if not page_gen or not g or g == "both":
+        return True
+    return g == page_gen
 
 # Styles are inline on purpose: style.css is linked with a fixed ?v=, so editing
 # it would not reach cached browsers. Nothing here is a design token we own.
@@ -151,11 +185,20 @@ def _item(v):
     return (f'<li {LI}><span {VB}>{v["variant"]} — {v["retailer"]}</span>{_sentence(v)}</li>')
 
 
-def block(slug, offers=None):
+def dropped(slug, name=None):
+    """Variants left out because they belong to the other generation."""
+    pg = page_generation(slug, name)
+    return [v for v in variants(slug) if not same_generation(v["variant"], pg)]
+
+
+def block(slug, offers=None, name=None):
     """The HTML section, or '' when this page is excluded or has no real history."""
     if slug in EXCLUDED:
         return ""
-    vs = variants(slug)
+    pg = page_generation(slug, name)
+    vs = [v for v in variants(slug) if same_generation(v["variant"], pg)]
+    if offers and pg:
+        offers = [o for o in offers if same_generation(o.get("variant"), pg)]
     if not vs:
         return ""
     allrows = [r for v in vs for r in v["rows"]]

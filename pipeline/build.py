@@ -331,7 +331,7 @@ def page(slug, r):
     o.append('<p class="note" style="margin-top:14px"><b>عن الأسعار:</b> الأرقام دي من صفحات المتاجر وقت التحديث، '
              'وبتتغير باستمرار. السعر المعتمد هو اللي على صفحة المتجر وقت الشراء.</p></section>')
 
-    _hb = history_block.block(slug, offers)
+    _hb = history_block.block(slug, offers, name)
     if _hb:
         o.append(_hb)
     o.append(AD.format(slot="phone-top"))
