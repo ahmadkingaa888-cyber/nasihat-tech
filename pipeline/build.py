@@ -97,6 +97,24 @@ def jumia_cta(page_file, site_price):
         out += INSTALLMENT_NOTE
     return out
 
+def verified(offers):
+    """Rows whose link is the store's own product page.
+
+    A search or category link can show a different variant, so its price is not
+    allowed to drive "يبدأ من" or to appear without its date in front of the
+    reader. Rows keep their place in the table either way.
+    """
+    return [o for o in offers if o.get("product_url")]
+
+
+def asof_badge(offer):
+    """Visible reading date for a row that has no product page behind it."""
+    if offer.get("product_url"):
+        return ""
+    return (f'<div class="asof" style="font-size:12.5px;color:var(--warn);font-weight:700;'
+            f'margin-top:3px">السعر بتاريخ {html.escape(str(offer.get("date","")))}</div>')
+
+
 def fresh_line(offers):
     """Plain date while the price is current, explicit staleness once it is over a week old."""
     if not offers:
@@ -259,10 +277,16 @@ def page(slug, r):
     s = r.get("specs") or {}; offers = r.get("offers") or []
     unlisted = r.get("unlisted")
     sib = sibling_line(slug)
-    low = min(o["price"] for o in offers) if offers else None
+    ver = verified(offers)
+    low = min(o["price"] for o in ver) if ver else None
+    oldest = None
+    if offers and not ver:
+        oldest = min(offers, key=lambda o: o["price"])
     title = f"سعر ومواصفات {name} في مصر | نصيحة تك"
-    if offers:
-        desc = f"سعر {name} في مصر يبدأ من {money(low)} جنيه حسب {offers[0]['retailer']}، مع المتجر وتاريخ السعر والمواصفات الكاملة."
+    if low:
+        desc = f"سعر {name} في مصر يبدأ من {money(low)} جنيه حسب {ver[0]['retailer']}، مع المتجر وتاريخ السعر والمواصفات الكاملة."
+    elif oldest:
+        desc = f"آخر سعر شوفناه لـ{name} في مصر {money(oldest['price'])} جنيه بتاريخ {oldest['date']}، ومحتاج تأكيد من صفحة المتجر."
     else:
         desc = f"مواصفات {name} في مصر. المتجر مش عارض الموبايل دلوقتي، فمفيش سعر حالي على الصفحة."
     o = [HEAD.format(title=html.escape(title), desc=html.escape(desc[:160]),
@@ -298,10 +322,16 @@ def page(slug, r):
         open(os.path.join(ROOT, f"phone-{slug}.html"), "w", encoding="utf-8").write(fix_links("\n".join(o)))
         return f"phone-{slug}.html"
     o.append('<section class="page"><h2>السعر في مصر</h2>')
-    o.append(f'<div class="price" style="font-size:23px;margin-bottom:4px">يبدأ من {money(low)} <small>جنيه</small></div>')
-    cheapest = min(offers, key=lambda o: o["price"])
-    o.append(f'<p style="font-size:13.5px;color:var(--muted);margin-bottom:14px">أرخص سعر من {html.escape(cheapest["retailer"])} — {html.escape(fresh_line(offers))}</p>')
-    cta = jumia_cta(f"phone-{slug}.html", low)
+    if low:
+        o.append(f'<div class="price" style="font-size:23px;margin-bottom:4px">يبدأ من {money(low)} <small>جنيه</small></div>')
+        cheapest = min(ver, key=lambda o: o["price"])
+        o.append(f'<p style="font-size:13.5px;color:var(--muted);margin-bottom:14px">أرخص سعر من {html.escape(cheapest["retailer"])} — {html.escape(fresh_line(ver))}</p>')
+    else:
+        o.append(f'<div class="price" style="font-size:21px;margin-bottom:4px">آخر سعر شوفناه {money(oldest["price"])} <small>جنيه</small></div>')
+        o.append(f'<p style="font-size:13.5px;color:var(--warn);font-weight:700;margin-bottom:14px">'
+                 f'السعر ده اتقرأ يوم {html.escape(oldest["date"])} من صفحة بحث في المتجر، مش من صفحة المنتج، '
+                 f'فمش بنعتبره سعر حالي لحد ما نتأكد منه.</p>')
+    cta = jumia_cta(f"phone-{slug}.html", low) if low else ""
     if cta:
         o.append(cta)
     o.append('<table class="stores"><thead><tr><th>المتجر</th><th>النسخة</th><th>السعر</th><th>الخصم</th><th></th></tr></thead><tbody>')
@@ -313,7 +343,7 @@ def page(slug, r):
         link = of.get("product_url") or of["url"]
         label = "شوف عند المتجر" if of.get("product_url") else "صفحة المتجر"
         o.append(f'<tr><td>{html.escape(of["retailer"])}</td><td>{html.escape(of["variant"])}</td>'
-                 f'<td class="amt">{money(of["price"])} ج.م</td><td class="disc">{disc}</td>'
+                 f'<td class="amt">{money(of["price"])} ج.م{asof_badge(of)}</td><td class="disc">{disc}</td>'
                  f'<td><a class="btn" href="{html.escape(link)}" rel="nofollow noopener" target="_blank">{label}</a></td></tr>')
     o.append('</tbody></table>')
     o.append('<div class="store-cards">')
@@ -328,6 +358,7 @@ def page(slug, r):
                  f'<div class="sc-name">{html.escape(of["retailer"])}</div>'
                  f'<div class="sc-var">{html.escape(of["variant"])}</div>'
                  f'<div class="sc-price"><span class="amt">{money(of["price"])} ج.م</span>{disc}</div>'
+                 f'{asof_badge(of)}'
                  f'<a class="btn sc-btn" href="{html.escape(link)}" rel="nofollow noopener" target="_blank">{label}</a>'
                  '</div>')
     o.append('</div>')
@@ -364,11 +395,12 @@ def index(recs):
     recs = [(sl, r) for sl, r in recs if r.get("retailer_price")]
     for slug, r in recs:
         low = r["retailer_price"]; name = clean(r["name"]); s = r.get("specs") or {}
+        price_label = "يبدأ من" if verified(r.get("offers") or []) else "آخر سعر شوفناه"
         brand = BRANDS.get(r["brand"], r["brand"])
         cards.append(f"""<article class="card" data-price="{low}" data-brand="{html.escape(brand)}" data-name="{html.escape(name + ' ' + slug)}">
 <div class="brand">{html.escape(brand)}</div>
 <h3><a href="phone-{slug}.html">{html.escape(name)}</a></h3>
-<div class="price">يبدأ من {money(low)} <small>جنيه</small></div>
+<div class="price">{price_label} {money(low)} <small>جنيه</small></div>
 <ul class="mini"><li>{html.escape(s.get('حجم الشاشة',''))}</li><li>{html.escape(s.get('المعالج',''))}</li><li>{html.escape(s.get('قدرة البطارية',''))}</li></ul>
 <div class="stamp">{html.escape(fresh_line(r["offers"]))}</div></article>""")
     chips = "".join(f'<button class="chip" type="button" data-brand="{b}">{b}</button>'
