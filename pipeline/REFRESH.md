@@ -68,5 +68,11 @@ the hour, and a page-only or image-only publish is fine at any time.
 - A discount taken from a search card.
 - A percentage calculated by us from two stores' prices.
 - A refresh that reports "no changes" without a second, independent read to back it up.
+- A row whose variant names the other generation than the page it sits on. A 5G row belongs on the 5G
+  model's page, never on the 4G page, whatever its storage and RAM say: `pipeline/generation.py` holds
+  the rule, `prices.py` drops such a row and prints "dropped other-generation row", and the price
+  history applies the same test. On 17 December the A17 4G page carried the A17 5G's B.TECH row
+  (22,480) and Jumia's 18,999 row; both were removed, and the two pages now link to each other under
+  "النسخة التانية". Read B.TECH A17 5G only under `samsung-galaxy-a17-5g`.
 
 <!-- 2026-12-10 05:11 EET: retrigger a deployment after the previous upload hung at the deploy step. No content change. -->

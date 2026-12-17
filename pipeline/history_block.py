@@ -76,6 +76,39 @@ def variants(slug):
 
 NB = "\u00a0"
 
+import generation as _gen
+
+
+def generation(text):
+    return _gen.generation(text)
+
+
+def page_generation(slug, name=None):
+    return _gen.page_generation(slug, name)
+
+
+def same_generation(variant, page_gen):
+    return _gen.same_generation(variant, page_gen)
+
+
+def variants(slug):
+    """Per-variant series, oldest first, variants with real history only."""
+    rows = HIST.get(slug) or []
+    by = {}
+    for r in rows:
+        by.setdefault((r["retailer"], r["variant"]), []).append(r)
+    out = []
+    for (retailer, variant), rs in by.items():
+        rs.sort(key=lambda x: x["date"])
+        if len(rs) < MIN_READINGS:
+            continue
+        out.append({"retailer": retailer, "variant": variant, "rows": rs})
+    out.sort(key=lambda v: (-len(v["rows"]), v["rows"][-1]["price"]))
+    return out
+
+
+NB = "\u00a0"
+
 # A page is about one generation of a handset, so a row from the other
 # generation is not one of its versions. The test runs on the variant label
 # itself, before anything is grouped by storage and RAM: a 4G page never lists

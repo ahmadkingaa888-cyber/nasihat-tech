@@ -239,6 +239,10 @@ SIBLINGS = {
     "xiaomi-redmi-15-5g": ("xiaomi-redmi-15-4g", "شاومي ريدمي 15 4G"),
     "xiaomi-redmi-17-4g": ("xiaomi-redmi-17-5g", "شاومي ريدمي 17 5G"),
     "xiaomi-redmi-17-5g": ("xiaomi-redmi-17-4g", "شاومي ريدمي 17 4G"),
+    "samsung-galaxy-a17-4g": ("samsung-galaxy-a17-5g", "سامسونج جلاكسي A17 5G"),
+    "samsung-galaxy-a17-5g": ("samsung-galaxy-a17-4g", "سامسونج جلاكسي A17 4G"),
+    "honor-x7d-4g": ("honor-x7d-5g", "هونر X7d 5G"),
+    "honor-x7d-5g": ("honor-x7d-4g", "هونر X7d 4G"),
     "samsung-galaxy-s26-fe": ("samsung-galaxy-s25-fe-5g", "سامسونج جلاكسي S25 FE 5G"),
     "samsung-galaxy-s25-fe-5g": ("samsung-galaxy-s26-fe", "سامسونج جلاكسي S26 FE"),
 }

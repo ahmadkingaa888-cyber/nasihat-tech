@@ -5,6 +5,7 @@ Every entry names the retailer, the variant, the price and the exact page the
 price was read from. Anything not listed here stays unpriced and is NOT published.
 """
 import datetime, json, os
+import generation
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 N = "https://www.noon.com/egypt-ar/search/?q="
@@ -40,8 +41,6 @@ OFFERS = {
  "samsung-galaxy-a17-4g": [
    ("نون مصر", "128 جيجا / 4 جيجا رام", 13499, N+"samsung%20galaxy%20a17%204g"),
    ("جوميا مصر", "128 جيجا / 6 جيجا رام", 14299, "https://www.jumia.com.eg/mlp-samsung-a17/"),
-   ("جوميا مصر", "نسخة 5G — 256 جيجا / 8 جيجا رام", 18999, "https://www.jumia.com.eg/mlp-samsung-a17/"),
-   ("B.TECH", "نسخة 5G — 256 جيجا / 8 جيجا رام", 19178, "https://btech.com/ar/p/06c3506c-6ec1-4190-8914-3cabaf71ebb3"),
    ("نون مصر", "128 جيجا / 6 جيجا رام", 14420, N+"samsung%20galaxy%20a17%204g"),
    ("نون مصر", "256 جيجا / 8 جيجا رام", 16815, N+"samsung%20galaxy%20a17%204g"),
  ],
@@ -164,8 +163,15 @@ if __name__ == "__main__":
             print("  no specs for", slug, "- skipped")
             continue
         rec["offers"] = []
+        # A page is about one generation: a row naming the other one is another
+        # product and is dropped here, before it can reach any table or the
+        # price history. The nightly merge prints what it dropped.
+        pg = generation.page_generation(slug, rec.get("name"))
         for t in offers:
             r, v, p, u = t[0], t[1], t[2], t[3]
+            if not generation.same_generation(v, pg):
+                print("  dropped other-generation row:", slug, r, v)
+                continue
             o = {"retailer": r, "variant": v, "price": p, "url": u, "date": BASE_DATE}
             if len(t) > 4 and t[4]:
                 o["old_price"] = t[4]
@@ -176,6 +182,9 @@ if __name__ == "__main__":
             rec["offers"].append(o)
         for spec in OVERRIDES.get(slug, []):
             spec = dict(spec)
+            if not generation.same_generation(spec.get("variant", ""), pg):
+                print("  skipped other-generation override:", slug, spec.get("variant"))
+                continue
             spec.setdefault("date", D)
             for o in rec["offers"]:
                 if o["retailer"] == spec["retailer"] and o["variant"] == spec["variant"]:
