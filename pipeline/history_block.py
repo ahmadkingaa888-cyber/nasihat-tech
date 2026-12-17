@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""Render our own price-history readings on a phone page.
+
+Everything here comes from data/price_history.json, which only holds prices we
+read off a retailer's own page. No estimate, no interpolation, no "average
+market price": if the file has one reading for a variant, that variant is not
+shown, and a variant with no movement is described as flat instead of being
+given a made-up trend.
+"""
+import json, os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HIST = os.path.join(ROOT, "data", "price_history.json")
+GATE = os.path.join(ROOT, "data", "price_history_pages.json")
+
+AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو",
+             "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+MIN_READINGS = 2      # one reading is not a history
+MAX_VARIANTS = 3      # keep the block short on mobile
+
+
+def _load():
+    hist = {}
+    if os.path.exists(HIST):
+        hist = json.load(open(HIST, encoding="utf-8"))
+    slugs = set()
+    if os.path.exists(GATE):
+        slugs = set(json.load(open(GATE, encoding="utf-8")).get("slugs", []))
+    return hist, slugs
+
+
+HIST, ENABLED = _load()
+
+
+def fmt(v):
+    """Exact figure, thousand-separated, no invented rounding."""
+    if isinstance(v, float) and v != int(v):
+        return f"{v:,.2f}".rstrip("0").rstrip(".")
+    return f"{int(round(v)):,}"
+
+
+def ar_day(iso):
+    """'2026-12-13' -> '13 ديسمبر'."""
+    try:
+        y, m, d = iso.split("-")
+        return f"{int(d)} {AR_MONTHS[int(m) - 1]}"
+    except Exception:
+        return iso
+
+
+def span_days(rows):
+    try:
+        import datetime as dt
+        a = dt.date.fromisoformat(rows[0]["date"])
+        b = dt.date.fromisoformat(rows[-1]["date"])
+        return (b - a).days + 1
+    except Exception:
+        return None
+
+
+def variants(slug):
+    """Per-variant series, oldest first, variants with real history only."""
+    rows = HIST.get(slug) or []
+    by = {}
+    for r in rows:
+        by.setdefault((r["retailer"], r["variant"]), []).append(r)
+    out = []
+    for (retailer, variant), rs in by.items():
+        rs.sort(key=lambda x: x["date"])
+        if len(rs) < MIN_READINGS:
+            continue
+        out.append({"retailer": retailer, "variant": variant, "rows": rs})
+    out.sort(key=lambda v: (-len(v["rows"]), v["rows"][-1]["price"]))
+    return out
+
+
+NB = "\u00a0"
+
+# Styles are inline on purpose: style.css is linked with a fixed ?v=, so editing
+# it would not reach cached browsers. Nothing here is a design token we own.
+LI = ('style="background:var(--bg2);border:1px solid var(--line);border-radius:9px;'
+      'padding:10px 12px;margin:0 0 8px;font-size:14px;line-height:1.85"')
+VB = 'style="display:block;font-weight:700;color:var(--accent);font-size:13px;margin-bottom:3px"'
+BW = 'style="color:var(--price);font-weight:800"'
+LW = 'style="color:var(--warn);font-weight:700"'
+UL = 'style="list-style:none;padding:0;margin:0 0 12px"' 
+
+
+def _sentence(v):
+    """Two short lines: what moved, and the lowest price we actually saw."""
+    rs = v["rows"]
+    first, last = rs[0], rs[-1]
+    low = min(rs, key=lambda x: (x["price"], x["date"]))
+    if len({r["price"] for r in rs}) == 1:
+        return (f"ثابت عند <b {BW}>{fmt(last['price'])}</b>{NB}جنيه من{NB}{ar_day(first['date'])} "
+                f"لحد{NB}{ar_day(last['date'])} عند {v['retailer']}، وهو أقل سعر شوفناه.")
+    diff = last["price"] - first["price"]
+    word = "زيادة" if diff > 0 else "نزول"
+    return (f"من <b {BW}>{fmt(first['price'])}</b>{NB}جنيه يوم{NB}{ar_day(first['date'])} "
+            f"لـ{NB}<b {BW}>{fmt(last['price'])}</b>{NB}جنيه يوم{NB}{ar_day(last['date'])}، "
+            f"{word} {fmt(abs(diff))}{NB}جنيه. أقل سعر شوفناه "
+            f"<span {LW}>{fmt(low['price'])}</span>{NB}جنيه عند {v['retailer']} "
+            f"يوم{NB}{ar_day(low['date'])}.")
+
+
+def pair_line(slug, offers):
+    """Gap between two variants a store lists now, same model line only.
+
+    Only offers carrying the page's newest date count: an older reading is not
+    today's price, and pairing it would compare a stale figure with a fresh one.
+    Offers are also kept within the same 5G/4G line, so a 4G price is never put
+    next to a 5G one.
+    """
+    if not offers:
+        return ""
+    import datetime as _dt
+    AR = {m: i + 1 for i, m in enumerate(AR_MONTHS)}
+
+    def _key(o):
+        try:
+            d, m, y = str(o.get("date", "")).replace("،", " ").split()
+            return _dt.date(int(y), AR[m], int(d))
+        except Exception:
+            return _dt.date(1970, 1, 1)
+
+    newest = max(_key(o) for o in offers)
+    fresh = [o for o in offers if _key(o) == newest]
+    by = {}
+    for o in fresh:
+        is5g = "5G" in (o.get("variant") or "")
+        by.setdefault((o["retailer"], is5g), []).append(o)
+    best = None
+    for (retailer, is5g), os_ in by.items():
+        if len(os_) < 2:
+            continue
+        os_.sort(key=lambda o: o["price"])
+        gap = os_[1]["price"] - os_[0]["price"]
+        if gap <= 0:
+            continue
+        if best is None or gap > best[0]:
+            best = (gap, retailer, os_[0], os_[1])
+    if not best:
+        return ""
+    gap, retailer, a, b = best
+    return (f'<p style="font-size:13.5px;color:var(--muted);margin:0">فرق النسختين عند {retailer} دلوقتي: '
+            f'{a["variant"]} بـ{NB}{fmt(a["price"])}{NB}جنيه، و{b["variant"]} بـ{NB}{fmt(b["price"])}{NB}جنيه، '
+            f'يعني {fmt(gap)}{NB}جنيه زيادة.</p>')
+
+
+def block(slug, offers=None):
+    """The HTML section, or '' when this page is not switched on or has no history."""
+    if slug not in ENABLED:
+        return ""
+    vs = variants(slug)
+    if not vs:
+        return ""
+    vs = vs[:MAX_VARIANTS]
+    allrows = [r for v in vs for r in v["rows"]]
+    allrows.sort(key=lambda x: x["date"])
+    days = span_days(allrows)
+    head = "تاريخ السعر" + (f" في آخر {days} يوم" if days else "")
+    o = [f'<section class="page"><h2>{head}</h2>']
+    o.append('<p>بنقرا سعر الجهاز من صفحة المتجر نفسه كل يوم. دي الأرقام اللي شفناها:</p>')
+    o.append(f'<ul {UL}>')
+    for v in vs:
+        o.append(f'<li {LI}><span {VB}>{v["variant"]} — {v["retailer"]}</span>{_sentence(v)}</li>')
+    o.append('</ul>')
+    pl = pair_line(slug, offers)
+    if pl:
+        o.append(pl)
+    o.append('<p class="note" style="margin-top:12px">الأرقام دي من صفحات المتاجر بنفسها، '
+             'مفيش فيها تقدير ولا متوسط. السعر المعتمد هو اللي على صفحة المتجر وقت الشراء.</p></section>')
+    return "\n".join(o)

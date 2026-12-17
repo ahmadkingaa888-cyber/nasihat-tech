@@ -6,6 +6,7 @@ skipped entirely, so no page ever shows a guessed or missing price.
 """
 import json, os, re, html
 from datetime import date
+import history_block
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Single place the public base URL lives. The site is published on Cloudflare
@@ -330,6 +331,9 @@ def page(slug, r):
     o.append('<p class="note" style="margin-top:14px"><b>عن الأسعار:</b> الأرقام دي من صفحات المتاجر وقت التحديث، '
              'وبتتغير باستمرار. السعر المعتمد هو اللي على صفحة المتجر وقت الشراء.</p></section>')
 
+    _hb = history_block.block(slug, offers)
+    if _hb:
+        o.append(_hb)
     o.append(AD.format(slot="phone-top"))
     if s:
         o.append('<section class="page"><h2>المواصفات الكاملة</h2><table>')

@@ -1,0 +1,10 @@
+{
+ "note": "Pages that render the price-history block from data/price_history.json. Start with the five models with the most daily readings since 6 December; add more only after the shape has been checked on a phone.",
+ "slugs": [
+  "vivo-y11d",
+  "tecno-spark-slim",
+  "apple-iphone-17",
+  "samsung-galaxy-a17-4g",
+  "infinix-hot-70"
+ ]
+}
