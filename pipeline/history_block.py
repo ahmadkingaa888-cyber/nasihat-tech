@@ -16,20 +16,20 @@ GATE = os.path.join(ROOT, "data", "price_history_pages.json")
 AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو",
              "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
 MIN_READINGS = 2      # one reading is not a history
-MAX_VARIANTS = 3      # keep the block short on mobile
+SHOWN_OPEN = 3        # on a phone, a 4th variant opens on tap; nothing is dropped
 
 
 def _load():
     hist = {}
     if os.path.exists(HIST):
         hist = json.load(open(HIST, encoding="utf-8"))
-    slugs = set()
+    excluded = set()
     if os.path.exists(GATE):
-        slugs = set(json.load(open(GATE, encoding="utf-8")).get("slugs", []))
-    return hist, slugs
+        excluded = set(json.load(open(GATE, encoding="utf-8")).get("exclude", []))
+    return hist, excluded
 
 
-HIST, ENABLED = _load()
+HIST, EXCLUDED = _load()
 
 
 def fmt(v):
@@ -147,14 +147,17 @@ def pair_line(slug, offers):
             f'يعني {fmt(gap)}{NB}جنيه زيادة.</p>')
 
 
+def _item(v):
+    return (f'<li {LI}><span {VB}>{v["variant"]} — {v["retailer"]}</span>{_sentence(v)}</li>')
+
+
 def block(slug, offers=None):
-    """The HTML section, or '' when this page is not switched on or has no history."""
-    if slug not in ENABLED:
+    """The HTML section, or '' when this page is excluded or has no real history."""
+    if slug in EXCLUDED:
         return ""
     vs = variants(slug)
     if not vs:
         return ""
-    vs = vs[:MAX_VARIANTS]
     allrows = [r for v in vs for r in v["rows"]]
     allrows.sort(key=lambda x: x["date"])
     days = span_days(allrows)
@@ -162,9 +165,17 @@ def block(slug, offers=None):
     o = [f'<section class="page"><h2>{head}</h2>']
     o.append('<p>بنقرا سعر الجهاز من صفحة المتجر نفسه كل يوم. دي الأرقام اللي شفناها:</p>')
     o.append(f'<ul {UL}>')
-    for v in vs:
-        o.append(f'<li {LI}><span {VB}>{v["variant"]} — {v["retailer"]}</span>{_sentence(v)}</li>')
+    for v in vs[:SHOWN_OPEN]:
+        o.append(_item(v))
     o.append('</ul>')
+    if len(vs) > SHOWN_OPEN:
+        rest = len(vs) - SHOWN_OPEN
+        o.append('<details style="margin:0 0 12px"><summary style="cursor:pointer;font-size:13.5px;'
+                 'color:var(--accent);margin:0 0 8px">باقي النسخ (' + str(rest) + ')</summary>'
+                 f'<ul {UL}>')
+        for v in vs[SHOWN_OPEN:]:
+            o.append(_item(v))
+        o.append('</ul></details>')
     pl = pair_line(slug, offers)
     if pl:
         o.append(pl)

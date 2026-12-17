@@ -1,10 +1,4 @@
 {
- "note": "Pages that render the price-history block from data/price_history.json. Start with the five models with the most daily readings since 6 December; add more only after the shape has been checked on a phone.",
- "slugs": [
-  "vivo-y11d",
-  "tecno-spark-slim",
-  "apple-iphone-17",
-  "samsung-galaxy-a17-4g",
-  "infinix-hot-70"
- ]
+ "note": "Kill switch for the price-history block. Every phone page with at least one variant read twice gets the block; list a slug in exclude to switch it off. Nothing is added for a variant with a single reading, and no figure is computed beyond first/last/lowest of our own readings.",
+ "exclude": []
 }
