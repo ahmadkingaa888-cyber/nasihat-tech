@@ -66,13 +66,16 @@
   <url><loc>https://nasihat-tech.pages.dev/components/</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/antenna-switch</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/antenna</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nasihat-tech.pages.dev/components/audio-amplifier</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/audio-jack</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/backlight-ic</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/barometer</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nasihat-tech.pages.dev/components/battery-connector</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/battery</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/boost-converter</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/buck-converter</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/buttons-flex</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nasihat-tech.pages.dev/components/camera-lens</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/camera</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/capacitor-ceramic</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/capacitor-electrolytic</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
@@ -95,9 +98,11 @@
   <url><loc>https://nasihat-tech.pages.dev/components/ferrite-bead</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/fingerprint</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/flash-led</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nasihat-tech.pages.dev/components/frame-adhesive</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/front-camera</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/fuse</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/gauge-ic</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nasihat-tech.pages.dev/components/gps-chip</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/graphite-sheet</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/hall-sensor</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/ic</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
@@ -106,9 +111,11 @@
   <url><loc>https://nasihat-tech.pages.dev/components/ir-blaster</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/ldo-regulator</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/led</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nasihat-tech.pages.dev/components/light-sensor</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/magnetometer</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/main-flex</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/microphone</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nasihat-tech.pages.dev/components/mid-frame</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/mosfet</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/nfc-chip</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/oca-adhesive</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
@@ -127,6 +134,7 @@
   <url><loc>https://nasihat-tech.pages.dev/components/soc</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/speaker-mesh</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/speaker</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nasihat-tech.pages.dev/components/sub-board</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/supercapacitor</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/thermal-pad</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/thermistor</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
