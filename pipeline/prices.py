@@ -188,7 +188,7 @@ if __name__ == "__main__":
             spec.setdefault("date", D)
             for o in rec["offers"]:
                 if o["retailer"] == spec["retailer"] and o["variant"] == spec["variant"]:
-                    for k in ("price", "old_price", "discount", "product_url", "date"):
+                    for k in ("price", "old_price", "discount", "product_url", "date", "unavailable"):
                         if k in spec:
                             # an explicit null clears the field: a discount that no
                             # longer agrees with the price must not stay on the page
@@ -199,7 +199,9 @@ if __name__ == "__main__":
                     break
             else:
                 print("  override not matched:", slug, spec["variant"])
-        rec["retailer_price"] = min(o["price"] for o in rec["offers"]) if rec["offers"] else None
+        # the headline figure never comes from a row the store stopped listing
+        live = [o for o in rec["offers"] if not o.get("unavailable")]
+        rec["retailer_price"] = min(o["price"] for o in live) if live else None
         if slug in UNLISTED:
             rec["unlisted"] = {"last_price": UNLISTED[slug], "date": BASE_DATE}
             rec["offers"] = []

@@ -104,27 +104,64 @@ def verified(offers):
     allowed to drive "يبدأ من" or to appear without its date in front of the
     reader. Rows keep their place in the table either way.
     """
-    return [o for o in offers if o.get("product_url")]
+    return [o for o in offers if o.get("product_url") and not o.get("unavailable")]
 
 
-def asof_badge(offer):
-    """Visible reading date for a row that has no product page behind it."""
-    if offer.get("product_url"):
-        return ""
-    return (f'<div class="asof" style="font-size:12.5px;color:var(--warn);font-weight:700;'
-            f'margin-top:3px">السعر بتاريخ {html.escape(str(offer.get("date","")))}</div>')
+def asof_badge(offer, newest=None):
+    """A visible line under a row's price whenever the reader must know more.
+
+    Shown when the store no longer lists the model, when the row came from a
+    search page rather than a product page, and when this row was read earlier
+    than the freshest row on the same page.
+    """
+    date = html.escape(str(offer.get("date", "")))
+    if offer.get("unavailable"):
+        return (f'<div class="asof" style="font-size:12.5px;color:var(--warn);font-weight:700;'
+                f'margin-top:3px">مش متاح دلوقتي — آخر قراءة {date}</div>')
+    if not offer.get("product_url"):
+        return (f'<div class="asof" style="font-size:12.5px;color:var(--warn);font-weight:700;'
+                f'margin-top:3px">السعر بتاريخ {date}</div>')
+    if newest and offer.get("date") and offer.get("date") != newest:
+        return (f'<div class="asof" style="font-size:12.5px;color:var(--muted);'
+                f'margin-top:3px">اتقرأ {date}</div>')
+    return ""
+
+
+MONTH_NAMES = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو",
+               "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+
+
+def ar_str(d):
+    """date -> '18 ديسمبر 2026'."""
+    return f'{d.day} {MONTH_NAMES[d.month - 1]} {d.year}'
+
+
+def date_span(offers):
+    """(oldest, newest) reading dates on a page, as real dates."""
+    ds = [ar_date(o["date"]) for o in offers if o.get("date")]
+    ds = [d for d in ds if d]
+    return (min(ds), max(ds)) if ds else (None, None)
 
 
 def fresh_line(offers):
-    """Plain date while the price is current, explicit staleness once it is over a week old."""
+    """The page states the oldest reading it carries, not the newest.
+
+    A reader has to know when the number in front of them was read, so the line
+    leads with the oldest row and says outright when some rows are newer.
+    """
     if not offers:
         return ""
-    newest = max(offers, key=lambda o: ar_date(o["date"]) or _dt.date(1970,1,1))
-    age = age_days(newest["date"])
-    if age is not None and age > 7:
-        return (f'الأسعار آخر مرة اتأكدنا منها: {newest["date"]} '
-                f'(أقدم من أسبوع، وممكن تكون اتغيرت)')
-    return f'آخر تحديث للأسعار: {newest["date"]}'
+    oldest, newest = date_span(offers)
+    if not oldest:
+        return ""
+    age = (_dt.date.today() - oldest).days
+    if oldest == newest:
+        if age > 7:
+            return (f'الأسعار آخر مرة اتأكدنا منها: {ar_str(oldest)} '
+                    f'(أقدم من أسبوع، وممكن تكون اتغيرت)')
+        return f'آخر تحديث للأسعار: {ar_str(oldest)}'
+    tail = f' وفيه صفوف اتقرأت لحد {ar_str(newest)}' if age > 7 else ''
+    return f'أقدم سعر على الصفحة اتقرأ {ar_str(oldest)}{tail}'
 
 def seen_line(offers):
     """When we last saw the handset actually listed for sale."""
@@ -172,7 +209,14 @@ FOOT = """</main>
 """
 AD = '<div class="ad-slot" data-ad-slot="{slot}" aria-hidden="true"></div>'
 
-def money(v): return f"{v:,}"
+def money(v):
+    """Thousands-separated, with no trailing .0 on whole numbers."""
+    if isinstance(v, float):
+        v = int(round(v)) if abs(v - round(v)) < 0.005 else v
+        if isinstance(v, int):
+            return f"{v:,}"
+        return f"{v:,.2f}".rstrip("0").rstrip(".")
+    return f"{v:,}"
 def clean(n):
     n = n or ""
     for _ in range(4):
@@ -278,6 +322,8 @@ def page(slug, r):
     unlisted = r.get("unlisted")
     sib = sibling_line(slug)
     ver = verified(offers)
+    _od, _nd = date_span(offers)
+    newest_str = ar_str(_nd) if _nd else None
     low = min(o["price"] for o in ver) if ver else None
     oldest = None
     if offers and not ver:
@@ -328,10 +374,17 @@ def page(slug, r):
         o.append(f'<p style="font-size:13.5px;color:var(--muted);margin-bottom:14px">أرخص سعر من {html.escape(cheapest["retailer"])} — {html.escape(fresh_line(ver))}</p>')
     else:
         o.append(f'<div class="price" style="font-size:21px;margin-bottom:4px">آخر سعر شوفناه {money(oldest["price"])} <small>جنيه</small></div>')
-        o.append(f'<p style="font-size:13.5px;color:var(--warn);font-weight:700;margin-bottom:14px">'
-                 f'السعر ده اتقرأ يوم {html.escape(oldest["date"])} من صفحة بحث في المتجر، مش من صفحة المنتج، '
-                 f'فمش بنعتبره سعر حالي لحد ما نتأكد منه.</p>')
-    cta = jumia_cta(f"phone-{slug}.html", low) if low else ""
+        if all(x.get("unavailable") for x in offers):
+            o.append(f'<p style="font-size:13.5px;color:var(--warn);font-weight:700;margin-bottom:14px">'
+                     f'الجهاز مش متاح دلوقتي على المتاجر اللي بنتابعها — آخر قراءة {html.escape(oldest["date"])}. '
+                     f'الرقم اللي تحت هو آخر سعر شوفناه، ومش سعر تقدر تشتري بيه دلوقتي.</p>')
+        else:
+            o.append(f'<p style="font-size:13.5px;color:var(--warn);font-weight:700;margin-bottom:14px">'
+                     f'السعر ده اتقرأ يوم {html.escape(oldest["date"])} من صفحة بحث في المتجر، مش من صفحة المنتج، '
+                     f'فمش بنعتبره سعر حالي لحد ما نتأكد منه.</p>')
+    _jumia_rows = [o for o in offers if o["retailer"] == "جوميا مصر"]
+    _jumia_dead = bool(_jumia_rows) and all(o.get("unavailable") for o in _jumia_rows)
+    cta = jumia_cta(f"phone-{slug}.html", low) if (low and not _jumia_dead) else ""
     if cta:
         o.append(cta)
     o.append('<table class="stores"><thead><tr><th>المتجر</th><th>النسخة</th><th>السعر</th><th>الخصم</th><th></th></tr></thead><tbody>')
@@ -343,7 +396,7 @@ def page(slug, r):
         link = of.get("product_url") or of["url"]
         label = "شوف عند المتجر" if of.get("product_url") else "صفحة المتجر"
         o.append(f'<tr><td>{html.escape(of["retailer"])}</td><td>{html.escape(of["variant"])}</td>'
-                 f'<td class="amt">{money(of["price"])} ج.م{asof_badge(of)}</td><td class="disc">{disc}</td>'
+                 f'<td class="amt">{money(of["price"])} ج.م{asof_badge(of, newest_str)}</td><td class="disc">{disc}</td>'
                  f'<td><a class="btn" href="{html.escape(link)}" rel="nofollow noopener" target="_blank">{label}</a></td></tr>')
     o.append('</tbody></table>')
     o.append('<div class="store-cards">')
@@ -358,7 +411,7 @@ def page(slug, r):
                  f'<div class="sc-name">{html.escape(of["retailer"])}</div>'
                  f'<div class="sc-var">{html.escape(of["variant"])}</div>'
                  f'<div class="sc-price"><span class="amt">{money(of["price"])} ج.م</span>{disc}</div>'
-                 f'{asof_badge(of)}'
+                 f'{asof_badge(of, newest_str)}'
                  f'<a class="btn sc-btn" href="{html.escape(link)}" rel="nofollow noopener" target="_blank">{label}</a>'
                  '</div>')
     o.append('</div>')
@@ -392,15 +445,24 @@ def page(slug, r):
 
 def index(recs):
     cards = []
-    recs = [(sl, r) for sl, r in recs if r.get("retailer_price")]
+    recs = [(sl, r) for sl, r in recs
+            if r.get("retailer_price") or any(o.get("unavailable") for o in (r.get("offers") or []))]
     for slug, r in recs:
-        low = r["retailer_price"]; name = clean(r["name"]); s = r.get("specs") or {}
-        price_label = "يبدأ من" if verified(r.get("offers") or []) else "آخر سعر شوفناه"
+        name = clean(r["name"]); s = r.get("specs") or {}
+        ver_rows = verified(r.get("offers") or [])
+        if r.get("retailer_price"):
+            low = r["retailer_price"]
+            price_label = "يبدأ من" if ver_rows else "آخر سعر شوفناه"
+            price_html = f'{price_label} {money(low)} <small>جنيه</small>'
+        else:
+            # every row on this page is a store that stopped listing the model
+            low = max((o["price"] for o in r["offers"]), default=0)
+            price_html = 'مش متاح دلوقتي' 
         brand = BRANDS.get(r["brand"], r["brand"])
         cards.append(f"""<article class="card" data-price="{low}" data-brand="{html.escape(brand)}" data-name="{html.escape(name + ' ' + slug)}">
 <div class="brand">{html.escape(brand)}</div>
 <h3><a href="phone-{slug}.html">{html.escape(name)}</a></h3>
-<div class="price">{price_label} {money(low)} <small>جنيه</small></div>
+<div class="price">{price_html}</div>
 <ul class="mini"><li>{html.escape(s.get('حجم الشاشة',''))}</li><li>{html.escape(s.get('المعالج',''))}</li><li>{html.escape(s.get('قدرة البطارية',''))}</li></ul>
 <div class="stamp">{html.escape(fresh_line(r["offers"]))}</div></article>""")
     chips = "".join(f'<button class="chip" type="button" data-brand="{b}">{b}</button>'
@@ -525,7 +587,7 @@ def write_sitemap():
 if __name__ == "__main__":
     data = json.load(open(os.path.join(ROOT, "data", "phones.json"), encoding="utf-8"))
     priced = [(s, r) for s, r in data.items() if r.get("offers")]
-    priced.sort(key=lambda x: x[1]["retailer_price"])
+    priced.sort(key=lambda x: (x[1]["retailer_price"] is None, x[1]["retailer_price"] or 0))
     unlisted = [(s, r) for s, r in data.items() if not r.get("offers") and r.get("unlisted")]
     made = [page(s, r) for s, r in priced] + [page(s, r) for s, r in unlisted]
     index(priced)

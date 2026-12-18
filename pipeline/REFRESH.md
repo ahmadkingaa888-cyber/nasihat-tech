@@ -45,6 +45,14 @@ cloud browser is available.
    - the page price is within 25% of the figure we already show;
    - the page's old price is not below our current figure.
    A mismatch means the page is a different variant, not that the price moved. Leave it alone and note it.
+   - a move larger than 25% is accepted only when the page name carries our exact storage and RAM, the row
+     is in stock, and two consecutive reads return the same figure. Two reads that disagree, or a name that
+     does not match, mean the row is left alone and reported. A big number is not evidence by itself.
+
+   The date on a row means the last time it was READ, not the last time it changed: every row read in a run
+   carries that run's date even when the price did not move. A store page that answers out-of-stock, or
+   returns no price on two reads, gets `unavailable` with the check date: the page then says the device is
+   not available now, the row keeps its last figure with that date, and it never sets "يبدأ من".
 5. Write accepted readings to `data/price_overrides.json` in the same shape as the existing entries
    (retailer, variant, price, old_price, discount, product_url). Update the `_note` with the time and
    say it was read in a browser. Never compute a percentage by comparing two stores; a discount is only
