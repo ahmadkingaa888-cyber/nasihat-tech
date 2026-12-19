@@ -16,12 +16,16 @@
     {
      "seller": "نون",
      "price": 12999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "de5d3f82c9257f5d"
     },
     {
      "seller": "الهاشم ستور",
      "price": 14666,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "f1a632da088d8cdb"
     }
    ]
   }
@@ -42,12 +46,16 @@
     {
      "seller": "نون",
      "price": 14799,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "cbeba81ebb4f0abd"
     },
     {
      "seller": "الهاشم ستور",
      "price": 17999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "cf6438cbd1b1ffad"
     }
    ]
   }
@@ -68,12 +76,16 @@
     {
      "seller": "نون",
      "price": 14799,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a5c613fc6422b79c"
     },
     {
      "seller": "الهاشم ستور",
      "price": 17555,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "eed66343ccd97dab"
     }
    ]
   }
@@ -94,22 +106,30 @@
     {
      "seller": "نون",
      "price": 9999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d8b758770051373f"
     },
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 11289,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a201768411f0a61a"
     },
     {
      "seller": "iQ",
      "price": 11579,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "dc86fff22bbf29ad"
     },
     {
      "seller": "الهاشم ستور",
      "price": 13555,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "bc08c97afabfaf0c"
     }
    ]
   }
@@ -130,32 +150,44 @@
     {
      "seller": "نون",
      "price": 9799,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "c5008d2e0c4390fc"
     },
     {
      "seller": "اباظه",
      "price": 10078,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "c326d006f219bfbf"
     },
     {
      "seller": "راديو طلعت",
      "price": 10179,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "b5f658c4acd44f7a"
     },
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 10419,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a3049f745831ae3e"
     },
     {
      "seller": "اي تي ام ميجا هوم",
      "price": 11332,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "f43c50783139041f"
     },
     {
      "seller": "تك مى",
      "price": 11444,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "e23984ddbea0cdcd"
     }
    ]
   },
@@ -174,17 +206,23 @@
     {
      "seller": "نون",
      "price": 13499,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "e3c733b843d2c48c"
     },
     {
      "seller": "زوني ستور",
      "price": 13811.1,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "c1d8de7519008b1d"
     },
     {
      "seller": "iQ",
      "price": 13895,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "f0e01c4ae598759d"
     }
    ]
   },
@@ -202,62 +240,86 @@
     {
      "seller": "ايهاب جروب",
      "price": 11495,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "aeaedbad3d60531a"
     },
     {
      "seller": "نون",
      "price": 11499,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "dd3bfb1a7eeee24d"
     },
     {
      "seller": "اباظه",
      "price": 11584,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "cae73fdce0bd78ef"
     },
     {
      "seller": "دكتور موبيل",
      "price": 11666,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "cc48eb3d9e75c82a"
     },
     {
      "seller": "الشــــابوري",
      "price": 11700,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d76634b7822600ef"
     },
     {
      "seller": "راديو طلعت",
      "price": 12345,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "e76e4ad5458e3f9c"
     },
     {
      "seller": "2B-توبى لتكنولوجيا المعلومات ونظم المعلومات",
      "price": 12499,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a55efc17600dd8fe"
     },
     {
      "seller": "دبي فون",
      "price": 13444,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a36261fc2686636e"
     },
     {
      "seller": "تك مى",
      "price": 13999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "fcfc003a9245293d"
     },
     {
      "seller": "فرست موبايل استور",
      "price": 15225,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "f6547f1544b4043a"
     },
     {
      "seller": "بست للألكترونيات",
      "price": 15999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "e6c0fc8b6c38384a"
     },
     {
      "seller": "زوني ستور",
      "price": 16324,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "e2aefc502c0ebd7d"
     }
    ]
   }
@@ -277,32 +339,44 @@
     {
      "seller": "زوني ستور",
      "price": 19500,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "b5e1eaf6ccf9314b"
     },
     {
      "seller": "دكتور موبيل",
      "price": 19751.5,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "c617f9d0d57b1dad"
     },
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 19990,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "a16d461e137569ab"
     },
     {
      "seller": "نون",
      "price": 19999,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "cc0062cd676b3e8f"
     },
     {
      "seller": "توب ليفيل",
      "price": 20500,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "cd65cbf44d5f871b"
     },
     {
      "seller": "الهاشم ستور",
      "price": 23555,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "f84a7bfbe6d4037c"
     }
    ]
   }
@@ -323,12 +397,16 @@
     {
      "seller": "نون",
      "price": 18499,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "bd80c3ebbdabb32b"
     },
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 23150,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "ade209ed607b493c"
     }
    ]
   },
@@ -346,12 +424,16 @@
     {
      "seller": "اي او اس",
      "price": 19999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "f37180759133509b"
     },
     {
      "seller": "راديو طلعت",
      "price": 21410,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "f79906636a3c2d5a"
     }
    ]
   }
@@ -371,22 +453,30 @@
     {
      "seller": "نون",
      "price": 10999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "bd602096d64f2b2c"
     },
     {
      "seller": "المصريه جروب",
      "price": 11450,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d9b0d2f3e0c1173d"
     },
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 11500,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "e685adb98a27988d"
     },
     {
      "seller": "الهاشم ستور",
      "price": 11999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d422b5f17a1ad51a"
     }
    ]
   }
@@ -419,12 +509,16 @@
     {
      "seller": "نون",
      "price": 14499,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a0a88c046f78d75a"
     },
     {
      "seller": "دبي فون",
      "price": 15000,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "b6a7dfe1b275854e"
     }
    ]
   }
@@ -445,47 +539,65 @@
     {
      "seller": "اباظه",
      "price": 9206,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "e705e65e497fc40e"
     },
     {
      "seller": "المصريه جروب",
      "price": 9225,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a7f8140eb760408d"
     },
     {
      "seller": "زوني ستور",
      "price": 9250,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "f87038b45c25f2be"
     },
     {
      "seller": "نون",
      "price": 9399,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "c417e74d3287b91b"
     },
     {
      "seller": "دبي فون",
      "price": 9490,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "da3c84fcbd0ebbdc"
     },
     {
      "seller": "المتجر الرسمي لريلمي",
      "price": 9499,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "dff5d4b53940537a"
     },
     {
      "seller": "2B-توبى لتكنولوجيا المعلومات ونظم المعلومات",
      "price": 9499,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "b870714b6376957e"
     },
     {
      "seller": "موباي مصر",
      "price": 9582,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "e62dd1a065687a1d"
     },
     {
      "seller": "دكتور موبيل",
      "price": 9599,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "f6d41550aa234bad"
     }
    ]
   },
@@ -503,42 +615,58 @@
     {
      "seller": "المصريه جروب",
      "price": 10475,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "fda185edd9d8c25e"
     },
     {
      "seller": "تبارك ستور",
      "price": 10485,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "feb07d03921d6e3d"
     },
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 10500,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "fc960743e0651d5d"
     },
     {
      "seller": "اباظه",
      "price": 10540,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "e979d510d03c3dec"
     },
     {
      "seller": "El Basha Phone co for import and Export",
      "price": 10695,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "f45cfe381ce600df"
     },
     {
      "seller": "جولف ترايد",
      "price": 10700,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d45855b6c8e26d7d"
     },
     {
      "seller": "دكتور موبيل",
      "price": 10777,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "eaecbc9f2b8dd20d"
     },
     {
      "seller": "المتجر الرسمي لريلمي",
      "price": 10799,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a89b822cb74a17ed"
     }
    ]
   }
@@ -557,22 +685,30 @@
     {
      "seller": "اباظه",
      "price": 16825,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "ea7ce97b37ccd48d"
     },
     {
      "seller": "زوني ستور",
      "price": 17200,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "b6f7a67c4983f2df"
     },
     {
      "seller": "المصريه جروب",
      "price": 17799,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "f48f7a6794048ecd"
     },
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 18000,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "f92dc72e8278f41f"
     }
    ]
   }
@@ -606,22 +742,30 @@
     {
      "seller": "دكتور موبيل",
      "price": 15139.65,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "fb544d7a6f86cc7d"
     },
     {
      "seller": "نون",
      "price": 15199,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "d5bb1cc4aea8e42c"
     },
     {
      "seller": "راديو طلعت",
      "price": 15233,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "a7c0e4a3842b4e3a"
     },
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 15835,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "b0fc1c33f2516f1d"
     }
    ]
   }
@@ -663,47 +807,65 @@
     {
      "seller": "تبارك ستور",
      "price": 12260,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "cb45233648d38caf"
     },
     {
      "seller": "iQ",
      "price": 12263,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "cc6cabdc7859163d"
     },
     {
      "seller": "زوني ستور",
      "price": 12450,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d28fcfe7f56a219d"
     },
     {
      "seller": "راديو طلعت",
      "price": 12493,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "f9699821f1130c7d"
     },
     {
      "seller": "موباي مصر",
      "price": 12736,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a384e231dc89e50e"
     },
     {
      "seller": "ايهاب جروب",
      "price": 12777,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "b4286662ad19654d"
     },
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 12779,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "c0bba09d37d0c84f"
     },
     {
      "seller": "دكتور موبيل",
      "price": 12888,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d487f5c59e404a5b"
     },
     {
      "seller": "بست للألكترونيات",
      "price": 12999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "b6ff260dac98eeae"
     }
    ]
   }
@@ -724,27 +886,37 @@
     {
      "seller": "نون",
      "price": 20999,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "a892dc9152f1d3ce"
     },
     {
      "seller": "دكتور موبيل",
      "price": 22665.95,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "e02b9398856336ee"
     },
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 22700,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "b8ad197a99b6130b"
     },
     {
      "seller": "تك مى",
      "price": 23399,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "f267ee63337d9cdf"
     },
     {
      "seller": "زوني ستور",
      "price": 26950,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "f6454bcd91040c8b"
     }
    ]
   }
@@ -763,12 +935,16 @@
     {
      "seller": "زوني ستور",
      "price": 49950.9,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "c2488a84a45d601f"
     },
     {
      "seller": "باريس استور ",
      "price": 50000,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "d6cc85ee4e6f46db"
     }
    ]
   }
@@ -800,12 +976,16 @@
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 17202,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "eec74d865332524b"
     },
     {
      "seller": "زوني ستور",
      "price": 17499.95,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d2edfd76fcbb020a"
     }
    ]
   },
@@ -842,47 +1022,65 @@
     {
      "seller": "نون",
      "price": 15199,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d4e24c80c09390ec"
     },
     {
      "seller": "اباظه",
      "price": 15632,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "ca4fb0a732b4c11a"
     },
     {
      "seller": "دكتور موبيل",
      "price": 16000,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a5b48ee6650dc4ca"
     },
     {
      "seller": "المصريه جروب",
      "price": 16175,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "cdf4078bc7f96b4d"
     },
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 16790,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "dbd4310505a7e54e"
     },
     {
      "seller": "دبي فون",
      "price": 16999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "e22a22a72202f88b"
     },
     {
      "seller": "2B-توبى لتكنولوجيا المعلومات ونظم المعلومات",
      "price": 16999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "be30e170d8bf853c"
     },
     {
      "seller": "الهاشم ستور",
      "price": 17999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "f1c057f8c9f0d80d"
     },
     {
      "seller": "زوني ستور",
      "price": 19690,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "aa9423029d86e09c"
     }
    ]
   }
@@ -903,37 +1101,51 @@
     {
      "seller": "جولف ترايد",
      "price": 11700,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "db2ea46e794ac71b"
     },
     {
      "seller": "اباظه",
      "price": 11749,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "a2f65257fa6133fb"
     },
     {
      "seller": "ايه اتش ايه للجملة",
      "price": 12074,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "e764425abf201f1f"
     },
     {
      "seller": "فرست موبايل استور",
      "price": 12075,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "c494f22bf36daffa"
     },
     {
      "seller": "دكتور موبيل",
      "price": 12099,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "a67f2b21e977fcaa"
     },
     {
      "seller": "زوني ستور",
      "price": 12485,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "caef8e0e154c1ebd"
     },
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 12709,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "d444d2d15d7a426e"
     }
    ]
   },
@@ -961,42 +1173,58 @@
     {
      "seller": "ايه اتش ايه للجملة",
      "price": 13123,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d50ca6a1b44bc50c"
     },
     {
      "seller": "تبارك ستور",
      "price": 13670,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "c78846774f92870a"
     },
     {
      "seller": "نون",
      "price": 13999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "ae4264dd3b5c574f"
     },
     {
      "seller": "بست للألكترونيات",
      "price": 14100,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "c3e6a7e07324c6aa"
     },
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 14307,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "b3c3d122119159cf"
     },
     {
      "seller": "تك مى",
      "price": 14499,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "cceea3cde4e64abc"
     },
     {
      "seller": "الهاشم ستور",
      "price": 15999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "b8dd1cdf7545ed4d"
     },
     {
      "seller": "زوني ستور",
      "price": 16610,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "c7a2a19d943a09dc"
     }
    ]
   },
@@ -1014,37 +1242,51 @@
     {
      "seller": "نون",
      "price": 14699,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "e8b956a4933d08ac"
     },
     {
      "seller": "المصريه جروب",
      "price": 15499,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "f590324afb49b19d"
     },
     {
      "seller": "دكتور موبيل",
      "price": 15550,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "ed0458e6fd600f7a"
     },
     {
      "seller": "جولف ترايد",
      "price": 15700,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "d3591ff1f4458dda"
     },
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 15720,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "caba0c40d038ef2e"
     },
     {
      "seller": "الهاشم ستور",
      "price": 17555,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "dcb711b9a36344ee"
     },
     {
      "seller": "مور شوبينج",
      "price": 17999,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "a24242160f3f2e7d"
     }
    ]
   },
@@ -1063,52 +1305,72 @@
     {
      "seller": "نون",
      "price": 16699,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d320278061acdbcf"
     },
     {
      "seller": "المصريه جروب",
      "price": 17375,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a84d317dea9e631d"
     },
     {
      "seller": "El Basha Phone co for import and Export",
      "price": 17420,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a950f6e201bfa60d"
     },
     {
      "seller": "دكتور موبيل",
      "price": 17555,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d4b7c3a8867f1eee"
     },
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 18201,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a77c5ded1aad024e"
     },
     {
      "seller": "اي تي ام ميجا هوم",
      "price": 18325,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "be72fb7fd58f8c2a"
     },
     {
      "seller": "تك مى",
      "price": 18799,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "e48713fdc46d19fb"
     },
     {
      "seller": "Mobiii Market",
      "price": 18999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "bc85d4ee1c1df43e"
     },
     {
      "seller": "زوني ستور",
      "price": 20898.9,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "e6d05db1cb59b9eb"
     },
     {
      "seller": "الهاشم ستور",
      "price": 21999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "cae5184e66e75f2c"
     }
    ]
   },
@@ -1136,77 +1398,107 @@
     {
      "seller": "توكيه موبايل",
      "price": 14700,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "b5cf7f3a56501d0e"
     },
     {
      "seller": "زوني ستور",
      "price": 14800,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "b194cfb81223e9bf"
     },
     {
      "seller": "موباي مصر",
      "price": 14840,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "b62b476e989c396c"
     },
     {
      "seller": "2B-توبى لتكنولوجيا المعلومات ونظم المعلومات",
      "price": 14899,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a526ba2f9d88045a"
     },
     {
      "seller": "اباظه",
      "price": 14930,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "e345625547c7376f"
     },
     {
      "seller": "Elsweedyphone",
      "price": 14990,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "ec797ca958af0ecb"
     },
     {
      "seller": "iQ",
      "price": 15158,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a2a921d14729813f"
     },
     {
      "seller": "Tradeline stores",
      "price": 15200,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "ae2255105b8414eb"
     },
     {
      "seller": "دكتور موبيل",
      "price": 15299,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a8ef54e7c7c8fc0b"
     },
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 15487,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d49e0bdd4bff6c5d"
     },
     {
      "seller": "شركة قنوات للتجارة والتوزيع",
      "price": 15749,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "c8f64b97ced68fca"
     },
     {
      "seller": "نون",
      "price": 15999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "dd8a0b6547dd383a"
     },
     {
      "seller": "ايهاب جروب",
      "price": 15999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "e3b646139e32005d"
     },
     {
      "seller": "المصريه جروب",
      "price": 16399,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "ae77449d5cb7178f"
     },
     {
      "seller": "تك مى",
      "price": 16470,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "c9294a6c252edd7e"
     }
    ]
   },
@@ -1225,57 +1517,79 @@
     {
      "seller": "نون",
      "price": 12999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "ea0878a5120bcebc"
     },
     {
      "seller": "Tradeline stores",
      "price": 13333,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a5e0ec07d324d11b"
     },
     {
      "seller": "iQ",
      "price": 13368,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "bfd5cb84431b530e"
     },
     {
      "seller": "موباي مصر",
      "price": 13487,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "cbb209134744f92c"
     },
     {
      "seller": "اباظه",
      "price": 13508,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d1936ae7d1f6622a"
     },
     {
      "seller": "شركة قنوات للتجارة والتوزيع",
      "price": 13699,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "f8eb63e718a2751a"
     },
     {
      "seller": "ايهاب جروب",
      "price": 13777,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "e828bdb01ed69f3b"
     },
     {
      "seller": "اي تي ام ميجا هوم",
      "price": 13790,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "ee210a110e9473cb"
     },
     {
      "seller": "دكتور موبيل",
      "price": 13999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "fd637d7140a8a3cb"
     },
     {
      "seller": "تك مى",
      "price": 14240,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "cd41a31a4b75f64c"
     },
     {
      "seller": "بست للألكترونيات",
      "price": 14799,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "cbda97beddcad87e"
     }
    ]
   }
@@ -1295,32 +1609,44 @@
     {
      "seller": "زوني ستور",
      "price": 71000,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "d2bf022119a5a71e"
     },
     {
      "seller": "باريس استور ",
      "price": 71069.6,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "e7512b7f9150099b"
     },
     {
      "seller": "دكتور موبيل",
      "price": 72999,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "ba11f382b80925fe"
     },
     {
      "seller": "ايهاب جروب",
      "price": 72999,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "c88b91080946a58c"
     },
     {
      "seller": "ابو علي ستورز",
      "price": 76000,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "e21a3ddca6ecd15f"
     },
     {
      "seller": "تك مارت",
      "price": 77700,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "ea3114b175c5f08f"
     }
    ]
   }
@@ -1353,42 +1679,58 @@
     {
      "seller": "Tradeline stores",
      "price": 9300,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "b1388b09abc5737f"
     },
     {
      "seller": "دكتور موبيل",
      "price": 9700,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d7fe930f80787afb"
     },
     {
      "seller": "تبارك ستور",
      "price": 9895,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "e5deb98c8772f1fc"
     },
     {
      "seller": "نون",
      "price": 9899,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "faf386122e97be3a"
     },
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 9920,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "f6e5ac6e9d974d9f"
     },
     {
      "seller": "ايهاب جروب",
      "price": 9999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "ccf0aa26f150465d"
     },
     {
      "seller": "راديو طلعت",
      "price": 10237,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a26e0e932d1896dd"
     },
     {
      "seller": "المصريه جروب",
      "price": 10299,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "cc9d2f135743c26e"
     }
    ]
   }
@@ -1409,72 +1751,100 @@
     {
      "seller": "توكيه موبايل",
      "price": 24300,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "dc559394bfccc8ee"
     },
     {
      "seller": "تبارك ستور",
      "price": 24300,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "b53232683bfb30fb"
     },
     {
      "seller": "المالح جروب",
      "price": 24463.65,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "e94e54fe71d8528e"
     },
     {
      "seller": "نون",
      "price": 24499,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "ab71161063209bdd"
     },
     {
      "seller": "اباظه",
      "price": 24792,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "ba9246263f073c2a"
     },
     {
      "seller": "زوني ستور",
      "price": 24900,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "e6bb9d2988bc82ab"
     },
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 25156,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d492ce04ebea306a"
     },
     {
      "seller": "iQ",
      "price": 25266,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "b7a0d820e6a6c24f"
     },
     {
      "seller": "راديو طلعت",
      "price": 25310,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "f56a0fe92e7b531e"
     },
     {
      "seller": "تك مى",
      "price": 26999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "bdabaa268e5b1d5e"
     },
     {
      "seller": "2B-توبى لتكنولوجيا المعلومات ونظم المعلومات",
      "price": 27499,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "c1c7d27f7027942e"
     },
     {
      "seller": "ايهاب جروب",
      "price": 27999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "cd1c4a3666132c6d"
     },
     {
      "seller": "الهاشم ستور",
      "price": 29999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "bf75c36c39a28adb"
     },
     {
      "seller": "اي تكنولوجي",
      "price": 31158.75,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d79395da92acadcf"
     }
    ]
   },
@@ -1492,12 +1862,16 @@
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 21400,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "e98e836845f5001f"
     },
     {
      "seller": "زوني ستور",
      "price": 22499.95,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "c6ab8feafd70d7bf"
     }
    ]
   }
@@ -1530,17 +1904,23 @@
     {
      "seller": "ايه اتش ايه للجملة",
      "price": 60870,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "a62ab1851811aa0d"
     },
     {
      "seller": "ايهاب جروب",
      "price": 67777,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "cfd973238f19378f"
     },
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 68000,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "d34bef797154567c"
     }
    ]
   }
@@ -1560,22 +1940,30 @@
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 48529,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "c022d4cdab55143a"
     },
     {
      "seller": "زوني ستور",
      "price": 52500,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d45befc6866e2eda"
     },
     {
      "seller": "نون",
      "price": 54499,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "ea2305ffbc26ca2d"
     },
     {
      "seller": "2B-توبى لتكنولوجيا المعلومات ونظم المعلومات",
      "price": 57699,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a60e45d278d8519d"
     }
    ]
   }
@@ -1595,27 +1983,37 @@
     {
      "seller": "اباظه",
      "price": 40608,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "e6c0dec6676d8edd"
     },
     {
      "seller": "ايهاب جروب",
      "price": 41444,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "bab3bcdac2f4e58c"
     },
     {
      "seller": "زوني ستور",
      "price": 42000,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d2c2df930aad0b1b"
     },
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 45967,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "bf385c05c11c799e"
     },
     {
      "seller": "2B-توبى لتكنولوجيا المعلومات ونظم المعلومات",
      "price": 45999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "c27e4fcc1128214f"
     }
    ]
   }
@@ -1636,27 +2034,37 @@
     {
      "seller": "ايهاب جروب",
      "price": 62222,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "b4f905384a1ea2dc"
     },
     {
      "seller": "زوني ستور",
      "price": 62329.15,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "c4bc7a5e8e4e014c"
     },
     {
      "seller": "El Basha Phone co for import and Export",
      "price": 62500,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "af3e7ffba331322b"
     },
     {
      "seller": "دبي فون",
      "price": 67777,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a2e2a512c4544b0c"
     },
     {
      "seller": "2B-توبى لتكنولوجيا المعلومات ونظم المعلومات",
      "price": 67799,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a0270d28bea996db"
     }
    ]
   }
@@ -1677,32 +2085,44 @@
     {
      "seller": "زوني ستور",
      "price": 71500,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "ce514bf727f223ad"
     },
     {
      "seller": "توكيه موبايل",
      "price": 71999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d77901cd1776be7d"
     },
     {
      "seller": "المصريه جروب",
      "price": 73499,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "c22390ccb7b66f7e"
     },
     {
      "seller": "راديو طلعت",
      "price": 73850,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "e4dd4534336ade5f"
     },
     {
      "seller": "2B-توبى لتكنولوجيا المعلومات ونظم المعلومات",
      "price": 75999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "f6faadd340c115ee"
     },
     {
      "seller": "ايه اتش ايه للجملة",
      "price": 89952,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "e4dbaac129d630ae"
     }
    ]
   }
@@ -1722,12 +2142,16 @@
     {
      "seller": "زوني ستور",
      "price": 10350,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "ea5f6ca2bfef4a2b"
     },
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 10391,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "ec7dc9f262e9a77e"
     }
    ]
   }
@@ -1747,12 +2171,16 @@
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 14254,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "f7620d975d4af27e"
     },
     {
      "seller": "زوني ستور",
      "price": 14400,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "e68205e8d047b3fd"
     }
    ]
   }
@@ -1773,42 +2201,58 @@
     {
      "seller": "El Basha Phone co for import and Export",
      "price": 10985,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "c5f1c4ccb279225e"
     },
     {
      "seller": "فرست موبايل استور",
      "price": 11077.5,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "e1e35d8a8ddbb45d"
     },
     {
      "seller": "اباظه",
      "price": 11393,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "b6d72c783793802b"
     },
     {
      "seller": "موباي مصر",
      "price": 11815,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "e70dddefe8ee77cc"
     },
     {
      "seller": "2B-توبى لتكنولوجيا المعلومات ونظم المعلومات",
      "price": 11999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "acee33cb052ae53d"
     },
     {
      "seller": "راديو طلعت",
      "price": 12398,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d9e2f6d424bcee1a"
     },
     {
      "seller": "Mobiii Market",
      "price": 12500,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d892f7a53b9a44da"
     },
     {
      "seller": "الهاشم ستور",
      "price": 13550,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "ccac92b7966c7f5c"
     }
    ]
   },
@@ -1825,17 +2269,23 @@
     {
      "seller": "موباي مصر",
      "price": 13703,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "f0c57d0f60143ecb"
     },
     {
      "seller": "2B-توبى لتكنولوجيا المعلومات ونظم المعلومات",
      "price": 13999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "f21b4493490708df"
     },
     {
      "seller": "راديو طلعت",
      "price": 14400,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "fc1c223e5d1747cd"
     }
    ]
   }
@@ -1869,22 +2319,30 @@
     {
      "seller": "اباظه",
      "price": 14661,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a01b43d88ecee4fd"
     },
     {
      "seller": "زوني ستور",
      "price": 14918.7,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a066247a72434a2e"
     },
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 15310,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "fe7b3d434fba9c5c"
     },
     {
      "seller": "الهاشم ستور",
      "price": 19555,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d79c05c45e226d4e"
     }
    ]
   }
@@ -1904,12 +2362,16 @@
     {
      "seller": "دكتور موبيل",
      "price": 18443.95,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d729475dbe68f2be"
     },
     {
      "seller": "زوني ستور",
      "price": 18500,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a0b97fc715ed0fdd"
     }
    ]
   }
@@ -1929,27 +2391,37 @@
     {
      "seller": "Elsweedyphone",
      "price": 13300,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a942a4d9f8f984ee"
     },
     {
      "seller": "Mobiii Market",
      "price": 13999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "c2b10640c51ae10e"
     },
     {
      "seller": "تبارك ستور",
      "price": 14490,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d2eb8f13f995eb3c"
     },
     {
      "seller": "راديو طلعت",
      "price": 15052,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "f740845424362dfb"
     },
     {
      "seller": "الهاشم ستور",
      "price": 16888,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a1d1314977c4d4cd"
     }
    ]
   }
@@ -1969,32 +2441,44 @@
     {
      "seller": "زوني ستور",
      "price": 12859.5,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a46b7f06e6824f8e"
     },
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 12865,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "e0c626cba9ba4f2e"
     },
     {
      "seller": "اباظه",
      "price": 12935,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "ad169d3d3c93fa0e"
     },
     {
      "seller": "El Basha Phone co for import and Export",
      "price": 12945,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "e9f7f9774d37486b"
     },
     {
      "seller": "جولف ترايد",
      "price": 13000,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "f6bd15b28c1d494f"
     },
     {
      "seller": "دكتور موبيل",
      "price": 13099,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d7805dd93c93127a"
     }
    ]
   }
@@ -2015,22 +2499,30 @@
     {
      "seller": "ايه اتش ايه للجملة",
      "price": 8847,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "cb4f6522aed243bd"
     },
     {
      "seller": "نون",
      "price": 9199,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "c41317d8beb96a5a"
     },
     {
      "seller": "زوني ستور",
      "price": 9700,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "f1fc71af1c06e8ce"
     },
     {
      "seller": "الهاشم ستور",
      "price": 11999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "eccf6a48b0b221af"
     }
    ]
   }
@@ -2061,12 +2553,16 @@
     {
      "seller": "زوني ستور",
      "price": 14050,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "c0af6e58f200a37b"
     },
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 14100,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "e3520dfe933cd33a"
     }
    ]
   }
@@ -2087,27 +2583,37 @@
     {
      "seller": "نون",
      "price": 11299,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "efcae81ab148376c"
     },
     {
      "seller": "اي تي ام ميجا هوم",
      "price": 11999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "cc7ad5966cfa401c"
     },
     {
      "seller": "راديو طلعت",
      "price": 12714,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "ad0ff749aa6a746d"
     },
     {
      "seller": "دبي فون",
      "price": 12890,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d46ac34dd510eadf"
     },
     {
      "seller": "Tradeline stores",
      "price": 12999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "da806176076ab36e"
     }
    ]
   }
@@ -2128,22 +2634,30 @@
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 16792,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "fd84b48c6aa9b19e"
     },
     {
      "seller": "موباي مصر",
      "price": 16940,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "dba91d9888f8706a"
     },
     {
      "seller": "زوني ستور",
      "price": 17002.6,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a8a1f02cabdd76ae"
     },
     {
      "seller": "دكتور موبيل",
      "price": 17222,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a3bee53cfb11e93a"
     }
    ]
   },
@@ -2161,42 +2675,58 @@
     {
      "seller": "Tradeline stores",
      "price": 15100,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "bed4844254d9453f"
     },
     {
      "seller": "اي تي ام ميجا هوم",
      "price": 15499,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "ed86f8ac0cb9202d"
     },
     {
      "seller": "زوني ستور",
      "price": 15500,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d2fcb3b9d3d4c9ec"
     },
     {
      "seller": "موباي مصر",
      "price": 15784,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "cf04d9fc488a13dc"
     },
     {
      "seller": "iQ",
      "price": 15799,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "f95545c3bc1a989c"
     },
     {
      "seller": "تبارك ستور",
      "price": 16000,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "b4e66e5b142c39ae"
     },
     {
      "seller": "راديو طلعت",
      "price": 16140,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d6f8013f38ade70c"
     },
     {
      "seller": "دكتور موبيل",
      "price": 16500,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "c264ee7b7f3dc1df"
     }
    ]
   }
@@ -2216,42 +2746,58 @@
     {
      "seller": "Elsweedyphone",
      "price": 19680,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "e59e6911376bd16a"
     },
     {
      "seller": "تك مى",
      "price": 19699,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "f852732254020c2e"
     },
     {
      "seller": "زوني ستور",
      "price": 19700,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "ecc672ecce2d6f3a"
     },
     {
      "seller": "دكتور موبيل",
      "price": 19833.75,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "de57f7ee7c8b773a"
     },
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 20725,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "cd479dd8792079ca"
     },
     {
      "seller": "اباظه",
      "price": 21899,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "a54349ebe82b36ca"
     },
     {
      "seller": "مور شوبينج",
      "price": 23999,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "a235ef53e6d5186a"
     },
     {
      "seller": "الهاشم ستور",
      "price": 24999,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "a5f924c20ca1cc2f"
     }
    ]
   }
@@ -2281,37 +2827,51 @@
     {
      "seller": "تبارك ستور",
      "price": 17995,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "c4955931b2e80b8b"
     },
     {
      "seller": "زوني ستور",
      "price": 17999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "f7fcabe901e9051f"
     },
     {
      "seller": "جولف ترايد",
      "price": 18000,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "e544de4c2cc1d8fa"
     },
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 18127,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d4b71a82f8def0ba"
     },
     {
      "seller": "المالح جروب",
      "price": 18129.8,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "bbf76309f435b42c"
     },
     {
      "seller": "2B-توبى لتكنولوجيا المعلومات ونظم المعلومات",
      "price": 18499,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "c88bbac3cb93af0e"
     },
     {
      "seller": "اي تي ام ميجا هوم",
      "price": 18999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d127e823f99970ba"
     }
    ]
   }
@@ -2332,22 +2892,30 @@
     {
      "seller": "زوني ستور",
      "price": 27400,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "fc7abc996ca1f1be"
     },
     {
      "seller": "ابو علي ستورز",
      "price": 27431.15,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "eede7f371f66c76d"
     },
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 27500,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "ef503dd9c54e92ab"
     },
     {
      "seller": "اوريجينال ستورز",
      "price": 28107.81,
-     "available": true
+     "available": true,
+     "returnable": false,
+     "code": "c1d2f519253ac67f"
     }
    ]
   }
@@ -2367,32 +2935,44 @@
     {
      "seller": "نون",
      "price": 18399,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "c9b57948a86e41da"
     },
     {
      "seller": "iQ",
      "price": 18632,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "c3eafbd4af2d0c1d"
     },
     {
      "seller": "اي تي ام ميجا هوم",
      "price": 19199,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a73c6b4d126fd36f"
     },
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 19300,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "c9358b45cc385d1b"
     },
     {
      "seller": "ايهاب جروب",
      "price": 19999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "cf2cc914f44a4bbd"
     },
     {
      "seller": "2B-توبى لتكنولوجيا المعلومات ونظم المعلومات",
      "price": 20499,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "d291e04e94a4ebeb"
     }
    ]
   }
@@ -2438,12 +3018,16 @@
     {
      "seller": "ابو علي ستورز",
      "price": 111504,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a238dbff3c8bdd5e"
     },
     {
      "seller": "دكتور موبيل",
      "price": 112222,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "f710a5f98c10d45a"
     }
    ]
   }
@@ -2476,12 +3060,16 @@
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 14850,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "a93d5051c25e24ed"
     },
     {
      "seller": "زوني ستور",
      "price": 14900,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "cbc9f1e9bfdfa92d"
     }
    ]
   }
@@ -2502,27 +3090,37 @@
     {
      "seller": "تك مارت",
      "price": 85500,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "b75d9cf37442143b"
     },
     {
      "seller": "دبي فون بائع معتمد",
      "price": 86999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "b4411ccee923f85a"
     },
     {
      "seller": "دكتور موبيل",
      "price": 87000,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "c8f350a1a221f82b"
     },
     {
      "seller": "اي تي ام ميجا هوم",
      "price": 88999,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "b53b9c4493cf333c"
     },
     {
      "seller": "راديو طلعت",
      "price": 90715,
-     "available": true
+     "available": true,
+     "returnable": true,
+     "code": "e36da6576402b42a"
     }
    ]
   }

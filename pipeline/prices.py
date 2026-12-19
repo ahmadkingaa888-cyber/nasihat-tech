@@ -208,15 +208,16 @@ if __name__ == "__main__":
         # noon the cheapest offer is often not the one the page selects.
         cands = []
         for o in live:
-            cands.append((o["price"], o.get("retailer"), o.get("seller"), o.get("product_url"), o.get("returnable")))
+            cands.append((o["price"], o.get("retailer"), o.get("seller"), o.get("product_url"), o.get("returnable"), None))
             for m in (o.get("offers_shelf") or []):
                 if m.get("price") and m.get("available", True):
-                    cands.append((m["price"], o.get("retailer"), m.get("seller"), o.get("product_url"), m.get("returnable")))
+                    cands.append((m["price"], o.get("retailer"), m.get("seller"), o.get("product_url"), m.get("returnable"), m.get("code")))
         rec["best_offer"] = None
         if cands:
-            price, retailer, seller, url, ret = min(cands, key=lambda c: c[0])
+            price, retailer, seller, url, ret, code = min(cands, key=lambda c: c[0])
             rec["retailer_price"] = price
-            rec["best_offer"] = {"price": price, "retailer": retailer, "seller": seller, "returnable": ret}
+            rec["best_offer"] = {"price": price, "retailer": retailer, "seller": seller,
+                                 "returnable": ret, "code": code, "url": url}
         else:
             rec["retailer_price"] = None
         if slug in UNLISTED:

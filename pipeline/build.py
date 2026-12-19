@@ -430,8 +430,15 @@ def page(slug, r):
         if _head is None and ver:
             _head = min(ver, key=lambda x: x["price"])
         if _head:
+            # a per-offer link lands on the exact offer the headline names; when
+            # the code is missing or the store ignores it, the plain product page
+            # is the safe fallback, never a link that opens another price.
+            _link = _head.get("product_url") or _head["url"]
+            _code = _bo.get("code")
+            if _code and "noon.com" in (_link or ""):
+                _link = _link.rstrip("/") + f"/?o={_code}"
             o.append('<div style="margin:0 0 14px">'
-                     + store_btn(_head["retailer"], _head.get("product_url") or _head["url"], primary=True)
+                     + store_btn(_head["retailer"], _link, primary=True)
                      + f'<span style="font-size:12.5px;color:var(--muted);margin-inline-start:8px">يفتح صفحة {html.escape(store_short(_head["retailer"]))}</span></div>')
     _jumia_rows = [o for o in offers if o["retailer"] == "جوميا مصر"]
     _jumia_dead = bool(_jumia_rows) and all(o.get("unavailable") for o in _jumia_rows)
