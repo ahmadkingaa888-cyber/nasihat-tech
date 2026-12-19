@@ -72,6 +72,28 @@ cloud browser is available.
    `prices.py` then `build.py` then `offers.py` then `compare.py`, then `history.py` to append today's row.
 7. Publish the built files, then check one page by a content marker (a price string), not by file length.
 
+## The shelf: every offer on the page, refreshed with the price
+
+A noon product page lists every seller's offer on that product code, and the page
+shows one of them as its price. The headline «يبدأ من» on the site is the cheapest
+offer anyone can buy, so the shelf is part of the data, not a detail:
+
+- Read it in the same browser pass, from the product page's own embedded offers
+  (fetch the page with the browser session and parse each `offer_code` block:
+  `store_name`, `price`, `sale_price` (the number the drawer shows, so the sale
+  price when it is not null), `stock`, `is_returnable`).
+- Write it to the row as `offers_shelf`: seller, price, available, returnable and
+  the offer code, cheapest first. A row read without its shelf keeps the last one.
+- The offer code is what makes the headline button honest: the link is the product
+  page plus `?o=<code>`, which opens that seller's offer at that price. If a code
+  is missing, the button falls back to the plain product page, never to a link
+  that opens a different price.
+- The badge «غير قابل للإرجاع» comes only from the store's own `is_returnable`
+  being false; «بايع جملة» only when the seller's own name says so. Nothing here is
+  our judgement of a seller.
+- After publishing, open two or three of the generated `?o=` links in the browser
+  and check the page opens on the seller and the price the site states.
+
 ## Hours
 
 The nightly run is scheduled for 04:00 local time, and that schedule is the authorization to publish.
