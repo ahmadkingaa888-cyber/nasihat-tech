@@ -228,7 +228,7 @@ FOOT = """</main>
 <footer class="site-foot"><div class="wrap">
 <p><strong style="color:var(--text)">نصيحة تك</strong> — أسعار ومواصفات الموبايلات في مصر.</p>
 <p>كل سعر مذكور جنبه المتجر وتاريخ آخر تحديث. الأسعار بتتغير، والسعر المعتمد هو اللي على صفحة المتجر وقت الشراء.</p>
-<p><a href="/privacy-guide/" style="color:var(--muted);text-decoration:underline">دليل خصوصية تليفونك</a></p>
+<p><a href="/#all-phones">كل الموبايلات</a> · <a href="/offers">عروض المتاجر</a> · <a href="/compare-best-under-15000">أفضل موبايل تحت 15 ألف</a> · <a href="/privacy-guide/">دليل خصوصية تليفونك</a></p>
 <p>الموقع لسه جديد ومش فيه إعلانات.</p>
 </div></footer>
 </body></html>
@@ -528,8 +528,9 @@ def offer_flags(seller, returnable):
         f'<span style="font-size:11px;color:var(--warn);border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-inline-start:5px;white-space:nowrap">{html.escape(f)}</span>'
         for f in flags)
 
-def index(recs):
+def index(recs, extra=None):
     cards = []
+    all_rows = list(recs) + list(extra or [])
     recs = [(sl, r) for sl, r in recs
             if r.get("retailer_price") or any(o.get("unavailable") for o in (r.get("offers") or []))]
     for slug, r in recs:
@@ -570,6 +571,21 @@ def index(recs):
 <div style="font-size:13px;color:var(--muted)">ظاهر دلوقتي: <span id="count">{len(recs)}</span> موبايل</div>
 </div><div class="grid">{''.join(cards)}</div>
 <p id="empty" hidden class="note">مفيش موبايل مطابق للفلتر ده.</p></section>''')
+    # Every phone page gets a plain link here, including the models a store
+    # stopped listing: a page nothing links to is a page a crawler has to guess.
+    by_brand = {}
+    for sl, r in all_rows:
+        by_brand.setdefault(BRANDS.get(r.get("brand"), r.get("brand") or ""), []).append((sl, r))
+    o.append('<section class="page" id="all-phones"><h2>كل الموبايلات</h2>'
+             '<p style="font-size:13.5px;color:var(--muted)">كل صفحة موبايل على الموقع، بالاسم والمتجر. '
+             'الموبايلات اللي المتاجر شالتها من عندها لسه موجودة هنا بآخر سعر شوفناه.</p>')
+    for brand in sorted(by_brand):
+        rows = sorted(by_brand[brand], key=lambda x: clean(x[1].get("name")))
+        o.append(f'<p style="margin:10px 0 4px"><strong>{html.escape(brand)}</strong></p><ul style="columns:2;column-gap:22px;margin:0 0 8px;padding-inline-start:18px;font-size:14px">')
+        for sl, r in rows:
+            o.append(f'<li style="margin:3px 0"><a href="phone-{sl}.html">{html.escape(clean(r.get("name")))}</a></li>')
+        o.append('</ul>')
+    o.append('</section>')
     o.append(AD.format(slot="home-bottom"))
     o.append('<section class="page"><h2>مقارنة الفئة السعرية</h2>'
              '<p><a href="compare-best-under-15000.html">أفضل موبايل تحت 15 ألف جنيه في مصر ←</a></p>'
@@ -666,6 +682,14 @@ def sitemap(pages=None):
     # robots.txt names the sitemap; the base URL stays in one place (SITE)
     open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8").write(
         "User-agent: *\nAllow: /\nSitemap: " + SITE + "sitemap.xml\n")
+    # A second address for the same list, as an index that points at the urlset.
+    # Google has never read /sitemap.xml (Search Console: Couldn't fetch, 0
+    # discovered), so a different path is worth having in the same submission.
+    open(os.path.join(ROOT, "sitemap_index.xml"), "w", encoding="utf-8").write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"  <sitemap><loc>{SITE}sitemap.xml</loc><lastmod>{date.today().isoformat()}</lastmod></sitemap>\n"
+        "</sitemapindex>\n")
     return len(seen)
 
 def write_sitemap():
@@ -678,6 +702,6 @@ if __name__ == "__main__":
     priced.sort(key=lambda x: (x[1]["retailer_price"] is None, x[1]["retailer_price"] or 0))
     unlisted = [(s, r) for s, r in data.items() if not r.get("offers") and r.get("unlisted")]
     made = [page(s, r) for s, r in priced] + [page(s, r) for s, r in unlisted]
-    index(priced)
+    index(priced, unlisted)
     n = sitemap()
     print("published", len(made), "phone pages,", n, "sitemap urls")
