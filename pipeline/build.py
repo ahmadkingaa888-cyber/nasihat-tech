@@ -324,7 +324,11 @@ def page(slug, r):
     ver = verified(offers)
     _od, _nd = date_span(offers)
     newest_str = ar_str(_nd) if _nd else None
-    low = min(o["price"] for o in ver) if ver else None
+    # the headline is the cheapest offer on the store page, which on a
+    # marketplace is not always the offer the page selects (prices.py sets it)
+    low = r.get("retailer_price") if ver else None
+    if low is None and ver:
+        low = min(o["price"] for o in ver)
     oldest = None
     if offers and not ver:
         oldest = min(offers, key=lambda o: o["price"])
@@ -371,7 +375,15 @@ def page(slug, r):
     if low:
         o.append(f'<div class="price" style="font-size:23px;margin-bottom:4px">يبدأ من {money(low)} <small>جنيه</small></div>')
         cheapest = min(ver, key=lambda o: o["price"])
-        o.append(f'<p style="font-size:13.5px;color:var(--muted);margin-bottom:14px">أرخص سعر من {html.escape(cheapest["retailer"])} — {html.escape(fresh_line(ver))}</p>')
+        bo = r.get("best_offer") or {}
+        # who the cheapest offer belongs to: on a marketplace page that is often
+        # a seller other than the one the page selects, so name it.
+        who = bo.get("seller") or cheapest["retailer"]
+        on = bo.get("retailer") or cheapest["retailer"]
+        if bo.get("seller") and bo.get("seller") != on:
+            o.append(f'<p style="font-size:13.5px;color:var(--muted);margin-bottom:14px">أرخص عرض من «{html.escape(who)}» على {html.escape(on)} — {html.escape(fresh_line(ver))}</p>')
+        else:
+            o.append(f'<p style="font-size:13.5px;color:var(--muted);margin-bottom:14px">أرخص سعر من {html.escape(who)} — {html.escape(fresh_line(ver))}</p>')
     else:
         o.append(f'<div class="price" style="font-size:21px;margin-bottom:4px">آخر سعر شوفناه {money(oldest["price"])} <small>جنيه</small></div>')
         if all(x.get("unavailable") for x in offers):
@@ -399,6 +411,18 @@ def page(slug, r):
                  f'<td class="amt">{money(of["price"])} ج.م{asof_badge(of, newest_str)}</td><td class="disc">{disc}</td>'
                  f'<td><a class="btn" href="{html.escape(link)}" rel="nofollow noopener" target="_blank">{label}</a></td></tr>')
     o.append('</tbody></table>')
+    _shelf = []
+    for _of in offers:
+        for _m in (_of.get("offers_shelf") or []):
+            if _m.get("price") and _m.get("available", True) and _m.get("seller") != _of.get("seller"):
+                _shelf.append((_m["price"], _m.get("seller"), _of.get("retailer")))
+    if _shelf:
+        _shelf.sort()
+        _txt = "، ".join(f'«{html.escape(sl)}» {money(pr)}' for pr, sl, _ in _shelf[:6])
+        _mk = _shelf[0][2]
+        o.append(f'<p style="font-size:13px;color:var(--muted);margin-top:8px">العروض اللي فوق من بايعين مختلفين على نفس صفحة المتجر، والسعر بيفرق من بايع لبايع. '
+                 f'«يبدأ من» هو أرخص عرض متاح وقت التحديث، وزر الشراء بيفتح صفحة المتجر اللي عليها العرض المختار. '
+                 f'عروض تانية على نفس الصفحة على {html.escape(_mk)}: {_txt}.</p>')
     o.append('<div class="store-cards">')
     for of in sorted(offers, key=lambda o: o["price"]):
         if of.get("old_price"):
@@ -454,6 +478,9 @@ def index(recs):
             low = r["retailer_price"]
             price_label = "يبدأ من" if ver_rows else "آخر سعر شوفناه"
             price_html = f'{price_label} {money(low)} <small>جنيه</small>'
+            _bo = r.get("best_offer") or {}
+            if _bo.get("seller") and _bo.get("seller") != (_bo.get("retailer") or ""):
+                price_html += f' <small class="from-seller">من «{html.escape(_bo["seller"])}»</small>'
         else:
             # every row on this page is a store that stopped listing the model
             low = max((o["price"] for o in r["offers"]), default=0)

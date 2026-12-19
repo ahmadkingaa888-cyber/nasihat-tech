@@ -10,7 +10,20 @@
    "read_in": "browser",
    "rating": "4.4 (209)",
    "old_price": null,
-   "discount": null
+   "discount": null,
+   "seller": "نون",
+   "offers_shelf": [
+    {
+     "seller": "نون",
+     "price": 12999,
+     "available": true
+    },
+    {
+     "seller": "الهاشم ستور",
+     "price": 14666,
+     "available": true
+    }
+   ]
   }
  ],
  "infinix-hot-60-pro-4g": [
@@ -23,7 +36,20 @@
    "read_in": "browser",
    "rating": "4.3 (130)",
    "old_price": 19999,
-   "discount": "26%"
+   "discount": "26%",
+   "seller": "نون",
+   "offers_shelf": [
+    {
+     "seller": "نون",
+     "price": 14799,
+     "available": true
+    },
+    {
+     "seller": "الهاشم ستور",
+     "price": 17999,
+     "available": true
+    }
+   ]
   }
  ],
  "infinix-hot-60-pro-plus": [
@@ -36,7 +62,20 @@
    "read_in": "browser",
    "rating": "4.5 (288)",
    "old_price": 19999,
-   "discount": "26%"
+   "discount": "26%",
+   "seller": "نون",
+   "offers_shelf": [
+    {
+     "seller": "نون",
+     "price": 14799,
+     "available": true
+    },
+    {
+     "seller": "الهاشم ستور",
+     "price": 17555,
+     "available": true
+    }
+   ]
   }
  ],
  "infinix-hot-60i": [
@@ -49,7 +88,30 @@
    "read_in": "browser",
    "rating": "4.3 (341)",
    "old_price": 13999,
-   "discount": "28%"
+   "discount": "28%",
+   "seller": "نون",
+   "offers_shelf": [
+    {
+     "seller": "نون",
+     "price": 9999,
+     "available": true
+    },
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 11289,
+     "available": true
+    },
+    {
+     "seller": "iQ",
+     "price": 11579,
+     "available": true
+    },
+    {
+     "seller": "الهاشم ستور",
+     "price": 13555,
+     "available": true
+    }
+   ]
   }
  ],
  "infinix-hot-70": [
@@ -62,7 +124,40 @@
    "read_in": "browser",
    "rating": "4.5 (107)",
    "old_price": 14199,
-   "discount": "30%"
+   "discount": "30%",
+   "seller": "نون",
+   "offers_shelf": [
+    {
+     "seller": "نون",
+     "price": 9799,
+     "available": true
+    },
+    {
+     "seller": "اباظه",
+     "price": 10078,
+     "available": true
+    },
+    {
+     "seller": "راديو طلعت",
+     "price": 10179,
+     "available": true
+    },
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 10419,
+     "available": true
+    },
+    {
+     "seller": "اي تي ام ميجا هوم",
+     "price": 11332,
+     "available": true
+    },
+    {
+     "seller": "تك مى",
+     "price": 11444,
+     "available": true
+    }
+   ]
   },
   {
    "retailer": "نون مصر",
@@ -73,7 +168,25 @@
    "read_in": "browser",
    "rating": "4.5 (8)",
    "old_price": 17999,
-   "discount": "25%"
+   "discount": "25%",
+   "seller": "نون",
+   "offers_shelf": [
+    {
+     "seller": "نون",
+     "price": 13499,
+     "available": true
+    },
+    {
+     "seller": "زوني ستور",
+     "price": 13811.1,
+     "available": true
+    },
+    {
+     "seller": "iQ",
+     "price": 13895,
+     "available": true
+    }
+   ]
   },
   {
    "retailer": "نون مصر",
@@ -83,7 +196,70 @@
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.5 (107)",
-   "old_price": 14199
+   "old_price": 14199,
+   "seller": "نون",
+   "offers_shelf": [
+    {
+     "seller": "ايهاب جروب",
+     "price": 11495,
+     "available": true
+    },
+    {
+     "seller": "نون",
+     "price": 11499,
+     "available": true
+    },
+    {
+     "seller": "اباظه",
+     "price": 11584,
+     "available": true
+    },
+    {
+     "seller": "دكتور موبيل",
+     "price": 11666,
+     "available": true
+    },
+    {
+     "seller": "الشــــابوري",
+     "price": 11700,
+     "available": true
+    },
+    {
+     "seller": "راديو طلعت",
+     "price": 12345,
+     "available": true
+    },
+    {
+     "seller": "2B-توبى لتكنولوجيا المعلومات ونظم المعلومات",
+     "price": 12499,
+     "available": true
+    },
+    {
+     "seller": "دبي فون",
+     "price": 13444,
+     "available": true
+    },
+    {
+     "seller": "تك مى",
+     "price": 13999,
+     "available": true
+    },
+    {
+     "seller": "فرست موبايل استور",
+     "price": 15225,
+     "available": true
+    },
+    {
+     "seller": "بست للألكترونيات",
+     "price": 15999,
+     "available": true
+    },
+    {
+     "seller": "زوني ستور",
+     "price": 16324,
+     "available": true
+    }
+   ]
   }
  ],
  "infinix-note-50s": [
@@ -95,7 +271,40 @@
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.4 (6514)",
-   "old_price": 20199
+   "old_price": 20199,
+   "seller": "دكتور موبيل",
+   "offers_shelf": [
+    {
+     "seller": "زوني ستور",
+     "price": 19500,
+     "available": true
+    },
+    {
+     "seller": "دكتور موبيل",
+     "price": 19751.5,
+     "available": true
+    },
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 19990,
+     "available": true
+    },
+    {
+     "seller": "نون",
+     "price": 19999,
+     "available": true
+    },
+    {
+     "seller": "توب ليفيل",
+     "price": 20500,
+     "available": true
+    },
+    {
+     "seller": "الهاشم ستور",
+     "price": 23555,
+     "available": true
+    }
+   ]
   }
  ],
  "infinix-note-60": [
@@ -108,7 +317,20 @@
    "read_in": "browser",
    "rating": "4.6 (159)",
    "old_price": 20999,
-   "discount": null
+   "discount": null,
+   "seller": "نون",
+   "offers_shelf": [
+    {
+     "seller": "نون",
+     "price": 18499,
+     "available": true
+    },
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 23150,
+     "available": true
+    }
+   ]
   },
   {
    "retailer": "نون مصر",
@@ -118,7 +340,20 @@
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.3 (3)",
-   "old_price": 20999
+   "old_price": 20999,
+   "seller": "اي او اس",
+   "offers_shelf": [
+    {
+     "seller": "اي او اس",
+     "price": 19999,
+     "available": true
+    },
+    {
+     "seller": "راديو طلعت",
+     "price": 21410,
+     "available": true
+    }
+   ]
   }
  ],
  "realme-note-70": [
@@ -130,7 +365,30 @@
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.3 (247)",
-   "old_price": 11499
+   "old_price": 11499,
+   "seller": "نون",
+   "offers_shelf": [
+    {
+     "seller": "نون",
+     "price": 10999,
+     "available": true
+    },
+    {
+     "seller": "المصريه جروب",
+     "price": 11450,
+     "available": true
+    },
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 11500,
+     "available": true
+    },
+    {
+     "seller": "الهاشم ستور",
+     "price": 11999,
+     "available": true
+    }
+   ]
   }
  ],
  "realme-15-pro": [
@@ -141,7 +399,8 @@
    "price": 28999.0,
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.2 (568)"
+   "rating": "4.2 (568)",
+   "seller": "نون"
   }
  ],
  "realme-c100": [
@@ -154,7 +413,20 @@
    "read_in": "browser",
    "rating": "4.6 (19)",
    "old_price": 15999,
-   "discount": "9%"
+   "discount": "9%",
+   "seller": "نون",
+   "offers_shelf": [
+    {
+     "seller": "نون",
+     "price": 14499,
+     "available": true
+    },
+    {
+     "seller": "دبي فون",
+     "price": 15000,
+     "available": true
+    }
+   ]
   }
  ],
  "realme-c100i": [
@@ -167,7 +439,55 @@
    "read_in": "browser",
    "rating": "4.6 (125)",
    "old_price": 10499,
-   "discount": null
+   "discount": null,
+   "seller": "نون",
+   "offers_shelf": [
+    {
+     "seller": "اباظه",
+     "price": 9206,
+     "available": true
+    },
+    {
+     "seller": "المصريه جروب",
+     "price": 9225,
+     "available": true
+    },
+    {
+     "seller": "زوني ستور",
+     "price": 9250,
+     "available": true
+    },
+    {
+     "seller": "نون",
+     "price": 9399,
+     "available": true
+    },
+    {
+     "seller": "دبي فون",
+     "price": 9490,
+     "available": true
+    },
+    {
+     "seller": "المتجر الرسمي لريلمي",
+     "price": 9499,
+     "available": true
+    },
+    {
+     "seller": "2B-توبى لتكنولوجيا المعلومات ونظم المعلومات",
+     "price": 9499,
+     "available": true
+    },
+    {
+     "seller": "موباي مصر",
+     "price": 9582,
+     "available": true
+    },
+    {
+     "seller": "دكتور موبيل",
+     "price": 9599,
+     "available": true
+    }
+   ]
   },
   {
    "retailer": "نون مصر",
@@ -177,7 +497,50 @@
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.6 (125)",
-   "old_price": 11499
+   "old_price": 11499,
+   "seller": "تبارك ستور",
+   "offers_shelf": [
+    {
+     "seller": "المصريه جروب",
+     "price": 10475,
+     "available": true
+    },
+    {
+     "seller": "تبارك ستور",
+     "price": 10485,
+     "available": true
+    },
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 10500,
+     "available": true
+    },
+    {
+     "seller": "اباظه",
+     "price": 10540,
+     "available": true
+    },
+    {
+     "seller": "El Basha Phone co for import and Export",
+     "price": 10695,
+     "available": true
+    },
+    {
+     "seller": "جولف ترايد",
+     "price": 10700,
+     "available": true
+    },
+    {
+     "seller": "دكتور موبيل",
+     "price": 10777,
+     "available": true
+    },
+    {
+     "seller": "المتجر الرسمي لريلمي",
+     "price": 10799,
+     "available": true
+    }
+   ]
   }
  ],
  "realme-c85-pro": [
@@ -188,7 +551,30 @@
    "price": 16825.0,
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.3 (223)"
+   "rating": "4.3 (223)",
+   "seller": "اباظه",
+   "offers_shelf": [
+    {
+     "seller": "اباظه",
+     "price": 16825,
+     "available": true
+    },
+    {
+     "seller": "زوني ستور",
+     "price": 17200,
+     "available": true
+    },
+    {
+     "seller": "المصريه جروب",
+     "price": 17799,
+     "available": true
+    },
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 18000,
+     "available": true
+    }
+   ]
   }
  ],
  "realme-c75x-4g": [
@@ -214,7 +600,30 @@
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.4 (1475)",
-   "old_price": 16699
+   "old_price": 16699,
+   "seller": "دكتور موبيل",
+   "offers_shelf": [
+    {
+     "seller": "دكتور موبيل",
+     "price": 15139.65,
+     "available": true
+    },
+    {
+     "seller": "نون",
+     "price": 15199,
+     "available": true
+    },
+    {
+     "seller": "راديو طلعت",
+     "price": 15233,
+     "available": true
+    },
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 15835,
+     "available": true
+    }
+   ]
   }
  ],
  "honor-x7d-5g": [
@@ -226,7 +635,8 @@
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.5 (611)",
-   "old_price": null
+   "old_price": null,
+   "seller": "زوني ستور"
   },
   {
    "retailer": "نون مصر",
@@ -235,7 +645,8 @@
    "price": 20898.9,
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.5 (611)"
+   "rating": "4.5 (611)",
+   "seller": "زوني ستور"
   }
  ],
  "honor-x7e-4g": [
@@ -246,7 +657,55 @@
    "price": 12263.0,
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.3 (1526)"
+   "rating": "4.3 (1526)",
+   "seller": "iQ",
+   "offers_shelf": [
+    {
+     "seller": "تبارك ستور",
+     "price": 12260,
+     "available": true
+    },
+    {
+     "seller": "iQ",
+     "price": 12263,
+     "available": true
+    },
+    {
+     "seller": "زوني ستور",
+     "price": 12450,
+     "available": true
+    },
+    {
+     "seller": "راديو طلعت",
+     "price": 12493,
+     "available": true
+    },
+    {
+     "seller": "موباي مصر",
+     "price": 12736,
+     "available": true
+    },
+    {
+     "seller": "ايهاب جروب",
+     "price": 12777,
+     "available": true
+    },
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 12779,
+     "available": true
+    },
+    {
+     "seller": "دكتور موبيل",
+     "price": 12888,
+     "available": true
+    },
+    {
+     "seller": "بست للألكترونيات",
+     "price": 12999,
+     "available": true
+    }
+   ]
   }
  ],
  "samsung-galaxy-a36-5g": [
@@ -259,7 +718,35 @@
    "read_in": "browser",
    "rating": "4.5 (2325)",
    "old_price": 27999,
-   "discount": "25%"
+   "discount": "25%",
+   "seller": "نون",
+   "offers_shelf": [
+    {
+     "seller": "نون",
+     "price": 20999,
+     "available": true
+    },
+    {
+     "seller": "دكتور موبيل",
+     "price": 22665.95,
+     "available": true
+    },
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 22700,
+     "available": true
+    },
+    {
+     "seller": "تك مى",
+     "price": 23399,
+     "available": true
+    },
+    {
+     "seller": "زوني ستور",
+     "price": 26950,
+     "available": true
+    }
+   ]
   }
  ],
  "iphone-15": [
@@ -270,7 +757,20 @@
    "price": 49950.9,
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.6 (23534)"
+   "rating": "4.6 (23534)",
+   "seller": "زوني ستور",
+   "offers_shelf": [
+    {
+     "seller": "زوني ستور",
+     "price": 49950.9,
+     "available": true
+    },
+    {
+     "seller": "باريس استور ",
+     "price": 50000,
+     "available": true
+    }
+   ]
   }
  ],
  "redmi-note-15-pro-5g": [
@@ -281,7 +781,8 @@
    "product_url": "https://www.noon.com/egypt-ar/redmi-note-15-pro-dual-sim-glacier-blue-12gb-ram-256-5g-middle-east-version/N70286287V/p//",
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.2 (103)"
+   "rating": "4.2 (103)",
+   "seller": "زوني ستور"
   }
  ],
  "samsung-galaxy-a17-5g": [
@@ -293,7 +794,20 @@
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.3 (2156)",
-   "old_price": 20999
+   "old_price": 20999,
+   "seller": "زوني ستور",
+   "offers_shelf": [
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 17202,
+     "available": true
+    },
+    {
+     "seller": "زوني ستور",
+     "price": 17499.95,
+     "available": true
+    }
+   ]
   },
   {
    "retailer": "B.TECH",
@@ -322,7 +836,55 @@
    "read_in": "browser",
    "rating": "4.3 (223)",
    "old_price": 15999,
-   "discount": "5%"
+   "discount": "5%",
+   "seller": "نون",
+   "offers_shelf": [
+    {
+     "seller": "نون",
+     "price": 15199,
+     "available": true
+    },
+    {
+     "seller": "اباظه",
+     "price": 15632,
+     "available": true
+    },
+    {
+     "seller": "دكتور موبيل",
+     "price": 16000,
+     "available": true
+    },
+    {
+     "seller": "المصريه جروب",
+     "price": 16175,
+     "available": true
+    },
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 16790,
+     "available": true
+    },
+    {
+     "seller": "دبي فون",
+     "price": 16999,
+     "available": true
+    },
+    {
+     "seller": "2B-توبى لتكنولوجيا المعلومات ونظم المعلومات",
+     "price": 16999,
+     "available": true
+    },
+    {
+     "seller": "الهاشم ستور",
+     "price": 17999,
+     "available": true
+    },
+    {
+     "seller": "زوني ستور",
+     "price": 19690,
+     "available": true
+    }
+   ]
   }
  ],
  "samsung-galaxy-a16-4g": [
@@ -335,7 +897,45 @@
    "read_in": "browser",
    "rating": "4.4 (23273)",
    "old_price": 14499,
-   "discount": null
+   "discount": null,
+   "seller": "جولف ترايد",
+   "offers_shelf": [
+    {
+     "seller": "جولف ترايد",
+     "price": 11700,
+     "available": true
+    },
+    {
+     "seller": "اباظه",
+     "price": 11749,
+     "available": true
+    },
+    {
+     "seller": "ايه اتش ايه للجملة",
+     "price": 12074,
+     "available": true
+    },
+    {
+     "seller": "فرست موبايل استور",
+     "price": 12075,
+     "available": true
+    },
+    {
+     "seller": "دكتور موبيل",
+     "price": 12099,
+     "available": true
+    },
+    {
+     "seller": "زوني ستور",
+     "price": 12485,
+     "available": true
+    },
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 12709,
+     "available": true
+    }
+   ]
   },
   {
    "retailer": "جوميا مصر",
@@ -355,7 +955,50 @@
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.4 (5390)",
-   "old_price": 18888
+   "old_price": 18888,
+   "seller": "تبارك ستور",
+   "offers_shelf": [
+    {
+     "seller": "ايه اتش ايه للجملة",
+     "price": 13123,
+     "available": true
+    },
+    {
+     "seller": "تبارك ستور",
+     "price": 13670,
+     "available": true
+    },
+    {
+     "seller": "نون",
+     "price": 13999,
+     "available": true
+    },
+    {
+     "seller": "بست للألكترونيات",
+     "price": 14100,
+     "available": true
+    },
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 14307,
+     "available": true
+    },
+    {
+     "seller": "تك مى",
+     "price": 14499,
+     "available": true
+    },
+    {
+     "seller": "الهاشم ستور",
+     "price": 15999,
+     "available": true
+    },
+    {
+     "seller": "زوني ستور",
+     "price": 16610,
+     "available": true
+    }
+   ]
   },
   {
    "retailer": "نون مصر",
@@ -365,7 +1008,45 @@
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.4 (5390)",
-   "old_price": 18888
+   "old_price": 18888,
+   "seller": "نون",
+   "offers_shelf": [
+    {
+     "seller": "نون",
+     "price": 14699,
+     "available": true
+    },
+    {
+     "seller": "المصريه جروب",
+     "price": 15499,
+     "available": true
+    },
+    {
+     "seller": "دكتور موبيل",
+     "price": 15550,
+     "available": true
+    },
+    {
+     "seller": "جولف ترايد",
+     "price": 15700,
+     "available": true
+    },
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 15720,
+     "available": true
+    },
+    {
+     "seller": "الهاشم ستور",
+     "price": 17555,
+     "available": true
+    },
+    {
+     "seller": "مور شوبينج",
+     "price": 17999,
+     "available": true
+    }
+   ]
   },
   {
    "retailer": "نون مصر",
@@ -376,7 +1057,60 @@
    "read_in": "browser",
    "rating": "4.4 (5390)",
    "old_price": 18888,
-   "discount": "11%"
+   "discount": "11%",
+   "seller": "نون",
+   "offers_shelf": [
+    {
+     "seller": "نون",
+     "price": 16699,
+     "available": true
+    },
+    {
+     "seller": "المصريه جروب",
+     "price": 17375,
+     "available": true
+    },
+    {
+     "seller": "El Basha Phone co for import and Export",
+     "price": 17420,
+     "available": true
+    },
+    {
+     "seller": "دكتور موبيل",
+     "price": 17555,
+     "available": true
+    },
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 18201,
+     "available": true
+    },
+    {
+     "seller": "اي تي ام ميجا هوم",
+     "price": 18325,
+     "available": true
+    },
+    {
+     "seller": "تك مى",
+     "price": 18799,
+     "available": true
+    },
+    {
+     "seller": "Mobiii Market",
+     "price": 18999,
+     "available": true
+    },
+    {
+     "seller": "زوني ستور",
+     "price": 20898.9,
+     "available": true
+    },
+    {
+     "seller": "الهاشم ستور",
+     "price": 21999,
+     "available": true
+    }
+   ]
   },
   {
    "retailer": "جوميا مصر",
@@ -396,7 +1130,85 @@
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.6 (45)",
-   "old_price": 15349
+   "old_price": 15349,
+   "seller": "توكيه موبايل",
+   "offers_shelf": [
+    {
+     "seller": "توكيه موبايل",
+     "price": 14700,
+     "available": true
+    },
+    {
+     "seller": "زوني ستور",
+     "price": 14800,
+     "available": true
+    },
+    {
+     "seller": "موباي مصر",
+     "price": 14840,
+     "available": true
+    },
+    {
+     "seller": "2B-توبى لتكنولوجيا المعلومات ونظم المعلومات",
+     "price": 14899,
+     "available": true
+    },
+    {
+     "seller": "اباظه",
+     "price": 14930,
+     "available": true
+    },
+    {
+     "seller": "Elsweedyphone",
+     "price": 14990,
+     "available": true
+    },
+    {
+     "seller": "iQ",
+     "price": 15158,
+     "available": true
+    },
+    {
+     "seller": "Tradeline stores",
+     "price": 15200,
+     "available": true
+    },
+    {
+     "seller": "دكتور موبيل",
+     "price": 15299,
+     "available": true
+    },
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 15487,
+     "available": true
+    },
+    {
+     "seller": "شركة قنوات للتجارة والتوزيع",
+     "price": 15749,
+     "available": true
+    },
+    {
+     "seller": "نون",
+     "price": 15999,
+     "available": true
+    },
+    {
+     "seller": "ايهاب جروب",
+     "price": 15999,
+     "available": true
+    },
+    {
+     "seller": "المصريه جروب",
+     "price": 16399,
+     "available": true
+    },
+    {
+     "seller": "تك مى",
+     "price": 16470,
+     "available": true
+    }
+   ]
   },
   {
    "retailer": "نون مصر",
@@ -407,7 +1219,65 @@
    "read_in": "browser",
    "rating": "4.6 (45)",
    "old_price": 15349,
-   "discount": "15%"
+   "discount": "15%",
+   "seller": "نون",
+   "offers_shelf": [
+    {
+     "seller": "نون",
+     "price": 12999,
+     "available": true
+    },
+    {
+     "seller": "Tradeline stores",
+     "price": 13333,
+     "available": true
+    },
+    {
+     "seller": "iQ",
+     "price": 13368,
+     "available": true
+    },
+    {
+     "seller": "موباي مصر",
+     "price": 13487,
+     "available": true
+    },
+    {
+     "seller": "اباظه",
+     "price": 13508,
+     "available": true
+    },
+    {
+     "seller": "شركة قنوات للتجارة والتوزيع",
+     "price": 13699,
+     "available": true
+    },
+    {
+     "seller": "ايهاب جروب",
+     "price": 13777,
+     "available": true
+    },
+    {
+     "seller": "اي تي ام ميجا هوم",
+     "price": 13790,
+     "available": true
+    },
+    {
+     "seller": "دكتور موبيل",
+     "price": 13999,
+     "available": true
+    },
+    {
+     "seller": "تك مى",
+     "price": 14240,
+     "available": true
+    },
+    {
+     "seller": "بست للألكترونيات",
+     "price": 14799,
+     "available": true
+    }
+   ]
   }
  ],
  "apple-iphone-17": [
@@ -419,7 +1289,40 @@
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.6 (8364)",
-   "old_price": 121291
+   "old_price": 121291,
+   "seller": "باريس استور ",
+   "offers_shelf": [
+    {
+     "seller": "زوني ستور",
+     "price": 71000,
+     "available": true
+    },
+    {
+     "seller": "باريس استور ",
+     "price": 71069.6,
+     "available": true
+    },
+    {
+     "seller": "دكتور موبيل",
+     "price": 72999,
+     "available": true
+    },
+    {
+     "seller": "ايهاب جروب",
+     "price": 72999,
+     "available": true
+    },
+    {
+     "seller": "ابو علي ستورز",
+     "price": 76000,
+     "available": true
+    },
+    {
+     "seller": "تك مارت",
+     "price": 77700,
+     "available": true
+    }
+   ]
   }
  ],
  "honor-x6c": [
@@ -430,7 +1333,8 @@
    "price": 15398.9,
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.4 (1436)"
+   "rating": "4.4 (1436)",
+   "seller": "زوني ستور"
   }
  ],
  "samsung-galaxy-a08-4g": [
@@ -443,7 +1347,50 @@
    "read_in": "browser",
    "rating": "4.6 (72)",
    "old_price": 10799,
-   "discount": "13%"
+   "discount": "13%",
+   "seller": "Tradeline stores",
+   "offers_shelf": [
+    {
+     "seller": "Tradeline stores",
+     "price": 9300,
+     "available": true
+    },
+    {
+     "seller": "دكتور موبيل",
+     "price": 9700,
+     "available": true
+    },
+    {
+     "seller": "تبارك ستور",
+     "price": 9895,
+     "available": true
+    },
+    {
+     "seller": "نون",
+     "price": 9899,
+     "available": true
+    },
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 9920,
+     "available": true
+    },
+    {
+     "seller": "ايهاب جروب",
+     "price": 9999,
+     "available": true
+    },
+    {
+     "seller": "راديو طلعت",
+     "price": 10237,
+     "available": true
+    },
+    {
+     "seller": "المصريه جروب",
+     "price": 10299,
+     "available": true
+    }
+   ]
   }
  ],
  "samsung-galaxy-a37": [
@@ -456,7 +1403,80 @@
    "read_in": "browser",
    "rating": "4.4 (646)",
    "old_price": 25999,
-   "discount": "5%"
+   "discount": "5%",
+   "seller": "نون",
+   "offers_shelf": [
+    {
+     "seller": "توكيه موبايل",
+     "price": 24300,
+     "available": true
+    },
+    {
+     "seller": "تبارك ستور",
+     "price": 24300,
+     "available": true
+    },
+    {
+     "seller": "المالح جروب",
+     "price": 24463.65,
+     "available": true
+    },
+    {
+     "seller": "نون",
+     "price": 24499,
+     "available": true
+    },
+    {
+     "seller": "اباظه",
+     "price": 24792,
+     "available": true
+    },
+    {
+     "seller": "زوني ستور",
+     "price": 24900,
+     "available": true
+    },
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 25156,
+     "available": true
+    },
+    {
+     "seller": "iQ",
+     "price": 25266,
+     "available": true
+    },
+    {
+     "seller": "راديو طلعت",
+     "price": 25310,
+     "available": true
+    },
+    {
+     "seller": "تك مى",
+     "price": 26999,
+     "available": true
+    },
+    {
+     "seller": "2B-توبى لتكنولوجيا المعلومات ونظم المعلومات",
+     "price": 27499,
+     "available": true
+    },
+    {
+     "seller": "ايهاب جروب",
+     "price": 27999,
+     "available": true
+    },
+    {
+     "seller": "الهاشم ستور",
+     "price": 29999,
+     "available": true
+    },
+    {
+     "seller": "اي تكنولوجي",
+     "price": 31158.75,
+     "available": true
+    }
+   ]
   },
   {
    "retailer": "نون مصر",
@@ -466,7 +1486,20 @@
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.4 (646)",
-   "old_price": 27999
+   "old_price": 27999,
+   "seller": "زوني ستور",
+   "offers_shelf": [
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 21400,
+     "available": true
+    },
+    {
+     "seller": "زوني ستور",
+     "price": 22499.95,
+     "available": true
+    }
+   ]
   }
  ],
  "samsung-galaxy-a56-5g": [
@@ -478,7 +1511,8 @@
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.5 (16772)",
-   "old_price": 33499
+   "old_price": 33499,
+   "seller": "زوني ستور"
   }
  ],
  "samsung-galaxy-s25-ultra": [
@@ -490,7 +1524,25 @@
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.7 (55650)",
-   "old_price": 78499
+   "old_price": 78499,
+   "seller": "ايهاب جروب",
+   "offers_shelf": [
+    {
+     "seller": "ايه اتش ايه للجملة",
+     "price": 60870,
+     "available": true
+    },
+    {
+     "seller": "ايهاب جروب",
+     "price": 67777,
+     "available": true
+    },
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 68000,
+     "available": true
+    }
+   ]
   }
  ],
  "samsung-galaxy-s26": [
@@ -502,7 +1554,30 @@
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.7 (21187)",
-   "old_price": 78499
+   "old_price": 78499,
+   "seller": "زوني ستور",
+   "offers_shelf": [
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 48529,
+     "available": true
+    },
+    {
+     "seller": "زوني ستور",
+     "price": 52500,
+     "available": true
+    },
+    {
+     "seller": "نون",
+     "price": 54499,
+     "available": true
+    },
+    {
+     "seller": "2B-توبى لتكنولوجيا المعلومات ونظم المعلومات",
+     "price": 57699,
+     "available": true
+    }
+   ]
   }
  ],
  "samsung-galaxy-s26-fe": [
@@ -514,7 +1589,35 @@
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.2 (177)",
-   "old_price": 56499
+   "old_price": 56499,
+   "seller": "اباظه",
+   "offers_shelf": [
+    {
+     "seller": "اباظه",
+     "price": 40608,
+     "available": true
+    },
+    {
+     "seller": "ايهاب جروب",
+     "price": 41444,
+     "available": true
+    },
+    {
+     "seller": "زوني ستور",
+     "price": 42000,
+     "available": true
+    },
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 45967,
+     "available": true
+    },
+    {
+     "seller": "2B-توبى لتكنولوجيا المعلومات ونظم المعلومات",
+     "price": 45999,
+     "available": true
+    }
+   ]
   }
  ],
  "samsung-galaxy-s26-plus": [
@@ -527,7 +1630,35 @@
    "read_in": "browser",
    "rating": "4.7 (21187)",
    "old_price": 66999,
-   "discount": null
+   "discount": null,
+   "seller": "زوني ستور",
+   "offers_shelf": [
+    {
+     "seller": "ايهاب جروب",
+     "price": 62222,
+     "available": true
+    },
+    {
+     "seller": "زوني ستور",
+     "price": 62329.15,
+     "available": true
+    },
+    {
+     "seller": "El Basha Phone co for import and Export",
+     "price": 62500,
+     "available": true
+    },
+    {
+     "seller": "دبي فون",
+     "price": 67777,
+     "available": true
+    },
+    {
+     "seller": "2B-توبى لتكنولوجيا المعلومات ونظم المعلومات",
+     "price": 67799,
+     "available": true
+    }
+   ]
   }
  ],
  "samsung-galaxy-s26-ultra": [
@@ -540,7 +1671,40 @@
    "read_in": "browser",
    "rating": "4.7 (21187)",
    "old_price": 78499,
-   "discount": "8%"
+   "discount": "8%",
+   "seller": "زوني ستور",
+   "offers_shelf": [
+    {
+     "seller": "زوني ستور",
+     "price": 71500,
+     "available": true
+    },
+    {
+     "seller": "توكيه موبايل",
+     "price": 71999,
+     "available": true
+    },
+    {
+     "seller": "المصريه جروب",
+     "price": 73499,
+     "available": true
+    },
+    {
+     "seller": "راديو طلعت",
+     "price": 73850,
+     "available": true
+    },
+    {
+     "seller": "2B-توبى لتكنولوجيا المعلومات ونظم المعلومات",
+     "price": 75999,
+     "available": true
+    },
+    {
+     "seller": "ايه اتش ايه للجملة",
+     "price": 89952,
+     "available": true
+    }
+   ]
   }
  ],
  "tecno-spark-50": [
@@ -552,7 +1716,20 @@
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.3 (18)",
-   "old_price": 14999
+   "old_price": 14999,
+   "seller": "زوني ستور",
+   "offers_shelf": [
+    {
+     "seller": "زوني ستور",
+     "price": 10350,
+     "available": true
+    },
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 10391,
+     "available": true
+    }
+   ]
   }
  ],
  "tecno-spark-slim": [
@@ -564,7 +1741,20 @@
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.8 (23)",
-   "old_price": 14999
+   "old_price": 14999,
+   "seller": "زوني ستور",
+   "offers_shelf": [
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 14254,
+     "available": true
+    },
+    {
+     "seller": "زوني ستور",
+     "price": 14400,
+     "available": true
+    }
+   ]
   }
  ],
  "vivo-y11d": [
@@ -577,7 +1767,50 @@
    "read_in": "browser",
    "rating": "4.4 (16)",
    "old_price": 12000,
-   "discount": "8%"
+   "discount": "8%",
+   "seller": "El Basha Phone co for import and Export",
+   "offers_shelf": [
+    {
+     "seller": "El Basha Phone co for import and Export",
+     "price": 10985,
+     "available": true
+    },
+    {
+     "seller": "فرست موبايل استور",
+     "price": 11077.5,
+     "available": true
+    },
+    {
+     "seller": "اباظه",
+     "price": 11393,
+     "available": true
+    },
+    {
+     "seller": "موباي مصر",
+     "price": 11815,
+     "available": true
+    },
+    {
+     "seller": "2B-توبى لتكنولوجيا المعلومات ونظم المعلومات",
+     "price": 11999,
+     "available": true
+    },
+    {
+     "seller": "راديو طلعت",
+     "price": 12398,
+     "available": true
+    },
+    {
+     "seller": "Mobiii Market",
+     "price": 12500,
+     "available": true
+    },
+    {
+     "seller": "الهاشم ستور",
+     "price": 13550,
+     "available": true
+    }
+   ]
   },
   {
    "retailer": "نون مصر",
@@ -586,7 +1819,25 @@
    "price": 13703.0,
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.1 (10)"
+   "rating": "4.1 (10)",
+   "seller": "موباي مصر",
+   "offers_shelf": [
+    {
+     "seller": "موباي مصر",
+     "price": 13703,
+     "available": true
+    },
+    {
+     "seller": "2B-توبى لتكنولوجيا المعلومات ونظم المعلومات",
+     "price": 13999,
+     "available": true
+    },
+    {
+     "seller": "راديو طلعت",
+     "price": 14400,
+     "available": true
+    }
+   ]
   }
  ],
  "xiaomi-poco-x8-pro": [
@@ -597,7 +1848,8 @@
    "price": 41053.0,
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.3 (35)"
+   "rating": "4.3 (35)",
+   "seller": "اوريجينال ستورز"
   }
  ],
  "xiaomi-redmi-15-4g": [
@@ -612,7 +1864,29 @@
    "old_price": null,
    "discount": null,
    "seller": "زوني ستور",
-   "_seller_note": "shelf of 4 offers on 19 Dec 2026: 14,661 / 14,918.70 (selected) / 15,310 / 19,555"
+   "_seller_note": "shelf of 4 offers on 19 Dec 2026: 14,661 / 14,918.70 (selected) / 15,310 / 19,555",
+   "offers_shelf": [
+    {
+     "seller": "اباظه",
+     "price": 14661,
+     "available": true
+    },
+    {
+     "seller": "زوني ستور",
+     "price": 14918.7,
+     "available": true
+    },
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 15310,
+     "available": true
+    },
+    {
+     "seller": "الهاشم ستور",
+     "price": 19555,
+     "available": true
+    }
+   ]
   }
  ],
  "xiaomi-redmi-note-15-4g": [
@@ -624,7 +1898,20 @@
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.3 (26)",
-   "old_price": 18444
+   "old_price": 18444,
+   "seller": "دكتور موبيل",
+   "offers_shelf": [
+    {
+     "seller": "دكتور موبيل",
+     "price": 18443.95,
+     "available": true
+    },
+    {
+     "seller": "زوني ستور",
+     "price": 18500,
+     "available": true
+    }
+   ]
   }
  ],
  "vivo-y31d": [
@@ -636,7 +1923,35 @@
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.1 (42)",
-   "old_price": 14999
+   "old_price": 14999,
+   "seller": "Elsweedyphone",
+   "offers_shelf": [
+    {
+     "seller": "Elsweedyphone",
+     "price": 13300,
+     "available": true
+    },
+    {
+     "seller": "Mobiii Market",
+     "price": 13999,
+     "available": true
+    },
+    {
+     "seller": "تبارك ستور",
+     "price": 14490,
+     "available": true
+    },
+    {
+     "seller": "راديو طلعت",
+     "price": 15052,
+     "available": true
+    },
+    {
+     "seller": "الهاشم ستور",
+     "price": 16888,
+     "available": true
+    }
+   ]
   }
  ],
  "xiaomi-redmi-15c-4g": [
@@ -648,7 +1963,40 @@
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
    "rating": "3.9 (143)",
-   "old_price": 12949
+   "old_price": 12949,
+   "seller": "زوني ستور",
+   "offers_shelf": [
+    {
+     "seller": "زوني ستور",
+     "price": 12859.5,
+     "available": true
+    },
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 12865,
+     "available": true
+    },
+    {
+     "seller": "اباظه",
+     "price": 12935,
+     "available": true
+    },
+    {
+     "seller": "El Basha Phone co for import and Export",
+     "price": 12945,
+     "available": true
+    },
+    {
+     "seller": "جولف ترايد",
+     "price": 13000,
+     "available": true
+    },
+    {
+     "seller": "دكتور موبيل",
+     "price": 13099,
+     "available": true
+    }
+   ]
   }
  ],
  "samsung-galaxy-a07": [
@@ -661,7 +2009,30 @@
    "read_in": "browser",
    "rating": "4.4 (6366)",
    "old_price": 11199,
-   "discount": "17%"
+   "discount": "17%",
+   "seller": "نون",
+   "offers_shelf": [
+    {
+     "seller": "ايه اتش ايه للجملة",
+     "price": 8847,
+     "available": true
+    },
+    {
+     "seller": "نون",
+     "price": 9199,
+     "available": true
+    },
+    {
+     "seller": "زوني ستور",
+     "price": 9700,
+     "available": true
+    },
+    {
+     "seller": "الهاشم ستور",
+     "price": 11999,
+     "available": true
+    }
+   ]
   }
  ],
  "tecno-spark-40-pro": [
@@ -673,7 +2044,8 @@
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.1 (23)",
-   "old_price": null
+   "old_price": null,
+   "seller": "زوني ستور"
   },
   {
    "retailer": "نون مصر",
@@ -683,7 +2055,20 @@
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
    "rating": "3.9 (22)",
-   "old_price": 14999
+   "old_price": 14999,
+   "seller": "زوني ستور",
+   "offers_shelf": [
+    {
+     "seller": "زوني ستور",
+     "price": 14050,
+     "available": true
+    },
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 14100,
+     "available": true
+    }
+   ]
   }
  ],
  "xiaomi-redmi-17-4g": [
@@ -696,7 +2081,35 @@
    "read_in": "browser",
    "rating": "4.3 (64)",
    "old_price": 12999,
-   "discount": "13%"
+   "discount": "13%",
+   "seller": "نون",
+   "offers_shelf": [
+    {
+     "seller": "نون",
+     "price": 11299,
+     "available": true
+    },
+    {
+     "seller": "اي تي ام ميجا هوم",
+     "price": 11999,
+     "available": true
+    },
+    {
+     "seller": "راديو طلعت",
+     "price": 12714,
+     "available": true
+    },
+    {
+     "seller": "دبي فون",
+     "price": 12890,
+     "available": true
+    },
+    {
+     "seller": "Tradeline stores",
+     "price": 12999,
+     "available": true
+    }
+   ]
   }
  ],
  "xiaomi-redmi-note-17-4g": [
@@ -709,7 +2122,30 @@
    "read_in": "browser",
    "rating": "4.4 (14)",
    "old_price": 18000,
-   "discount": null
+   "discount": null,
+   "seller": "زوني ستور",
+   "offers_shelf": [
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 16792,
+     "available": true
+    },
+    {
+     "seller": "موباي مصر",
+     "price": 16940,
+     "available": true
+    },
+    {
+     "seller": "زوني ستور",
+     "price": 17002.6,
+     "available": true
+    },
+    {
+     "seller": "دكتور موبيل",
+     "price": 17222,
+     "available": true
+    }
+   ]
   },
   {
    "retailer": "نون مصر",
@@ -719,7 +2155,50 @@
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.4 (14)",
-   "old_price": 18000
+   "old_price": 18000,
+   "seller": "Tradeline stores",
+   "offers_shelf": [
+    {
+     "seller": "Tradeline stores",
+     "price": 15100,
+     "available": true
+    },
+    {
+     "seller": "اي تي ام ميجا هوم",
+     "price": 15499,
+     "available": true
+    },
+    {
+     "seller": "زوني ستور",
+     "price": 15500,
+     "available": true
+    },
+    {
+     "seller": "موباي مصر",
+     "price": 15784,
+     "available": true
+    },
+    {
+     "seller": "iQ",
+     "price": 15799,
+     "available": true
+    },
+    {
+     "seller": "تبارك ستور",
+     "price": 16000,
+     "available": true
+    },
+    {
+     "seller": "راديو طلعت",
+     "price": 16140,
+     "available": true
+    },
+    {
+     "seller": "دكتور موبيل",
+     "price": 16500,
+     "available": true
+    }
+   ]
   }
  ],
  "samsung-galaxy-a26-5g": [
@@ -731,7 +2210,50 @@
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.4 (6840)",
-   "old_price": 22999
+   "old_price": 22999,
+   "seller": "دكتور موبيل",
+   "offers_shelf": [
+    {
+     "seller": "Elsweedyphone",
+     "price": 19680,
+     "available": true
+    },
+    {
+     "seller": "تك مى",
+     "price": 19699,
+     "available": true
+    },
+    {
+     "seller": "زوني ستور",
+     "price": 19700,
+     "available": true
+    },
+    {
+     "seller": "دكتور موبيل",
+     "price": 19833.75,
+     "available": true
+    },
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 20725,
+     "available": true
+    },
+    {
+     "seller": "اباظه",
+     "price": 21899,
+     "available": true
+    },
+    {
+     "seller": "مور شوبينج",
+     "price": 23999,
+     "available": true
+    },
+    {
+     "seller": "الهاشم ستور",
+     "price": 24999,
+     "available": true
+    }
+   ]
   }
  ],
  "xiaomi-redmi-note-17-5g": [
@@ -753,7 +2275,45 @@
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.2 (2)",
-   "old_price": 21000
+   "old_price": 21000,
+   "seller": "المالح جروب",
+   "offers_shelf": [
+    {
+     "seller": "تبارك ستور",
+     "price": 17995,
+     "available": true
+    },
+    {
+     "seller": "زوني ستور",
+     "price": 17999,
+     "available": true
+    },
+    {
+     "seller": "جولف ترايد",
+     "price": 18000,
+     "available": true
+    },
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 18127,
+     "available": true
+    },
+    {
+     "seller": "المالح جروب",
+     "price": 18129.8,
+     "available": true
+    },
+    {
+     "seller": "2B-توبى لتكنولوجيا المعلومات ونظم المعلومات",
+     "price": 18499,
+     "available": true
+    },
+    {
+     "seller": "اي تي ام ميجا هوم",
+     "price": 18999,
+     "available": true
+    }
+   ]
   }
  ],
  "xiaomi-poco-x7-pro": [
@@ -766,7 +2326,30 @@
    "read_in": "browser",
    "rating": "4.4 (1315)",
    "old_price": null,
-   "discount": null
+   "discount": null,
+   "seller": "ابو علي ستورز",
+   "offers_shelf": [
+    {
+     "seller": "زوني ستور",
+     "price": 27400,
+     "available": true
+    },
+    {
+     "seller": "ابو علي ستورز",
+     "price": 27431.15,
+     "available": true
+    },
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 27500,
+     "available": true
+    },
+    {
+     "seller": "اوريجينال ستورز",
+     "price": 28107.81,
+     "available": true
+    }
+   ]
   }
  ],
  "samsung-galaxy-a27-5g": [
@@ -778,7 +2361,40 @@
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.3 (373)",
-   "old_price": 20999
+   "old_price": 20999,
+   "seller": "نون",
+   "offers_shelf": [
+    {
+     "seller": "نون",
+     "price": 18399,
+     "available": true
+    },
+    {
+     "seller": "iQ",
+     "price": 18632,
+     "available": true
+    },
+    {
+     "seller": "اي تي ام ميجا هوم",
+     "price": 19199,
+     "available": true
+    },
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 19300,
+     "available": true
+    },
+    {
+     "seller": "ايهاب جروب",
+     "price": 19999,
+     "available": true
+    },
+    {
+     "seller": "2B-توبى لتكنولوجيا المعلومات ونظم المعلومات",
+     "price": 20499,
+     "available": true
+    }
+   ]
   }
  ],
  "infinix-note-60-pro": [
@@ -803,7 +2419,8 @@
    "price": 144444.0,
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.6 (421)"
+   "rating": "4.6 (421)",
+   "seller": "ايهاب جروب"
   }
  ],
  "apple-iphone-18-pro": [
@@ -815,7 +2432,20 @@
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.5 (7718)",
-   "old_price": 119999
+   "old_price": 119999,
+   "seller": "ابو علي ستورز",
+   "offers_shelf": [
+    {
+     "seller": "ابو علي ستورز",
+     "price": 111504,
+     "available": true
+    },
+    {
+     "seller": "دكتور موبيل",
+     "price": 112222,
+     "available": true
+    }
+   ]
   }
  ],
  "apple-iphone-17-pro-max": [
@@ -827,7 +2457,8 @@
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
    "rating": "5 (3)",
-   "old_price": 106999
+   "old_price": 106999,
+   "seller": "ابو علي ستورز"
   }
  ],
  "tecno-camon-40": [
@@ -839,7 +2470,20 @@
    "date": "19 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.4 (20)",
-   "old_price": 14999
+   "old_price": 14999,
+   "seller": "زوني ستور",
+   "offers_shelf": [
+    {
+     "seller": "كيه أند إم صناع المستقبل",
+     "price": 14850,
+     "available": true
+    },
+    {
+     "seller": "زوني ستور",
+     "price": 14900,
+     "available": true
+    }
+   ]
   }
  ],
  "apple-iphone-17-pro": [
@@ -852,7 +2496,35 @@
    "read_in": "browser",
    "rating": "4.7 (12)",
    "old_price": 99999,
-   "discount": "14%"
+   "discount": "14%",
+   "seller": "تك مارت",
+   "offers_shelf": [
+    {
+     "seller": "تك مارت",
+     "price": 85500,
+     "available": true
+    },
+    {
+     "seller": "دبي فون بائع معتمد",
+     "price": 86999,
+     "available": true
+    },
+    {
+     "seller": "دكتور موبيل",
+     "price": 87000,
+     "available": true
+    },
+    {
+     "seller": "اي تي ام ميجا هوم",
+     "price": 88999,
+     "available": true
+    },
+    {
+     "seller": "راديو طلعت",
+     "price": 90715,
+     "available": true
+    }
+   ]
   }
  ]
 }

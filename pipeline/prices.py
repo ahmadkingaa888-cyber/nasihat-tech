@@ -188,7 +188,8 @@ if __name__ == "__main__":
             spec.setdefault("date", D)
             for o in rec["offers"]:
                 if o["retailer"] == spec["retailer"] and o["variant"] == spec["variant"]:
-                    for k in ("price", "old_price", "discount", "product_url", "date", "unavailable"):
+                    for k in ("price", "old_price", "discount", "product_url", "date", "unavailable",
+                              "seller", "offers_shelf"):
                         if k in spec:
                             # an explicit null clears the field: a discount that no
                             # longer agrees with the price must not stay on the page
@@ -201,7 +202,23 @@ if __name__ == "__main__":
                 print("  override not matched:", slug, spec["variant"])
         # the headline figure never comes from a row the store stopped listing
         live = [o for o in rec["offers"] if not o.get("unavailable")]
-        rec["retailer_price"] = min(o["price"] for o in live) if live else None
+        # A store page can be a shelf: one product code with several sellers on
+        # it, each with its own price. The headline is the cheapest offer anyone
+        # can actually buy, and it says who that offer belongs to, because on
+        # noon the cheapest offer is often not the one the page selects.
+        cands = []
+        for o in live:
+            cands.append((o["price"], o.get("retailer"), o.get("seller"), o.get("product_url")))
+            for m in (o.get("offers_shelf") or []):
+                if m.get("price") and m.get("available", True):
+                    cands.append((m["price"], o.get("retailer"), m.get("seller"), o.get("product_url")))
+        rec["best_offer"] = None
+        if cands:
+            price, retailer, seller, url = min(cands, key=lambda c: c[0])
+            rec["retailer_price"] = price
+            rec["best_offer"] = {"price": price, "retailer": retailer, "seller": seller}
+        else:
+            rec["retailer_price"] = None
         if slug in UNLISTED:
             rec["unlisted"] = {"last_price": UNLISTED[slug], "date": BASE_DATE}
             rec["offers"] = []
