@@ -45,16 +45,27 @@ cloud browser is available.
    - the page price is within 25% of the figure we already show;
    - the page's old price is not below our current figure.
    A mismatch means the page is a different variant, not that the price moved. Leave it alone and note it.
-   - a move larger than 25% is accepted only when the page name carries our exact storage and RAM, the row
-     is in stock, and two consecutive reads return the same figure. Two reads that disagree, or a name that
-     does not match, mean the row is left alone and reported. A big number is not evidence by itself.
+   - a move larger than 25% is accepted only when the page name carries our exact storage and RAM, the
+     product code (the SKU in the product URL) and the seller both match the last accepted read, the row is
+     in stock, and two consecutive reads return the same figure from the same seller. Two reads that
+     disagree, a name that does not match, or a previous row with no recorded seller (so there is nothing
+     to compare against) mean the row is left alone and reported. A big number is not evidence by itself.
+
+   The seller is part of the identity, not a detail. A noon product page is a shelf, not a seller: it lists
+   every offer on that product code and shows whichever one is selected. On 19 December the Redmi 15 4G page
+   (SKU N70243999V) carried four sellers between 14,661 and 19,555, a 33% spread on one phone, and the
+   selected offer can be a different seller on a later read. So a price that moves when the seller changed is
+   not a price move: leave the row alone, record both sellers, and report it. Read the seller from the page's
+   own line ("يتم البيع عبر …") and the product code from the URL, never from the product name.
 
    The date on a row means the last time it was READ, not the last time it changed: every row read in a run
    carries that run's date even when the price did not move. A store page that answers out-of-stock, or
    returns no price on two reads, gets `unavailable` with the check date: the page then says the device is
    not available now, the row keeps its last figure with that date, and it never sets "يبدأ من".
 5. Write accepted readings to `data/price_overrides.json` in the same shape as the existing entries
-   (retailer, variant, price, old_price, discount, product_url). Update the `_note` with the time and
+   (retailer, variant, price, old_price, discount, product_url, seller, read_in, rating). `seller` is the
+   name the page prints for who is selling the offer, or null when the page names none; `pipeline/identity.py`
+   compares it with the previous row. Update the `_note` with the time and
    say it was read in a browser. Never compute a percentage by comparing two stores; a discount is only
    ever the store's own.
 6. Rebuild in this order:
