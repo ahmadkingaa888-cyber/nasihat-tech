@@ -72,6 +72,32 @@ INSTALLMENT_NOTE = ('<p style="margin:6px 0 16px;font-size:12.5px;color:var(--mu
                     'لحد 24 شهر». ده إعلان المتجر، والموافقة والشروط وطرق الدفع المتاحة بتتحدد من '
                     'جوميا، ومش شرط إن كل حد مؤهل.</p>')
 
+def store_short(retailer):
+    r = (retailer or "").strip()
+    if r.startswith("نون"):
+        return "نون"
+    if r.startswith("جوميا"):
+        return "جوميا"
+    return r
+
+
+def store_btn(retailer, link, primary=False):
+    """A button that names the store it opens. No button on this site is
+    allowed to be store-agnostic: a price and the button under it must belong
+    to the same store, or the visitor clicks one number and lands on another."""
+    short = store_short(retailer)
+    label = f"اشتريه من {short}" if short == "جوميا" else f"شوف على {short}"
+    if primary:
+        style = ("display:inline-block;padding:11px 16px;border-radius:11px;background:#f68b1e;"
+                 "color:#1a1005;font-weight:800;font-size:14.5px;text-decoration:none;white-space:nowrap")
+    else:
+        style = ("display:inline-block;padding:7px 12px;border-radius:9px;border:1px solid var(--line);"
+                 "font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap")
+    rel = "nofollow sponsored noopener" if short == "جوميا" else "nofollow noopener"
+    return (f'<a href="{html.escape(link, quote=True)}" rel="{rel}" target="_blank" style="{style}">'
+            f'{html.escape(label)}</a>')
+
+
 def jumia_cta(page_file, site_price):
     rec = JUMIA.get(page_file)
     if not rec or not rec.get("affiliate_link"):
@@ -381,7 +407,7 @@ def page(slug, r):
         who = bo.get("seller") or cheapest["retailer"]
         on = bo.get("retailer") or cheapest["retailer"]
         if bo.get("seller") and bo.get("seller") != on:
-            o.append(f'<p style="font-size:13.5px;color:var(--muted);margin-bottom:14px">أرخص عرض من «{html.escape(who)}» على {html.escape(on)} — {html.escape(fresh_line(ver))}</p>')
+            o.append(f'<p style="font-size:13.5px;color:var(--muted);margin-bottom:14px">أرخص عرض من «{html.escape(who)}» على {html.escape(on)}{offer_flags(who, bo.get("returnable"))} — {html.escape(fresh_line(ver))}</p>')
         else:
             o.append(f'<p style="font-size:13.5px;color:var(--muted);margin-bottom:14px">أرخص سعر من {html.escape(who)} — {html.escape(fresh_line(ver))}</p>')
     else:
@@ -394,11 +420,22 @@ def page(slug, r):
             o.append(f'<p style="font-size:13.5px;color:var(--warn);font-weight:700;margin-bottom:14px">'
                      f'السعر ده اتقرأ يوم {html.escape(oldest["date"])} من صفحة بحث في المتجر، مش من صفحة المنتج، '
                      f'فمش بنعتبره سعر حالي لحد ما نتأكد منه.</p>')
+    if low:
+        _bo = r.get("best_offer") or {}
+        _head = None
+        for _of in ver:
+            if _bo.get("retailer") and _of.get("retailer") == _bo.get("retailer"):
+                _head = _of
+                break
+        if _head is None and ver:
+            _head = min(ver, key=lambda x: x["price"])
+        if _head:
+            o.append('<div style="margin:0 0 14px">'
+                     + store_btn(_head["retailer"], _head.get("product_url") or _head["url"], primary=True)
+                     + f'<span style="font-size:12.5px;color:var(--muted);margin-inline-start:8px">يفتح صفحة {html.escape(store_short(_head["retailer"]))}</span></div>')
     _jumia_rows = [o for o in offers if o["retailer"] == "جوميا مصر"]
     _jumia_dead = bool(_jumia_rows) and all(o.get("unavailable") for o in _jumia_rows)
     cta = jumia_cta(f"phone-{slug}.html", low) if (low and not _jumia_dead) else ""
-    if cta:
-        o.append(cta)
     o.append('<table class="stores"><thead><tr><th>المتجر</th><th>النسخة</th><th>السعر</th><th>الخصم</th><th></th></tr></thead><tbody>')
     for of in sorted(offers, key=lambda o: o["price"]):
         if of.get("old_price"):
@@ -406,7 +443,7 @@ def page(slug, r):
         else:
             disc = '<span class="muted">—</span>'
         link = of.get("product_url") or of["url"]
-        label = "شوف عند المتجر" if of.get("product_url") else "صفحة المتجر"
+        label = ("شوف على " + store_short(of["retailer"])) if of.get("product_url") else ("صفحة " + store_short(of["retailer"]))
         o.append(f'<tr><td>{html.escape(of["retailer"])}</td><td>{html.escape(of["variant"])}</td>'
                  f'<td class="amt">{money(of["price"])} ج.م{asof_badge(of, newest_str)}</td><td class="disc">{disc}</td>'
                  f'<td><a class="btn" href="{html.escape(link)}" rel="nofollow noopener" target="_blank">{label}</a></td></tr>')
@@ -415,10 +452,10 @@ def page(slug, r):
     for _of in offers:
         for _m in (_of.get("offers_shelf") or []):
             if _m.get("price") and _m.get("available", True) and _m.get("seller") != _of.get("seller"):
-                _shelf.append((_m["price"], _m.get("seller"), _of.get("retailer")))
+                _shelf.append((_m["price"], _m.get("seller"), _of.get("retailer"), _m.get("returnable")))
     if _shelf:
         _shelf.sort()
-        _txt = "، ".join(f'«{html.escape(sl)}» {money(pr)}' for pr, sl, _ in _shelf[:6])
+        _txt = "، ".join(f'«{html.escape(sl)}» {money(pr)}{offer_flags(sl, rt)}' for pr, sl, _, rt in _shelf[:6])
         _mk = _shelf[0][2]
         o.append(f'<p style="font-size:13px;color:var(--muted);margin-top:8px">العروض اللي فوق من بايعين مختلفين على نفس صفحة المتجر، والسعر بيفرق من بايع لبايع. '
                  f'«يبدأ من» هو أرخص عرض متاح وقت التحديث، وزر الشراء بيفتح صفحة المتجر اللي عليها العرض المختار. '
@@ -430,7 +467,7 @@ def page(slug, r):
         else:
             disc = ''
         link = of.get("product_url") or of["url"]
-        label = "شوف عند المتجر" if of.get("product_url") else "صفحة المتجر"
+        label = ("شوف على " + store_short(of["retailer"])) if of.get("product_url") else ("صفحة " + store_short(of["retailer"]))
         o.append('<div class="store-card">'
                  f'<div class="sc-name">{html.escape(of["retailer"])}</div>'
                  f'<div class="sc-var">{html.escape(of["variant"])}</div>'
@@ -439,6 +476,8 @@ def page(slug, r):
                  f'<a class="btn sc-btn" href="{html.escape(link)}" rel="nofollow noopener" target="_blank">{label}</a>'
                  '</div>')
     o.append('</div>')
+    if cta:
+        o.append(cta)
     o.append(f'<p style="font-size:13px;color:var(--muted);margin-top:6px">{html.escape(seen_line(offers))}</p>')
     o.append('<p class="note" style="margin-top:14px"><b>عن الأسعار:</b> الأرقام دي من صفحات المتاجر وقت التحديث، '
              'وبتتغير باستمرار. السعر المعتمد هو اللي على صفحة المتجر وقت الشراء.</p></section>')
@@ -466,6 +505,21 @@ def page(slug, r):
     o.append(FOOT)
     open(os.path.join(ROOT, f"phone-{slug}.html"), "w", encoding="utf-8").write(fix_links("\n".join(o)))
     return f"phone-{slug}.html"
+
+def offer_flags(seller, returnable):
+    """What the store itself says about an offer, as small badges.
+
+    Only facts the page states: a non-returnable offer, and a seller whose own
+    name says it is a wholesaler. Nothing here is our judgement of the seller.
+    """
+    flags = []
+    if returnable is False:
+        flags.append("غير قابل للإرجاع")
+    if seller and "جملة" in seller:
+        flags.append("بايع جملة")
+    return "".join(
+        f'<span style="font-size:11px;color:var(--warn);border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-inline-start:5px;white-space:nowrap">{html.escape(f)}</span>'
+        for f in flags)
 
 def index(recs):
     cards = []
