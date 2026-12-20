@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""Apply the nightly noon sweep to data/price_overrides.json.
+
+The sweep (pipeline/shelf_sweep.js run in the cloud browser) gives, per product
+page: the product name and selected offer from the page's ld+json, and every
+offer on that product code with list price, sale price, stock, returnable and
+offer code.
+
+Acceptance, per REFRESH.md:
+  - the page name carries our exact storage and RAM numbers;
+  - the product code in the URL matches the page's own SKU;
+  - the price is within 25% of the figure we already publish; a bigger move is
+    rejected unless the seller also matches the last accepted read (a seller
+    switch is not a price move);
+  - a discount is written only when the store prints one that agrees with its
+    own list price within 1.2 points.
+
+Usage: pipeline/accept.py sweep.json [--write]
+
+A seller change is recorded on the row (seller_history: date, from, to) so the
+history can keep one series per seller instead of joining two offers.
+"""
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OV = os.path.join(ROOT, "data", "price_overrides.json")
+D = sys.argv[-1] if False else None
+_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو",
+       "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+
+
+def run_date():
+    import datetime
+    try:
+        from zoneinfo import ZoneInfo
+        now = datetime.datetime.now(ZoneInfo("Africa/Cairo"))
+    except Exception:
+        now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2)))
+    return "%d %s %d" % (now.day, _AR[now.month - 1], now.year)
+
+
+def numbers(text):
+    """The distinct numbers in a variant string, in order: 256, 8."""
+    return re.findall(r"\d+", text or "")
+
+
+def name_has_variant(name, variant):
+    """The page heading must carry our storage and RAM numbers, not just one."""
+    want = numbers(variant)
+    if not want:
+        return False
+    have = re.findall(r"\d+", name or "")
+    # every number of the variant has to appear in the heading
+    return all(w in have for w in want)
+
+
+def sku_of(url):
+    parts = [p for p in (url or "").split("?")[0].split("/") if p]
+    for i, p in enumerate(parts):
+        if p == "p" and i:
+            return parts[i - 1]
+    return None
+
+
+def main():
+    sweep_path = sys.argv[1]
+    write = "--write" in sys.argv
+    sweep = json.load(open(sweep_path, encoding="utf-8"))
+    ov = json.load(open(OV, encoding="utf-8"))
+    today = run_date()
+
+    by_url = {}
+    for slug, entries in ov.items():
+        if slug.startswith("_"):
+            continue
+        for e in entries:
+            if e.get("product_url"):
+                by_url[e["product_url"].rstrip("/")] = (slug, e)
+
+    rep = {"matched": 0, "changed": 0, "same": 0, "rejected_name": [], "rejected_sku": [],
+           "rejected_band": [], "rejected_seller": [], "unavailable": [], "no_offer": [],
+           "no_sel": [], "moves": [], "disc_cleared": 0}
+    for item in sweep:
+        key = (item.get("url") or "").rstrip("/")
+        hit = by_url.get(key)
+        if item.get("err") or not hit:
+            rep["no_sel"].append(item.get("slug"))
+            continue
+        slug, e = hit
+        rep["matched"] += 1
+        sel = item.get("sel") or {}
+        name = sel.get("name") or ""
+        variant = e.get("variant") or ""
+        page_sku = item.get("pageSku") or sel.get("sku")
+        url_sku = sku_of(item.get("url"))
+        if not name_has_variant(name, variant):
+            rep["rejected_name"].append((slug, variant, name[:60]))
+            continue
+        if page_sku and url_sku and page_sku != url_sku:
+            rep["rejected_sku"].append((slug, url_sku, page_sku))
+            continue
+        offers = [o for o in (item.get("offers") or []) if o.get("eff")]
+        if not offers:
+            rep["no_offer"].append((slug, variant))
+            continue
+        if not sel.get("price"):
+            rep["no_sel"].append((slug, variant))
+            continue
+        price = float(sel["price"])
+        old = float(e["price"]) if e.get("price") else None
+        seller = sel.get("seller")
+        prev_seller = e.get("seller")
+        if old:
+            gap = abs(price - old) / old
+            if gap > 0.25:
+                # a big move needs the same seller as the last accepted read;
+                # without a recorded seller there is nothing to compare
+                if not (seller and prev_seller and seller.strip() == prev_seller.strip()):
+                    rep["rejected_band"].append((slug, variant, old, price, prev_seller, seller))
+                    continue
+                rep["moves"].append((slug, variant, old, price, seller))
+        # the selected offer's own list price is the store's struck figure
+        sel_offer = None
+        for o in offers:
+            if o.get("seller") == seller and abs(o["eff"] - price) < 0.01:
+                sel_offer = o
+                break
+        e["price"] = price
+        e["date"] = today
+        e["read_in"] = "browser"
+        if seller:
+            if prev_seller and seller.strip() != prev_seller.strip():
+                # the shelf picked another seller: keep the fact, with both names
+                hist = e.get("seller_history") or []
+                hist.append({"date": today, "from": prev_seller, "to": seller})
+                e["seller_history"] = hist
+                rep.setdefault("seller_switches", []).append((slug, variant, prev_seller, seller, old, price))
+            e["seller"] = seller
+        rating = (sel.get("rating") or {})
+        if rating.get("v"):
+            e["rating"] = "%s (%s)" % (rating["v"], rating.get("c"))
+        e.pop("unavailable", None)
+        old_price = None
+        discount = None
+        if sel_offer and sel_offer.get("list") and sel_offer["list"] > price + 0.01:
+            old_price = sel_offer["list"]
+            pct = (1 - price / old_price) * 100
+            printed = item.get("disc")
+            if printed is not None and abs(printed - pct) <= 1.2:
+                discount = "%g%%" % round(pct)
+        if old_price:
+            e["old_price"] = old_price
+        else:
+            e.pop("old_price", None)
+            if e.get("discount"):
+                rep["disc_cleared"] += 1
+        if discount:
+            e["discount"] = discount
+        else:
+            e.pop("discount", None)
+        shelf = sorted(
+            [{"seller": o["seller"], "price": o["eff"], "available": bool(o.get("stock")),
+              "returnable": o.get("ret"), "code": o.get("code")} for o in offers],
+            key=lambda x: x["price"])
+        if len(shelf) > 1:
+            e["offers_shelf"] = shelf
+        else:
+            e.pop("offers_shelf", None)
+        if old is not None and abs(price - old) > 0.005:
+            rep["changed"] += 1
+        else:
+            rep["same"] += 1
+
+    if write:
+        json.dump(ov, open(OV, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    for k in ("rejected_name", "rejected_sku", "rejected_band", "no_offer", "no_sel"):
+        v = rep.get(k)
+        print(k, len(v) if isinstance(v, list) else v, (v[:6] if isinstance(v, list) else ""))
+    print({k: rep[k] for k in ("matched", "changed", "same", "disc_cleared")})
+    print("moves>25% accepted:", len(rep["moves"]), rep["moves"][:6])
+    sw = rep.get("seller_switches") or []
+    print("seller switches:", len(sw))
+    for x in sw[:12]:
+        print("  ", x)
+
+
+if __name__ == "__main__":
+    main()

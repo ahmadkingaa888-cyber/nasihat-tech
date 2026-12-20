@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 """Append today's verified prices to data/price_history.json.
 
-One row per (slug, retailer, variant) per day. Only prices that came from a
-store page are in phones.json, so nothing guessed enters the history.
+One row per (slug, retailer, variant, seller) per day. Only prices that came from
+a store page are in phones.json, so nothing guessed enters the history.
+
+The seller travels with every row because a page can be a shelf: the same product
+code carries several sellers, and a price that belongs to one seller is not a
+point on another seller's line. A seller change starts a new series instead of
+drawing a jump between two different offers.
 """
 import json, os, sys
 
@@ -35,11 +40,15 @@ def main():
         for of in offers:
             day = iso(of.get("date", ""))
             already = any((x["date"] == day and x["retailer"] == of["retailer"]
-                           and x["variant"] == of["variant"]) for x in rows)
+                           and x["variant"] == of["variant"]
+                           and x.get("seller") == of.get("seller")) for x in rows)
             if already:
                 continue
-            rows.append({"date": day, "retailer": of["retailer"],
-                         "variant": of["variant"], "price": of["price"]})
+            row = {"date": day, "retailer": of["retailer"],
+                   "variant": of["variant"], "price": of["price"]}
+            if of.get("seller"):
+                row["seller"] = of["seller"]
+            rows.append(row)
             added += 1
         rows.sort(key=lambda x: (x["date"], x["retailer"]))
     json.dump(hist, open(HIST, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

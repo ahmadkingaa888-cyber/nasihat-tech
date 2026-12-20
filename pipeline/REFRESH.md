@@ -62,7 +62,10 @@ cloud browser is available.
    carries that run's date even when the price did not move. A store page that answers out-of-stock, or
    returns no price on two reads, gets `unavailable` with the check date: the page then says the device is
    not available now, the row keeps its last figure with that date, and it never sets "يبدأ من".
-5. Write accepted readings to `data/price_overrides.json` in the same shape as the existing entries
+5. Apply the sweep with `python3 pipeline/accept.py <sweep.json> --write`: it enforces the
+   variant-name, product-code and 25% checks, writes the row, keeps the shelf, and records a
+   seller change on the row (`seller_history`: date, from, to) so the history can keep one
+   series per seller. Then write accepted readings to `data/price_overrides.json` in the same shape as the existing entries
    (retailer, variant, price, old_price, discount, product_url, seller, read_in, rating). `seller` is the
    name the page prints for who is selling the offer, or null when the page names none; `pipeline/identity.py`
    compares it with the previous row. Update the `_note` with the time and

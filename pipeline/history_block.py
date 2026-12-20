@@ -7,7 +7,7 @@ market price": if the file has one reading for a variant, that variant is not
 shown, and a variant with no movement is described as flat instead of being
 given a made-up trend.
 """
-import json, os, re
+import html, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HIST = os.path.join(ROOT, "data", "price_history.json")
@@ -61,15 +61,29 @@ def span_days(rows):
 def variants(slug):
     """Per-variant series, oldest first, variants with real history only."""
     rows = HIST.get(slug) or []
+    # Sellers were only recorded from 20 Dec 2026. An older reading carries no
+    # seller, so it inherits the one seller we know for that row when there is
+    # exactly one: that keeps one continuous line. Where two sellers are known
+    # for the same row the sellerless past stays its own series, because a line
+    # between two sellers' prices is exactly what we must not draw.
+    known = {}
+    for r in rows:
+        if r.get("seller"):
+            known.setdefault((r["retailer"], r["variant"]), set()).add(r["seller"])
     by = {}
     for r in rows:
-        by.setdefault((r["retailer"], r["variant"]), []).append(r)
+        seller = r.get("seller")
+        if not seller:
+            ks = known.get((r["retailer"], r["variant"])) or set()
+            if len(ks) == 1:
+                seller = next(iter(ks))
+        by.setdefault((r["retailer"], r["variant"], seller), []).append(r)
     out = []
-    for (retailer, variant), rs in by.items():
+    for (retailer, variant, seller), rs in by.items():
         rs.sort(key=lambda x: x["date"])
         if len(rs) < MIN_READINGS:
             continue
-        out.append({"retailer": retailer, "variant": variant, "rows": rs})
+        out.append({"retailer": retailer, "variant": variant, "seller": seller, "rows": rs})
     out.sort(key=lambda v: (-len(v["rows"]), v["rows"][-1]["price"]))
     return out
 
@@ -94,15 +108,29 @@ def same_generation(variant, page_gen):
 def variants(slug):
     """Per-variant series, oldest first, variants with real history only."""
     rows = HIST.get(slug) or []
+    # Sellers were only recorded from 20 Dec 2026. An older reading carries no
+    # seller, so it inherits the one seller we know for that row when there is
+    # exactly one: that keeps one continuous line. Where two sellers are known
+    # for the same row the sellerless past stays its own series, because a line
+    # between two sellers' prices is exactly what we must not draw.
+    known = {}
+    for r in rows:
+        if r.get("seller"):
+            known.setdefault((r["retailer"], r["variant"]), set()).add(r["seller"])
     by = {}
     for r in rows:
-        by.setdefault((r["retailer"], r["variant"]), []).append(r)
+        seller = r.get("seller")
+        if not seller:
+            ks = known.get((r["retailer"], r["variant"])) or set()
+            if len(ks) == 1:
+                seller = next(iter(ks))
+        by.setdefault((r["retailer"], r["variant"], seller), []).append(r)
     out = []
-    for (retailer, variant), rs in by.items():
+    for (retailer, variant, seller), rs in by.items():
         rs.sort(key=lambda x: x["date"])
         if len(rs) < MIN_READINGS:
             continue
-        out.append({"retailer": retailer, "variant": variant, "rows": rs})
+        out.append({"retailer": retailer, "variant": variant, "seller": seller, "rows": rs})
     out.sort(key=lambda v: (-len(v["rows"]), v["rows"][-1]["price"]))
     return out
 
@@ -215,7 +243,9 @@ def pair_line(slug, offers):
 
 
 def _item(v):
-    return (f'<li {LI}><span {VB}>{v["variant"]} — {v["retailer"]}</span>{_sentence(v)}</li>')
+    # the seller is part of the label: one line, one seller's prices
+    who = v["retailer"] + (f' · {v["seller"]}' if v.get("seller") else "")
+    return (f'<li {LI}><span {VB}>{v["variant"]} — {html.escape(who)}</span>{_sentence(v)}</li>')
 
 
 def dropped(slug, name=None):
