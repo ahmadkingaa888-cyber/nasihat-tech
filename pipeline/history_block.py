@@ -242,10 +242,48 @@ def pair_line(slug, offers):
             f'يعني {fmt(gap)}{NB}جنيه زيادة.</p>')
 
 
-def _item(v):
-    # the seller is part of the label: one line, one seller's prices
-    who = v["retailer"] + (f' · {v["seller"]}' if v.get("seller") else "")
-    return (f'<li {LI}><span {VB}>{v["variant"]} — {html.escape(who)}</span>{_sentence(v)}</li>')
+CUR = ('style="font-size:11px;border:1px solid var(--accent);color:var(--accent);'
+       'border-radius:4px;padding:0 5px;margin-inline-start:6px;font-weight:700"')
+SUB = 'style="display:block;font-size:12.5px;color:var(--muted);margin:1px 0 3px"'
+
+
+def _item(v, current=False):
+    """One seller's series as its own block: who sold it, and over which days.
+
+    A row can carry more than one seller's line (the shelf changed hands), and
+    two names strung together read like one odd shop. So the seller gets its own
+    small heading, its own date range, and a «الحالية» tag when it is the seller
+    the page shows today.
+    """
+    rs = v["rows"]
+    rng = f'من {ar_day(rs[0]["date"])} لـ{ar_day(rs[-1]["date"])}'
+    head = f'{html.escape(v["variant"])} — {html.escape(v["retailer"])}'
+    tag = f'<span {CUR}>الحالية</span>' if current else ''
+    if v.get("seller"):
+        sub = f'<span {SUB}>من {html.escape(v["seller"])} · {rng}</span>'
+    else:
+        sub = f'<span {SUB}>{rng}</span>'
+    return f'<li {LI}><span {VB}>{head}{tag}</span>{sub}{_sentence(v)}</li>'
+
+
+def _groups(vs, offers):
+    """(retailer, variant) -> its series, current seller first."""
+    cur = {}
+    for o in (offers or []):
+        if o.get("seller"):
+            cur[(o["retailer"], o["variant"])] = o["seller"]
+    groups = {}
+    for v in vs:
+        groups.setdefault((v["retailer"], v["variant"]), []).append(v)
+    out = []
+    for key, series in groups.items():
+        series.sort(key=lambda x: x["rows"][-1]["date"], reverse=True)
+        now = cur.get(key)
+        primary = next((s for s in series if now and s.get("seller") == now), series[0])
+        rest = [s for s in series if s is not primary]
+        out.append((primary, rest, bool(now and primary.get("seller") == now)))
+    out.sort(key=lambda t: t[0]["rows"][-1]["date"], reverse=True)
+    return out
 
 
 def dropped(slug, name=None):
@@ -270,17 +308,28 @@ def block(slug, offers=None, name=None):
     head = "تاريخ السعر" + (f" في آخر {days} يوم" if days else "")
     o = [f'<section class="page"><h2>{head}</h2>']
     o.append('<p>بنقرا سعر الجهاز من صفحة المتجر نفسه كل يوم. دي الأرقام اللي شفناها:</p>')
+    groups = _groups(vs, offers)
     o.append(f'<ul {UL}>')
-    for v in vs[:SHOWN_OPEN]:
-        o.append(_item(v))
+    for primary, rest, is_now in groups[:SHOWN_OPEN]:
+        o.append(_item(primary, current=is_now))
+        for prev in rest:
+            who = prev.get("seller") or prev["retailer"]
+            o.append('<details style="margin:-6px 0 10px"><summary style="cursor:pointer;font-size:12.5px;'
+                     f'color:var(--accent)">السلسلة السابقة من {html.escape(who)}</summary><ul {UL}>'
+                     + _item(prev) + '</ul></details>')
     o.append('</ul>')
-    if len(vs) > SHOWN_OPEN:
-        rest = len(vs) - SHOWN_OPEN
+    if len(groups) > SHOWN_OPEN:
+        rest_n = len(groups) - SHOWN_OPEN
         o.append('<details style="margin:0 0 12px"><summary style="cursor:pointer;font-size:13.5px;'
-                 'color:var(--accent);margin:0 0 8px">باقي النسخ (' + str(rest) + ')</summary>'
+                 'color:var(--accent);margin:0 0 8px">باقي النسخ (' + str(rest_n) + ')</summary>'
                  f'<ul {UL}>')
-        for v in vs[SHOWN_OPEN:]:
-            o.append(_item(v))
+        for primary, rest, is_now in groups[SHOWN_OPEN:]:
+            o.append(_item(primary, current=is_now))
+            for prev in rest:
+                who = prev.get("seller") or prev["retailer"]
+                o.append('<details style="margin:-6px 0 10px"><summary style="cursor:pointer;font-size:12.5px;'
+                         f'color:var(--accent)">السلسلة السابقة من {html.escape(who)}</summary><ul {UL}>'
+                         + _item(prev) + '</ul></details>')
         o.append('</ul></details>')
     pl = pair_line(slug, offers)
     if pl:
