@@ -61,23 +61,13 @@ def span_days(rows):
 def variants(slug):
     """Per-variant series, oldest first, variants with real history only."""
     rows = HIST.get(slug) or []
-    # Sellers were only recorded from 20 Dec 2026. An older reading carries no
-    # seller, so it inherits the one seller we know for that row when there is
-    # exactly one: that keeps one continuous line. Where two sellers are known
-    # for the same row the sellerless past stays its own series, because a line
-    # between two sellers' prices is exactly what we must not draw.
-    known = {}
-    for r in rows:
-        if r.get("seller"):
-            known.setdefault((r["retailer"], r["variant"]), set()).add(r["seller"])
+    # Seller identity was only recorded from 19 Dec 2026. A reading without one
+    # stays marketplace-level: putting a name on it because that seller was seen
+    # later would state a fact nobody observed, and would join two offers' prices
+    # into one line. A named series starts only where a seller was recorded.
     by = {}
     for r in rows:
-        seller = r.get("seller")
-        if not seller:
-            ks = known.get((r["retailer"], r["variant"])) or set()
-            if len(ks) == 1:
-                seller = next(iter(ks))
-        by.setdefault((r["retailer"], r["variant"], seller), []).append(r)
+        by.setdefault((r["retailer"], r["variant"], r.get("seller")), []).append(r)
     out = []
     for (retailer, variant, seller), rs in by.items():
         rs.sort(key=lambda x: x["date"])
@@ -108,23 +98,13 @@ def same_generation(variant, page_gen):
 def variants(slug):
     """Per-variant series, oldest first, variants with real history only."""
     rows = HIST.get(slug) or []
-    # Sellers were only recorded from 20 Dec 2026. An older reading carries no
-    # seller, so it inherits the one seller we know for that row when there is
-    # exactly one: that keeps one continuous line. Where two sellers are known
-    # for the same row the sellerless past stays its own series, because a line
-    # between two sellers' prices is exactly what we must not draw.
-    known = {}
-    for r in rows:
-        if r.get("seller"):
-            known.setdefault((r["retailer"], r["variant"]), set()).add(r["seller"])
+    # Seller identity was only recorded from 19 Dec 2026. A reading without one
+    # stays marketplace-level: putting a name on it because that seller was seen
+    # later would state a fact nobody observed, and would join two offers' prices
+    # into one line. A named series starts only where a seller was recorded.
     by = {}
     for r in rows:
-        seller = r.get("seller")
-        if not seller:
-            ks = known.get((r["retailer"], r["variant"])) or set()
-            if len(ks) == 1:
-                seller = next(iter(ks))
-        by.setdefault((r["retailer"], r["variant"], seller), []).append(r)
+        by.setdefault((r["retailer"], r["variant"], r.get("seller")), []).append(r)
     out = []
     for (retailer, variant, seller), rs in by.items():
         rs.sort(key=lambda x: x["date"])
@@ -260,11 +240,11 @@ def _item(v, current=False):
     rs = v["rows"]
     rng = f'من {ar_day(rs[0]["date"])} لـ{ar_day(rs[-1]["date"])}'
     head = f'{html.escape(v["variant"])} — {html.escape(v["retailer"])}'
-    tag = f'<span {CUR}>الحالية</span>' if current else ''
+    tag = f'<span {CUR}>العرض المختار على الصفحة</span>' if current else ''
     if v.get("seller"):
         sub = f'<span {SUB}>من {html.escape(v["seller"])} · {rng}</span>'
     else:
-        sub = f'<span {SUB}>{rng}</span>'
+        sub = f'<span {SUB}>سعر السوق على {html.escape(v["retailer"])}، البائع مش مسجل · {rng}</span>'
     return f'<li {LI}><span {VB}>{head}{tag}</span>{sub}{_sentence(v)}</li>'
 
 

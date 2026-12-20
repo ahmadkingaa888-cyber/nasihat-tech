@@ -451,9 +451,31 @@ def page(slug, r):
             disc = '<span class="muted">—</span>'
         link = of.get("product_url") or of["url"]
         label = ("شوف على " + store_short(of["retailer"])) if of.get("product_url") else ("صفحة " + store_short(of["retailer"]))
-        o.append(f'<tr><td>{html.escape(of["retailer"])}</td><td>{html.escape(of["variant"])}</td>'
+        # The row is the offer the store's page shows by default. When another
+        # seller on the same page is cheaper, that offer gets its own line with
+        # its own link, so no figure is left without the offer it belongs to.
+        _who = of.get("seller")
+        _sub = ('<div style="font-size:11.5px;color:var(--muted);margin-top:2px">'
+                + ('البائع: %s — العرض المختار على الصفحة' % html.escape(_who) if _who else 'العرض المختار على الصفحة')
+                + '</div>')
+        o.append(f'<tr><td>{html.escape(of["retailer"])}{_sub}</td><td>{html.escape(of["variant"])}</td>'
                  f'<td class="amt">{money(of["price"])} ج.م{asof_badge(of, newest_str)}</td><td class="disc">{disc}</td>'
                  f'<td><a class="btn" href="{html.escape(link)}" rel="nofollow noopener" target="_blank">{label}</a></td></tr>')
+        _shelf = [m for m in (of.get("offers_shelf") or []) if m.get("price") and m.get("available", True)]
+        if _shelf:
+            _best = min(_shelf, key=lambda x: x["price"])
+            if _best.get("seller") != _who and _best["price"] < of["price"]:
+                _l2 = of.get("product_url") or of["url"]
+                if _best.get("code") and "noon.com" in (_l2 or ""):
+                    _l2 = _l2.rstrip("/") + "/?o=" + _best["code"]
+                o.append('<tr><td>' + html.escape(of["retailer"])
+                         + '<div style="font-size:11.5px;color:var(--muted);margin-top:2px">البائع: '
+                         + html.escape(_best["seller"]) + ' — أرخص عرض على نفس الصفحة</div></td>'
+                         + '<td>' + html.escape(of["variant"]) + '</td>'
+                         + '<td class="amt">' + money(_best["price"]) + ' ج.م</td>'
+                         + '<td class="disc"><span class="muted">—</span></td>'
+                         + '<td><a class="btn" href="' + html.escape(_l2) + '" rel="nofollow noopener" target="_blank">'
+                         + label + '</a></td></tr>')
     o.append('</tbody></table>')
     _shelf = []
     for _of in offers:
