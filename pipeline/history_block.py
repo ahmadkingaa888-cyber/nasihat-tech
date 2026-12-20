@@ -184,17 +184,19 @@ UL = 'style="list-style:none;padding:0;margin:0 0 12px"'
 def _sentence(v):
     """Two short lines: what moved, and the lowest price we actually saw."""
     rs = v["rows"]
+    # name the seller, not the marketplace, so the sentence matches its heading
+    who = v.get("seller") or v["retailer"]
     first, last = rs[0], rs[-1]
     low = min(rs, key=lambda x: (x["price"], x["date"]))
     if len({r["price"] for r in rs}) == 1:
         return (f"ثابت عند <b {BW}>{fmt(last['price'])}</b>{NB}جنيه من{NB}{ar_day(first['date'])} "
-                f"لحد{NB}{ar_day(last['date'])} عند {v['retailer']}، وهو أقل سعر شوفناه.")
+                f"لحد{NB}{ar_day(last['date'])} عند {who}، وهو أقل سعر شوفناه.")
     diff = last["price"] - first["price"]
     word = "زيادة" if diff > 0 else "نزول"
     return (f"من <b {BW}>{fmt(first['price'])}</b>{NB}جنيه يوم{NB}{ar_day(first['date'])} "
             f"لـ{NB}<b {BW}>{fmt(last['price'])}</b>{NB}جنيه يوم{NB}{ar_day(last['date'])}، "
             f"{word} {fmt(abs(diff))}{NB}جنيه. أقل سعر شوفناه "
-            f"<span {LW}>{fmt(low['price'])}</span>{NB}جنيه عند {v['retailer']} "
+            f"<span {LW}>{fmt(low['price'])}</span>{NB}جنيه عند {who} "
             f"يوم{NB}{ar_day(low['date'])}.")
 
 
