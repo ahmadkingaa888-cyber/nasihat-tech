@@ -727,6 +727,11 @@ def sitemap(pages=None):
     # A second address for the same list, as an index that points at the urlset.
     # Google has never read /sitemap.xml (Search Console: Couldn't fetch, 0
     # discovered), so a different path is worth having in the same submission.
+    # A plain-text list of the same URLs, one per line. Different parser, same
+    # pages: Google has never read the XML here (Search Console: Couldn't fetch
+    # since 14 Dec), so a second format is worth submitting while that is stuck.
+    open(os.path.join(ROOT, "sitemap.txt"), "w", encoding="utf-8").write(
+        "\n".join(public_url(p) for p, _pri in pages) + "\n")
     open(os.path.join(ROOT, "sitemap_index.xml"), "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
