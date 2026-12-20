@@ -497,13 +497,33 @@ def page(slug, r):
             disc = ''
         link = of.get("product_url") or of["url"]
         label = ("شوف على " + store_short(of["retailer"])) if of.get("product_url") else ("صفحة " + store_short(of["retailer"]))
+        _cwho = of.get("seller")
+        _ctag = ('البائع: %s — العرض المختار على الصفحة' % html.escape(_cwho)) if _cwho else 'العرض المختار على الصفحة'
         o.append('<div class="store-card">'
                  f'<div class="sc-name">{html.escape(of["retailer"])}</div>'
                  f'<div class="sc-var">{html.escape(of["variant"])}</div>'
+                 f'<div class="sc-seller" style="font-size:11.5px;color:var(--muted);margin:2px 0 4px">{_ctag}</div>'
                  f'<div class="sc-price"><span class="amt">{money(of["price"])} ج.م</span>{disc}</div>'
                  f'{asof_badge(of, newest_str)}'
                  f'<a class="btn sc-btn" href="{html.escape(link)}" rel="nofollow noopener" target="_blank">{label}</a>'
                  '</div>')
+        # same rule as the table: a cheaper seller on the same page gets its own
+        # card with its own link, so the figure a visitor taps matches the price
+        _cshelf = [m for m in (of.get("offers_shelf") or []) if m.get("price") and m.get("available", True)]
+        if _cshelf:
+            _cbest = min(_cshelf, key=lambda x: x["price"])
+            if _cbest.get("seller") != _cwho and _cbest["price"] < of["price"]:
+                _cl = of.get("product_url") or of["url"]
+                if _cbest.get("code") and "noon.com" in (_cl or ""):
+                    _cl = _cl.rstrip("/") + "/?o=" + _cbest["code"]
+                o.append('<div class="store-card">'
+                         f'<div class="sc-name">{html.escape(of["retailer"])}</div>'
+                         f'<div class="sc-var">{html.escape(of["variant"])}</div>'
+                         '<div class="sc-seller" style="font-size:11.5px;color:var(--muted);margin:2px 0 4px">البائع: '
+                         + html.escape(_cbest["seller"]) + ' — أرخص عرض على نفس الصفحة</div>'
+                         f'<div class="sc-price"><span class="amt">{money(_cbest["price"])} ج.م</span></div>'
+                         f'<a class="btn sc-btn" href="{html.escape(_cl)}" rel="nofollow noopener" target="_blank">{label}</a>'
+                         '</div>')
     o.append('</div>')
     if cta:
         o.append(cta)
