@@ -28,7 +28,7 @@
   <p class="lead">كابل الهوائي سلك رفيع بنواة وشبكة نحاس، بينقل الإشارة من البوردة للهوائي. اتكسر أو اتشرخ = إشارة ضعيفة من غير أي عطل في الشريحة.</p>
   <div class="doc-grid">
     <aside class="infobox"><h2>بطاقة القطعة</h2><div class="ib-row"><div class="k">النوع</div><div class="v">كابل محوري رفيع (Coax)</div></div><div class="ib-row"><div class="k">الرمز على البوردة</div><div class="v">مفيش — كابل بين قطعتين</div></div><div class="ib-row"><div class="k">القيم الشائعة</div><div class="v">قطر 0.8–1.2mm</div></div><div class="ib-row"><div class="k">القطبية</div><div class="v">مفيش — بس النواة والشبكة مختلفين</div></div><div class="ib-row"><div class="k">أشهر عطل</div><div class="v">شرخ في النواة أو الشبكة</div></div><div class="ib-row"><div class="k">إزاي تختبره</div><div class="v">استمرارية النواة والشبكة كل واحدة لوحدها</div></div></aside>
-    <div class="art"><nav class="toc"><h2>المحتويات</h2><ol><li><a href="#s1">بيعمل إيه في الدايرة</a></li><li><a href="#s2">الأعطال</a></li><li><a href="#s3">التركيب</a></li><li><a href="#s4">الاختبار</a></li><li><a href="#s5">قطع بتتلخبط معاها</a></li></ol></nav><section class="sec" id="s1"><h2><span class="n">1</span> بيعمل إيه في الدايرة</h2>
+    <div class="art"><nav class="toc"><h2>المحتويات</h2><ol><li><a href="#s1">بيعمل إيه في الدايرة</a></li><li><a href="#s2">الأجزاء وأنواع الكونكتور</a></li><li><a href="#s3">الأعطال</a></li><li><a href="#s4">التركيب</a></li><li><a href="#s5">الاختبار</a></li><li><a href="#s6">قطع بتتلخبط معاها</a></li></ol></nav><section class="sec" id="s1"><h2><span class="n">1</span> بيعمل إيه في الدايرة</h2>
 <p>الكابل بينقل إشارة الراديو من مخرج الشريحة للهوائي اللي في طرف الجهاز.</p>
 <ul>
 <li><b>النواة</b>: بتنقل الإشارة.</li>
@@ -36,7 +36,18 @@
 <li><b>الأطراف</b>: بتوصل بكونكتور ضغط صغير أو بلحام.</li>
 </ul>
 <div class="note"><b>خطر:</b> الكابل رفيع جدًا. الثني الحاد أو الشد بيقطع النواة جوه العزل من غير ما يبان من بره.</div>
-</section><section class="sec" id="s2"><h2><span class="n">2</span> الأعطال</h2>
+</section><section class="sec" id="s2"><h2><span class="n">2</span> الأجزاء وأنواع الكونكتور</h2>
+<table>
+<thead><tr><th>الجزء</th><th>وظيفته</th><th>لو بايظ</th></tr></thead>
+<tbody>
+<tr><td>النواة</td><td>نقل الإشارة</td><td>إشارة ضعيفة أو مقطوعة</td></tr>
+<tr><td>الشبكة النحاس</td><td>الحماية والأرضي</td><td>تشويش وتسريب</td></tr>
+<tr><td>العزل الخارجي</td><td>حماية ميكانيكية</td><td>شرخ وقطع داخلي</td></tr>
+<tr><td>كونكتور ضغط</td><td>توصيل سريع على البوردة</td><td>اتصال متقطع</td></tr>
+<tr><td>طرف ملحوم</td><td>توصيل ثابت</td><td>لحام فاكك مع الحرارة</td></tr>
+</tbody></table>
+<p>الكونكتور الضغط بيتضغط مرة واحدة في العمر. الفك المتكرر بيوسّع الطرف، وبعدها الإشارة بتقطع مع الحركة.</p>
+</section><section class="sec" id="s3"><h2><span class="n">3</span> الأعطال</h2>
 <table>
 <thead><tr><th>العطل</th><th>إزاي يبان</th><th>السبب الغالب</th></tr></thead>
 <tbody>
@@ -45,14 +56,14 @@
 <tr><td>مفيش إشارة خالص</td><td>«مفيش خدمة»</td><td>الكابل مش متوصل</td></tr>
 <tr><td>واي فاي ضعيف</td><td>في أجهزة الكابل بيغذي الواي فاي كمان</td><td>نفس الكابل</td></tr>
 </tbody></table>
-</section><section class="sec" id="s3"><h2><span class="n">3</span> التركيب</h2>
+</section><section class="sec" id="s4"><h2><span class="n">4</span> التركيب</h2>
 <ul>
 <li><b>الثني</b>: بحد أدنى وبنصف قطر واسع. الثني الحاد بيكسر النواة.</li>
 <li><b>الكونكتور</b>: بيتضغط مرة واحدة. الفك المتكرر بيلخبط الاتصال.</li>
 <li><b>اللحام</b>: لو الكابل ملحوم، اللحام السريع مهم جدًا. الحرارة بتدوب العزل.</li>
 <li><b>الترتيب</b>: الكابل بيتحط في مساره المخصص. ضغطه تحت البطارية بيقطعه.</li>
 </ul>
-</section><section class="sec" id="s4"><h2><span class="n">4</span> الاختبار</h2>
+</section><section class="sec" id="s5"><h2><span class="n">5</span> الاختبار</h2>
 <ol>
 <li><b>النواة</b>: قيس الاستمرارية من طرف لطرف. لازم تقرا صفر تقريبًا.</li>
 <li><b>الشبكة</b>: قيس الشبكة لوحدها، وتأكد إنها مش متلامسة مع النواة (قصر = تشويش شديد).</li>
@@ -60,7 +71,7 @@
 <li><b>الإشارة</b>: قارن قوة الإشارة قبل وبعد تغيير الكابل في نفس المكان.</li>
 <li><b>بعد التغيير</b>: جرّب مكالمة وبيانات وواي فاي.</li>
 </ol>
-</section><section class="sec" id="s5"><h2><span class="n">5</span> قطع بتتلخبط معاها</h2>
+</section><section class="sec" id="s6"><h2><span class="n">6</span> قطع بتتلخبط معاها</h2>
 <ul>
 <li><b>الهوائي</b>: الجزء اللي بيبعت الإشارة، وبيتفحص قبل الكابل.</li>
 <li><b>سويتش الهوائي</b>: بيوزّع الإشارة على الباندات.</li>

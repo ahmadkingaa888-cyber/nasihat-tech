@@ -28,7 +28,7 @@
   <p class="lead">الكونكتور هو اللي بيوصل البوردة بالشاشة والبطارية والكاميرا والشاحن. عيبه إنه ميكانيكي: بيتكسر، بيلف، وبيتوسخ، وأعطاله بتتشابه مع أعطال الآيسيهات.</p>
   <div class="doc-grid">
     <aside class="infobox"><h2>بطاقة القطعة</h2><div class="ib-row"><div class="k">النوع</div><div class="v">كونكتور (FPC / Board-to-Board / USB / بطارية)</div></div><div class="ib-row"><div class="k">الرمز على البوردة</div><div class="v">J أو CN أو CON</div></div><div class="ib-row"><div class="k">الأنواع الشائعة</div><div class="v">FPC بزرار، Board-to-Board، USB-C، كونكتور بطارية</div></div><div class="ib-row"><div class="k">القطبية</div><div class="v">معظمه له اتجاه — الطرف الأول محدد</div></div><div class="ib-row"><div class="k">أشهر عطل</div><div class="v">طرف مكسور، لحام فاكك، أو أوساخ</div></div><div class="ib-row"><div class="k">إزاي تختبره</div><div class="v">الاستمرارية بين الطرف والمسار + فحص بصري</div></div></aside>
-    <div class="art"><nav class="toc"><h2>المحتويات</h2><ol><li><a href="#s1">بيعمل إيه في الدايرة</a></li><li><a href="#s2">التركيب والفك</a></li><li><a href="#s3">الأعطال</a></li><li><a href="#s4">الاختبار</a></li><li><a href="#s5">قطع بتتلخبط معاها</a></li></ol></nav><section class="sec" id="s1"><h2><span class="n">1</span> بيعمل إيه في الدايرة</h2>
+    <div class="art"><nav class="toc"><h2>المحتويات</h2><ol><li><a href="#s1">بيعمل إيه في الدايرة</a></li><li><a href="#s2">الأطراف والقطبية</a></li><li><a href="#s3">التركيب والفك</a></li><li><a href="#s4">الأعطال</a></li><li><a href="#s5">الاختبار</a></li><li><a href="#s6">قطع بتتلخبط معاها</a></li></ol></nav><section class="sec" id="s1"><h2><span class="n">1</span> بيعمل إيه في الدايرة</h2>
 <p>الكونكتور بيمرر الطاقة والإشارات بين البوردة والأجزاء الخارجية أو بوردة تانية. أنواعه بتحدد طريقة الفك والتثبيت:</p>
 <table>
 <thead><tr><th>النوع</th><th>فين</th><th>ملاحظات</th></tr></thead>
@@ -39,7 +39,17 @@
 <tr><td>كونكتور بطارية</td><td>البطارية</td><td>بيتحمل تيار عالي، لازم يركب صح</td></tr>
 <tr><td>Pogo pin</td><td>نقاط تلامس</td><td>بيتوسخ ويفقد التوصيل</td></tr>
 </tbody></table>
-</section><section class="sec" id="s2"><h2><span class="n">2</span> التركيب والفك</h2>
+</section><section class="sec" id="s2"><h2><span class="n">2</span> الأطراف والقطبية</h2>
+<table>
+<thead><tr><th>الجزء</th><th>وظيفته</th><th>لو بايظ</th></tr></thead>
+<tbody>
+<tr><td>الطرف 1</td><td>معلم بنقطة أو مثلث</td><td>اتجاه غلط وقصر</td></tr>
+<tr><td>مفتاح منع القلب</td><td>شكل هندسي يمنع التركيب المقلوب</td><td>فليكس مقلوب ومحروق</td></tr>
+<tr><td>الغطاء المعدني</td><td>تثبيت وأرضي</td><td>اهتزاز وتشويش</td></tr>
+<tr><td>أطراف التثبيت</td><td>تثبيت ميكانيكي على البوردة</td><td>الكونكتور بيتقلع</td></tr>
+</tbody></table>
+<p>قبل أي فك، صوّر الكونكتور. اتجاه الطرف 1 هو اللي بيحدد إذا كان الفليكس الجديد هيدخل صح ولا هيقلب ويحرق الخط.</p>
+</section><section class="sec" id="s3"><h2><span class="n">3</span> التركيب والفك</h2>
 <ul>
 <li><b>FPC بزرار</b>: ارفع الزرار لأعلى بلطف قبل سحب الكابل. السحب بالقوة بيكسر الزرار أو الأطراف.</li>
 <li><b>FPC بسحب</b>: الكابل بيتسحب أفقي بعد فك القفل، ومتلفهوش.</li>
@@ -47,7 +57,7 @@
 <li><b>اتجاه</b>: الطرف الأول محدد بنقطة أو رقم على الكونكتور. عكسه بيخلي الجهاز مش شغال أو بيحرق.</li>
 <li><b>البطارية</b>: افصل البطارية قبل أي شغل على الكونكتورات، واتأكد من الاتجاه عند التوصيل.</li>
 </ul>
-</section><section class="sec" id="s3"><h2><span class="n">3</span> الأعطال</h2>
+</section><section class="sec" id="s4"><h2><span class="n">4</span> الأعطال</h2>
 <table>
 <thead><tr><th>العطل</th><th>الأعراض</th></tr></thead>
 <tbody>
@@ -57,7 +67,7 @@
 <tr><td>زرار القفل مكسور</td><td>الكابل بيخرج لوحده</td></tr>
 <tr><td>مساحة لحام مرفوعة</td><td>الكونكتور مش ثابت، والحل تصليح المسار</td></tr>
 </tbody></table>
-</section><section class="sec" id="s4"><h2><span class="n">4</span> الاختبار</h2>
+</section><section class="sec" id="s5"><h2><span class="n">5</span> الاختبار</h2>
 <ol>
 <li><b>فحص بصري بمكبر</b>: أطراف مقوّسة، أوساخ، لحام متشقق، زرار مكسور.</li>
 <li><b>الاستمرارية</b>: من طرف الكونكتور للمسار اللي بيوصله. كل طرف لازم يوصّل.</li>
@@ -65,7 +75,7 @@
 <li><b>الكونكتور مركب</b>: قيس وانت بتضغط بلطف على الكابل، وشوف القراءة بتتغير ولا لأ (لحام فاكك).</li>
 <li><b>USB</b>: راجع أطراف الطاقة والبيانات. طرف تغذية مقفول = الجهاز مش بيشحن أو بيسخن.</li>
 </ol>
-</section><section class="sec" id="s5"><h2><span class="n">5</span> قطع بتتلخبط معاها</h2>
+</section><section class="sec" id="s6"><h2><span class="n">6</span> قطع بتتلخبط معاها</h2>
 <ul>
 <li><b>عطل آيسي شحن وكونكتور شحن</b>: نفس الأعراض (مش بيشحن). ابدأ بالكونكتور والكابل قبل الآيسي.</li>
 <li><b>عطل شاشة وكونكتور شاشة</b>: شاشة سودا أو لمس مش شغال. راجع الكونكتور والكابل الأول.</li>
