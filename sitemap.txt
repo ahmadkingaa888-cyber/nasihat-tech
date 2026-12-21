@@ -63,6 +63,7 @@ https://nasihat-tech.pages.dev/phone-xiaomi-redmi-note-17-4g
 https://nasihat-tech.pages.dev/phone-xiaomi-redmi-note-17-5g
 https://nasihat-tech.pages.dev/components/
 https://nasihat-tech.pages.dev/components/antenna-cable
+https://nasihat-tech.pages.dev/components/antenna-spring-contact
 https://nasihat-tech.pages.dev/components/antenna-switch
 https://nasihat-tech.pages.dev/components/antenna
 https://nasihat-tech.pages.dev/components/audio-amplifier
@@ -71,6 +72,7 @@ https://nasihat-tech.pages.dev/components/back-cover
 https://nasihat-tech.pages.dev/components/backlight-ic
 https://nasihat-tech.pages.dev/components/barometer
 https://nasihat-tech.pages.dev/components/battery-connector
+https://nasihat-tech.pages.dev/components/battery-flex
 https://nasihat-tech.pages.dev/components/battery
 https://nasihat-tech.pages.dev/components/boost-converter
 https://nasihat-tech.pages.dev/components/buck-converter
@@ -90,6 +92,7 @@ https://nasihat-tech.pages.dev/components/crystal
 https://nasihat-tech.pages.dev/components/diode-schottky
 https://nasihat-tech.pages.dev/components/diode-zener
 https://nasihat-tech.pages.dev/components/diode
+https://nasihat-tech.pages.dev/components/display-flex
 https://nasihat-tech.pages.dev/components/display-ic
 https://nasihat-tech.pages.dev/components/display
 https://nasihat-tech.pages.dev/components/earpiece
@@ -110,6 +113,7 @@ https://nasihat-tech.pages.dev/components/gps-chip
 https://nasihat-tech.pages.dev/components/graphite-sheet
 https://nasihat-tech.pages.dev/components/hall-sensor
 https://nasihat-tech.pages.dev/components/heart-rate-sensor
+https://nasihat-tech.pages.dev/components/heatsink
 https://nasihat-tech.pages.dev/components/ic
 https://nasihat-tech.pages.dev/components/imu
 https://nasihat-tech.pages.dev/components/inductor
@@ -127,9 +131,12 @@ https://nasihat-tech.pages.dev/components/mosfet
 https://nasihat-tech.pages.dev/components/motor-driver
 https://nasihat-tech.pages.dev/components/nfc-antenna
 https://nasihat-tech.pages.dev/components/nfc-chip
+https://nasihat-tech.pages.dev/components/notification-led
 https://nasihat-tech.pages.dev/components/oca-adhesive
 https://nasihat-tech.pages.dev/components/ois-module
+https://nasihat-tech.pages.dev/components/periscope-lens
 https://nasihat-tech.pages.dev/components/pmic
+https://nasihat-tech.pages.dev/components/pogo-pin
 https://nasihat-tech.pages.dev/components/polyfuse
 https://nasihat-tech.pages.dev/components/potentiometer
 https://nasihat-tech.pages.dev/components/power-amplifier
@@ -156,6 +163,7 @@ https://nasihat-tech.pages.dev/components/touch
 https://nasihat-tech.pages.dev/components/transformer
 https://nasihat-tech.pages.dev/components/transistor-bjt
 https://nasihat-tech.pages.dev/components/tvs-diode
+https://nasihat-tech.pages.dev/components/ultrasonic-fingerprint
 https://nasihat-tech.pages.dev/components/usb-protection
 https://nasihat-tech.pages.dev/components/varistor
 https://nasihat-tech.pages.dev/components/vibrator
