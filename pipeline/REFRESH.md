@@ -74,6 +74,12 @@ cloud browser is available.
 6. Rebuild in this order:
    `prices.py` then `build.py` then `offers.py` then `compare.py`, then `history.py` to append today's row.
 7. Publish the built files, then check one page by a content marker (a price string), not by file length.
+   `push.py` pings IndexNow on its own after a successful push (Bing, Yandex, Seznam, Naver),
+   so every publish is also a re-crawl request; the line `indexnow: N url(s) -> HTTP 200`
+   confirms it. To submit by hand: `python3 pipeline/indexnow.py` (all sitemap URLs) or
+   `python3 pipeline/indexnow.py <url> ...` (just the pages that moved). The key file
+   `f6a1d1dba776d2e90bc046cbc09c3236.txt` must stay at the site root: it is how the engines
+   verify we own the host. Google does not accept IndexNow; its lane stays Search Console.
 
 ## The shelf: every offer on the page, refreshed with the price
 

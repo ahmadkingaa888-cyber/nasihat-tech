@@ -98,6 +98,16 @@ def push(tok, paths):
     lines = [l.replace(": staged", ": ok") for l in lines]
     lines.append(f"commit {sha[:7]} on {BRANCH}: "
                  + ("pushed" if moved else f"FAILED ref {err(upd)}"))
+    if moved:
+        # A publish is also a request to re-crawl: ping IndexNow (Bing, Yandex).
+        # Never fatal: the pages are live whether or not the ping lands.
+        try:
+            import indexnow
+            st, detail = indexnow.submit(indexnow.sitemap_urls())
+            lines.append(f"indexnow: {len(indexnow.sitemap_urls())} url(s) -> HTTP {st}"
+                         + ("" if st in (200, 202) else f" {detail}"))
+        except Exception as e:
+            lines.append(f"indexnow: skipped ({str(e)[:80]})")
     return "\n".join(lines)
 
 
