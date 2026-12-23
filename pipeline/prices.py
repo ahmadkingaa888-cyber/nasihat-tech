@@ -189,7 +189,7 @@ if __name__ == "__main__":
             for o in rec["offers"]:
                 if o["retailer"] == spec["retailer"] and o["variant"] == spec["variant"]:
                     for k in ("price", "old_price", "discount", "product_url", "date", "unavailable",
-                              "seller", "offers_shelf", "volatile", "volatile_date", "volatile_price"):
+                              "seller", "offers_shelf", "volatile", "volatile_date", "volatile_price", "volatile_window"):
                         if k in spec:
                             # an explicit null clears the field: a discount that no
                             # longer agrees with the price must not stay on the page

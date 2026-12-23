@@ -64,6 +64,26 @@ def recent_moves(log, today_iso, days):
     return [m for m in (log or []) if m.get("d", "") >= cut]
 
 
+def stable_window(slug, row, stable, first_jump_iso):
+    """The dates the price sat at `stable` before it started jumping, as '20-21 ديسمبر'."""
+    import datetime
+    try:
+        hist = json.load(open(os.path.join(ROOT, "data", "price_history.json"), encoding="utf-8"))
+    except Exception:
+        return ""
+    dates = sorted(r["date"] for r in hist.get(slug, [])
+                   if r.get("retailer") == row.get("retailer")
+                   and r.get("variant") == row.get("variant")
+                   and abs(float(r.get("price") or 0) - stable) < 0.01
+                   and r.get("date", "") < first_jump_iso)
+    if not dates:
+        return ""
+    def ar(iso):
+        d = datetime.date.fromisoformat(iso)
+        return "%d %s" % (d.day, _AR[d.month - 1])
+    return ar(dates[0]) if dates[0] == dates[-1] else "%s-%s" % (ar(dates[0]), ar(dates[-1]))
+
+
 def numbers(text):
     """The distinct numbers in a variant string, in order: 256, 8."""
     return re.findall(r"\d+", text or "")
@@ -158,20 +178,21 @@ def main():
         e["move_log"] = [m for m in log if m.get("d", "") >= recent_cut]
         jumps = recent_moves(e["move_log"], today_iso, VOL_WINDOW_DAYS)
         if len(jumps) >= 2:
+            # the published figure stays the real reading; the last stable price
+            # is a labelled reference, never written into the history
             stable = jumps[0]["from"]
             e["volatile"] = True
             e["volatile_date"] = today
             e["volatile_price"] = stable
+            e["volatile_window"] = stable_window(slug, e, stable, jumps[0]["d"])
             rep.setdefault("volatile", []).append((slug, variant, price, stable, seller))
-            price = stable
-        elif e.get("volatile"):
+        elif e.get("volatile") and not jumps:
+            # the mark lifts only after five quiet days near the stable figure
             stable = e.get("volatile_price") or price
             if stable and abs(price - stable) / stable <= VOL_PCT:
-                for k in ("volatile", "volatile_date", "volatile_price"):
+                for k in ("volatile", "volatile_date", "volatile_price", "volatile_window"):
                     e.pop(k, None)
                 rep.setdefault("volatile_cleared", []).append((slug, variant, price))
-            else:
-                price = stable
 
         # the selected offer's own list price is the store's struck figure
         sel_offer = None

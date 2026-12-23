@@ -145,9 +145,13 @@ def asof_badge(offer, newest=None):
         return (f'<div class="asof" style="font-size:12.5px;color:var(--warn);font-weight:700;'
                 f'margin-top:3px">مش متاح دلوقتي — آخر قراءة {date}</div>')
     if offer.get("volatile"):
-        v = html.escape(str(offer.get("volatile_date") or date))
+        stable = offer.get("volatile_price")
+        win = html.escape(str(offer.get("volatile_window") or ""))
+        ref = (f'آخر سعر مستقر: {money(stable)}' + (f' ({win})' if win else "")) if stable else ""
         return (f'<div class="asof" style="font-size:12.5px;color:var(--warn);font-weight:700;'
-                f'margin-top:3px">سعر متقلب — مثبت على آخر سعر مستقر ({v})</div>')
+                f'margin-top:3px">سعر متقلب — آخر قراءة {date}'
+                + (f'<br><span style="font-weight:600">{ref}</span>' if ref else '')
+                + '</div>')
     if not offer.get("product_url"):
         return (f'<div class="asof" style="font-size:12.5px;color:var(--warn);font-weight:700;'
                 f'margin-top:3px">السعر بتاريخ {date}</div>')
