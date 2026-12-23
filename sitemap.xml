@@ -72,6 +72,7 @@
   <url><loc>https://nasihat-tech.pages.dev/components/audio-jack</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/back-cover</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/backlight-ic</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nasihat-tech.pages.dev/components/balun</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/barometer</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/battery-connector</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/battery-flex</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
@@ -92,6 +93,7 @@
   <url><loc>https://nasihat-tech.pages.dev/components/color-sensor</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/connector</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/crystal</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nasihat-tech.pages.dev/components/dac</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/diode-schottky</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/diode-zener</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/diode</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
@@ -105,6 +107,7 @@
   <url><loc>https://nasihat-tech.pages.dev/components/emmc</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/esd-array</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/esim-chip</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nasihat-tech.pages.dev/components/fan</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/ferrite-bead</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/filter-glass</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/fingerprint</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
@@ -127,6 +130,7 @@
   <url><loc>https://nasihat-tech.pages.dev/components/ldo-regulator</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/led-driver</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/led</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nasihat-tech.pages.dev/components/level-shifter</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/light-sensor</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/magnetometer</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/main-flex</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
@@ -140,6 +144,8 @@
   <url><loc>https://nasihat-tech.pages.dev/components/notification-led</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/oca-adhesive</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/ois-module</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nasihat-tech.pages.dev/components/op-amp</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nasihat-tech.pages.dev/components/oscillator</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/periscope-lens</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/pmic</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/pogo-pin</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
@@ -164,6 +170,7 @@
   <url><loc>https://nasihat-tech.pages.dev/components/supercapacitor</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/tactile-switch</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/thermal-pad</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nasihat-tech.pages.dev/components/thermal-paste</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/thermistor</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/tof-sensor</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/touch-controller</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
@@ -177,6 +184,7 @@
   <url><loc>https://nasihat-tech.pages.dev/components/uwb-chip</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/varistor</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/vibrator</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nasihat-tech.pages.dev/components/voltage-detector</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/wifi-chip</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/wireless-charging-ic</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/wireless-coil</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
