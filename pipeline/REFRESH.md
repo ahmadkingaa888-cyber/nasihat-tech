@@ -110,6 +110,32 @@ Publish the verified readings in the same run that read them: a run that reads p
 them is worse than useless, because the site keeps a fresh date on an old figure. Nothing else restricts
 the hour, and a page-only or image-only publish is fine at any time.
 
+## A price that jumps is not a price (the volatility hold)
+
+One page and one seller can start swinging: on 22-23 December the Infinix Note 60 5G
+256/8+8 went 18,599 → 22,499 → 18,799 in three days, same product code, same seller.
+A visitor who sees the headline number change every day stops trusting the whole page,
+which costs more than a figure that is a day old.
+
+The rule, enforced in `pipeline/accept.py`:
+
+- Track every move bigger than 10% on the same product page and the same seller. A
+  seller change is not a move and is excluded (`seller_history` already records those).
+- Two such moves inside five days mark the row `volatile`: it keeps
+  `volatile_price` (the last stable figure) and `volatile_window` (the dates that figure
+  held, e.g. «20-21 ديسمبر»).
+- **The published price stays the latest real reading.** The stable figure is only a
+  labelled reference under it: «سعر متقلب — آخر قراءة … / آخر سعر مستقر: 18,599 (20-21 ديسمبر)».
+  The «يبدأ من» headline and the buy copy also use the latest real reading, with the
+  same warning line under them. Never write the stable figure into the history or
+  publish it as today's price.
+- The mark lifts by itself only after five quiet days with the price within 10% of the
+  stable figure.
+- Every run prints the volatile rows; report them in the morning.
+
+`data/price_history.json` holds observed readings only. A reference figure that was not
+observed on that date never goes in there.
+
 ## What must never happen
 
 - A page going live without at least one retailer price fetched and parsed in that run.
