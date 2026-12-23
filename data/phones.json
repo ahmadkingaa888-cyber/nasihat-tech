@@ -1799,7 +1799,7 @@
    {
     "retailer": "نون مصر",
     "variant": "256 جيجا / 8+8 جيجا رام، 5G",
-    "price": 18799.0,
+    "price": 18599.0,
     "url": "https://www.noon.com/egypt-ar/search/?q=infinix%20hot%2060%20pro",
     "date": "23 ديسمبر 2026",
     "old_price": 20999,
@@ -1833,14 +1833,14 @@
    }
   ],
   "best_offer": {
-   "price": 18799.0,
+   "price": 18599.0,
    "retailer": "نون مصر",
    "seller": "نون",
    "returnable": null,
    "code": null,
    "url": "https://www.noon.com/egypt-ar/note-60-ai-dual-sim-mist-titanium-16gb-8-8-ram-256gb-5g-middle-east-version/N70371628V/p/"
   },
-  "retailer_price": 18799.0
+  "retailer_price": 18599.0
  },
  "samsung-galaxy-a07": {
   "slug": "samsung-galaxy-a07",

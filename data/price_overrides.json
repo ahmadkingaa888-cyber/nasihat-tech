@@ -389,7 +389,7 @@
    "retailer": "نون مصر",
    "variant": "256 جيجا / 8+8 جيجا رام، 5G",
    "product_url": "https://www.noon.com/egypt-ar/note-60-ai-dual-sim-mist-titanium-16gb-8-8-ram-256gb-5g-middle-east-version/N70371628V/p/",
-   "price": 18799.0,
+   "price": 18599.0,
    "date": "23 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.6 (175)",
@@ -410,7 +410,22 @@
      "code": "ade209ed607b493c"
     }
    ],
-   "old_price": 20999
+   "old_price": 20999,
+   "move_log": [
+    {
+     "d": "2026-12-22",
+     "from": 18599.0,
+     "to": 22499.0
+    },
+    {
+     "d": "2026-12-23",
+     "from": 22499.0,
+     "to": 18799.0
+    }
+   ],
+   "volatile": true,
+   "volatile_date": "23 ديسمبر 2026",
+   "volatile_price": 18599.0
   },
   {
    "retailer": "نون مصر",

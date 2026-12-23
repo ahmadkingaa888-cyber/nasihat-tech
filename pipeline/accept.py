@@ -42,6 +42,28 @@ def run_date():
     return "%d %s %d" % (now.day, _AR[now.month - 1], now.year)
 
 
+VOL_PCT = 0.10        # a move bigger than this is a jump, not a drift
+VOL_WINDOW_DAYS = 5   # two jumps on one page and seller inside this window = volatile
+VOL_LOG_DAYS = 30
+
+
+def iso_today():
+    import datetime
+    try:
+        from zoneinfo import ZoneInfo
+        now = datetime.datetime.now(ZoneInfo("Africa/Cairo"))
+    except Exception:
+        now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2)))
+    return now.date().isoformat()
+
+
+def recent_moves(log, today_iso, days):
+    """Moves recorded inside the last `days` days, newest last."""
+    import datetime
+    cut = (datetime.date.fromisoformat(today_iso) - datetime.timedelta(days=days)).isoformat()
+    return [m for m in (log or []) if m.get("d", "") >= cut]
+
+
 def numbers(text):
     """The distinct numbers in a variant string, in order: 256, 8."""
     return re.findall(r"\d+", text or "")
@@ -71,6 +93,9 @@ def main():
     sweep = json.load(open(sweep_path, encoding="utf-8"))
     ov = json.load(open(OV, encoding="utf-8"))
     today = run_date()
+    import datetime as _dt
+    recent_cut = (_dt.date.fromisoformat(iso_today())
+                  - _dt.timedelta(days=VOL_LOG_DAYS)).isoformat()
 
     by_url = {}
     for slug, entries in ov.items():
@@ -122,6 +147,32 @@ def main():
                     rep["rejected_band"].append((slug, variant, old, price, prev_seller, seller))
                     continue
                 rep["moves"].append((slug, variant, old, price, seller))
+        # A page that jumps twice by more than 10% inside five days is not
+        # quoting a price, it is flickering. Publish the last stable figure and
+        # say so on the row instead of chasing every swing.
+        today_iso = iso_today()
+        log = e.get("move_log") or []
+        if old and seller and prev_seller and seller.strip() == prev_seller.strip():
+            if abs(price - old) / old > VOL_PCT:
+                log.append({"d": today_iso, "from": old, "to": price})
+        e["move_log"] = [m for m in log if m.get("d", "") >= recent_cut]
+        jumps = recent_moves(e["move_log"], today_iso, VOL_WINDOW_DAYS)
+        if len(jumps) >= 2:
+            stable = jumps[0]["from"]
+            e["volatile"] = True
+            e["volatile_date"] = today
+            e["volatile_price"] = stable
+            rep.setdefault("volatile", []).append((slug, variant, price, stable, seller))
+            price = stable
+        elif e.get("volatile"):
+            stable = e.get("volatile_price") or price
+            if stable and abs(price - stable) / stable <= VOL_PCT:
+                for k in ("volatile", "volatile_date", "volatile_price"):
+                    e.pop(k, None)
+                rep.setdefault("volatile_cleared", []).append((slug, variant, price))
+            else:
+                price = stable
+
         # the selected offer's own list price is the store's struck figure
         sel_offer = None
         for o in offers:
@@ -181,6 +232,12 @@ def main():
         print(k, len(v) if isinstance(v, list) else v, (v[:6] if isinstance(v, list) else ""))
     print({k: rep[k] for k in ("matched", "changed", "same", "disc_cleared")})
     print("moves>25% accepted:", len(rep["moves"]), rep["moves"][:6])
+    vol = rep.get("volatile") or []
+    print("volatile (held at last stable):", len(vol))
+    for x in vol:
+        print("  ", x)
+    for x in (rep.get("volatile_cleared") or []):
+        print("  cleared:", x)
     sw = rep.get("seller_switches") or []
     print("seller switches:", len(sw))
     for x in sw[:12]:

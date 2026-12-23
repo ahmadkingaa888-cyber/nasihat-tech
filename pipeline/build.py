@@ -144,6 +144,10 @@ def asof_badge(offer, newest=None):
     if offer.get("unavailable"):
         return (f'<div class="asof" style="font-size:12.5px;color:var(--warn);font-weight:700;'
                 f'margin-top:3px">مش متاح دلوقتي — آخر قراءة {date}</div>')
+    if offer.get("volatile"):
+        v = html.escape(str(offer.get("volatile_date") or date))
+        return (f'<div class="asof" style="font-size:12.5px;color:var(--warn);font-weight:700;'
+                f'margin-top:3px">سعر متقلب — مثبت على آخر سعر مستقر ({v})</div>')
     if not offer.get("product_url"):
         return (f'<div class="asof" style="font-size:12.5px;color:var(--warn);font-weight:700;'
                 f'margin-top:3px">السعر بتاريخ {date}</div>')
