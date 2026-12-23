@@ -1820,7 +1820,10 @@
       "returnable": true,
       "code": "ade209ed607b493c"
      }
-    ]
+    ],
+    "volatile": true,
+    "volatile_date": "23 ديسمبر 2026",
+    "volatile_price": 18599.0
    },
    {
     "retailer": "نون مصر",
