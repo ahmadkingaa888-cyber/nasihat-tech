@@ -1,12 +1,12 @@
 {
- "_note": "Prices read in a browser off the store's own product page. 22 Dec 2026 run: 73 product pages read (noon 69, jumia 3, B.TECH 1); every row read today carries today's date even when the price did not move; rows the store no longer shows carry unavailable with the check date.",
+ "_note": "Prices read in a browser off the store's own product page. 23 Dec 2026 run: 73 product pages read (noon 69, jumia 3, B.TECH 1); every row read today carries today's date even when the price did not move; rows the store no longer shows carry unavailable with the check date.",
  "infinix-hot-60": [
   {
    "retailer": "نون مصر",
    "variant": "128 جيجا / 6+6 جيجا رام، 5G",
    "product_url": "https://www.noon.com/egypt-ar/hot-60-dual-sim-shadow-blue-12gb-6-6-ram-128gb-5g-middle-east-version/N70204625V/p/",
    "price": 10999.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.4 (209)",
    "seller": "نون",
@@ -21,7 +21,7 @@
     },
     {
      "seller": "يلا تاجر",
-     "price": 11928,
+     "price": 11870,
      "available": true,
      "returnable": true,
      "code": "a45c32bcb13731bd"
@@ -35,9 +35,9 @@
    "variant": "256 جيجا / 8+8 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/hot-60-pro-dual-sim-sonic-yellow-8-8gb-ram-256-gb-4g-middle-east-version/N70204600V/p/",
    "price": 14799.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.3 (130)",
+   "rating": "4.3 (131)",
    "old_price": 19999,
    "seller": "نون",
    "offers_shelf": [
@@ -50,7 +50,7 @@
     },
     {
      "seller": "يلا تاجر",
-     "price": 15630,
+     "price": 15812,
      "available": true,
      "returnable": true,
      "code": "de232a73483da48b"
@@ -65,9 +65,9 @@
    "variant": "256 جيجا / 8+8 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/hot-60-pro-dual-sim-coral-tides-16gb-8-8-ram-256gb-4g-lte-middle-east-version/N70204597V/p/",
    "price": 14799.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.5 (291)",
+   "rating": "4.5 (292)",
    "old_price": 19999,
    "seller": "نون",
    "offers_shelf": [
@@ -80,7 +80,7 @@
     },
     {
      "seller": "يلا تاجر",
-     "price": 15741,
+     "price": 15809,
      "available": true,
      "returnable": true,
      "code": "b835cacbdf2364fa"
@@ -94,7 +94,7 @@
    "variant": "128 جيجا / 6+6 جيجا رام، 4G",
    "product_url": "https://www.noon.com/egypt-ar/hot-60i-dual-sim-meadow-green-6-6gb-ram-128gb-4g-middle-east-version/N70204493V/p/",
    "price": 10399.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.3 (341)",
    "old_price": 13999,
@@ -109,7 +109,7 @@
     },
     {
      "seller": "يلا تاجر",
-     "price": 11098,
+     "price": 11246,
      "available": true,
      "returnable": true,
      "code": "de2ed966c05f5a9f"
@@ -137,9 +137,9 @@
    "variant": "128 جيجا / 4+4 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/hot-70-ai-dual-sim-silver-dancer-8gb-4-4-ram-128gb-4g-lte-middle-east-version/N70379184V/p/",
    "price": 9599.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.5 (112)",
+   "rating": "4.5 (114)",
    "old_price": 14199,
    "seller": "نون",
    "offers_shelf": [
@@ -166,7 +166,7 @@
     },
     {
      "seller": "يلا تاجر",
-     "price": 10485,
+     "price": 10460,
      "available": true,
      "returnable": true,
      "code": "cb06f98b760a9c4f"
@@ -192,14 +192,15 @@
      "returnable": true,
      "code": "e23984ddbea0cdcd"
     }
-   ]
+   ],
+   "discount": "32%"
   },
   {
    "retailer": "نون مصر",
    "variant": "256 جيجا / 8 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/hot-70-dual-sim-dive-blue-8gb-ram-256gb-middle-east-version/N70389539V/p/",
    "price": 13499.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.5 (8)",
    "old_price": 17999,
@@ -214,7 +215,7 @@
     },
     {
      "seller": "زوني ستور",
-     "price": 13829.05,
+     "price": 13829.2,
      "available": true,
      "returnable": true,
      "code": "c1d8de7519008b1d"
@@ -226,19 +227,27 @@
      "returnable": true,
      "code": "f0e01c4ae598759d"
     }
-   ]
+   ],
+   "discount": "25%"
   },
   {
    "retailer": "نون مصر",
    "variant": "128 جيجا / 6+6 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/hot-70-ai-dual-sim-night-pulse-12gb-6-6-ram-128gb-4g-lte-middle-east-version/N70380847V/p/",
-   "price": 11930.0,
-   "date": "22 ديسمبر 2026",
+   "price": 11900.0,
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.5 (112)",
+   "rating": "4.5 (114)",
    "old_price": 16699,
-   "seller": "اباظه",
+   "seller": "فرست موبايل استور",
    "offers_shelf": [
+    {
+     "seller": "فرست موبايل استور",
+     "price": 11900,
+     "available": true,
+     "returnable": true,
+     "code": "f6547f1544b4043a"
+    },
     {
      "seller": "اباظه",
      "price": 11930,
@@ -248,7 +257,7 @@
     },
     {
      "seller": "يلا تاجر",
-     "price": 12031,
+     "price": 12019,
      "available": true,
      "returnable": true,
      "code": "f4d0aba19adb68de"
@@ -282,13 +291,6 @@
      "code": "fcfc003a9245293d"
     },
     {
-     "seller": "فرست موبايل استور",
-     "price": 15225,
-     "available": true,
-     "returnable": true,
-     "code": "f6547f1544b4043a"
-    },
-    {
      "seller": "بست للألكترونيات",
      "price": 15999,
      "available": true,
@@ -308,8 +310,14 @@
      "date": "21 ديسمبر 2026",
      "from": "الشــــابوري",
      "to": "اباظه"
+    },
+    {
+     "date": "23 ديسمبر 2026",
+     "from": "اباظه",
+     "to": "فرست موبايل استور"
     }
-   ]
+   ],
+   "discount": "29%"
   }
  ],
  "infinix-note-50s": [
@@ -318,9 +326,9 @@
    "variant": "256 جيجا / 8 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/note-50s-dual-sim-burgundy-red-16gb-8-8-ram-256gb-5g-middle-east-version/N70166626V/p/",
    "price": 18999.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.4 (6521)",
+   "rating": "4.4 (6523)",
    "seller": "نون",
    "offers_shelf": [
     {
@@ -339,7 +347,7 @@
     },
     {
      "seller": "دكتور موبيل",
-     "price": 19725.9,
+     "price": 19725.45,
      "available": true,
      "returnable": false,
      "code": "c617f9d0d57b1dad"
@@ -360,7 +368,7 @@
     },
     {
      "seller": "يلا تاجر",
-     "price": 20912,
+     "price": 20573,
      "available": true,
      "returnable": false,
      "code": "f503aba4e0af68cb"
@@ -373,8 +381,7 @@
      "to": "نون"
     }
    ],
-   "old_price": 19999,
-   "discount": "5%"
+   "old_price": 19999
   }
  ],
  "infinix-note-60": [
@@ -382,15 +389,15 @@
    "retailer": "نون مصر",
    "variant": "256 جيجا / 8+8 جيجا رام، 5G",
    "product_url": "https://www.noon.com/egypt-ar/note-60-ai-dual-sim-mist-titanium-16gb-8-8-ram-256gb-5g-middle-east-version/N70371628V/p/",
-   "price": 22499.0,
-   "date": "22 ديسمبر 2026",
+   "price": 18799.0,
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.6 (169)",
+   "rating": "4.6 (175)",
    "seller": "نون",
    "offers_shelf": [
     {
      "seller": "نون",
-     "price": 22499,
+     "price": 18799,
      "available": true,
      "returnable": true,
      "code": "bd80c3ebbdabb32b"
@@ -402,14 +409,15 @@
      "returnable": true,
      "code": "ade209ed607b493c"
     }
-   ]
+   ],
+   "old_price": 20999
   },
   {
    "retailer": "نون مصر",
    "variant": "256 جيجا / 8+8 جيجا رام، 4G",
    "product_url": "https://www.noon.com/egypt-ar/infinix-note-60-smartphone-dual-sim-256gb-storage-8-8gb-ram-4g-mist-titanium/N70375691V/p/",
    "price": 19999.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.3 (3)",
    "seller": "اي او اس"
@@ -421,9 +429,9 @@
    "variant": "128 جيجا / 4 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/note-70-dual-sim-beach-gold-4gb-ram-128gb-4g-middle-east-version/N70243944V/p/",
    "price": 10200.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.3 (247)",
+   "rating": "4.3 (248)",
    "seller": "نون",
    "offers_shelf": [
     {
@@ -442,7 +450,7 @@
     },
     {
      "seller": "يلا تاجر",
-     "price": 10537,
+     "price": 10538,
      "available": true,
      "returnable": true,
      "code": "e55551f6e44c93df"
@@ -455,7 +463,8 @@
      "code": "e685adb98a27988d"
     }
    ],
-   "old_price": 10799
+   "old_price": 10799,
+   "discount": "6%"
   }
  ],
  "realme-15-pro": [
@@ -464,11 +473,12 @@
    "variant": "256 جيجا / 12 جيجا رام، 5G",
    "product_url": "https://www.noon.com/egypt-ar/15-pro-5g-ai-dual-sim-flowing-silver-12gb-ram-256gb-middle-east-version/N70250226V/p/",
    "price": 28999.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.2 (568)",
+   "rating": "4.2 (569)",
    "seller": "نون",
-   "old_price": 30999
+   "old_price": 30999,
+   "discount": "6%"
   }
  ],
  "realme-c100": [
@@ -477,7 +487,7 @@
    "variant": "128 جيجا / 6 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/c100-dual-sim-glory-white-6gb-128gb-middle-east-version-4g-with-free-buds-t200-lite/N70543685V/p/",
    "price": 14199.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.6 (20)",
    "old_price": 15999,
@@ -497,8 +507,7 @@
      "returnable": true,
      "code": "b6a7dfe1b275854e"
     }
-   ],
-   "discount": "11%"
+   ]
   }
  ],
  "realme-c100i": [
@@ -507,9 +516,9 @@
    "variant": "64 جيجا / 4 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/c100i-dual-sim-4gb-ram-64gb-dusk-gray-4g-middle-east-version/N70405458V/p/",
    "price": 9399.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.6 (126)",
+   "rating": "4.6 (129)",
    "old_price": 10499,
    "seller": "نون",
    "offers_shelf": [
@@ -577,9 +586,9 @@
    "variant": "128 جيجا / 4 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/c100i-dual-sim-4gb-ram-128gb-dusk-gray-4g-middle-east-version/N70405459V/p/",
    "price": 10200.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.6 (126)",
+   "rating": "4.6 (129)",
    "seller": "موباي مصر",
    "offers_shelf": [
     {
@@ -646,13 +655,6 @@
      "code": "a89b822cb74a17ed"
     },
     {
-     "seller": "2B-توبى لتكنولوجيا المعلومات ونظم المعلومات",
-     "price": 10799,
-     "available": true,
-     "returnable": true,
-     "code": "cc91bcbb9f6114bc"
-    },
-    {
      "seller": "اباظه",
      "price": 10806,
      "available": true,
@@ -680,7 +682,7 @@
    "variant": "256 جيجا / 8 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/c85-pro-dual-sim-4g-peacock-green-8gb-ram-256gb-international-version/N70278165V/p/",
    "price": 16817.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.3 (226)",
    "seller": "اباظه",
@@ -707,18 +709,18 @@
      "code": "b6f7a67c4983f2df"
     },
     {
-     "seller": "يلا تاجر",
-     "price": 17994,
-     "available": true,
-     "returnable": true,
-     "code": "d43726d86654a1df"
-    },
-    {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 18000,
      "available": true,
      "returnable": true,
      "code": "f92dc72e8278f41f"
+    },
+    {
+     "seller": "يلا تاجر",
+     "price": 18075,
+     "available": true,
+     "returnable": true,
+     "code": "d43726d86654a1df"
     }
    ]
   }
@@ -728,8 +730,8 @@
    "retailer": "نون مصر",
    "variant": "128 جيجا / 6 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/c75x-dual-sim-oceanic-blue-6gb-ram-128gb-4g-middle-east-version/N70173705V/p/",
-   "price": 12922.0,
-   "date": "22 ديسمبر 2026",
+   "price": 12974.0,
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.4 (636)",
    "seller": "يلا تاجر"
@@ -741,9 +743,9 @@
    "variant": "256 جيجا / 8 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/x7d-dual-sim-8gb-ram-256gb-4g-dessert-gold-middle-east-version/N70211445V/p/",
    "price": 15199.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.4 (1479)",
+   "rating": "4.4 (1481)",
    "seller": "نون",
    "offers_shelf": [
     {
@@ -754,13 +756,6 @@
      "code": "d5bb1cc4aea8e42c"
     },
     {
-     "seller": "راديو طلعت",
-     "price": 15233,
-     "available": true,
-     "returnable": false,
-     "code": "a7c0e4a3842b4e3a"
-    },
-    {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 15835,
      "available": true,
@@ -769,10 +764,17 @@
     },
     {
      "seller": "يلا تاجر",
-     "price": 16788,
+     "price": 16920,
      "available": true,
      "returnable": false,
      "code": "c178ea2260593c7c"
+    },
+    {
+     "seller": "راديو طلعت",
+     "price": 16949,
+     "available": true,
+     "returnable": false,
+     "code": "a7c0e4a3842b4e3a"
     }
    ]
   }
@@ -782,8 +784,8 @@
    "retailer": "نون مصر",
    "variant": "128 جيجا / 6 جيجا رام، 5G",
    "product_url": "https://www.noon.com/egypt-ar/x7d-5g-dual-sim-meteor-silver-6gb-ram-128gb-middle-east-version/N70213112V/p/",
-   "price": 14182.0,
-   "date": "22 ديسمبر 2026",
+   "price": 14246.0,
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.5 (612)",
    "seller": "يلا تاجر",
@@ -797,7 +799,7 @@
    "offers_shelf": [
     {
      "seller": "يلا تاجر",
-     "price": 14182,
+     "price": 14246,
      "available": true,
      "returnable": true,
      "code": "a99906c046683d4c"
@@ -816,7 +818,7 @@
    "variant": "256 جيجا / 8 جيجا رام، 5G",
    "product_url": "https://www.noon.com/egypt-ar/x7d-5g-dual-sim-velvet-black-8gb-ram-256gb-middle-east-version/N70213113V/p/",
    "price": 20898.9,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.5 (612)",
    "seller": "زوني ستور"
@@ -827,12 +829,19 @@
    "retailer": "نون مصر",
    "variant": "128 جيجا / 6 جيجا رام، أزرق فاتح",
    "product_url": "https://www.noon.com/egypt-ar/x7e-dual-sim-4g-light-blue-6gb-ram-128gb-middle-east-version/N70372356V/p/",
-   "price": 12263.0,
-   "date": "22 ديسمبر 2026",
+   "price": 12111.0,
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.3 (1552)",
-   "seller": "iQ",
+   "rating": "4.3 (1564)",
+   "seller": "ايهاب جروب",
    "offers_shelf": [
+    {
+     "seller": "ايهاب جروب",
+     "price": 12111,
+     "available": true,
+     "returnable": true,
+     "code": "b4286662ad19654d"
+    },
     {
      "seller": "تبارك ستور",
      "price": 12260,
@@ -849,7 +858,7 @@
     },
     {
      "seller": "موباي مصر",
-     "price": 12408,
+     "price": 12367,
      "available": true,
      "returnable": true,
      "code": "a384e231dc89e50e"
@@ -877,7 +886,7 @@
     },
     {
      "seller": "يلا تاجر",
-     "price": 12810,
+     "price": 12841,
      "available": true,
      "returnable": true,
      "code": "cdf0b7f2a80472df"
@@ -895,13 +904,13 @@
      "available": true,
      "returnable": true,
      "code": "b6ff260dac98eeae"
-    },
+    }
+   ],
+   "seller_history": [
     {
-     "seller": "ايهاب جروب",
-     "price": 13500,
-     "available": true,
-     "returnable": true,
-     "code": "b4286662ad19654d"
+     "date": "23 ديسمبر 2026",
+     "from": "iQ",
+     "to": "ايهاب جروب"
     }
    ]
   }
@@ -912,9 +921,9 @@
    "variant": "256 جيجا / 8 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/galaxy-a36-5g-dual-sim-awesome-black-8gb-ram-256gb-middle-east-version/N70158922V/p/",
    "price": 20999.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.5 (2345)",
+   "rating": "4.5 (2351)",
    "old_price": 27999,
    "seller": "نون",
    "offers_shelf": [
@@ -940,6 +949,13 @@
      "code": "b8ad197a99b6130b"
     },
     {
+     "seller": "يلا تاجر",
+     "price": 23032,
+     "available": true,
+     "returnable": false,
+     "code": "adf0d0dda1bfb71f"
+    },
+    {
      "seller": "تك مى",
      "price": 23399,
      "available": true,
@@ -963,9 +979,9 @@
    "variant": "128 جيجا",
    "product_url": "https://www.noon.com/egypt-ar/iphone-15-128gb-black-5g-with-facetime-international-version/N53433298A/p/",
    "price": 54000.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.6 (23582)",
+   "rating": "4.6 (23595)",
    "seller": "باريس استور ",
    "seller_history": [
     {
@@ -982,9 +998,9 @@
    "variant": "12 جيجا رام / 256 جيجا، 5G",
    "price": 25000.0,
    "product_url": "https://www.noon.com/egypt-ar/redmi-note-15-pro-dual-sim-glacier-blue-12gb-ram-256-5g-middle-east-version/N70286287V/p//",
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.2 (104)",
+   "rating": "4.1 (105)",
    "seller": "زوني ستور",
    "offers_shelf": [
     {
@@ -996,7 +1012,7 @@
     },
     {
      "seller": "يلا تاجر",
-     "price": 26570,
+     "price": 25469,
      "available": true,
      "returnable": true,
      "code": "b6b0a1104ff33d8a"
@@ -1009,51 +1025,44 @@
    "retailer": "نون مصر",
    "variant": "128 جيجا / 6 جيجا رام، 5G",
    "product_url": "https://www.noon.com/egypt-ar/galaxy-a17-dual-sim-gray-6gb-128gb-5g-middle-east-version/N70202453V/p/",
-   "price": 16646.35,
-   "date": "22 ديسمبر 2026",
+   "price": 17499.95,
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.3 (2178)",
+   "rating": "4.3 (2186)",
    "seller": "زوني ستور",
    "offers_shelf": [
-    {
-     "seller": "بست للألكترونيات",
-     "price": 16499,
-     "available": true,
-     "returnable": true,
-     "code": "d6941b36620d3f6b"
-    },
-    {
-     "seller": "زوني ستور",
-     "price": 16646.35,
-     "available": true,
-     "returnable": true,
-     "code": "d2edfd76fcbb020a"
-    },
     {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 17202,
      "available": true,
      "returnable": true,
      "code": "eec74d865332524b"
+    },
+    {
+     "seller": "زوني ستور",
+     "price": 17499.95,
+     "available": true,
+     "returnable": true,
+     "code": "d2edfd76fcbb020a"
     }
    ]
   },
   {
    "retailer": "B.TECH",
    "variant": "256 جيجا / 8 جيجا رام",
-   "price": 20366.0,
+   "price": 21599.0,
    "product_url": "https://btech.com/ar/p/06c3506c-6ec1-4190-8914-3cabaf71ebb3",
    "read_in": "browser",
-   "date": "22 ديسمبر 2026"
+   "date": "23 ديسمبر 2026"
   },
   {
    "retailer": "جوميا مصر",
    "variant": "256 جيجا / 8 جيجا رام",
    "product_url": "https://www.jumia.com.eg/samsung-galaxy-a17-256gb-8gb-ram-5g-dual-sim-grey-134115543.html",
    "price": 19812.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "old_price": 25000.0,
+   "old_price": 25000,
    "discount": "21%",
    "rating": "4.0 (0)"
   }
@@ -1064,7 +1073,7 @@
    "variant": "256 جيجا / 8 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/c85-dual-sim-4g-kingfisher-blue-8gb-ram-256gb-international-version/N70278167V/p/",
    "price": 14999.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.3 (226)",
    "old_price": 15999,
@@ -1079,7 +1088,7 @@
     },
     {
      "seller": "المصريه جروب",
-     "price": 15175,
+     "price": 15199,
      "available": true,
      "returnable": true,
      "code": "cdf4078bc7f96b4d"
@@ -1100,7 +1109,7 @@
     },
     {
      "seller": "يلا تاجر",
-     "price": 16376,
+     "price": 16494,
      "available": true,
      "returnable": true,
      "code": "d0f998f1ec85a4bd"
@@ -1133,7 +1142,8 @@
      "returnable": true,
      "code": "aa9423029d86e09c"
     }
-   ]
+   ],
+   "discount": "6%"
   }
  ],
  "samsung-galaxy-a16-4g": [
@@ -1141,26 +1151,26 @@
    "retailer": "نون مصر",
    "variant": "128 جيجا / 4 جيجا رام، أسود",
    "product_url": "https://www.noon.com/egypt-ar/galaxy-a16-dual-sim-4g-black-4gb-ram-128gb-middle-east-version/N70126887V/p/",
-   "price": 11745.0,
-   "date": "22 ديسمبر 2026",
+   "price": 11740.0,
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.4 (23343)",
+   "rating": "4.4 (23361)",
    "old_price": 13199,
-   "seller": "تبارك ستور",
+   "seller": "فرست موبايل استور",
    "offers_shelf": [
     {
-     "seller": "تبارك ستور",
-     "price": 11745,
-     "available": true,
-     "returnable": false,
-     "code": "c0ffc5b5cf3e764b"
-    },
-    {
      "seller": "فرست موبايل استور",
-     "price": 12075,
+     "price": 11740,
      "available": true,
      "returnable": false,
      "code": "c494f22bf36daffa"
+    },
+    {
+     "seller": "تبارك ستور",
+     "price": 12050,
+     "available": true,
+     "returnable": false,
+     "code": "c0ffc5b5cf3e764b"
     },
     {
      "seller": "دكتور موبيل",
@@ -1178,7 +1188,7 @@
     },
     {
      "seller": "يلا تاجر",
-     "price": 12170,
+     "price": 12257,
      "available": true,
      "returnable": false,
      "code": "f22e06a235736e1e"
@@ -1196,13 +1206,6 @@
      "available": true,
      "returnable": false,
      "code": "d444d2d15d7a426e"
-    },
-    {
-     "seller": "ايه اتش ايه للجملة",
-     "price": 13286,
-     "available": true,
-     "returnable": false,
-     "code": "e764425abf201f1f"
     }
    ],
    "seller_history": [
@@ -1210,15 +1213,19 @@
      "date": "21 ديسمبر 2026",
      "from": "دكتور موبيل",
      "to": "تبارك ستور"
+    },
+    {
+     "date": "23 ديسمبر 2026",
+     "from": "تبارك ستور",
+     "to": "فرست موبايل استور"
     }
-   ],
-   "discount": "11%"
+   ]
   },
   {
    "retailer": "جوميا مصر",
    "variant": "128 جيجا / 4 جيجا رام، أسود",
    "product_url": "https://www.jumia.com.eg/galaxy-a16-6.7-128gb4gb-dual-sim-4g-mobile-phone-black-samsung-mpg3850499.html",
-   "unavailable": "22 ديسمبر 2026",
+   "unavailable": "23 ديسمبر 2026",
    "old_price": null,
    "discount": null
   }
@@ -1229,9 +1236,9 @@
    "variant": "128 جيجا / 4 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/galaxy-a17-dual-sim-4g-black-4gb-ram-128gb-middle-east-version/N70214276V/p/",
    "price": 13299.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.4 (5462)",
+   "rating": "4.4 (5485)",
    "seller": "نون",
    "offers_shelf": [
     {
@@ -1242,20 +1249,6 @@
      "code": "ae4264dd3b5c574f"
     },
     {
-     "seller": "ايه اتش ايه للجملة",
-     "price": 13998,
-     "available": true,
-     "returnable": true,
-     "code": "d50ca6a1b44bc50c"
-    },
-    {
-     "seller": "يلا تاجر",
-     "price": 14070,
-     "available": true,
-     "returnable": true,
-     "code": "e085c385396d056e"
-    },
-    {
      "seller": "بست للألكترونيات",
      "price": 14100,
      "available": true,
@@ -1263,18 +1256,18 @@
      "code": "c3e6a7e07324c6aa"
     },
     {
+     "seller": "يلا تاجر",
+     "price": 14113,
+     "available": true,
+     "returnable": true,
+     "code": "e085c385396d056e"
+    },
+    {
      "seller": "كيه أند إم صناع المستقبل",
      "price": 14307,
      "available": true,
      "returnable": true,
      "code": "b3c3d122119159cf"
-    },
-    {
-     "seller": "تك مى",
-     "price": 14499,
-     "available": true,
-     "returnable": true,
-     "code": "cceea3cde4e64abc"
     },
     {
      "seller": "الهاشم ستور",
@@ -1291,16 +1284,17 @@
      "code": "c7a2a19d943a09dc"
     }
    ],
-   "old_price": 14499
+   "old_price": 14499,
+   "discount": "8%"
   },
   {
    "retailer": "نون مصر",
    "variant": "128 جيجا / 6 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/galaxy-a17-dual-sim-4g-black-6gb-ram-128gb-middle-east-version/N70214275V/p/",
    "price": 14699.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.4 (5462)",
+   "rating": "4.4 (5485)",
    "old_price": 15499,
    "seller": "نون",
    "offers_shelf": [
@@ -1327,7 +1321,7 @@
     },
     {
      "seller": "يلا تاجر",
-     "price": 15602,
+     "price": 15665,
      "available": true,
      "returnable": false,
      "code": "a8d7bc1aacb97aeb"
@@ -1354,9 +1348,9 @@
    "variant": "256 جيجا / 8 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/galaxy-a17-dual-sim-4g-light-blue-8gb-ram-256gb-middle-east-version/N70214292V/p/",
    "price": 16699.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.4 (5462)",
+   "rating": "4.4 (5485)",
    "old_price": 18888,
    "seller": "نون",
    "offers_shelf": [
@@ -1396,13 +1390,6 @@
      "code": "a77c5ded1aad024e"
     },
     {
-     "seller": "يلا تاجر",
-     "price": 18310,
-     "available": true,
-     "returnable": true,
-     "code": "bd0cd0895821160c"
-    },
-    {
      "seller": "اي تي ام ميجا هوم",
      "price": 18325,
      "available": true,
@@ -1410,11 +1397,11 @@
      "code": "be72fb7fd58f8c2a"
     },
     {
-     "seller": "تك مى",
-     "price": 18799,
+     "seller": "يلا تاجر",
+     "price": 18342,
      "available": true,
      "returnable": true,
-     "code": "e48713fdc46d19fb"
+     "code": "bd0cd0895821160c"
     },
     {
      "seller": "Mobiii Market",
@@ -1436,11 +1423,11 @@
    "retailer": "جوميا مصر",
    "variant": "128 جيجا / 6 جيجا رام",
    "product_url": "https://www.jumia.com.eg/samsung-galaxy-a17-dual-sim-128gb-6gb-ram-4g-lte-grey-133913323.html",
-   "price": 14362.45,
-   "date": "22 ديسمبر 2026",
+   "price": 14026.0,
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "old_price": 16897.0,
-   "discount": "15%",
+   "old_price": 16897,
+   "discount": "17%",
    "rating": "4.0 (0)"
   }
  ],
@@ -1450,7 +1437,7 @@
    "variant": "128 جيجا / 6 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/galaxy-a18-dual-sim-4g-black-6gb-ram-128gb-middle-east-version/N72469334V/p/",
    "price": 13999.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.6 (47)",
    "old_price": 17099,
@@ -1465,7 +1452,7 @@
     },
     {
      "seller": "موباي مصر",
-     "price": 14409,
+     "price": 14361,
      "available": true,
      "returnable": true,
      "code": "b62b476e989c396c"
@@ -1561,15 +1548,14 @@
      "returnable": true,
      "code": "c9294a6c252edd7e"
     }
-   ],
-   "discount": "18%"
+   ]
   },
   {
    "retailer": "نون مصر",
    "variant": "128 جيجا / 4 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/galaxy-a18-dual-sim-4g-silver-4gb-ram-128gb-middle-east-version/N72566353V/p/",
    "price": 12999.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.6 (47)",
    "old_price": 15349,
@@ -1598,7 +1584,7 @@
     },
     {
      "seller": "موباي مصر",
-     "price": 13506,
+     "price": 13461,
      "available": true,
      "returnable": true,
      "code": "cbb209134744f92c"
@@ -1660,19 +1646,12 @@
    "retailer": "نون مصر",
    "variant": "256 جيجا، نانو + eSIM",
    "product_url": "https://www.noon.com/egypt-ar/iphone-17-256gb-nano-sim-esim-lavender-5g-with-facetime-international-version/N70211555V/p/",
-   "price": 71067.15,
-   "date": "22 ديسمبر 2026",
+   "price": 71066.6,
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.6 (8420)",
+   "rating": "4.6 (8438)",
    "seller": "باريس استور ",
    "offers_shelf": [
-    {
-     "seller": "ايهاب جروب",
-     "price": 70999,
-     "available": true,
-     "returnable": false,
-     "code": "c88b91080946a58c"
-    },
     {
      "seller": "زوني ستور",
      "price": 71000,
@@ -1682,10 +1661,17 @@
     },
     {
      "seller": "باريس استور ",
-     "price": 71067.15,
+     "price": 71066.6,
      "available": true,
      "returnable": false,
      "code": "e7512b7f9150099b"
+    },
+    {
+     "seller": "ايهاب جروب",
+     "price": 71999,
+     "available": true,
+     "returnable": false,
+     "code": "c88b91080946a58c"
     },
     {
      "seller": "دكتور موبيل",
@@ -1724,9 +1710,9 @@
    "variant": "256 جيجا / 6 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/x6c-dual-sim-4g-moonlight-white-6gb-ram-256gb-middle-east-version/N70189260V/p/",
    "price": 15398.9,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.4 (1443)",
+   "rating": "4.4 (1444)",
    "seller": "زوني ستور"
   }
  ],
@@ -1736,9 +1722,9 @@
    "variant": "64 جيجا / 4 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/galaxy-a08-dual-sim-silver-4gb-ram-64gb-4g-middle-east-version/N70438868V/p/",
    "price": 9899.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.6 (73)",
+   "rating": "4.6 (75)",
    "old_price": 10799,
    "seller": "نون",
    "offers_shelf": [
@@ -1798,7 +1784,8 @@
      "from": "Tradeline stores",
      "to": "نون"
     }
-   ]
+   ],
+   "discount": "8%"
   }
  ],
  "samsung-galaxy-a37": [
@@ -1807,9 +1794,9 @@
    "variant": "256 جيجا / 8 جيجا رام، 5G",
    "product_url": "https://www.noon.com/egypt-ar/galaxy-a37-dual-sim-awesome-charcoal-8gb-ram-256gb-5g-middle-east-version/N70320356V/p/",
    "price": 23999.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.4 (659)",
+   "rating": "4.4 (663)",
    "old_price": 25999,
    "discount": "8%",
    "seller": "نون",
@@ -1912,9 +1899,9 @@
    "variant": "128 جيجا / 8 جيجا رام، 5G",
    "product_url": "https://www.noon.com/egypt-ar/galaxy-a37-dual-sim-awesome-charcoal-8gb-ram-128gb-5g-middle-east-version/N70320352V/p/",
    "price": 22499.95,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.4 (659)",
+   "rating": "4.4 (663)",
    "seller": "زوني ستور",
    "offers_shelf": [
     {
@@ -1940,9 +1927,9 @@
    "variant": "128 جيجا / 8 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/galaxy-a56-5g-dual-sim-awesome-light-gray-8gb-ram-128gb-middle-east-version/N70158924V/p/",
    "price": 26400.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.5 (16823)",
+   "rating": "4.5 (16851)",
    "seller": "زوني ستور"
   }
  ],
@@ -1952,18 +1939,11 @@
    "variant": "12 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/galaxy-s25-ultra-ai-dual-sim-titanium-silverblue-12gb-ram-256gb-5g-middle-east-version/N70140493V/p/",
    "price": 66666.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.7 (55823)",
+   "rating": "4.7 (55888)",
    "seller": "ايهاب جروب",
    "offers_shelf": [
-    {
-     "seller": "ايه اتش ايه للجملة",
-     "price": 66665,
-     "available": true,
-     "returnable": false,
-     "code": "a62ab1851811aa0d"
-    },
     {
      "seller": "ايهاب جروب",
      "price": 66666,
@@ -1986,12 +1966,12 @@
    "retailer": "نون مصر",
    "variant": "256 جيجا / 12 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/galaxy-s26-dual-sim-sky-blue-12gb-ram-256gb-5g-middle-east-version/N70283838V/p/",
-   "price": 52500.0,
-   "date": "22 ديسمبر 2026",
+   "price": 51999.0,
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.7 (21324)",
+   "rating": "4.7 (21433)",
    "old_price": 55555,
-   "seller": "زوني ستور",
+   "seller": "بست للألكترونيات",
    "offers_shelf": [
     {
      "seller": "كيه أند إم صناع المستقبل",
@@ -1999,6 +1979,13 @@
      "available": true,
      "returnable": true,
      "code": "c022d4cdab55143a"
+    },
+    {
+     "seller": "بست للألكترونيات",
+     "price": 51999,
+     "available": true,
+     "returnable": true,
+     "code": "f1a1443b58b3e0fb"
     },
     {
      "seller": "زوني ستور",
@@ -2022,7 +2009,13 @@
      "code": "a60e45d278d8519d"
     }
    ],
-   "discount": "5%"
+   "seller_history": [
+    {
+     "date": "23 ديسمبر 2026",
+     "from": "زوني ستور",
+     "to": "بست للألكترونيات"
+    }
+   ]
   }
  ],
  "samsung-galaxy-s26-fe": [
@@ -2030,26 +2023,26 @@
    "retailer": "نون مصر",
    "variant": "256 جيجا / 8 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/galaxy-s26-fe-ai-dual-sim-5g-graphite-8gb-ram-256gb-middle-east-version/N70408642V/p/",
-   "price": 40299.0,
-   "date": "22 ديسمبر 2026",
+   "price": 40222.0,
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.2 (189)",
+   "rating": "4.2 (190)",
    "old_price": 47999,
-   "seller": "بست للألكترونيات",
+   "seller": "ايهاب جروب",
    "offers_shelf": [
+    {
+     "seller": "ايهاب جروب",
+     "price": 40222,
+     "available": true,
+     "returnable": true,
+     "code": "bab3bcdac2f4e58c"
+    },
     {
      "seller": "بست للألكترونيات",
      "price": 40299,
      "available": true,
      "returnable": true,
      "code": "a827fb8f27b0acdc"
-    },
-    {
-     "seller": "ايهاب جروب",
-     "price": 40444,
-     "available": true,
-     "returnable": true,
-     "code": "bab3bcdac2f4e58c"
     },
     {
      "seller": "اباظه",
@@ -2060,7 +2053,7 @@
     },
     {
      "seller": "يلا تاجر",
-     "price": 41525,
+     "price": 41661,
      "available": true,
      "returnable": true,
      "code": "c18e94c86f5246ac"
@@ -2080,7 +2073,14 @@
      "code": "bf385c05c11c799e"
     }
    ],
-   "discount": "16%"
+   "discount": "16%",
+   "seller_history": [
+    {
+     "date": "23 ديسمبر 2026",
+     "from": "بست للألكترونيات",
+     "to": "ايهاب جروب"
+    }
+   ]
   }
  ],
  "samsung-galaxy-s26-plus": [
@@ -2088,13 +2088,20 @@
    "retailer": "نون مصر",
    "variant": "256 جيجا / 12 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/galaxy-s26-plus-dual-sim-black-12gb-ram-256gb-5g-middle-east-version/N70283847V/p/",
-   "price": 61500.0,
-   "date": "22 ديسمبر 2026",
+   "price": 61000.0,
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.7 (21324)",
+   "rating": "4.7 (21433)",
    "old_price": 66999,
-   "seller": "زوني ستور",
+   "seller": "بست للألكترونيات",
    "offers_shelf": [
+    {
+     "seller": "بست للألكترونيات",
+     "price": 61000,
+     "available": true,
+     "returnable": true,
+     "code": "d2646ac3a5a2acef"
+    },
     {
      "seller": "زوني ستور",
      "price": 61500,
@@ -2130,7 +2137,15 @@
      "returnable": true,
      "code": "a0270d28bea996db"
     }
-   ]
+   ],
+   "seller_history": [
+    {
+     "date": "23 ديسمبر 2026",
+     "from": "زوني ستور",
+     "to": "بست للألكترونيات"
+    }
+   ],
+   "discount": "9%"
   }
  ],
  "samsung-galaxy-s26-ultra": [
@@ -2139,9 +2154,9 @@
    "variant": "256 جيجا / 12 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/galaxy-s26-ultra-dual-sim-black-12gb-ram-256gb-5g-middle-east-version/N70283855V/p/",
    "price": 71500.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.7 (21324)",
+   "rating": "4.7 (21433)",
    "old_price": 78499,
    "seller": "زوني ستور",
    "offers_shelf": [
@@ -2179,16 +2194,8 @@
      "available": true,
      "returnable": true,
      "code": "f6faadd340c115ee"
-    },
-    {
-     "seller": "ايه اتش ايه للجملة",
-     "price": 89952,
-     "available": true,
-     "returnable": true,
-     "code": "e4dbaac129d630ae"
     }
-   ],
-   "discount": "9%"
+   ]
   }
  ],
  "tecno-spark-50": [
@@ -2197,24 +2204,24 @@
    "variant": "128 جيجا / 6 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/spark-50-dual-sim-ink-black-6gb-ram-128gb-4g-middle-east-version/N70384426V/p/",
    "price": 10350.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.2 (18)",
    "seller": "زوني ستور",
    "offers_shelf": [
-    {
-     "seller": "يلا تاجر",
-     "price": 10319,
-     "available": true,
-     "returnable": true,
-     "code": "de30f657c1bf71fc"
-    },
     {
      "seller": "زوني ستور",
      "price": 10350,
      "available": true,
      "returnable": true,
      "code": "ea5f6ca2bfef4a2b"
+    },
+    {
+     "seller": "يلا تاجر",
+     "price": 10367,
+     "available": true,
+     "returnable": true,
+     "code": "de30f657c1bf71fc"
     },
     {
      "seller": "كيه أند إم صناع المستقبل",
@@ -2232,7 +2239,7 @@
    "variant": "256 جيجا / 8 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/spark-slim-dual-sim-8gb-ram-256gb-slim-white-4g-middle-east-version/N70284909V/p/",
    "price": 14400.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.8 (24)",
    "seller": "زوني ستور",
@@ -2250,6 +2257,13 @@
      "available": true,
      "returnable": true,
      "code": "e68205e8d047b3fd"
+    },
+    {
+     "seller": "يلا تاجر",
+     "price": 14702,
+     "available": true,
+     "returnable": true,
+     "code": "b1cf2ffb7545614a"
     }
    ]
   }
@@ -2259,29 +2273,29 @@
    "retailer": "نون مصر",
    "variant": "128 جيجا / 4 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/vivo-y11d-dual-sim-voyage-black-4gb-ram-128gb-4g-middle-east-version/N70380846V/p/",
-   "price": 11023.4,
-   "date": "22 ديسمبر 2026",
+   "price": 10787.6,
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.4 (17)",
    "seller": "الشــــابوري",
    "offers_shelf": [
     {
      "seller": "El Basha Phone co for import and Export",
-     "price": 10985,
+     "price": 10750,
      "available": true,
      "returnable": true,
      "code": "c5f1c4ccb279225e"
     },
     {
      "seller": "الشــــابوري",
-     "price": 11023.4,
+     "price": 10787.6,
      "available": true,
      "returnable": true,
      "code": "c32b1d9003fc5d5a"
     },
     {
      "seller": "فرست موبايل استور",
-     "price": 11077.5,
+     "price": 10980,
      "available": true,
      "returnable": true,
      "code": "e1e35d8a8ddbb45d"
@@ -2295,7 +2309,7 @@
     },
     {
      "seller": "موباي مصر",
-     "price": 11905,
+     "price": 11867,
      "available": true,
      "returnable": true,
      "code": "e70dddefe8ee77cc"
@@ -2335,7 +2349,7 @@
    "variant": "128 جيجا / 6 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/vivo-y11d-dual-sim-sunrise-gold-6gb-ram-128gb-4g-middle-east-version/N70379180V/p/",
    "price": 13703.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.1 (10)",
    "seller": "موباي مصر",
@@ -2370,11 +2384,12 @@
    "variant": "512 جيجا / 12 جيجا رام، 5G",
    "product_url": "https://www.noon.com/egypt-ar/poco-x8-pro-dual-sim-black-12gb-ram-512gb-5g-global-version/N70373701V/p/",
    "price": 35698.73,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.3 (35)",
    "seller": "اوريجينال ستورز",
-   "old_price": 41053
+   "old_price": 41053,
+   "discount": "13%"
   }
  ],
  "xiaomi-redmi-15-4g": [
@@ -2382,30 +2397,16 @@
    "retailer": "نون مصر",
    "variant": "256 جيجا / 8 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/redmi-15-4g-midnight-black-dual-sim-8gb-ram-256gb-global-version/N70243999V/p/",
-   "price": 14938.25,
-   "date": "22 ديسمبر 2026",
+   "price": 15424.45,
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.5 (190)",
    "seller": "زوني ستور",
    "_seller_note": "shelf of 4 offers on 19 Dec 2026: 14,661 / 14,918.70 (selected) / 15,310 / 19,555",
    "offers_shelf": [
     {
-     "seller": "اباظه",
-     "price": 14661,
-     "available": true,
-     "returnable": true,
-     "code": "a01b43d88ecee4fd"
-    },
-    {
-     "seller": "زوني ستور",
-     "price": 14938.25,
-     "available": true,
-     "returnable": true,
-     "code": "a066247a72434a2e"
-    },
-    {
      "seller": "يلا تاجر",
-     "price": 15078,
+     "price": 15146,
      "available": true,
      "returnable": true,
      "code": "f310b8406d0b514a"
@@ -2416,6 +2417,13 @@
      "available": true,
      "returnable": true,
      "code": "fe7b3d434fba9c5c"
+    },
+    {
+     "seller": "زوني ستور",
+     "price": 15424.45,
+     "available": true,
+     "returnable": true,
+     "code": "a066247a72434a2e"
     }
    ]
   }
@@ -2426,7 +2434,7 @@
    "variant": "256 جيجا / 8 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/redmi-note-15-4g-dual-sim-black-8gb-ram-256gb-global-version/N70275518V/p/",
    "price": 18443.95,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.3 (27)",
    "seller": "دكتور موبيل",
@@ -2454,7 +2462,7 @@
    "variant": "128 جيجا / 6 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/vivo-y31d-dual-sim-grey-6gb-ram-128gb-4g-middle-east-version/N70298844V/p/",
    "price": 13300.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4 (43)",
    "old_price": 14200,
@@ -2490,12 +2498,13 @@
     },
     {
      "seller": "يلا تاجر",
-     "price": 16337,
+     "price": 16411,
      "available": true,
      "returnable": true,
      "code": "e2a0bb2f821018ca"
     }
-   ]
+   ],
+   "discount": "6%"
   }
  ],
  "xiaomi-redmi-15c-4g": [
@@ -2503,22 +2512,22 @@
    "retailer": "نون مصر",
    "variant": "256 جيجا / 8 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/redmi-15c-dual-sim-twilight-orange-8gb-ram-256gb-4g-middle-east-version/N70210569V/p/",
-   "price": 12622.7,
-   "date": "22 ديسمبر 2026",
+   "price": 12548.2,
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
    "rating": "3.9 (145)",
    "seller": "زوني ستور",
    "offers_shelf": [
     {
      "seller": "زوني ستور",
-     "price": 12622.7,
+     "price": 12548.2,
      "available": true,
      "returnable": true,
      "code": "a46b7f06e6824f8e"
     },
     {
      "seller": "El Basha Phone co for import and Export",
-     "price": 12690,
+     "price": 12615,
      "available": true,
      "returnable": true,
      "code": "e9f7f9774d37486b"
@@ -2553,7 +2562,7 @@
     },
     {
      "seller": "يلا تاجر",
-     "price": 13531,
+     "price": 13519,
      "available": true,
      "returnable": true,
      "code": "b06f8c609c153c4c"
@@ -2567,19 +2576,12 @@
    "variant": "64 جيجا / 4 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/galaxy-a07-dual-sim-light-violet-4gb-64gb-4g-middle-east-version/N70202441V/p/",
    "price": 9199.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.4 (6441)",
+   "rating": "4.4 (6470)",
    "old_price": 11199,
    "seller": "نون",
    "offers_shelf": [
-    {
-     "seller": "ايه اتش ايه للجملة",
-     "price": 9015,
-     "available": true,
-     "returnable": true,
-     "code": "cb4f6522aed243bd"
-    },
     {
      "seller": "نون",
      "price": 9199,
@@ -2610,22 +2612,22 @@
    "retailer": "نون مصر",
    "variant": "128 جيجا / 8 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/tecno-spark-40-pro-8gb-ram-128gb-moon-titanium-middle-east-version/N70371739V/p/",
-   "price": 13001.25,
-   "date": "22 ديسمبر 2026",
+   "price": 13060.25,
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.1 (23)",
    "seller": "زوني ستور",
    "offers_shelf": [
     {
      "seller": "يلا تاجر",
-     "price": 12751,
+     "price": 12809,
      "available": true,
      "returnable": true,
      "code": "a686b48cdaf7087c"
     },
     {
      "seller": "زوني ستور",
-     "price": 13001.25,
+     "price": 13060.25,
      "available": true,
      "returnable": true,
      "code": "b1766e4b05da7a9f"
@@ -2637,7 +2639,7 @@
    "variant": "256 جيجا / 8 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/tecno-spark-40-pro-8gb-ram-256gb-moon-titanium-middle-east-version/N70371740V/p/",
    "price": 14050.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
    "rating": "3.9 (22)",
    "seller": "زوني ستور",
@@ -2658,7 +2660,7 @@
     },
     {
      "seller": "يلا تاجر",
-     "price": 14304,
+     "price": 14313,
      "available": true,
      "returnable": true,
      "code": "b2b49a0f0c94859d"
@@ -2672,9 +2674,9 @@
    "variant": "256 جيجا / 4 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/redmi-17-dual-sim-black-4gb-ram-256gb-4g-middle-east-version/N70431089V/p/",
    "price": 11299.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.3 (67)",
+   "rating": "4.2 (67)",
    "old_price": 12999,
    "seller": "نون",
    "offers_shelf": [
@@ -2694,7 +2696,7 @@
     },
     {
      "seller": "يلا تاجر",
-     "price": 12370,
+     "price": 12369,
      "available": true,
      "returnable": true,
      "code": "f8712db65c43718f"
@@ -2721,8 +2723,8 @@
    "retailer": "نون مصر",
    "variant": "256 جيجا / 8 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/redmi-note-17-dual-sim-celestial-purple-8gb-ram-256gb-4g-middle-east-version/N72642770V/p/",
-   "price": 16903.1,
-   "date": "22 ديسمبر 2026",
+   "price": 16903.5,
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.4 (16)",
    "seller": "زوني ستور",
@@ -2736,14 +2738,14 @@
     },
     {
      "seller": "زوني ستور",
-     "price": 16903.1,
+     "price": 16903.5,
      "available": true,
      "returnable": true,
      "code": "a8a1f02cabdd76ae"
     },
     {
      "seller": "موباي مصر",
-     "price": 17069,
+     "price": 17010,
      "available": true,
      "returnable": true,
      "code": "dba91d9888f8706a"
@@ -2762,7 +2764,7 @@
    "variant": "256 جيجا / 6 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/redmi-17-note-dual-sim-black-6gb-ram-256gb-4g-middle-east-version/N72642771V/p/",
    "price": 15499.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.4 (16)",
    "old_price": 16500,
@@ -2790,18 +2792,18 @@
      "code": "d2fcb3b9d3d4c9ec"
     },
     {
+     "seller": "موباي مصر",
+     "price": 15746,
+     "available": true,
+     "returnable": true,
+     "code": "cf04d9fc488a13dc"
+    },
+    {
      "seller": "iQ",
      "price": 15799,
      "available": true,
      "returnable": true,
      "code": "f95545c3bc1a989c"
-    },
-    {
-     "seller": "موباي مصر",
-     "price": 15799,
-     "available": true,
-     "returnable": true,
-     "code": "cf04d9fc488a13dc"
     },
     {
      "seller": "راديو طلعت",
@@ -2817,8 +2819,7 @@
      "returnable": true,
      "code": "c264ee7b7f3dc1df"
     }
-   ],
-   "discount": "6%"
+   ]
   }
  ],
  "samsung-galaxy-a26-5g": [
@@ -2827,9 +2828,9 @@
    "variant": "256 جيجا / 8 جيجا رام، 5G",
    "product_url": "https://www.noon.com/egypt-ar/galaxy-a26-5g-dual-sim-black-8gb-ram-256gb-middle-east-version/N70158913V/p/",
    "price": 19833.75,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.4 (6856)",
+   "rating": "4.4 (6861)",
    "seller": "دكتور موبيل",
    "offers_shelf": [
     {
@@ -2869,7 +2870,7 @@
     },
     {
      "seller": "يلا تاجر",
-     "price": 21597,
+     "price": 21695,
      "available": true,
      "returnable": false,
      "code": "e71ccfa11aa531ca"
@@ -2906,8 +2907,8 @@
    "retailer": "نون مصر",
    "variant": "256 جيجا / 8 جيجا رام، 5G — أسود",
    "product_url": "https://www.noon.com/egypt-ar/redmi-note-17-dual-sim-black-8gb-ram-256gb-5g-middle-east-version/N72965091V/p/",
-   "price": 18106.25,
-   "date": "22 ديسمبر 2026",
+   "price": 18082.9,
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.2 (2)",
    "seller": "المالح جروب",
@@ -2935,7 +2936,7 @@
     },
     {
      "seller": "المالح جروب",
-     "price": 18106.25,
+     "price": 18082.9,
      "available": true,
      "returnable": true,
      "code": "bbf76309f435b42c"
@@ -2969,15 +2970,15 @@
    "retailer": "نون مصر",
    "variant": "512 جيجا / 12 جيجا رام، 5G",
    "product_url": "https://www.noon.com/egypt-ar/poco-x7-pro-dual-sim-black-12gb-ram-512gb-5g-global-version/N70135759V/p/",
-   "price": 27395.2,
-   "date": "22 ديسمبر 2026",
+   "price": 27394.95,
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.4 (1316)",
+   "rating": "4.4 (1319)",
    "seller": "ابو علي ستورز",
    "offers_shelf": [
     {
      "seller": "ابو علي ستورز",
-     "price": 27395.2,
+     "price": 27394.95,
      "available": true,
      "returnable": false,
      "code": "eede7f371f66c76d"
@@ -3012,9 +3013,9 @@
    "variant": "128 جيجا / 8 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/galaxy-a27-dual-sim-5g-black-8gb-ram-128gb-middle-east-version/N70379504V/p/",
    "price": 18399.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.4 (380)",
+   "rating": "4.3 (380)",
    "old_price": 22999,
    "seller": "نون",
    "offers_shelf": [
@@ -3060,7 +3061,8 @@
      "returnable": true,
      "code": "d291e04e94a4ebeb"
     }
-   ]
+   ],
+   "discount": "20%"
   }
  ],
  "infinix-note-60-pro": [
@@ -3081,9 +3083,9 @@
    "variant": "256 جيجا / 12 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/galaxy-z-fold-8-ultra-dual-sim-graphite-12gb-ram-256gb-5g-middle-east-version/N70395355V/p/",
    "price": 144444.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.6 (433)",
+   "rating": "4.6 (437)",
    "seller": "ايهاب جروب"
   }
  ],
@@ -3093,9 +3095,9 @@
    "variant": "256 جيجا",
    "product_url": "https://www.noon.com/egypt-ar/iphone-18-pro-256-gb-esim-only-burgundy-5g-middle-east-version/N70432469V/p/",
    "price": 111504.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
-   "rating": "4.5 (8032)",
+   "rating": "4.5 (8123)",
    "old_price": 117777,
    "seller": "ابو علي ستورز",
    "offers_shelf": [
@@ -3123,7 +3125,7 @@
    "variant": "256 جيجا، نانو + eSIM",
    "product_url": "https://www.noon.com/egypt-ar/iphone-17-pro-max-silver-256-gigabyte-nano-esim-5g-with-facetime-middle-east-version/N70386268V/p/",
    "price": 101000.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
    "rating": "5 (3)",
    "seller": "ابو علي ستورز"
@@ -3135,7 +3137,7 @@
    "variant": "256 جيجا / 8 جيجا رام",
    "product_url": "https://www.noon.com/egypt-ar/camon-40-dual-sim-galaxy-black-8gb-ram-256gb-4g-middle-east-version/N70169680V/p/",
    "price": 14900.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.5 (21)",
    "seller": "زوني ستور",
@@ -3163,7 +3165,7 @@
    "variant": "256 جيجا، نانو + eSIM",
    "product_url": "https://www.noon.com/egypt-ar/iphone-17-pro-256gb-cosmic-orange-5g-nano-sim-esim-with-facetime-middle-east-version/N70277521V/p/",
    "price": 85500.0,
-   "date": "22 ديسمبر 2026",
+   "date": "23 ديسمبر 2026",
    "read_in": "browser",
    "rating": "4.7 (12)",
    "old_price": 99999,
