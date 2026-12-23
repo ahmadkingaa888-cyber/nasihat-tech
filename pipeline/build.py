@@ -418,6 +418,13 @@ def page(slug, r):
             o.append(f'<p style="font-size:13.5px;color:var(--muted);margin-bottom:14px">أرخص عرض من «{html.escape(who)}» على {html.escape(on)}{offer_flags(who, bo.get("returnable"))} — {html.escape(fresh_line(ver))}</p>')
         else:
             o.append(f'<p style="font-size:13.5px;color:var(--muted);margin-bottom:14px">أرخص سعر من {html.escape(who)} — {html.escape(fresh_line(ver))}</p>')
+        vol_offer = next((x for x in ver if x.get("volatile") and abs(float(x["price"]) - float(low)) < 0.01), None)
+        if vol_offer:
+            win = html.escape(str(vol_offer.get("volatile_window") or ""))
+            o.append('<p style="font-size:13px;color:var(--warn);font-weight:700;margin:-6px 0 14px">'
+                     f'سعر متقلب: الرقم اللي فوق هو آخر قراءة ({html.escape(str(vol_offer.get("date","")))})، '
+                     f'وآخر سعر مستقر كان {money(vol_offer.get("volatile_price"))}' + (f' ({win})' if win else '') +
+                     '. بنعرض آخر قراءة لحد ما السعر يستقر.</p>')
     else:
         o.append(f'<div class="price" style="font-size:21px;margin-bottom:4px">آخر سعر شوفناه {money(oldest["price"])} <small>جنيه</small></div>')
         if all(x.get("unavailable") for x in offers):
