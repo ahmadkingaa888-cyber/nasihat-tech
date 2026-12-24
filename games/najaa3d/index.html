@@ -541,6 +541,9 @@ function initShadow() {
 }
 
 /* ---------- procedural textures ---------- */
+var WSEED = 1;
+function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
+
 var OPT = { fog: 1, grain: 1, debris: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -1357,7 +1360,7 @@ function pickType() {
   var pool = region().mon, keys = [], total = 0, i;
   for (var k in pool) { if (pool[k] > 0) { keys.push([k, pool[k] + G.zone * 0.15]); total += pool[k] + G.zone * 0.15; } }
   if (!keys.length) return 'walker';
-  var r = Math.random() * total;
+  var r = wrnd() * total;
   for (i = 0; i < keys.length; i++) { r -= keys[i][1]; if (r <= 0) return keys[i][0]; }
   return keys[0][0];
 }
@@ -1907,13 +1910,14 @@ function addHouse(B, S, R, x, z, y, ry, seed) {
 
 function buildRegionWorld() {
   var S = shapes(), R = region(), B = new Builder();
+  WSEED = (7919 + (G.zone || 0) * 104729) >>> 0;
   var terr = buildTerrain(B, R);
   G.ground = terr;
   G.nodes = [];
   var used = [];
   function freeSpot(minD) {
     for (var q = 0; q < 90; q++) {
-      var x = -11 + Math.random() * 22, z = -11 + Math.random() * 22;
+      var x = -11 + wrnd() * 22, z = -11 + wrnd() * 22;
       if (Math.abs(x) < 3 && z > 3.5) continue;
       var ok = true;
       for (var i = 0; i < used.length; i++) if (dist2(x, z, used[i][0], used[i][1]) < minD) { ok = false; break; }
@@ -2888,8 +2892,33 @@ function update(dt) {
     var nx2 = clamp(p.x + sx, -CFG.ax, CFG.ax), nz2 = clamp(p.z + sz, -CFG.az, CFG.az);
     if (!VOXEL_MODE) { p.x = nx2; p.z = nz2; }
     else {
-      if (groundAt(nx2, p.z) - gy <= 1.05) p.x = nx2;
-      if (groundAt(p.x, nz2) - gy <= 1.05) p.z = nz2;
+      var stepLen = Math.abs(sx) + Math.abs(sz);
+      var nSteps = Math.max(1, Math.ceil(stepLen / 0.16));
+      var mx = sx / nSteps, mz = sz / nSteps, rr2 = CFG.playerR * 0.92;
+      for (var s4 = 0; s4 < nSteps; s4++) {
+        if (mx !== 0) {
+          var tX = p.x + mx, dirx = mx > 0 ? 1 : -1;
+          if (groundAt(tX + dirx * rr2, p.z) - gy <= 0.58 &&
+              groundAt(tX + dirx * rr2, p.z + rr2) - gy <= 0.58 &&
+              groundAt(tX + dirx * rr2, p.z - rr2) - gy <= 0.58) p.x = tX;
+        }
+        if (mz !== 0) {
+          var tZ = p.z + mz, dirz = mz > 0 ? 1 : -1;
+          if (groundAt(p.x, tZ + dirz * rr2) - gy <= 0.58 &&
+              groundAt(p.x + rr2, tZ + dirz * rr2) - gy <= 0.58 &&
+              groundAt(p.x - rr2, tZ + dirz * rr2) - gy <= 0.58) p.z = tZ;
+        }
+      }
+      if (groundAt(p.x, p.z) - p.y > 1.4) {
+        for (var us = 1; us <= 10; us++) {
+          var ua = 0, found = false;
+          for (ua = 0; ua < 8; ua++) {
+            var ux = p.x + Math.cos(ua * 0.785) * us * 0.35, uz = p.z + Math.sin(ua * 0.785) * us * 0.35;
+            if (groundAt(ux, uz) - p.y <= 0.6) { p.x = ux; p.z = uz; found = true; break; }
+          }
+          if (found) break;
+        }
+      }
     }
     var wantFace = Math.atan2(dz, dx);
     p.face += angDiff(wantFace, p.face) * Math.min(1, dt * 12.0);
