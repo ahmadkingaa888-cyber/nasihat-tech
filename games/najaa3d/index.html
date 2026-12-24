@@ -2936,15 +2936,18 @@ function doAttack(heavy) {
 
 /* nearest enemy inside the weapon's reach, so the player never has to aim */
 function nearestEnemyInReach(range) {
-  var p = G.player, best = null, bd = 1e9;
+  var p = G.player, best = null, bd = 1e9, front = null, fd = 1e9;
   for (var i = 0; i < G.enemies.length; i++) {
     var e = G.enemies[i];
     if (e.dead) continue;
     var d = dist2(e.x, e.z, p.x, p.z);
-    if (d > range + e.r || d > bd) continue;
-    bd = d; best = e;
+    if (d > range + e.r) continue;
+    if (d < bd) { bd = d; best = e; }
+    /* what the player is looking at wins over what is merely closest */
+    var a = Math.abs(angDiff(Math.atan2(e.z - p.z, e.x - p.x), p.face));
+    if (a < 1.05 && d < fd) { fd = d; front = e; }
   }
-  return best;
+  return front || best;
 }
 function nearestNodeInReach(range) {
   var p = G.player, best = null, bd = 1e9;
@@ -3278,9 +3281,14 @@ function update(dt) {
   if (p.landT > 0) p.landT -= dt;
   if (p.atkCd > 0) p.atkCd -= dt;
   tickAttack(dt);
-  if (!p.atk && p.atkCd <= 0 && G.enemies.length) {
-    var auto = nearestEnemyInReach(p.atkRange || wStats().range);
-    if (auto) { p.face = Math.atan2(auto.z - p.z, auto.x - p.x); doAttack(); }
+  G.targetEnemy = null;
+  if (G.enemies.length) {
+    var inReach = nearestEnemyInReach(p.atkRange || wStats().range);
+    if (inReach) G.targetEnemy = inReach;
+    if (inReach && !p.atk && p.atkCd <= 0) {
+      p.face = Math.atan2(inReach.z - p.z, inReach.x - p.x);
+      doAttack();
+    }
   }
   if (p.hitT > 0) p.hitT -= dt;
   tickHut(dt);
@@ -4076,6 +4084,12 @@ function render() {
   }
   if (G.stranger) drawStrangerModel(G.stranger);
   for (i = 0; i < G.enemies.length; i++) { drawEnemyRim(G.enemies[i]); drawEnemyModel(G.enemies[i]); }
+  if (G.targetEnemy && !G.targetEnemy.dead) {
+    var tg = G.targetEnemy;
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+    drawMesh(SH.cyl8, m4model(tg.x, tg.y + 0.05, tg.z, 0, tg.r * 1.5, 0.02, tg.r * 1.5), TEX.cloth, [1, 0.28, 0.2], 0.48, 0);
+    gl.depthMask(true); gl.disable(gl.BLEND);
+  }
   if (G.state !== 'title') { drawPlayerRim(p); drawPlayerModel(p); }
   if (G.cut) drawCut(G.cut);
   for (i = 0; i < G.shots.length; i++) {
