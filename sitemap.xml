@@ -67,6 +67,7 @@
   <url><loc>https://nasihat-tech.pages.dev/components/antenna-cable</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/antenna-spring-contact</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/antenna-switch</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nasihat-tech.pages.dev/components/antenna-tuner</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/antenna</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/audio-amplifier</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/audio-jack</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
@@ -81,16 +82,19 @@
   <url><loc>https://nasihat-tech.pages.dev/components/buck-converter</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/buttons-flex</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/buzzer</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nasihat-tech.pages.dev/components/camera-glass</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/camera-lens</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/camera</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/capacitor-ceramic</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/capacitor-electrolytic</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/capacitor-tantalum</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nasihat-tech.pages.dev/components/charge-pump</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/charging-flex</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/charging-ic</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/charging-port</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/codec</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/color-sensor</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nasihat-tech.pages.dev/components/comparator</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/connector</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/crystal</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/dac</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
@@ -131,14 +135,17 @@
   <url><loc>https://nasihat-tech.pages.dev/components/led-driver</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/led</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/level-shifter</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nasihat-tech.pages.dev/components/light-guide</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/light-sensor</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/magnetometer</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/main-flex</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/memory-card-reader</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nasihat-tech.pages.dev/components/microphone-port</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/microphone</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/mid-frame</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/mosfet</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/motor-driver</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nasihat-tech.pages.dev/components/multiplexer</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/nfc-antenna</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/nfc-chip</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/notification-led</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
@@ -169,6 +176,7 @@
   <url><loc>https://nasihat-tech.pages.dev/components/sub-board</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/supercapacitor</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/tactile-switch</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nasihat-tech.pages.dev/components/temperature-fuse</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/thermal-pad</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/thermal-paste</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://nasihat-tech.pages.dev/components/thermistor</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
