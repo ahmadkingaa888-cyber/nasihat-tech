@@ -3097,6 +3097,7 @@ function stonePerHit() { return G.crafted.pickaxe ? 2 : 1; }
 
 function hitEnemy(e, amount) {
   e.hp -= amount; e.hitT = 0.18; e.knock = 1;
+  if (navigator.vibrate) { try { navigator.vibrate(18); } catch (err) { } }
   spark(e.x, e.y + 0.9, e.z, '#c8503f', 7);
   beep(180, 0.06, 'sawtooth', 0.035, 90);
   floatText(e.x, e.z, '-' + amount, '#ffb4a0', e.h + 0.4);
