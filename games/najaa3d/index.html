@@ -1217,10 +1217,11 @@ function resize() {
 
 /* ---------- world: voxel (default) or the earlier box world ---------- */
 function buildWorld() {
-  if (!VOXEL_MODE) { classicWorld(); return; }
+  if (!VOXEL_MODE) { classicWorld(); buildHut(); return; }
   if (G.voxZone !== G.zone || !VOX.blocks) { genRegion(); G.voxZone = G.zone; }
   G.nodes = []; G.props = [];
   voxMesh();
+  buildHut();
 }
 
 function classicWorld() {
@@ -2184,6 +2185,7 @@ function buildRegionWorld() {
 
 function buildWorld() {
   buildRegionWorld();
+  if (typeof buildHut === 'function') buildHut();
 }
 
 /* ---------- gathering + building ---------- */
@@ -4090,6 +4092,7 @@ function buildHut() {
 function drawHut() {
   if (!hutExists()) return;
   var h = G.hut, y0 = h.floor;
+  var far = dist2(G.player.x, G.player.z, h.x, h.z) > 11;
   var nb = 1 + 2.0 * (G.nightMix || 0);
   var logC = shade(hex('#6f5233'), nb), logD = shade(hex('#573d26'), nb), logL = shade(hex('#836140'), nb);
   var thatch = shade(hex('#b09858'), nb), thatchD = shade(hex('#8d773f'), nb);
@@ -4100,12 +4103,12 @@ function drawHut() {
   part(SH.box, h.x, y0 + 0.10, h.z, 0, h.hw * 2.0, 0.06, h.hd * 2.0, 'bark', hex('#57402a'));
   /* log walls: back, left, right, front with a doorway */
   function logRow(x1, z1, x2, z2, yy) { seg(x1, y0 + yy, z1, x2, y0 + yy, z2, 0.135, 'bark', yy > 1.6 ? logL : logC); }
-  for (i = 0; i < 8; i++) {
-    var yy = 0.22 + i * 0.255;
+  for (i = 0; i < 6; i++) {
+    var yy = 0.26 + i * 0.34;
     logRow(h.x - h.hw, h.z + h.hd, h.x + h.hw, h.z + h.hd, yy);
     logRow(h.x - h.hw, h.z - h.hd, h.x - h.hw, h.z + h.hd, yy);
     logRow(h.x + h.hw, h.z - h.hd, h.x + h.hw, h.z + h.hd, yy);
-    if (yy < 1.75) {
+    if (yy < 1.65) {
       logRow(h.x - h.hw, h.z - h.hd, h.x - HUT.doorW, h.z - h.hd, yy);
       logRow(h.x + HUT.doorW, h.z - h.hd, h.x + h.hw, h.z - h.hd, yy);
     } else {
@@ -4142,6 +4145,7 @@ function drawHut() {
   part(SH.box, lx, ly, lz, 0, 0.17, 0.22, 0.17, 'lava', hex('#ffd894'));
   part(SH.box, lx, ly + 0.17, lz, 0, 0.09, 0.05, 0.09, 'metal', hex('#4a453c'));
   drawSoftQuad(lx, ly - 0.02, lz + 0.10, 0.66, hex('#ffd08a'), 0.50, false);
+  if (!far) {
   /* chest */
   var ch = h.chest;
   part(SH.box, ch.x, y0 + 0.26, ch.z, 0.1, 0.78, 0.44, 0.52, 'bark', plank);
@@ -4160,6 +4164,8 @@ function drawHut() {
   part(SH.box, bn.x + 0.38, y0 + 0.26, bn.z, 0, 0.10, 0.52, 0.10, 'bark', logD);
   part(SH.box, bn.x + 0.1, y0 + 0.64, bn.z, 0.4, 0.42, 0.06, 0.10, 'metal', metal);
   part(SH.box, bn.x - 0.2, y0 + 0.63, bn.z + 0.1, -0.3, 0.10, 0.10, 0.34, 'metal', hex('#8a8f96'));
+  }
+  if (far) return;
   /* firelight inside the doorway, and a warm pool spilling out of it */
   var doorZ = h.z - h.hd;
   drawSoftQuad(h.x, y0 + 0.90, doorZ - 0.03, 1.7, hex('#ff9c4a'), 0.86 + 0.08 * Math.sin(G.time * 5.3), false);
