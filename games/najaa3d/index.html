@@ -50,10 +50,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
   font-size:11.5px;font-weight:800;color:#ffe0d2;text-shadow:0 1px 3px #000}
 
 /* ---------- controls ---------- */
-#musicBtn,#gearBtn{position:fixed;z-index:8;left:12px;width:40px;height:40px;border-radius:12px;
+#musicBtn{display:none}
+#gearBtn{position:fixed;z-index:8;left:18px;width:54px;height:54px;border-radius:12px;
   border:1px solid #ffffff26;background:#101710dd;color:#cfe6cf;font-size:19px;font-family:inherit;line-height:1}
-#musicBtn{top:calc(128px + env(safe-area-inset-top))}
-#gearBtn{top:calc(176px + env(safe-area-inset-top))}
+#gearBtn{top:calc(120px + env(safe-area-inset-top))}
 #musicBtn.off{color:#6d756d;text-decoration:line-through}
 #stickZone{position:fixed;left:0;bottom:0;width:47%;height:44%;touch-action:none;z-index:5}
 #stickBase{position:absolute;width:126px;height:126px;border-radius:50%;
@@ -62,8 +62,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
   transition:opacity .15s}
 #stickKnob{position:absolute;width:56px;height:56px;border-radius:50%;left:35px;top:35px;
   background:radial-gradient(circle at 40% 35%,#f4f0e6,#b9b3a2);box-shadow:0 3px 8px #0008}
-#useBtn{position:fixed;z-index:6;right:calc(30px + env(safe-area-inset-right));
-  bottom:calc(140px + env(safe-area-inset-bottom));width:82px;height:82px;border-radius:50%;
+#useBtn{position:fixed;z-index:6;right:calc(44px + env(safe-area-inset-right));
+  bottom:calc(176px + env(safe-area-inset-bottom));width:92px;height:92px;border-radius:50%;
   border:3px solid #ffffff2e;background:radial-gradient(circle at 45% 35%,#6b4f2c,#2e2214);
   color:#fff;font-size:13px;font-weight:800;font-family:inherit;display:none;
   flex-direction:column;align-items:center;justify-content:center;gap:2px;
@@ -71,6 +71,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
 #useBtn:active{transform:scale(.94)}
 #hutFade{position:fixed;inset:0;z-index:40;background:#000;opacity:0;pointer-events:none;
   transition:opacity .38s ease}
+#menuPanel{position:fixed;inset:0;z-index:21;background:#00000066;display:flex;align-items:center;justify-content:center;padding:16px}
+#menuPanel.hidden{display:none}
+#menuPanel .sheet{width:min(360px,94vw)}
+.menuRow{display:block;width:100%;margin:7px 0;padding:13px 14px;border-radius:12px;border:1px solid #6b5432;background:linear-gradient(#4b3a22,#2a2114);color:#f2e6cc;font-family:inherit;font-weight:800;font-size:15px;text-align:start}
+.menuRow:active{transform:scale(.98)}
 #storePanel{position:fixed;inset:0;z-index:20;background:#00000066;display:flex;
   align-items:center;justify-content:center;padding:16px}
 #storePanel.hidden{display:none}
@@ -82,20 +87,20 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
 .storeBtns button{flex:1;padding:11px 6px;border-radius:10px;border:1px solid #6b5432;
   background:linear-gradient(#5a4526,#332714);color:#f2e6cc;font-family:inherit;font-weight:800;font-size:14px}
 .storeBtns button:active{transform:scale(.97)}
-#attackBtn{position:fixed;z-index:6;right:calc(16px + env(safe-area-inset-right));
-  bottom:calc(30px + env(safe-area-inset-bottom));width:96px;height:96px;border-radius:50%;
+#attackBtn{position:fixed;z-index:6;right:calc(26px + env(safe-area-inset-right));
+  bottom:calc(40px + env(safe-area-inset-bottom));width:118px;height:118px;border-radius:50%;
   border:3px solid #ffffff2e;background:radial-gradient(circle at 45% 35%,#8f2a24,#4d1512);
   color:#fff;font-size:15px;font-weight:800;font-family:inherit;display:flex;
   flex-direction:column;align-items:center;justify-content:center;gap:2px;
   box-shadow:0 6px 18px #0009;touch-action:none}
 #attackBtn:active{transform:scale(.94)}
-#jumpBtn{position:fixed;z-index:6;right:calc(126px + env(safe-area-inset-right));
+#jumpBtn{display:none;position:fixed;z-index:6;right:calc(126px + env(safe-area-inset-right));
   bottom:calc(44px + env(safe-area-inset-bottom));width:66px;height:66px;border-radius:50%;
   border:3px solid #ffffff2e;background:radial-gradient(circle at 45% 35%,#2f4a35,#16281c);
   color:#e8f0e4;display:flex;align-items:center;justify-content:center;
   box-shadow:0 5px 14px #0009;touch-action:none}
 #jumpBtn:active{transform:scale(.94)}
-#craftBtn{position:fixed;z-index:6;right:calc(26px + env(safe-area-inset-right));
+#craftBtn{display:none;position:fixed;z-index:6;right:calc(26px + env(safe-area-inset-right));
   bottom:calc(140px + env(safe-area-inset-bottom));width:78px;height:52px;border-radius:16px;
   border:2px solid #ffffff33;background:#1d2a20ee;color:var(--ink);font-size:16px;
   font-weight:800;font-family:inherit;box-shadow:0 4px 12px #0009;touch-action:none}
@@ -104,7 +109,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
   background:#e0a13f;color:#1a1206;font-size:13px;display:none;align-items:center;
   justify-content:center;font-weight:900}
 #craftBtn.ready .badge{display:flex}
-#buildBtn{position:fixed;z-index:6;right:calc(106px + env(safe-area-inset-right));
+#buildBtn{display:none;position:fixed;z-index:6;right:calc(106px + env(safe-area-inset-right));
   bottom:calc(140px + env(safe-area-inset-bottom));width:74px;height:52px;border-radius:16px;
   border:2px solid #ffffff33;background:#22301fee;color:var(--ink);font-family:inherit;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
@@ -113,7 +118,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
 #buildBtn .bl{font-size:13.5px;font-weight:800;line-height:1.15}
 #buildBtn .bm{font-size:10.5px;color:#9fb08a;font-weight:700;line-height:1.2}
 #buildBtn.no{opacity:.5}
-#weaponBtn{position:fixed;z-index:6;right:calc(20px + env(safe-area-inset-right));
+#weaponBtn{display:none;position:fixed;z-index:6;right:calc(20px + env(safe-area-inset-right));
   bottom:calc(202px + env(safe-area-inset-bottom));width:78px;height:54px;border-radius:16px;
   border:2px solid #ffffff33;background:#171f27ee;color:var(--ink);font-family:inherit;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
@@ -310,6 +315,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
 </button>
 
 <button id="useBtn"><span id="useLbl">افتح</span></button>
+
+<div id="menuPanel" class="hidden">
+  <div class="sheet">
+    <div class="sheetHead"><b id="menuTitle">القائمة</b><button id="closeMenu">×</button></div>
+    <div id="menuBody"></div>
+  </div>
+</div>
 
 <div id="storePanel" class="hidden">
   <div class="sheet">
@@ -877,6 +889,14 @@ var TX = {
     statDaysShort: 'يوم', statKillsShort: 'وحش', statNotesShort: 'أوراق',
     zoneDone: 'خلصت المرحلة %1',
     bannerPortal: 'البوابة فتحت، ادخل للمرحلة الجاية',
+    menuTitle: 'القائمة',
+    menuCraft: 'صناعة',
+    menuWeapon: 'بدّل السلاح',
+    menuBuild: 'ابنِ بلوك',
+    menuJump: 'اقفز',
+    menuSettings: 'الإعدادات',
+    menuSound: 'الصوت',
+    heavyLbl: 'ضربة قوية',
     hutChest: 'افتح الصندوق',
     hutBed: 'نام',
     hutBench: 'اصنع',
@@ -941,6 +961,14 @@ var TX = {
     statDaysShort: 'days', statKillsShort: 'kills', statNotesShort: 'notes',
     zoneDone: 'Level %1 cleared',
     bannerPortal: 'The gate is open, step through',
+    menuTitle: 'Menu',
+    menuCraft: 'Craft',
+    menuWeapon: 'Switch weapon',
+    menuBuild: 'Place block',
+    menuJump: 'Jump',
+    menuSettings: 'Settings',
+    menuSound: 'Sound',
+    heavyLbl: 'Heavy hit',
     hutChest: 'Open the chest',
     hutBed: 'Sleep',
     hutBench: 'Craft',
@@ -2781,23 +2809,26 @@ setInterval(checkRotate, 800);
 
 (function () {
   var drag = null;
-  var block = { stickZone: 1, attackBtn: 1, jumpBtn: 1, craftBtn: 1, buildBtn: 1, weaponBtn: 1, gearBtn: 1, musicBtn: 1, camL: 1, camR: 1 };
+  var block = { stickZone: 1, attackBtn: 1, jumpBtn: 1, craftBtn: 1, buildBtn: 1, weaponBtn: 1, gearBtn: 1, musicBtn: 1, camL: 1, camR: 1, useBtn: 1, menuPanel: 1, storePanel: 1, craftPanel: 1, setPanel: 1 };
   function blocked(t) { while (t && t.id === undefined) t = t.parentNode; return t && block[t.id]; }
   document.addEventListener('touchstart', function (e) {
     if (e.touches.length !== 1) { drag = null; return; }
     var t = e.target;
     if (blocked(t)) { drag = null; return; }
-    drag = { x: e.touches[0].clientX, y: e.touches[0].clientY, moved: 0 };
+    drag = { x: e.touches[0].clientX, y: e.touches[0].clientY, moved: 0, live: false };
   }, { passive: true });
   document.addEventListener('touchmove', function (e) {
     if (!drag || e.touches.length !== 1) return;
     var dx = e.touches[0].clientX - drag.x;
-    if (Math.abs(dx) > 0.5) {
-      G.cam.yaw -= dx * 0.0085;
-      drag.x = e.touches[0].clientX;
-      drag.moved += Math.abs(dx);
-      G.camManual = G.time;
+    if (Math.abs(dx) < 0.5) return;
+    drag.moved += Math.abs(dx);
+    drag.x = e.touches[0].clientX;
+    if (!drag.live) {
+      if (drag.moved < 16) return;      /* dead zone: a tap or a twitch must not move the camera */
+      drag.live = true;
     }
+    G.cam.yaw -= dx * 0.0055;           /* calmer turn */
+    G.camManual = G.time;
   }, { passive: true });
   document.addEventListener('touchend', function () { drag = null; }, { passive: true });
   function holdBtn(id, dir) {
@@ -2873,7 +2904,7 @@ function doJump() {
   beep(430, 0.09, 'sine', 0.03, 640);
 }
 
-function doAttack() {
+function doAttack(heavy) {
   var p = G.player;
   if (G.state !== 'playing' || G.paused || !p) return;
   if (p.atkCd > 0 || p.atk) return;
@@ -2886,6 +2917,43 @@ function doAttack() {
     wind: st.cd * tm.wind, active: st.cd * tm.active, follow: st.cd * tm.follow,
     stop: tm.stop || 0, fired: false, hits: 0
   };
+}
+
+/* nearest enemy inside the weapon's reach, so the player never has to aim */
+function nearestEnemyInReach(range) {
+  var p = G.player, best = null, bd = 1e9;
+  for (var i = 0; i < G.enemies.length; i++) {
+    var e = G.enemies[i];
+    if (e.dead) continue;
+    var d = dist2(e.x, e.z, p.x, p.z);
+    if (d > range + e.r || d > bd) continue;
+    bd = d; best = e;
+  }
+  return best;
+}
+function nearestNodeInReach(range) {
+  var p = G.player, best = null, bd = 1e9;
+  for (var i = 0; i < G.nodes.length; i++) {
+    var n = G.nodes[i];
+    if (n.dead) continue;
+    var d = dist2(n.x, n.z, p.x, p.z);
+    if (d > range + n.r || d > bd) continue;
+    bd = d; best = n;
+  }
+  return best;
+}
+
+/* the one big button: a heavy blow, twice the damage, slower to come back */
+function doHeavy() {
+  var p = G.player;
+  if (G.state !== 'playing' || G.paused || !p) return;
+  if (p.atkCd > 0 || p.atk) return;
+  var st = wStats();
+  var target = st.ranged ? null : nearestEnemyInReach(st.range);
+  if (target) p.face = Math.atan2(target.z - p.z, target.x - p.x);
+  doAttack(true);
+  if (p.atk) { p.atk.mult = 2; p.atkCd = st.cd * 1.6; }
+  beep(300, 0.08, 'sawtooth', 0.03, 180);
 }
 
 /* advance the current swing: damage lands once, at the start of the active window */
@@ -2937,7 +3005,7 @@ function resolveAttack(a) {
     var de = dist2(e.x, e.z, p.x, p.z);
     if (de > st.range + e.r) continue;
     if (Math.abs(angDiff(Math.atan2(e.z - p.z, e.x - p.x), p.face)) > st.arc / 2) continue;
-    hitEnemy(e, st.dmg); hits++;
+    hitEnemy(e, Math.round(st.dmg * (a.mult || 1))); hits++;
   }
   if (!hits) {
     if (VOXEL_MODE) { if (!digBlock()) beep(140, 0.05, 'sine', 0.02, 90); }
@@ -3134,8 +3202,9 @@ function update(dt) {
     p.vx = Math.cos(p.face) * CFG.speed * v.mag; p.vz = Math.sin(p.face) * CFG.speed * v.mag;
     p.walk += dt * (6.2 + 5.4 * v.mag) * Math.max(0.25, v.mag);
     p.moving = true;
-    if (!G.camManual || G.time - G.camManual > 3.0) G.cam.yaw += angDiff(p.face, G.cam.yaw) * Math.min(1, dt * 2.4);
   } else { p.moving = false; p.vx = 0; p.vz = 0; p.walk += dt * 1.2; }
+  /* the camera drifts back behind the player a second after the last touch, walking or standing */
+  if (!G.camManual || G.time - G.camManual > 1.0) G.cam.yaw += angDiff(p.face, G.cam.yaw) * Math.min(1, dt * 2.2);
   if (!VOXEL_MODE) {
     for (var i3 = 0; i3 < G.nodes.length; i3++) {
       var n3 = G.nodes[i3];
@@ -3194,6 +3263,10 @@ function update(dt) {
   if (p.landT > 0) p.landT -= dt;
   if (p.atkCd > 0) p.atkCd -= dt;
   tickAttack(dt);
+  if (!p.atk && p.atkCd <= 0 && G.enemies.length) {
+    var auto = nearestEnemyInReach(p.atkRange || wStats().range);
+    if (auto) { p.face = Math.atan2(auto.z - p.z, auto.x - p.x); doAttack(); }
+  }
   if (p.hitT > 0) p.hitT -= dt;
   tickHut(dt);
   if (G.hintAt && G.time > G.hintAt) { G.hintAt = 0; showBanner(t('bannerNoteHint'), 2.2); }
@@ -4503,6 +4576,7 @@ function nextZone() {
 var ui = {};
 function setHudVisible(on) {
   var els = ['hud', 'stickZone', 'attackBtn', 'weaponBtn', 'craftBtn', 'buildBtn', 'musicBtn', 'gearBtn', 'bossBar', 'useBtn'];
+  var mp = document.getElementById('menuPanel'); if (mp) mp.classList.add('hidden');
   els.forEach(function (id) {
     var e = document.getElementById(id);
     if (!e) return;
@@ -4511,6 +4585,28 @@ function setHudVisible(on) {
     e.style.opacity = on ? '' : '0';
     e.style.pointerEvents = on ? '' : 'none';
   });
+}
+
+function openMenu() {
+  var body = document.getElementById('menuBody');
+  if (!body) return;
+  var rows = [
+    ['menuCraft', function () { document.getElementById('menuPanel').classList.add('hidden'); refreshRecipes(); renderWeaponList(); document.getElementById('craftPanel').classList.remove('hidden'); }],
+    ['menuWeapon', function () { cycleWeapon(); refreshWeaponBtn(); }],
+    ['menuBuild', function () { placeBlock(); }],
+    ['menuJump', function () { doJump(); document.getElementById('menuPanel').classList.add('hidden'); }],
+    ['menuSound', function () { toggleMusic(); buildSettings(); }],
+    ['menuSettings', function () { document.getElementById('menuPanel').classList.add('hidden'); buildSettings(); document.getElementById('setPanel').classList.remove('hidden'); }]
+  ];
+  body.innerHTML = '';
+  rows.forEach(function (r) {
+    var b = document.createElement('button');
+    b.className = 'menuRow'; b.textContent = t(r[0]);
+    b.addEventListener('click', function (e) { e.preventDefault(); r[1](); });
+    body.appendChild(b);
+  });
+  document.getElementById('menuTitle').textContent = t('menuTitle');
+  document.getElementById('menuPanel').classList.remove('hidden');
 }
 
 function cacheUI() {
@@ -4577,7 +4673,19 @@ function init() {
   document.getElementById('endRestart').addEventListener('click', startRun);
   document.getElementById('nextZoneBtn').addEventListener('click', nextZone);
   document.getElementById('noteClose').addEventListener('click', closeNote);
-  document.getElementById('attackBtn').addEventListener('pointerdown', function (e) { e.preventDefault(); doAttack(); });
+  document.getElementById('attackBtn').addEventListener('pointerdown', function (e) { e.preventDefault(); doHeavy(); });
+  document.getElementById('gearBtn').addEventListener('click', function (e) { e.preventDefault(); openMenu(); });
+  /* the play screen keeps one big attack button; everything rare lives in the menu */
+  ['jumpBtn', 'craftBtn', 'buildBtn', 'weaponBtn', 'musicBtn', 'camL', 'camR'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  });
+  document.getElementById('closeMenu').addEventListener('click', function () {
+    document.getElementById('menuPanel').classList.add('hidden');
+  });
+  document.getElementById('menuPanel').addEventListener('click', function (e) {
+    if (e.target.id === 'menuPanel') e.currentTarget.classList.add('hidden');
+  });
   document.getElementById('useBtn').addEventListener('pointerdown', function (e) { e.preventDefault(); hutUse(); });
   document.getElementById('closeStore').addEventListener('click', function () {
     document.getElementById('storePanel').classList.add('hidden');
@@ -4603,13 +4711,6 @@ function init() {
   });
   document.getElementById('craftPanel').addEventListener('click', function (e) {
     if (e.target.id === 'craftPanel') e.currentTarget.classList.add('hidden');
-  });
-  document.getElementById('gearBtn').addEventListener('click', function (e) {
-    e.preventDefault();
-    var panel = document.getElementById('setPanel');
-    var open = panel.classList.contains('hidden');
-    buildSettings();
-    panel.classList.toggle('hidden', !open);
   });
   document.getElementById('closeSet').addEventListener('click', function () {
     document.getElementById('setPanel').classList.add('hidden');
