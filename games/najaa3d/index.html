@@ -62,6 +62,26 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
   transition:opacity .15s}
 #stickKnob{position:absolute;width:56px;height:56px;border-radius:50%;left:35px;top:35px;
   background:radial-gradient(circle at 40% 35%,#f4f0e6,#b9b3a2);box-shadow:0 3px 8px #0008}
+#useBtn{position:fixed;z-index:6;right:calc(30px + env(safe-area-inset-right));
+  bottom:calc(140px + env(safe-area-inset-bottom));width:82px;height:82px;border-radius:50%;
+  border:3px solid #ffffff2e;background:radial-gradient(circle at 45% 35%,#6b4f2c,#2e2214);
+  color:#fff;font-size:13px;font-weight:800;font-family:inherit;display:none;
+  flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  box-shadow:0 6px 18px #0009;touch-action:none}
+#useBtn:active{transform:scale(.94)}
+#hutFade{position:fixed;inset:0;z-index:40;background:#000;opacity:0;pointer-events:none;
+  transition:opacity .38s ease}
+#storePanel{position:fixed;inset:0;z-index:20;background:#00000066;display:flex;
+  align-items:center;justify-content:center;padding:16px}
+#storePanel.hidden{display:none}
+#storePanel .sheet{width:min(340px,94vw)}
+.storeRow{display:flex;justify-content:space-between;align-items:center;padding:7px 2px;
+  border-bottom:1px solid #ffffff14;font-size:14px}
+.storeRow b{font-size:16px;color:#f0dfb8}
+.storeBtns{display:flex;gap:8px;margin-top:12px}
+.storeBtns button{flex:1;padding:11px 6px;border-radius:10px;border:1px solid #6b5432;
+  background:linear-gradient(#5a4526,#332714);color:#f2e6cc;font-family:inherit;font-weight:800;font-size:14px}
+.storeBtns button:active{transform:scale(.97)}
 #attackBtn{position:fixed;z-index:6;right:calc(16px + env(safe-area-inset-right));
   bottom:calc(30px + env(safe-area-inset-bottom));width:96px;height:96px;border-radius:50%;
   border:3px solid #ffffff2e;background:radial-gradient(circle at 45% 35%,#8f2a24,#4d1512);
@@ -288,6 +308,21 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
   <svg width="30" height="30" viewBox="0 0 32 32"><rect x="14" y="3" width="4" height="19" rx="1" fill="#e6ecf2"/><rect x="9" y="21" width="14" height="3.5" rx="1.5" fill="#d8b25a"/><rect x="14" y="24" width="4" height="6" rx="1.5" fill="#7a5330"/></svg>
   <span id="attackLbl">اضرب</span>
 </button>
+
+<button id="useBtn"><span id="useLbl">افتح</span></button>
+
+<div id="storePanel" class="hidden">
+  <div class="sheet">
+    <div class="sheetHead"><b id="storeTitle">صندوق الكوخ</b><button id="closeStore">×</button></div>
+    <div class="storeRow"><span id="storeWoodL">خشب</span><b id="storeWood">0</b></div>
+    <div class="storeRow"><span id="storeStoneL">حجر</span><b id="storeStone">0</b></div>
+    <div class="storeRow"><span id="storeMeatL">لحم</span><b id="storeMeat">0</b></div>
+    <div class="storeRow" style="border:0;opacity:.75;font-size:12px"><span id="storeCarry"></span></div>
+    <div class="storeBtns"><button id="storeDep">خزّن الكل</button><button id="storeTake">هات الكل</button></div>
+  </div>
+</div>
+
+<div id="hutFade"></div>
 
 <div id="craftPanel" class="hidden">
   <div class="sheet">
@@ -842,6 +877,19 @@ var TX = {
     statDaysShort: 'يوم', statKillsShort: 'وحش', statNotesShort: 'أوراق',
     zoneDone: 'خلصت المرحلة %1',
     bannerPortal: 'البوابة فتحت، ادخل للمرحلة الجاية',
+    hutChest: 'افتح الصندوق',
+    hutBed: 'نام',
+    hutBench: 'اصنع',
+    hutSleepNo: 'فيه وحوش حوالين الكوخ، مش وقته',
+    hutSlept: 'نمت... يوم جديد والكوخ محفوظ',
+    storeTitle: 'صندوق الكوخ',
+    storeCarry: 'اللي معاك: خشب / حجر / لحم',
+    storeDeposit: 'خزّن الكل',
+    storeTake: 'هات الكل',
+    storeWood: 'خشب',
+    storeStone: 'حجر',
+    storeMeat: 'لحم',
+    hutBack: 'رجعت للكوخ',
     zoneSub: '%1 خلصت. فاضل %2 مراحل قبل أخوك.',
     nextZone: 'المرحلة اللي بعدها',
     noteClose: 'كمّل',
@@ -893,6 +941,19 @@ var TX = {
     statDaysShort: 'days', statKillsShort: 'kills', statNotesShort: 'notes',
     zoneDone: 'Level %1 cleared',
     bannerPortal: 'The gate is open, step through',
+    hutChest: 'Open the chest',
+    hutBed: 'Sleep',
+    hutBench: 'Craft',
+    hutSleepNo: 'Monsters are too close to sleep',
+    hutSlept: 'You slept. New day, hut saved',
+    storeTitle: 'Hut chest',
+    storeCarry: 'Carrying: wood / stone / meat',
+    storeDeposit: 'Store all',
+    storeTake: 'Take all',
+    storeWood: 'Wood',
+    storeStone: 'Stone',
+    storeMeat: 'Meat',
+    hutBack: 'Back at the hut',
     zoneSub: '%1 is done. %2 levels left before your brother.',
     nextZone: 'Next level',
     noteClose: 'Go on',
@@ -2600,6 +2661,8 @@ function applyLang(save) {
   buildRecipes();
   refreshWeaponBtn();
   buildSettings();
+  var sl = { storeTitle: t('storeTitle'), storeWoodL: t('storeWood'), storeStoneL: t('storeStone'), storeMeatL: t('storeMeat'), storeDep: t('storeDeposit'), storeTake: t('storeTake') };
+  for (var sk in sl) { var se = document.getElementById(sk); if (se) se.textContent = sl[sk]; }
   refreshHUD(true);
   if (G.boss) showBossBar();
 }
@@ -3130,6 +3193,7 @@ function update(dt) {
   if (p.atkCd > 0) p.atkCd -= dt;
   tickAttack(dt);
   if (p.hitT > 0) p.hitT -= dt;
+  tickHut(dt);
   if (G.hintAt && G.time > G.hintAt) { G.hintAt = 0; showBanner(t('bannerNoteHint'), 2.2); }
 
   if (G.zone === 0 && !G.metStranger && G.time > 6) meetStranger();
@@ -3287,7 +3351,12 @@ function restartLevel() {
   G.zoneNights = 0; G.zoneCleared = false; G.cutStarted = false; G.cut = null;
   G.day++;
   G.player.hp = G.player.maxhp; G.player.hunger = 100;
-  G.player.x = 0; G.player.z = 7; G.player.atkCd = 0; G.player.atkT = 0; G.player.hitT = 0;
+  if (G.hut) {
+    G.player.x = G.hut.door.x; G.player.z = G.hut.door.z;
+    G.player.face = Math.PI / 2;
+    showBanner(t('hutBack'), 2.2);
+  } else { G.player.x = 0; G.player.z = 7; }
+  G.player.atkCd = 0; G.player.atkT = 0; G.player.hitT = 0;
   G.player.atk = null; G.hitStop = 0; G.camForce = null;
   G.cam = { yaw: G.player.face, x: 0, y: 4.2, z: 14 };
   G.phase = 'day'; G.phaseT = CFG.dayLen;
@@ -3904,6 +3973,7 @@ function render() {
     var w = G.world[i];
     drawMesh(w.mesh, IDENTM, w.tex, w.tint, 1);
   }
+  drawHut();
   drawNote();
   for (i = 0; i < G.pickups.length; i++) drawPickupItem(G.pickups[i]);
   drawCampfire();
@@ -3965,6 +4035,244 @@ function drawOverlay() {
     fxc.fillText(tx.txt, q.x, q.y);
   }
   fxc.globalAlpha = 1;
+}
+/* ================= the starting hut ================= */
+/* soft radial quad (alpha-blended), used for the lantern's light on the ground */
+function drawSoftQuad(x, y, z, size, col, alpha, flat) {
+  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+  var m = m4model(x, y, z, 0, size, size, 1);
+  if (flat !== false) m = m4mul(m, m4rx(-1.5708));
+  drawMesh(SH.quad, m, TEX.soft, col, alpha, 1);
+  gl.depthMask(true); gl.disable(gl.BLEND);
+}
+
+var HUT = { x: -5.6, z: 10.2, hw: 2.0, hd: 1.7, doorW: 0.55, wallH: 2.0 };
+
+function hutExists() { return G.zone === 0 && !!G.hut; }
+
+function buildHut() {
+  G.hut = null;
+  if (G.zone !== 0) return;
+  var h = { x: HUT.x, z: HUT.z, hw: HUT.hw, hd: HUT.hd };
+  h.chest = { x: HUT.x + 1.15, z: HUT.z + 0.8, label: 'hutChest' };
+  h.bed = { x: HUT.x - 1.15, z: HUT.z + 0.75, label: 'hutBed' };
+  h.bench = { x: HUT.x + 1.2, z: HUT.z - 0.95, label: 'hutBench' };
+  h.lamp = { x: HUT.x, z: HUT.z - HUT.hd - 0.30, y: groundAt(HUT.x, HUT.z) + 1.90 };
+  h.door = { x: HUT.x, z: HUT.z - HUT.hd - 0.6 };
+  h.floor = groundAt(HUT.x, HUT.z);
+  G.hut = h;
+  /* clear the ground it stands on */
+  var k;
+  for (k = G.nodes.length - 1; k >= 0; k--) {
+    if (dist2(G.nodes[k].x, G.nodes[k].z, h.x, h.z) < 3.6) G.nodes.splice(k, 1);
+  }
+  for (k = G.props.length - 1; k >= 0; k--) {
+    if (!G.props[k].hut && dist2(G.props[k].x, G.props[k].z, h.x, h.z) < 3.6) G.props.splice(k, 1);
+  }
+  G.store = G.store || { wood: 0, stone: 0, meat: 0 };
+  /* walls stop the player: one prop per wall piece, the doorway stays open */
+  var y0 = h.floor, i;
+  function wallProp(x, z) { G.props.push({ x: x, z: z, r: 0.42, hut: 1 }); }
+  for (i = -h.hw; i <= h.hw + 0.01; i += 0.66) {
+    wallProp(h.x + i, h.z + h.hd);                     // back wall
+  }
+  for (i = -h.hd; i <= h.hd + 0.01; i += 0.66) {
+    wallProp(h.x - h.hw, h.z + i);                     // left wall
+    wallProp(h.x + h.hw, h.z + i);                     // right wall
+  }
+  for (i = -h.hw; i <= h.hw + 0.01; i += 0.66) {
+    if (Math.abs(i) < HUT.doorW + 0.15) continue;      // doorway
+    wallProp(h.x + i, h.z - h.hd);                     // front wall
+  }
+}
+
+/* ---------- drawing ---------- */
+function drawHut() {
+  if (!hutExists()) return;
+  var h = G.hut, y0 = h.floor;
+  var logC = hex('#6f5233'), logD = hex('#573d26'), logL = hex('#836140');
+  var thatch = hex('#a08a52'), thatchD = hex('#84703c');
+  var plank = hex('#7d5636'), metal = hex('#b3bcc6');
+  var i;
+  /* stone footing + floor */
+  part(SH.box, h.x, y0 + 0.05, h.z, 0, h.hw * 2.2, 0.14, h.hd * 2.2, 'stone', hex('#7b776d'));
+  part(SH.box, h.x, y0 + 0.10, h.z, 0, h.hw * 2.0, 0.06, h.hd * 2.0, 'bark', hex('#57402a'));
+  /* log walls: back, left, right, front with a doorway */
+  function logRow(x1, z1, x2, z2, yy) { seg(x1, y0 + yy, z1, x2, y0 + yy, z2, 0.135, 'bark', yy > 1.6 ? logL : logC); }
+  for (i = 0; i < 8; i++) {
+    var yy = 0.22 + i * 0.255;
+    logRow(h.x - h.hw, h.z + h.hd, h.x + h.hw, h.z + h.hd, yy);
+    logRow(h.x - h.hw, h.z - h.hd, h.x - h.hw, h.z + h.hd, yy);
+    logRow(h.x + h.hw, h.z - h.hd, h.x + h.hw, h.z + h.hd, yy);
+    if (yy < 1.75) {
+      logRow(h.x - h.hw, h.z - h.hd, h.x - HUT.doorW, h.z - h.hd, yy);
+      logRow(h.x + HUT.doorW, h.z - h.hd, h.x + h.hw, h.z - h.hd, yy);
+    } else {
+      logRow(h.x - h.hw, h.z - h.hd, h.x + h.hw, h.z - h.hd, yy);
+    }
+  }
+  /* corner posts */
+  var cx4 = [[-1, -1], [1, -1], [-1, 1], [1, 1]];
+  for (i = 0; i < 4; i++) {
+    part(SH.cyl8, h.x + cx4[i][0] * h.hw, y0 + 1.0, h.z + cx4[i][1] * h.hd, 0, 0.13, 2.0, 0.13, 'bark', logD);
+  }
+  /* doorway frame + lintel */
+  part(SH.box, h.x - HUT.doorW - 0.06, y0 + 1.05, h.z - h.hd, 0, 0.14, 2.1, 0.16, 'bark', logD);
+  part(SH.box, h.x + HUT.doorW + 0.06, y0 + 1.05, h.z - h.hd, 0, 0.14, 2.1, 0.16, 'bark', logD);
+  part(SH.box, h.x, y0 + 2.16, h.z - h.hd, 0, HUT.doorW * 2 + 0.34, 0.18, 0.2, 'bark', logL);
+  /* window on the right wall: frame + a dark opening */
+  part(SH.box, h.x + h.hw - 0.02, y0 + 1.32, h.z + 0.05, 0, 0.10, 0.60, 1.0, 'bark', hex('#241a12'));
+  part(SH.box, h.x + h.hw + 0.02, y0 + 1.62, h.z + 0.05, 0, 0.08, 0.08, 1.12, 'bark', logL);
+  part(SH.box, h.x + h.hw + 0.02, y0 + 0.98, h.z + 0.05, 0, 0.08, 0.08, 1.12, 'bark', logL);
+  /* stepped thatch roof, two slopes with an overhang */
+  for (i = 0; i < 4; i++) {
+    var ry = y0 + 2.22 + i * 0.22, rz = 0.45 * i;
+    part(SH.box, h.x, ry, h.z - h.hd - 0.28 + rz, 0, h.hw * 2.35, 0.16, 0.62, 'bark', i % 2 ? thatchD : thatch);
+    part(SH.box, h.x, ry, h.z + h.hd + 0.28 - rz, 0, h.hw * 2.35, 0.16, 0.62, 'bark', i % 2 ? thatch : thatchD);
+  }
+  part(SH.box, h.x, y0 + 3.12, h.z, 0, h.hw * 2.4, 0.16, 0.42, 'bark', thatchD);
+  /* chimney */
+  part(SH.box, h.x + 1.1, y0 + 2.9, h.z + 0.9, 0, 0.34, 0.9, 0.34, 'stone', hex('#6d6a62'));
+  /* lantern over the door */
+  var lx = h.lamp.x, lz = h.lamp.z, ly = h.lamp.y;
+  seg(h.x, y0 + 2.16, h.z - h.hd, lx, ly + 0.30, lz, 0.02, 'bark', hex('#3a2a1e'));
+  part(SH.box, lx, ly, lz, 0, 0.20, 0.26, 0.20, 'metal', metal);
+  part(SH.box, lx, ly - 0.02, lz, 0, 0.15, 0.19, 0.15, 'lava', hex('#ffe0a0'));
+  part(SH.box, lx, ly + 0.15, lz, 0, 0.10, 0.05, 0.10, 'metal', hex('#7d848c'));
+  drawSoftQuad(lx, ly + 0.02, lz + 0.14, 2.6, hex('#ffc878'), 0.70, false);
+  /* chest */
+  var ch = h.chest;
+  part(SH.box, ch.x, y0 + 0.26, ch.z, 0.1, 0.78, 0.44, 0.52, 'bark', plank);
+  part(SH.box, ch.x, y0 + 0.50, ch.z, 0.1, 0.80, 0.10, 0.54, 'bark', logL);
+  part(SH.box, ch.x, y0 + 0.30, ch.z, 0.1, 0.06, 0.40, 0.56, 'metal', metal);
+  /* bed */
+  var bd = h.bed;
+  part(SH.box, bd.x, y0 + 0.22, bd.z, 0, 0.92, 0.22, 1.55, 'bark', plank);
+  part(SH.box, bd.x, y0 + 0.38, bd.z + 0.1, 0, 0.84, 0.16, 1.3, 'cloth', hex('#6d6a58'));
+  part(SH.box, bd.x, y0 + 0.44, bd.z - 0.52, 0, 0.6, 0.14, 0.34, 'cloth', hex('#8d8873'));
+  part(SH.box, bd.x, y0 + 0.40, bd.z + 0.78, 0, 0.94, 0.9, 0.12, 'bark', logD);
+  /* crafting bench */
+  var bn = h.bench;
+  part(SH.box, bn.x, y0 + 0.52, bn.z, 0, 0.96, 0.12, 0.62, 'bark', plank);
+  part(SH.box, bn.x - 0.38, y0 + 0.26, bn.z, 0, 0.10, 0.52, 0.10, 'bark', logD);
+  part(SH.box, bn.x + 0.38, y0 + 0.26, bn.z, 0, 0.10, 0.52, 0.10, 'bark', logD);
+  part(SH.box, bn.x + 0.1, y0 + 0.64, bn.z, 0.4, 0.42, 0.06, 0.10, 'metal', metal);
+  part(SH.box, bn.x - 0.2, y0 + 0.63, bn.z + 0.1, -0.3, 0.10, 0.10, 0.34, 'metal', hex('#8a8f96'));
+  /* firelight inside the doorway, and a warm pool spilling out of it */
+  var doorZ = h.z - h.hd;
+  drawSoftQuad(h.x, y0 + 1.00, doorZ - 0.03, 2.6, hex('#ff9c4a'), 0.86 + 0.08 * Math.sin(G.time * 5.3), false);
+  drawSoftQuad(h.x, y0 + 0.06, doorZ - 0.85, 5.0, hex('#ffb35a'), 0.92 + 0.10 * Math.sin(G.time * 3.1));
+  drawSoftQuad(h.x, y0 + 1.20, doorZ - 0.06, 4.6, hex('#ff9a4a'), 0.16, false);
+  drawSoftQuad(lx, y0 + 0.05, lz, 3.0, hex('#ffc878'), 0.60);
+}
+
+/* ---------- interaction ---------- */
+function hutNear() {
+  if (!hutExists() || G.state !== 'playing' || G.paused) return null;
+  var p = G.player, h = G.hut, best = null, bd = 1.7;
+  var list = [h.chest, h.bed, h.bench];
+  for (var i = 0; i < list.length; i++) {
+    var d = dist2(p.x, p.z, list[i].x, list[i].z);
+    if (d < bd) { bd = d; best = list[i]; }
+  }
+  return best;
+}
+
+function tickHut(dt) {
+  var el = document.getElementById('useBtn');
+  if (!el) return;
+  var near = hutNear();
+  if (!near) { if (el.style.display !== 'none') el.style.display = 'none'; return; }
+  var lbl = near === G.hut.chest ? t('hutChest') : (near === G.hut.bed ? t('hutBed') : t('hutBench'));
+  if (el.style.display === 'none' || el.dataset.k !== near.label) {
+    el.style.display = 'flex'; el.dataset.k = near.label;
+    document.getElementById('useLbl').textContent = lbl;
+  }
+}
+
+function hutUse() {
+  var near = hutNear();
+  if (!near) return;
+  if (near === G.hut.chest) openStore();
+  else if (near === G.hut.bed) hutSleep();
+  else { __dbg.craftOpen(true); }
+}
+
+/* storage */
+function openStore() {
+  var p = document.getElementById('storePanel');
+  if (!p) return;
+  p.classList.remove('hidden');
+  renderStore();
+}
+function renderStore() {
+  var s = G.store || (G.store = { wood: 0, stone: 0, meat: 0 });
+  document.getElementById('storeWood').textContent = s.wood;
+  document.getElementById('storeStone').textContent = s.stone;
+  document.getElementById('storeMeat').textContent = s.meat;
+  document.getElementById('storeCarry').textContent = t('storeCarry') + ' ' + G.wood + ' / ' + G.stone + ' / ' + G.meat;
+}
+function storeDeposit() {
+  var s = G.store;
+  s.wood += G.wood; s.stone += G.stone; s.meat += G.meat;
+  G.wood = 0; G.stone = 0; G.meat = 0;
+  refreshHUD(true); renderStore();
+  beep(300, 0.10, 'triangle', 0.04, 420);
+}
+function storeTake() {
+  var s = G.store;
+  G.wood += s.wood; G.stone += s.stone; G.meat += s.meat;
+  s.wood = 0; s.stone = 0; s.meat = 0;
+  refreshHUD(true); renderStore();
+  beep(360, 0.10, 'triangle', 0.04, 300);
+}
+
+/* bed: sleep to dawn, heal, save */
+function hutSleep() {
+  var p = G.player;
+  var danger = 0;
+  for (var i = 0; i < G.enemies.length; i++) {
+    var e = G.enemies[i];
+    if (!e.dead && dist2(e.x, e.z, p.x, p.z) < 9) danger++;
+  }
+  if (danger) { showBanner(t('hutSleepNo'), 2.0); beep(150, 0.14, 'square', 0.04, 90); return; }
+  var fade = document.getElementById('hutFade');
+  if (fade) { fade.style.opacity = '1'; }
+  setTimeout(function () {
+    G.phase = 'day'; G.phaseT = CFG.dayLen; G.day++;
+    G.enemies = []; G.shots = []; G.boss = null; G.bossSpawned = false;
+    p.hp = p.maxhp; p.hunger = Math.min(100, p.hunger + 35);
+    refreshHUD(true);
+    hutSave();
+    if (fade) fade.style.opacity = '0';
+    showBanner(t('hutSlept'), 2.4);
+  }, 420);
+}
+
+/* save + load */
+function hutSave() {
+  try {
+    localStorage.setItem('najaa_hut', JSON.stringify({
+      v: 1, zone: G.zone, day: G.day, wood: G.wood, stone: G.stone, meat: G.meat,
+      kills: G.kills, gathered: G.gathered, crafted: G.crafted, inv: G.inv,
+      equipped: G.equipped, store: G.store
+    }));
+  } catch (e) { }
+}
+function hutLoad() {
+  try {
+    var raw = localStorage.getItem('najaa_hut');
+    if (!raw) return false;
+    var s = JSON.parse(raw);
+    if (!s || s.v !== 1) return false;
+    G.day = s.day || 1; G.wood = s.wood || 0; G.stone = s.stone || 0; G.meat = s.meat || 0;
+    G.kills = s.kills || 0; G.gathered = s.gathered || 0;
+    if (s.crafted) G.crafted = s.crafted;
+    if (s.inv) G.inv = s.inv;
+    if (s.equipped) G.equipped = s.equipped;
+    if (s.store) G.store = s.store;
+    return true;
+  } catch (e) { return false; }
 }
 /* ================= story beats ================= */
 function meetStranger() {
@@ -4165,6 +4473,8 @@ function nextZone() {
   document.getElementById('zoneScreen').classList.add('hidden');
   G.player.x = 0; G.player.z = 7;
   buildWorld();
+  buildHut();
+  hutLoad();
   G.player.y = groundAt(0, 7); G.player.gy = G.player.y;
   G.cam = { yaw: -Math.PI / 2, x: 0, y: G.player.y + 3.15, z: 13 };
   spawnNote(); spawnPickup();
@@ -4180,7 +4490,7 @@ function nextZone() {
 /* ================= HUD ================= */
 var ui = {};
 function setHudVisible(on) {
-  var els = ['hud', 'stickZone', 'attackBtn', 'weaponBtn', 'craftBtn', 'buildBtn', 'musicBtn', 'gearBtn', 'bossBar'];
+  var els = ['hud', 'stickZone', 'attackBtn', 'weaponBtn', 'craftBtn', 'buildBtn', 'musicBtn', 'gearBtn', 'bossBar', 'useBtn'];
   els.forEach(function (id) {
     var e = document.getElementById(id);
     if (!e) return;
@@ -4256,6 +4566,15 @@ function init() {
   document.getElementById('nextZoneBtn').addEventListener('click', nextZone);
   document.getElementById('noteClose').addEventListener('click', closeNote);
   document.getElementById('attackBtn').addEventListener('pointerdown', function (e) { e.preventDefault(); doAttack(); });
+  document.getElementById('useBtn').addEventListener('pointerdown', function (e) { e.preventDefault(); hutUse(); });
+  document.getElementById('closeStore').addEventListener('click', function () {
+    document.getElementById('storePanel').classList.add('hidden');
+  });
+  document.getElementById('storePanel').addEventListener('click', function (e) {
+    if (e.target.id === 'storePanel') e.currentTarget.classList.add('hidden');
+  });
+  document.getElementById('storeDep').addEventListener('click', function () { storeDeposit(); });
+  document.getElementById('storeTake').addEventListener('click', function () { storeTake(); });
   document.getElementById('weaponBtn').addEventListener('click', function (e) { e.preventDefault(); cycleWeapon(); });
   var bb = document.getElementById('buildBtn');
   if (bb) bb.addEventListener('pointerdown', function (e) { e.preventDefault(); placeBlock(); });
@@ -4293,6 +4612,8 @@ function init() {
   };
   G.cam = { yaw: -Math.PI / 2, x: 0, y: 3.2, z: 13 };
   buildWorld();
+  buildHut();
+  hutLoad();
   G.player.y = groundAt(0, 7); G.player.gy = G.player.y;
   G.cam.y = G.player.y + 3.15; G.cam.z = 13;
   spawnNote();
