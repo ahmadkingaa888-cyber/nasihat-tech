@@ -238,6 +238,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
   #camL{right:56px;bottom:calc(198px + env(safe-area-inset-bottom));width:42px;height:42px}
   #camR{right:10px;bottom:calc(198px + env(safe-area-inset-bottom));width:42px;height:42px}
 }
+#fade{position:fixed;inset:0;z-index:40;background:#05070a;opacity:0;pointer-events:none;
+  transition:opacity .42s ease}
+#fade.on{opacity:1}
 </style>
 </head>
 <body>
@@ -299,6 +302,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
 
 <div id="banner"></div>
 
+<div id="fade"></div>
 <div id="rotateHint">لف الموبايل بالعرض</div>
 <div id="vignette"></div>
 <div id="grain"></div>
@@ -822,6 +826,7 @@ var TX = {
     statDays: 'يوم عشتهم', statKills: 'وحش قتلتهم', statRes: 'موارد جمعتها',
     statDaysShort: 'يوم', statKillsShort: 'وحش', statNotesShort: 'أوراق',
     zoneDone: 'خلصت المرحلة %1',
+    bannerPortal: 'البوابة فتحت، ادخل للمرحلة الجاية',
     zoneSub: '%1 خلصت. فاضل %2 مراحل قبل أخوك.',
     nextZone: 'المرحلة اللي بعدها',
     noteClose: 'كمّل',
@@ -872,6 +877,7 @@ var TX = {
     statDays: 'days survived', statKills: 'monsters killed', statRes: 'resources gathered',
     statDaysShort: 'days', statKillsShort: 'kills', statNotesShort: 'notes',
     zoneDone: 'Level %1 cleared',
+    bannerPortal: 'The gate is open, step through',
     zoneSub: '%1 is done. %2 levels left before your brother.',
     nextZone: 'Next level',
     noteClose: 'Go on',
@@ -2737,7 +2743,7 @@ function startRun() {
   G.inv = { axe: 1, sword: 0, spear: 0, bow: 0 };
   G.equipped = 'axe';
   G.campfire = null;
-  G.enemies = []; G.texts = []; G.sparks = []; G.shots = []; G.pickups = [];
+  G.enemies = []; G.texts = []; G.sparks = []; G.shots = []; G.pickups = []; G.portal = null;
   G.boss = null; G.bossSpawned = false;
   G.stranger = null; G.metStranger = false; hideVoice(); cancelEndVoice();
   G.cut = null; G.cutStarted = false; G.finaleDone = false; G.nightT = 0;
@@ -3193,6 +3199,7 @@ function update(dt) {
     if (G.nightT > 6) startCut();
   } else if (G.phase !== 'night') G.nightT = 0;
   if (!G.zoneCleared && zoneReady()) clearZone();
+  if (G.portal) tickPortal(dt);
 
   for (var t2 = G.texts.length - 1; t2 >= 0; t2--) {
     var tx2 = G.texts[t2];
@@ -3579,6 +3586,45 @@ function drawCampfire() {
     part(SH.sphereLo, cf.x + Math.sin(em * 2.3 + G.time * 1.7) * 0.22 * ek, y + 0.45 + et * 1.15, cf.z + Math.cos(em * 1.9 + G.time * 1.3) * 0.22 * ek, 0, 0.035, 0.035, 0.035, 'lava', hex(em % 2 ? '#ffd08a' : '#ff8a3a'));
   }
 }
+function drawPortal() {
+  var q = G.portal;
+  if (!q) return;
+  var up = q.up, op = q.open;
+  var lift = (1 - up) * -3.4;
+  var y = q.y + lift, R = region();
+  var col = hex(R.tagCol || '#8fd6c0');
+  var stone = hex('#4a4740');
+  var a = q.ang;
+  var cf = Math.cos(a), sf = Math.sin(a);
+  function P(side, up2, fwd) { return { x: q.x + cf * fwd - sf * side, z: q.z + sf * fwd + cf * side, y: y + up2 }; }
+  for (var i = 0; i < 2; i++) {
+    var side = i ? 0.95 : -0.95;
+    var p1 = P(side, 1.55, 0);
+    drawMesh(SH.box, m4model(p1.x, p1.y, p1.z, a, 0.55, 3.1, 0.55), TEX.stone, stone);
+    drawMesh(SH.box, m4model(p1.x, p1.y + 1.62, p1.z, a, 0.62, 0.28, 0.62), TEX.stone, shade(stone, 1.15));
+  }
+  var top = P(0, 3.05, 0);
+  drawMesh(SH.box, m4model(top.x, top.y, top.z, a, 2.5, 0.5, 0.6), TEX.stone, shade(stone, 0.92));
+  drawMesh(SH.box, m4model(top.x, top.y + 0.34, top.z, a, 1.7, 0.26, 0.5), TEX.stone, shade(stone, 1.1));
+  if (op > 0.01) {
+    var c = P(0, 1.5, 0);
+    drawMesh(SH.box, m4model(c.x, c.y, c.z, a + 1.5708, 1.75 * op, 2.9 * op, 0.05), TEX.lava, [col[0] * 1.9 + 0.2, col[1] * 1.9 + 0.2, col[2] * 1.9 + 0.2]);
+    drawMesh(SH.box, m4model(c.x, c.y, c.z - 0.04, a + 1.5708, 1.15 * op, 2.4 * op, 0.04), TEX.lava, [1.8, 1.7, 1.5]);
+    for (var k = 0; k < 3; k++) {
+      var ang2 = G.time * 1.6 + k * 2.09;
+      drawMesh(SH.box, m4model(c.x + Math.cos(ang2) * 0.45, c.y + Math.sin(ang2 * 1.7) * 0.7, c.z + Math.sin(ang2) * 0.18, ang2, 0.34, 0.34, 0.05), TEX.lava, [1, 1, 1]);
+    }
+  }
+  for (var b2 = 0; b2 < 8; b2++) {
+    var ba = b2 / 8 * 6.283 + G.time * 0.4;
+    var bp = P(Math.cos(ba) * 1.45, 0.10, Math.sin(ba) * 1.1);
+    drawMesh(SH.box, m4model(bp.x, bp.y, bp.z, ba, 0.34, 0.10, 0.16), TEX.lava, [col[0] * 1.2, col[1] * 1.2, col[2] * 1.2]);
+  }
+  var bob = Math.sin(G.time * 3.2) * 0.16;
+  var arrow = P(0, 4.15 + bob, 0);
+  drawMesh(SH.cone, m4model(arrow.x, arrow.y, arrow.z, 0, 0.30, -0.62, 0.30), TEX.metal, [1.5, 1.35, 1.0]);
+}
+
 function drawStrangerModel(s) {
   var f = Math.atan2(G.player.z - s.z, G.player.x - s.x);
   var y = groundAt(s.x, s.z);
@@ -3661,11 +3707,19 @@ function render() {
     if (td < bdL && td < 90) { bdL = td; bestL = tr; }
   }
   if (cfx) { var cd = dist2(cfx.x, cfx.z, G.player.x, G.player.z); if (cd > bdL && bestL) cfx = bestL; }
+  if (G.portal && G.portal.open > 0.3) {
+    var pq = G.portal, pcol = hex(region().tagCol || '#8fd6c0');
+    gl.uniform3f(U.lightPos, pq.x, pq.y + 1.6, pq.z);
+    gl.uniform3f(U.lightCol, (0.5 + pcol[0] * 0.9) * (0.6 + 0.5 * nmix), (0.5 + pcol[1] * 0.9) * (0.6 + 0.5 * nmix), (0.5 + pcol[2] * 0.9) * (0.6 + 0.5 * nmix));
+    gl.uniform1f(U.lightR, 9.0);
+    cfx = { x: pq.x, z: pq.z, y: pq.y, own: 1, portal: 1 };
+  }
   if (!cfx && nmix > 0.32) {
     cfx = { x: G.player.x, z: G.player.z, y: G.player.y + 0.9, own: 1 };
   }
   if (cfx) {
-    if (cfx.own) {
+    if (cfx.portal) { /* already set above */ }
+    else if (cfx.own) {
       gl.uniform3f(U.lightPos, cfx.x, cfx.y, cfx.z);
       gl.uniform3f(U.lightCol, 1.35 * nmix, 0.82 * nmix, 0.38 * nmix);
       gl.uniform1f(U.lightR, 7.4);
@@ -3692,6 +3746,7 @@ function render() {
   drawNote();
   for (i = 0; i < G.pickups.length; i++) drawPickupItem(G.pickups[i]);
   drawCampfire();
+  drawPortal();
   for (var lv = 0; lv < 9; lv++) {
     var lt = G.time * 0.5 + lv * 0.73, la = lv * 2.4 + Math.sin(lt) * 0.9, lr = 2.0 + (lv % 3) * 1.5;
     var lxp = p.x + Math.cos(la) * lr, lzp = p.z + Math.sin(la) * lr;
@@ -3891,21 +3946,58 @@ function renderEndStats() {
     '<div><b>' + G.notesRead.length + '/' + ZONES.length + '</b><span>' + t('statNotesShort') + '</span></div>';
 }
 function clearZone() {
-  G.zoneCleared = true; G.paused = true; resetStick();
-  setHudVisible(false);
+  G.zoneCleared = true; resetStick();
   var last = G.zone >= ZONES.length - 1;
+  if (last) { G.paused = true; setHudVisible(false); }
   if (last) {
     document.getElementById('endTitle').textContent = say(ENDING.title);
     renderEndText(); renderEndStats();
     document.getElementById('endScreen').classList.remove('hidden');
     startEndVoice();
   } else {
-    document.getElementById('zoneTitle').textContent = t('zoneDone', levelNo());
-    document.getElementById('zoneSub').textContent = t('zoneSub', zName(), ZONES.length - levelNo());
-    document.getElementById('zoneScreen').classList.remove('hidden');
+    spawnPortal();
   }
   beep(440, 0.3, 'triangle', 0.06, 660);
 }
+function spawnPortal() {
+  var p = G.player;
+  var ang = p.face;
+  var px = clamp(p.x + Math.cos(ang) * 3.0, -CFG.ax + 2, CFG.ax - 2);
+  var pz = clamp(p.z + Math.sin(ang) * 3.0, -CFG.az + 2, CFG.az - 2);
+  G.portal = { x: px, z: pz, y: groundAt(px, pz), t: 0, up: 0, open: 0, ang: ang, done: false };
+  showBanner(t('bannerPortal'), 2.4);
+  beep(180, 0.5, 'sine', 0.05, 420);
+  spark(px, 0.4, pz, '#c9b98a', 18);
+}
+
+function tickPortal(dt) {
+  var q = G.portal;
+  if (!q || q.done) return;
+  q.t += dt;
+  q.up = Math.min(1, q.t / 1.15);
+  if (q.up < 1 && Math.random() < 0.55) spark(q.x + (Math.random() - 0.5) * 2.4, 0.15, q.z + (Math.random() - 0.5) * 2.4, '#a89a72', 1);
+  if (q.up >= 1) {
+    if (q.open === 0) beep(520, 0.4, 'sine', 0.05, 780);
+    q.open = Math.min(1, (q.t - 1.15) / 0.7);
+  }
+  var p = G.player;
+  if (q.open > 0.85 && dist2(p.x, p.z, q.x, q.z) < 1.35) {
+    q.done = true;
+    goThroughPortal();
+  }
+}
+
+function goThroughPortal() {
+  var f = document.getElementById('fade');
+  if (f) { f.classList.add('on'); }
+  beep(320, 0.35, 'sine', 0.05, 900);
+  setTimeout(function () {
+    G.portal = null;
+    nextZone();
+    if (f) setTimeout(function () { f.classList.remove('on'); }, 120);
+  }, 480);
+}
+
 function nextZone() {
   G.zone++; G.zoneNights = 0; G.zoneCleared = false;
   G.enemies = []; G.shots = []; G.paused = false;
