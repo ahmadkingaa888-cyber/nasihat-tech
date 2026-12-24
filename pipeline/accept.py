@@ -81,7 +81,12 @@ def stable_window(slug, row, stable, first_jump_iso):
     def ar(iso):
         d = datetime.date.fromisoformat(iso)
         return "%d %s" % (d.day, _AR[d.month - 1])
-    return ar(dates[0]) if dates[0] == dates[-1] else "%s-%s" % (ar(dates[0]), ar(dates[-1]))
+    if dates[0] == dates[-1]:
+        return ar(dates[0])
+    d0, d1 = datetime.date.fromisoformat(dates[0]), datetime.date.fromisoformat(dates[-1])
+    if d0.month == d1.month:
+        return "%d-%d %s" % (d0.day, d1.day, _AR[d1.month - 1])
+    return "%s-%s" % (ar(dates[0]), ar(dates[-1]))
 
 
 def numbers(text):
