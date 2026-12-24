@@ -617,7 +617,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var OPT = { fog: 1, grain: 1, debris: 1, far: 1 };
+var OPT = { fog: 1, grain: 1, debris: 1, far: 1, autocam: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
   if (_o && _o.fog === 0) OPT.fog = 0;
@@ -2613,6 +2613,9 @@ function buildSettings() {
     '<button class="tgl' + (VOICE_ON ? ' on' : '') + '" data-tgl="voice" aria-label="voice"></button></div>' +
     '<div class="srow"><div class="sl"><b>' + t('musicL') + '</b></div>' +
     '<button class="tgl' + (MUSIC_ON ? ' on' : '') + '" data-tgl="music" aria-label="music"></button></div>' +
+    '<div class="srow"><div class="sl"><b>' + (LANG === 'en' ? 'Camera follows you' : 'الكاميرا ترجع لوحدها') + '</b><small>' +
+    (LANG === 'en' ? 'Back behind you a second after you let go' : 'بترجع وراك بعد ثانية من غير لمس') + '</small></div>' +
+    '<button class="tgl' + (OPT.autocam ? ' on' : '') + '" data-tgl="autocam" aria-label="autocam"></button></div>' +
     '<div class="srow"><div class="sl"><b>' + (LANG === 'en' ? 'Fog' : 'الضباب') + '</b><small>' +
     (LANG === 'en' ? 'Turn off for speed' : 'اقفله لو الجهاز تقل') + '</small></div>' +
     '<button class="tgl' + (OPT.fog ? ' on' : '') + '" data-tgl="fog" aria-label="fog"></button></div>' +
@@ -2830,7 +2833,9 @@ setInterval(checkRotate, 800);
     if (e.touches.length !== 1) { drag = null; return; }
     var t = e.target;
     if (blocked(t)) { drag = null; return; }
-    drag = { x: e.touches[0].clientX, y: e.touches[0].clientY, moved: 0, live: false };
+    var px = e.touches[0].clientX, py = e.touches[0].clientY, pad = 22;
+    if (px < pad || py < pad || px > window.innerWidth - pad || py > window.innerHeight - pad) { drag = null; return; }
+    drag = { x: px, y: py, moved: 0, live: false };
   }, { passive: true });
   document.addEventListener('touchmove', function (e) {
     if (!drag || e.touches.length !== 1) return;
@@ -3223,7 +3228,7 @@ function update(dt) {
     p.moving = true;
   } else { p.moving = false; p.vx = 0; p.vz = 0; p.walk += dt * 1.2; }
   /* the camera drifts back behind the player a second after the last touch, walking or standing */
-  if (!G.camManual || G.time - G.camManual > 1.0) G.cam.yaw += angDiff(p.face, G.cam.yaw) * Math.min(1, dt * 2.2);
+  if (OPT.autocam && (!G.camManual || G.time - G.camManual > 1.0)) G.cam.yaw += angDiff(p.face, G.cam.yaw) * Math.min(1, dt * 2.2);
   if (!VOXEL_MODE) {
     for (var i3 = 0; i3 < G.nodes.length; i3++) {
       var n3 = G.nodes[i3];
