@@ -204,6 +204,30 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
 #vignette{position:fixed;inset:0;z-index:5;pointer-events:none;
   background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 34%,rgba(0,0,0,.28) 70%,rgba(0,0,0,.52) 100%)}
 #grain{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.07;background-repeat:repeat}
+#rotateHint{position:fixed;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);
+  padding:10px 18px;border-radius:14px;background:#0f1310f2;border:1px solid #ffffff30;
+  color:#e8e2d2;font-size:14px;font-weight:700;display:none;pointer-events:none;text-align:center}
+#rotateHint.show{display:block}
+@media (orientation:landscape) and (max-height:560px){
+  #hud{top:4px;left:6px;right:6px;gap:4px}
+  #hud .chip,#hud .bar{font-size:10px}
+  #hud .bar{height:12px}
+  #stickZone{left:12px;bottom:12px;width:112px;height:112px}
+  #stickKnob{width:48px;height:48px;left:31px;top:31px}
+  #attackBtn{right:12px;bottom:12px;width:82px;height:82px;font-size:13px}
+  #attackBtn svg{width:24px;height:24px}
+  #jumpBtn{right:102px;bottom:16px;width:56px;height:56px}
+  #jumpBtn svg{width:22px;height:22px}
+  #craftBtn{right:12px;bottom:100px;width:66px;height:42px;font-size:13px}
+  #buildBtn{right:84px;bottom:100px;width:70px;height:42px;font-size:12px}
+  #weaponBtn{right:12px;bottom:148px;width:104px;height:40px;font-size:12px}
+  #musicBtn,#gearBtn{width:40px;height:40px;font-size:15px}
+  #musicBtn{top:calc(56px + env(safe-area-inset-top));left:12px}
+  #gearBtn{top:calc(104px + env(safe-area-inset-top));left:12px}
+  #stickZone{left:12px;bottom:12px;width:104px;height:104px}
+  #voiceBox{top:calc(58px + env(safe-area-inset-top));max-width:300px;font-size:12px}
+  #bossBar{width:44%}
+}
 </style>
 </head>
 <body>
@@ -263,6 +287,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
 
 <div id="banner"></div>
 
+<div id="rotateHint">لف الموبايل بالعرض</div>
 <div id="vignette"></div>
 <div id="grain"></div>
 <div id="voiceBox" class="hidden">
@@ -516,6 +541,19 @@ function initShadow() {
 }
 
 /* ---------- procedural textures ---------- */
+var OPT = { fog: 1, grain: 1, debris: 1 };
+try {
+  var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
+  if (_o && _o.fog === 0) OPT.fog = 0;
+  if (_o && _o.grain === 0) OPT.grain = 0;
+  if (_o && _o.debris === 0) OPT.debris = 0;
+} catch (e) { }
+function saveOpt() { try { localStorage.setItem('najaa_opt', JSON.stringify(OPT)); } catch (e) { } }
+function applyOpt() {
+  var g = document.getElementById('grain');
+  if (g) g.style.display = OPT.grain ? '' : 'none';
+}
+
 function texFrom(fn, size) {
   size = size || 64;
   var c = document.createElement('canvas');
@@ -1246,61 +1284,61 @@ var REGIONS = [
     skyDay: '#6d7a7c', fogDay: '#59645c', sky: '#151d24', fog: '#2b3540', fogD: 0.030, light: [-0.44, 0.78, 0.44],
     pal: { floor: ['#2a2620', '#332e25', '#1f1c18'], trunk: '#3a3128', leaf: ['#2b3a2c', '#394a33'], rock: ['#5a5c5a', '#83837e'] },
     tree: 'pine', rockStyle: 'boulder',
-    mon: { walker: 5, dog: 1 }, mcol: { body: '#33302c', dark: '#211f1d' } },
+    mon: { walker: 5, dog: 1 }, mcol: { body: '#2c2a28', dark: '#1c1b1a' } },
 
   { id: 'mud', tag: { ar: 'طين ووحل', en: 'Mudflats' }, tagCol: '#b08a5a',
-    skyDay: '#8a7a5e', fogDay: '#7a6a52', sky: '#14100c', fog: '#1d1712', fogD: 0.033, light: [-0.4, 0.86, -0.3],
-    pal: { floor: ['#241d17', '#2d241b', '#1a1510'], trunk: '#3a2b20', leaf: ['#3a3128', '#4a3f33'], rock: ['#5c5852', '#8b867e'] },
+    skyDay: '#72695a', fogDay: '#645c4f', sky: '#282f36', fog: '#2b3238', fogD: 0.0389, light: [-0.4, 0.86, -0.3],
+    pal: { floor: ['#1d1a17', '#24201b', '#151210'], trunk: '#2e2721', leaf: ['#302b26', '#3d3731'], rock: ['#4f4d4a', '#787571'] },
     tree: 'dead', rockStyle: 'boulder',
-    mon: { walker: 4, dog: 2 }, mcol: { body: '#4a3a2e', dark: '#2f241c' } },
+    mon: { walker: 4, dog: 2 }, mcol: { body: '#3c342d', dark: '#26201c' } },
 
   { id: 'village', tag: { ar: 'قرية محروقة', en: 'Burnt village' }, tagCol: '#d98a5a',
-    skyDay: '#7a726a', fogDay: '#6a625a', sky: '#171312', fog: '#211b18', fogD: 0.030, light: [0.4, 0.88, 0.3],
-    pal: { floor: ['#221e1c', '#2b2624', '#161312'], trunk: '#3a3230', leaf: ['#2a2624', '#3a3431'], rock: ['#6a6560', '#9a948d'] },
+    skyDay: '#696460', fogDay: '#5a5652', sky: '#2a3137', fog: '#2d333a', fogD: 0.0354, light: [0.4, 0.88, 0.3],
+    pal: { floor: ['#1d1b1a', '#252221', '#131111'], trunk: '#312d2c', leaf: ['#242221', '#312e2d'], rock: ['#5c5956', '#86827d'] },
     tree: 'charred', rockStyle: 'boulder',
-    mon: { walker: 4, dog: 2, brute: 1 }, mcol: { body: '#4a4038', dark: '#2b2521' } },
+    mon: { walker: 4, dog: 2, brute: 1 }, mcol: { body: '#3e3934', dark: '#24211f' } },
 
   { id: 'desert', tag: { ar: 'صحرا', en: 'Desert' }, tagCol: '#e0b96a',
-    skyDay: '#b09a72', fogDay: '#a88a60', sky: '#231a10', fog: '#332716', fogD: 0.024, light: [0.55, 0.95, 0.25],
-    pal: { floor: ['#4a3a22', '#5c4828', '#3a2c19'], trunk: '#6b5a3a', leaf: ['#5f7a3a', '#7a9445'], rock: ['#7a5c3a', '#a8825a'] },
+    skyDay: '#95866a', fogDay: '#897860', sky: '#2d3338', fog: '#31373b', fogD: 0.0283, light: [0.55, 0.95, 0.25],
+    pal: { floor: ['#3a3225', '#483d2c', '#2d261c'], trunk: '#564d3c', leaf: ['#52603e', '#67744b'], rock: ['#60503e', '#87725c'] },
     tree: 'cactus', rockStyle: 'spire',
-    mon: { walker: 2, dog: 3, flyer: 2 }, mcol: { body: '#6a5334', dark: '#3f3120' } },
+    mon: { walker: 2, dog: 3, flyer: 2 }, mcol: { body: '#544837', dark: '#322b22' } },
 
   { id: 'swamp', tag: { ar: 'مستنقع', en: 'Swamp' }, tagCol: '#6fae8a',
-    skyDay: '#6a8274', fogDay: '#566e5e', sky: '#0b1512', fog: '#11201a', fogD: 0.038, light: [-0.3, 0.85, -0.4],
-    pal: { floor: ['#152320', '#1c2e29', '#101a18'], trunk: '#3d3a2c', leaf: ['#2c4a3f', '#3a6152'], rock: ['#4f5f58', '#7a8a80'] },
+    skyDay: '#626e67', fogDay: '#505d54', sky: '#273037', fog: '#2a3439', fogD: 0.0448, light: [-0.3, 0.85, -0.4],
+    pal: { floor: ['#151c1b', '#1c2523', '#101514'], trunk: '#33312a', leaf: ['#2c3c36', '#3a4e47'], rock: ['#48514d', '#6e7771'] },
     tree: 'cypress', rockStyle: 'boulder',
-    mon: { walker: 3, brute: 2, dog: 2 }, mcol: { body: '#2f4438', dark: '#1d2b24' } },
+    mon: { walker: 3, brute: 2, dog: 2 }, mcol: { body: '#2d3832', dark: '#1c2320' } },
 
-  { id: 'snow', tag: { ar: 'تلج وضباب', en: 'Snow and fog' }, tagCol: '#a9c8e0',
-    skyDay: '#8fa6ba', fogDay: '#8ba2b6', sky: '#151d26', fog: '#202c38', fogD: 0.045, light: [-0.25, 0.9, 0.35],
-    pal: { floor: ['#2a3340', '#36414f', '#1e252f'], trunk: '#3a3f45', leaf: ['#9fb6c6', '#c2d4e0'], rock: ['#8fa2b0', '#c3d2dc'] },
+  { id: 'snow', tag: { ar: 'تلج وضباب', en: 'Snow and fog' }, tagCol: '#e1ecf4',
+    skyDay: '#cbd2d8', fogDay: '#c6cdd4', sky: '#3e4b57', fog: '#46535e', fogD: 0.040, light: [-0.25, 0.9, 0.35],
+    pal: { floor: ['#3b434b', '#4b545e', '#2a3037'], trunk: '#4d5156', leaf: ['#dfe4e8', '#e7ebef'], rock: ['#c6ccd0', '#e7ebee'] },
     tree: 'pine', rockStyle: 'ice',
-    mon: { walker: 2, dog: 2, flyer: 3 }, mcol: { body: '#4a5a68', dark: '#2d3a44' } },
+    mon: { walker: 2, dog: 2, flyer: 3 }, mcol: { body: '#464f56', dark: '#2c3338' } },
 
   { id: 'island', tag: { ar: 'جزيرة', en: 'Island' }, tagCol: '#6fc0d0',
-    skyDay: '#2a5a68', fogDay: '#3a6f7c', sky: '#0a1a20', fog: '#123039', fogD: 0.026, light: [0.35, 0.9, 0.3],
-    pal: { floor: ['#3a3222', '#4a3f2a', '#2a2418'], trunk: '#5a4630', leaf: ['#2f6b4a', '#3f8a5a'], rock: ['#6a7078', '#9aa2aa'] },
+    skyDay: '#304951', fogDay: '#3f5b62', sky: '#283239', fog: '#2d3840', fogD: 0.0307, light: [0.35, 0.9, 0.3],
+    pal: { floor: ['#2f2b22', '#3b362b', '#221f18'], trunk: '#483d32', leaf: ['#345442', '#456c53'], rock: ['#606367', '#898f94'] },
     tree: 'palm', rockStyle: 'boulder',
-    mon: { dog: 3, flyer: 3, brute: 1 }, mcol: { body: '#3a4a44', dark: '#243029' } },
+    mon: { dog: 3, flyer: 3, brute: 1 }, mcol: { body: '#363e3b', dark: '#222824' } },
 
   { id: 'keep', tag: { ar: 'سور القلعة', en: 'Keep wall' }, tagCol: '#9aa6b4',
-    skyDay: '#4a5058', fogDay: '#5c626a', sky: '#12151a', fog: '#1a1f26', fogD: 0.030, light: [0.45, 0.9, -0.2],
-    pal: { floor: ['#23272c', '#2c3138', '#181b1f'], trunk: '#4a4238', leaf: ['#3a3a40', '#4d4d55'], rock: ['#6f7278', '#a2a6ad'] },
+    skyDay: '#44474b', fogDay: '#53575b', sky: '#2a3139', fog: '#2d353c', fogD: 0.0354, light: [0.45, 0.9, -0.2],
+    pal: { floor: ['#202225', '#292b2f', '#16181a'], trunk: '#3e3a34', leaf: ['#343437', '#454549'], rock: ['#636568', '#8f9297'] },
     tree: 'beam', rockStyle: 'boulder',
-    mon: { walker: 3, brute: 3, flyer: 1 }, mcol: { body: '#4a4a52', dark: '#2b2b31' } },
+    mon: { walker: 3, brute: 3, flyer: 1 }, mcol: { body: '#434347', dark: '#27272a' } },
 
   { id: 'court', tag: { ar: 'فناء القلعة', en: 'Courtyard' }, tagCol: '#e0b06a',
-    skyDay: '#5a4e40', fogDay: '#6a5c4c', sky: '#191410', fog: '#241c15', fogD: 0.028, light: [0.3, 0.86, 0.45],
-    pal: { floor: ['#2a2620', '#35302a', '#1c1916'], trunk: '#4a3a28', leaf: ['#3a3430', '#4d463f'], rock: ['#7a7468', '#a8a196'] },
+    skyDay: '#4b443d', fogDay: '#585148', sky: '#2a3137', fog: '#2d3439', fogD: 0.033, light: [0.3, 0.86, 0.45],
+    pal: { floor: ['#23211e', '#2d2a27', '#181614'], trunk: '#3b3329', leaf: ['#312e2c', '#413e3a'], rock: ['#68655f', '#928d85'] },
     tree: 'beam', rockStyle: 'boulder',
-    mon: { walker: 2, brute: 3, dog: 2, flyer: 2 }, mcol: { body: '#54463a', dark: '#302720' } },
+    mon: { walker: 2, brute: 3, dog: 2, flyer: 2 }, mcol: { body: '#453e38', dark: '#27231f' } },
 
   { id: 'door', tag: { ar: 'نار وجحيم', en: 'Fire and ash' }, tagCol: '#ff7a44',
-    skyDay: '#5a2a20', fogDay: '#6e3526', sky: '#1c0d0a', fog: '#2a110c', fogD: 0.032, light: [0.2, 0.8, 0.5],
-    pal: { floor: ['#241312', '#2e1815', '#170c0b'], trunk: '#33221c', leaf: ['#2a1a16', '#3a2320'], rock: ['#3a2a26', '#5c403a'] },
+    skyDay: '#452c26', fogDay: '#54362e', sky: '#2a3036', fog: '#2e3238', fogD: 0.0378, light: [0.2, 0.8, 0.5],
+    pal: { floor: ['#1d1413', '#241817', '#120c0c'], trunk: '#29201d', leaf: ['#211917', '#2e2221'], rock: ['#302725', '#4b3c39'] },
     tree: 'charred', rockStyle: 'lava',
-    mon: { walker: 3, dog: 3, brute: 2, flyer: 2 }, mcol: { body: '#5a2a22', dark: '#33150f' } }
+    mon: { walker: 3, dog: 3, brute: 2, flyer: 2 }, mcol: { body: '#452c28', dark: '#271714' } }
 ];
 
 function region() { return REGIONS[G.zone] || REGIONS[0]; }
@@ -1338,11 +1376,11 @@ function drawNode(b, n, R) {
     } else if (R.rockStyle === 'ice') {
       b.box(n.x, 0.55, n.z, 1.4, 1.1, 1.2, s * 6, rock);
       b.box(n.x - 0.1, 1.5, n.z, 0.6, 1.1, 0.55, s * 4 + 0.3, rock2);
-      b.box(n.x + 0.35, 1.15, n.z + 0.2, 0.35, 0.9, 0.3, s * 2 + 0.6, hex('#dceaf4'));
+      b.box(n.x + 0.35, 1.15, n.z + 0.2, 0.35, 0.9, 0.3, s * 2 + 0.6, hex('#bccfdc'));
     } else if (R.rockStyle === 'lava') {
       b.box(n.x, 0.5, n.z, 1.5, 1.0, 1.3, s * 6, rock);
       b.box(n.x, 1.15, n.z, 0.9, 0.5, 0.8, s * 3, rock2);
-      b.box(n.x + 0.25, 0.95, n.z - 0.2, 0.22, 0.12, 0.6, s * 4, hex('#ff6a24'));
+      b.box(n.x + 0.25, 0.95, n.z - 0.2, 0.22, 0.12, 0.6, s * 4, hex('#cc6534'));
     } else {
       b.box(n.x, 0.45, n.z, 1.5, 0.9, 1.3, s * 6, rock);
       b.box(n.x + 0.3, 0.85, n.z - 0.2, 0.8, 0.5, 0.8, s * 3, rock2);
@@ -1355,8 +1393,8 @@ function drawNode(b, n, R) {
     b.box(n.x, 3.6, n.z, 1.6, 1.0, 1.6, s * 5, leaf2);
     b.box(n.x, 4.4, n.z, 0.9, 0.9, 0.9, s * 7, leaf);
     if (R.id === 'snow') {
-      b.box(n.x, 3.4, n.z, 2.2, 0.22, 2.2, s * 3, hex('#dfeaf2'));
-      b.box(n.x, 4.2, n.z, 1.5, 0.2, 1.5, s * 5, hex('#eaf3f8'));
+      b.box(n.x, 3.4, n.z, 2.2, 0.22, 2.2, s * 3, hex('#c0cfd9'));
+      b.box(n.x, 4.2, n.z, 1.5, 0.2, 1.5, s * 5, hex('#c7d8e1'));
     }
   } else if (R.tree === 'dead') {
     b.prism(n.x, 0, n.z, 0.3, 0.2, 2.8, 6, trunk);
@@ -1367,7 +1405,7 @@ function drawNode(b, n, R) {
     b.prism(n.x, 0, n.z, 0.34, 0.2, 2.2, 6, trunk);
     b.box(n.x + 0.4, 1.9, n.z, 1.1, 0.18, 0.18, s * 3, leaf);
     b.box(n.x, 2.35, n.z, 0.5, 0.3, 0.5, s, leaf2);
-    b.box(n.x, 0.15, n.z, 1.2, 0.2, 1.1, s * 4, hex('#3a1a10'));
+    b.box(n.x, 0.15, n.z, 1.2, 0.2, 1.1, s * 4, hex('#2c1b15'));
   } else if (R.tree === 'cactus') {
     b.prism(n.x, 0, n.z, 0.34, 0.3, 2.6, 6, leaf);
     b.box(n.x + 0.55, 1.5, n.z, 0.7, 0.3, 0.3, 0, leaf);
@@ -1427,8 +1465,8 @@ function buildProps(b, R) {
       addProp(taken, x, z, 0.5, false);
     });
     scatter(taken, 6, 0.4, function (x, z) {
-      b.box(x, 0.12, z, 0.12, 0.24, 0.12, 0, hex('#c9b48a'));
-      b.box(x, 0.28, z, 0.3, 0.1, 0.3, 0, hex('#a8503f'));
+      b.box(x, 0.12, z, 0.12, 0.24, 0.12, 0, hex('#ad9d7e'));
+      b.box(x, 0.28, z, 0.3, 0.1, 0.3, 0, hex('#81534a'));
       addProp(taken, x, z, 0.3, false);
     });
     scatter(taken, 4, 1.6, function (x, z) {
@@ -1438,7 +1476,7 @@ function buildProps(b, R) {
     });
   } else if (R.id === 'mud') {
     scatter(taken, 7, 1.2, function (x, z) {
-      b.box(x, 0.02, z, rnd(1.8, 3.0), 0.04, rnd(1.4, 2.2), rnd(0, 3), hex('#20241e'));
+      b.box(x, 0.02, z, rnd(1.8, 3.0), 0.04, rnd(1.4, 2.2), rnd(0, 3), hex('#1d1f1b'));
       addProp(taken, x, z, 1.0, false);
     });
     scatter(taken, 6, 0.9, function (x, z) {
@@ -1453,18 +1491,18 @@ function buildProps(b, R) {
     });
   } else if (R.id === 'village') {
     scatter(taken, 4, 2.4, function (x, z) {
-      var dark = hex('#1e1a18'), ember = hex('#8f2a14');
+      var dark = hex('#191716'), ember = hex('#683327');
       b.box(x - 1.2, 0.7, z - 1.0, 2.6, 1.4, 0.3, 0, dark);
       b.box(x + 1.2, 0.7, z + 1.0, 2.6, 1.4, 0.3, 0, dark);
       b.box(x - 1.2, 0.7, z + 1.0, 0.3, 1.4, 2.3, 0, dark);
       b.box(x + 1.2, 0.35, z - 1.0, 0.3, 0.7, 0.6, 0, ember);
-      b.box(x, 1.5, z, 3.0, 0.22, 0.22, 0.7, hex('#3a2a22'));
-      b.box(x, 1.5, z, 3.0, 0.22, 0.22, -0.7, hex('#3a2a22'));
-      b.box(x, 0.06, z, 3.2, 0.08, 3.0, 0, hex('#141110'));
+      b.box(x, 1.5, z, 3.0, 0.22, 0.22, 0.7, hex('#2f2622'));
+      b.box(x, 1.5, z, 3.0, 0.22, 0.22, -0.7, hex('#2f2622'));
+      b.box(x, 0.06, z, 3.2, 0.08, 3.0, 0, hex('#110f0f'));
       addProp(taken, x, z, 2.2);
     });
     scatter(taken, 6, 0.5, function (x, z) {
-      b.box(x, 0.08, z, 0.5, 0.14, 0.5, rnd(0, 3), hex('#c0562a'));
+      b.box(x, 0.08, z, 0.5, 0.14, 0.5, rnd(0, 3), hex('#8f573f'));
       addProp(taken, x, z, 0.3, false);
     });
   } else if (R.id === 'desert') {
@@ -1491,7 +1529,7 @@ function buildProps(b, R) {
     addProp(taken, wx, wz, 1.6);
   } else if (R.id === 'swamp') {
     scatter(taken, 6, 1.6, function (x, z) {
-      b.box(x, 0.03, z, rnd(2.4, 3.6), 0.05, rnd(1.8, 2.8), rnd(0, 3), hex('#16281f'));
+      b.box(x, 0.03, z, rnd(2.4, 3.6), 0.05, rnd(1.8, 2.8), rnd(0, 3), hex('#17201b'));
       addProp(taken, x, z, 1.3, false);
     });
     scatter(taken, 12, 0.5, function (x, z) {
@@ -1506,38 +1544,38 @@ function buildProps(b, R) {
     });
   } else if (R.id === 'snow') {
     scatter(taken, 8, 1.4, function (x, z) {
-      b.box(x, 0.12, z, rnd(2.4, 3.6), 0.24, rnd(1.8, 2.8), rnd(0, 3), hex('#cfdde8'));
+      b.box(x, 0.12, z, rnd(2.4, 3.6), 0.24, rnd(1.8, 2.8), rnd(0, 3), hex('#b4c3ce'));
       addProp(taken, x, z, 1.1, false);
     });
     scatter(taken, 5, 0.8, function (x, z) {
-      b.box(x, 0.7, z, 0.3, 1.4, 0.3, 0.3, hex('#bcd3e2'));
-      b.box(x + 0.1, 1.5, z, 0.24, 0.7, 0.24, 0.7, hex('#e2eef6'));
+      b.box(x, 0.7, z, 0.3, 1.4, 0.3, 0.3, hex('#a5bac7'));
+      b.box(x + 0.1, 1.5, z, 0.24, 0.7, 0.24, 0.7, hex('#c1d3df'));
       addProp(taken, x, z, 0.6);
     });
     scatter(taken, 3, 1.8, function (x, z) {
-      b.box(x, 0.04, z, 2.8, 0.06, 2.2, rnd(0, 3), hex('#9fbccd'));
+      b.box(x, 0.04, z, 2.8, 0.06, 2.2, rnd(0, 3), hex('#8ea5b2'));
       addProp(taken, x, z, 1.4, false);
     });
   } else if (R.id === 'island') {
-    b.box(0, -0.12, -CFG.az - 6, 60, 0.2, 18, 0, hex('#0f2f38'));
-    b.box(0, -0.12, CFG.az + 6, 60, 0.2, 18, 0, hex('#0f2f38'));
-    b.box(-CFG.ax - 7, -0.12, 0, 14, 0.2, 40, 0, hex('#0f2f38'));
-    b.box(CFG.ax + 7, -0.12, 0, 14, 0.2, 40, 0, hex('#0f2f38'));
-    b.box(0, 0.02, 0, CFG.ax * 2 + 2.4, 0.05, CFG.az * 2 + 2.4, 0, hex('#4a3f28'));
+    b.box(0, -0.12, -CFG.az - 6, 60, 0.2, 18, 0, hex('#14252a'));
+    b.box(0, -0.12, CFG.az + 6, 60, 0.2, 18, 0, hex('#14252a'));
+    b.box(-CFG.ax - 7, -0.12, 0, 14, 0.2, 40, 0, hex('#14252a'));
+    b.box(CFG.ax + 7, -0.12, 0, 14, 0.2, 40, 0, hex('#14252a'));
+    b.box(0, 0.02, 0, CFG.ax * 2 + 2.4, 0.05, CFG.az * 2 + 2.4, 0, hex('#3b3529'));
     scatter(taken, 4, 1.6, function (x, z) {
       b.box(x, 0.4, z, 1.4, 0.8, 1.2, rnd(0, 3), rock);
       b.box(x + 0.2, 0.95, z, 0.7, 0.4, 0.6, rnd(0, 3), rock2);
       addProp(taken, x, z, 1.1);
     });
     scatter(taken, 5, 0.7, function (x, z) {
-      b.box(x, 0.1, z, 0.6, 0.2, 0.4, rnd(0, 3), hex('#c9b48a'));
+      b.box(x, 0.1, z, 0.6, 0.2, 0.4, rnd(0, 3), hex('#ad9d7e'));
       addProp(taken, x, z, 0.4, false);
     });
   } else if (R.id === 'keep') {
     b.box(0, 2.6, -CFG.az - 2.6, 26, 5.2, 1.6, 0, rock);
     for (var m = -5; m <= 5; m++) b.box(m * 2.3, 5.6, -CFG.az - 2.6, 1.1, 1.0, 1.7, 0, rock2);
     for (var bn = 0; bn < 4; bn++) {
-      b.box(-6.5 + bn * 4.3, 3.4, -CFG.az - 1.7, 1.2, 2.2, 0.1, 0, hex('#7a2028'));
+      b.box(-6.5 + bn * 4.3, 3.4, -CFG.az - 1.7, 1.2, 2.2, 0.1, 0, hex('#5c2c30'));
     }
     scatter(taken, 5, 1.2, function (x, z) {
       b.box(x, 1.2, z, 0.8, 2.4, 0.8, rnd(0, 3), rock2);
@@ -1558,8 +1596,8 @@ function buildProps(b, R) {
     }
     scatter(taken, 4, 1.0, function (x, z) {
       b.box(x, 0.5, z, 0.9, 0.3, 0.9, 0, rock);
-      b.box(x, 0.9, z, 0.7, 0.5, 0.7, 0, hex('#ff9a3c'));
-      b.box(x, 1.25, z, 0.4, 0.3, 0.4, 0.6, hex('#ffd166'));
+      b.box(x, 0.9, z, 0.7, 0.5, 0.7, 0, hex('#d08845'));
+      b.box(x, 1.25, z, 0.4, 0.3, 0.4, 0.6, hex('#d8b562'));
       addProp(taken, x, z, 0.7);
     });
     scatter(taken, 8, 0.6, function (x, z) {
@@ -1568,8 +1606,8 @@ function buildProps(b, R) {
   } else {
     /* door: black rock + lava */
     scatter(taken, 8, 1.0, function (x, z) {
-      b.box(x, 0.04, z, rnd(1.2, 2.6), 0.07, rnd(0.5, 1.0), rnd(0, 3), hex('#ff5a1e'));
-      b.box(x, 0.02, z, rnd(0.6, 1.2), 0.09, rnd(0.3, 0.5), rnd(0, 3), hex('#ffd166'));
+      b.box(x, 0.04, z, rnd(1.2, 2.6), 0.07, rnd(0.5, 1.0), rnd(0, 3), hex('#c95a32'));
+      b.box(x, 0.02, z, rnd(0.6, 1.2), 0.09, rnd(0.3, 0.5), rnd(0, 3), hex('#d8b562'));
       addProp(taken, x, z, 0.8, false);
     });
     scatter(taken, 6, 1.3, function (x, z) {
@@ -1579,8 +1617,8 @@ function buildProps(b, R) {
     });
     scatter(taken, 4, 1.0, function (x, z) {
       b.box(x, 1.4, z, 0.7, 2.8, 0.7, 0, rock2);
-      b.box(x, 2.9, z, 0.5, 0.7, 0.5, 0.5, hex('#ff6a24'));
-      b.box(x, 3.4, z, 0.28, 0.5, 0.28, -0.5, hex('#ffd166'));
+      b.box(x, 2.9, z, 0.5, 0.7, 0.5, 0.5, hex('#cc6534'));
+      b.box(x, 3.4, z, 0.28, 0.5, 0.28, -0.5, hex('#d8b562'));
       addProp(taken, x, z, 0.8);
     });
   }
@@ -1588,16 +1626,16 @@ function buildProps(b, R) {
 
 /* ---------- boundary walls, styled per region ---------- */
 var WALLP = {
-  forest:  { col: '#1d3f28', h: 3.2, t: 2.2 },
-  mud:     { col: '#2a2018', h: 1.7, t: 2.4 },
-  village: { col: '#1a1614', h: 2.4, t: 2.2 },
-  desert:  { col: '#3f3020', h: 1.3, t: 3.0 },
-  swamp:   { col: '#15271f', h: 1.5, t: 2.6 },
-  snow:    { col: '#59697a', h: 2.1, t: 2.6 },
-  island:  { col: '#123a44', h: 0.7, t: 3.0 },
-  keep:    { col: '#454549', h: 4.2, t: 2.2 },
-  court:   { col: '#38383e', h: 3.6, t: 2.2 },
-  door:    { col: '#2a1512', h: 3.0, t: 2.4 }
+  forest:  { col: '#203125', h: 3.2, t: 2.2 },
+  mud:     { col: '#221d18', h: 1.7, t: 2.4 },
+  village: { col: '#161413', h: 2.4, t: 2.2 },
+  desert:  { col: '#322a22', h: 1.3, t: 3.0 },
+  swamp:   { col: '#161f1b', h: 1.5, t: 2.6 },
+  snow:    { col: '#545d66', h: 2.1, t: 2.6 },
+  island:  { col: '#192e33', h: 0.7, t: 3.0 },
+  keep:    { col: '#3d3d40', h: 4.2, t: 2.2 },
+  court:   { col: '#323236', h: 3.6, t: 2.2 },
+  door:    { col: '#211614', h: 3.0, t: 2.4 }
 };
 function drawWalls(b, R) {
   var p = WALLP[R.id] || WALLP.forest;
@@ -1623,7 +1661,7 @@ function drawWalls(b, R) {
   if (R.id === 'snow') {
     for (i = 0; i < 11; i++) {
       x = -CFG.ax - 0.9 + i * ((CFG.ax * 2 + 1.8) / 10);
-      b.box(x, p.h + 0.12, -CFG.az - p.t / 2 - 0.3, 2.6, 0.26, p.t + 0.4, 0, hex('#d7e4ee'));
+      b.box(x, p.h + 0.12, -CFG.az - p.t / 2 - 0.3, 2.6, 0.26, p.t + 0.4, 0, hex('#bac9d5'));
     }
   }
 }
@@ -1965,6 +2003,7 @@ function buildRegionWorld() {
   }
   /* dark-fantasy dressing: torches, crosses, cart, barrels, rubble */
   G.torches = [];
+  var dressOn = OPT.debris;
   var torchSpots = [[-6.2, -3.6], [6.4, -5.2], [0.4, 6.2]];
   for (i = 0; i < torchSpots.length; i++) {
     var tsx = torchSpots[i][0], tsz = torchSpots[i][1], tsy = groundAt(tsx, tsz);
@@ -1974,7 +2013,7 @@ function buildRegionWorld() {
     G.torches.push({ x: tsx, z: tsz, y: tsy + 1.5 });
   }
   var deb = [[-5.4, -7.6, 0.3], [4.6, -8.4, -0.2], [-8.2, 2.2, 1.1], [7.4, 3.6, -0.7]];
-  for (i = 0; i < deb.length; i++) {
+  for (i = 0; i < (dressOn ? deb.length : 0); i++) {
     var dx = deb[i][0], dz = deb[i][1], dy = groundAt(dx, dz), dr = deb[i][2];
     B.add(S.md.box, 'bark', m4model(dx, dy + 0.85, dz, dr, 0.15, 1.7, 0.15), hex('#463526'));
     B.add(S.md.box, 'bark', m4model(dx, dy + 1.3, dz, dr, 0.86, 0.14, 0.14), hex('#463526'));
@@ -1984,13 +2023,14 @@ function buildRegionWorld() {
   B.add(S.md.sphereLo, 'bark', m4model(-4.1, cy2 + 0.42, 5.1, 0, 0.44, 0.44, 0.07), hex('#3a2c20'));
   B.add(S.md.sphereLo, 'bark', m4model(-2.7, cy2 + 0.30, 5.7, 0, 0.40, 0.40, 0.07), hex('#3a2c20'));
   var brl = [[5.2, -1.8], [5.9, -1.2], [-6.6, -6.4]];
+  if (!dressOn) brl = [];
   for (i = 0; i < brl.length; i++) {
     var bx = brl[i][0], bz = brl[i][1], by = groundAt(bx, bz);
     B.add(S.md.cyl8, 'bark', m4model(bx, by + 0.42, bz, 0, 0.30, 0.84, 0.30), hex('#4a3826'));
     B.add(S.md.cyl8, 'metal', m4model(bx, by + 0.24, bz, 0, 0.315, 0.07, 0.315), hex('#4e4e54'));
     B.add(S.md.cyl8, 'metal', m4model(bx, by + 0.62, bz, 0, 0.315, 0.07, 0.315), hex('#4e4e54'));
   }
-  for (i = 0; i < 7; i++) {
+  for (i = 0; i < (dressOn ? 7 : 0); i++) {
     var rx = -9 + i * 2.9, rz = -9.6 + (i % 3) * 1.4, ry2 = groundAt(rx, rz);
     B.add(S.md.box, 'stone', m4model(rx, ry2 + 0.14, rz, i * 0.9, 0.42, 0.28, 0.36), hex('#5e605c'));
   }
@@ -2399,14 +2439,25 @@ function buildSettings() {
     (voiceOk ? t('voiceHint') : t('voiceMissing')) + '</small></div>' +
     '<button class="tgl' + (VOICE_ON ? ' on' : '') + '" data-tgl="voice" aria-label="voice"></button></div>' +
     '<div class="srow"><div class="sl"><b>' + t('musicL') + '</b></div>' +
-    '<button class="tgl' + (MUSIC_ON ? ' on' : '') + '" data-tgl="music" aria-label="music"></button></div>';
+    '<button class="tgl' + (MUSIC_ON ? ' on' : '') + '" data-tgl="music" aria-label="music"></button></div>' +
+    '<div class="srow"><div class="sl"><b>' + (LANG === 'en' ? 'Fog' : 'الضباب') + '</b><small>' +
+    (LANG === 'en' ? 'Turn off for speed' : 'اقفله لو الجهاز تقل') + '</small></div>' +
+    '<button class="tgl' + (OPT.fog ? ' on' : '') + '" data-tgl="fog" aria-label="fog"></button></div>' +
+    '<div class="srow"><div class="sl"><b>' + (LANG === 'en' ? 'Film grain' : 'حبيبات الشاشة') + '</b><small>' +
+    (LANG === 'en' ? 'Turn off for speed' : 'اقفله لو الجهاز تقل') + '</small></div>' +
+    '<button class="tgl' + (OPT.grain ? ' on' : '') + '" data-tgl="grain" aria-label="grain"></button></div>' +
+    '<div class="srow"><div class="sl"><b>' + (LANG === 'en' ? 'Debris and props' : 'الحطام والديكور') + '</b><small>' +
+    (LANG === 'en' ? 'Applies on the next level' : 'بيتطبق في المرحلة الجاية') + '</small></div>' +
+    '<button class="tgl' + (OPT.debris ? ' on' : '') + '" data-tgl="debris" aria-label="debris"></button></div>';
   host.onclick = function (e) {
     var lb = e.target.closest('[data-lang]');
     if (lb) { setLang(lb.getAttribute('data-lang')); return; }
     var tb = e.target.closest('[data-tgl]');
     if (tb) {
-      if (tb.getAttribute('data-tgl') === 'voice') toggleVoice();
-      else toggleMusic();
+      var tg = tb.getAttribute('data-tgl');
+      if (tg === 'voice') toggleVoice();
+      else if (tg === 'music') toggleMusic();
+      else { OPT[tg] = OPT[tg] ? 0 : 1; saveOpt(); applyOpt(); }
       buildSettings();
     }
   };
@@ -2522,8 +2573,8 @@ function updateStick(x, y) {
   stick.knob.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
   var nx = dx / max, ny = dy / max;
   var m = Math.sqrt(nx * nx + ny * ny);
-  if (m < 0.16) { input.x = 0; input.y = 0; input.mag = 0; return; }
-  input.x = nx / m; input.y = ny / m; input.mag = Math.min(1, m * 1.25);
+  if (m < 0.08) { input.x = 0; input.y = 0; input.mag = 0; return; }
+  input.x = nx / m; input.y = ny / m; input.mag = Math.min(1, Math.pow(m, 0.82) * 1.42);
 }
 document.addEventListener('keydown', function (e) {
   input.keys[e.key.toLowerCase()] = true;
@@ -2544,6 +2595,7 @@ function keyVector() {
 
 (function () {
   try {
+    applyOpt();
     var c = document.createElement('canvas'); c.width = c.height = 96;
     var x = c.getContext('2d'), d = x.createImageData(96, 96);
     for (var i = 0; i < d.data.length; i += 4) { var v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
@@ -2552,6 +2604,29 @@ function keyVector() {
     if (g) g.style.backgroundImage = 'url(' + c.toDataURL() + ')';
   } catch (e) { }
 })();
+
+function goLandscape() {
+  try {
+    var el = document.documentElement;
+    var rq = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (!rq) return;
+    var pr = rq.call(el, { navigationUI: 'hide' });
+    if (pr && pr.then) pr.then(function () {
+      try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () { }); } catch (e) { }
+    }).catch(function () { });
+  } catch (e) { }
+}
+function checkRotate() {
+  var h = document.getElementById('rotateHint');
+  if (!h) return;
+  var portrait = window.innerHeight > window.innerWidth;
+  var playing = (typeof G !== 'undefined') && G && G.state === 'playing';
+  h.classList.toggle('show', !!(portrait && playing));
+  h.textContent = (typeof LANG !== 'undefined' && LANG === 'en') ? 'Rotate your phone to landscape' : 'لف الموبايل بالعرض';
+}
+window.addEventListener('resize', checkRotate);
+window.addEventListener('orientationchange', checkRotate);
+setInterval(checkRotate, 800);
 /* ================= combat + run control ================= */
 function showBanner(txt, secs) {
   G.banner.el.textContent = txt;
@@ -2590,6 +2665,7 @@ function startRun() {
   G.hintAt = 3.0;
   refreshWeaponBtn(); refreshRecipes(); refreshHUD(true);
   beep(330, 0.18, 'triangle', 0.05, 500);
+  try { goLandscape(); } catch (e) { }
 }
 
 function setPlayControlsDim(dim) {
@@ -2704,7 +2780,7 @@ function hitNode(n) {
     spark(n.x, 1.2, n.z, n.kind === 'tree' ? '#3f8a49' : '#8a949e', 12);
     buildWorldKeepNodes();
   }
-  refreshRecipes();
+  refreshRecipes(); refreshHUD(true);
 }
 
 function buildWorldKeepNodes() {
@@ -2810,11 +2886,13 @@ function update(dt) {
       if (groundAt(nx2, p.z) - gy <= 1.05) p.x = nx2;
       if (groundAt(p.x, nz2) - gy <= 1.05) p.z = nz2;
     }
-    p.face = Math.atan2(dz, dx);
-    p.walk += dt * 9 * v.mag;
+    var wantFace = Math.atan2(dz, dx);
+    p.face += angDiff(wantFace, p.face) * Math.min(1, dt * 12.0);
+    p.vx = Math.cos(p.face) * CFG.speed * v.mag; p.vz = Math.sin(p.face) * CFG.speed * v.mag;
+    p.walk += dt * (6.2 + 5.4 * v.mag) * Math.max(0.25, v.mag);
     p.moving = true;
-    G.cam.yaw += angDiff(p.face, G.cam.yaw) * Math.min(1, dt * 3.0);
-  } else { p.moving = false; p.walk += dt * 1.2; }
+    G.cam.yaw += angDiff(p.face, G.cam.yaw) * Math.min(1, dt * 2.4);
+  } else { p.moving = false; p.vx = 0; p.vz = 0; p.walk += dt * 1.2; }
   if (!VOXEL_MODE) {
     for (var i3 = 0; i3 < G.nodes.length; i3++) {
       var n3 = G.nodes[i3];
@@ -2832,9 +2910,9 @@ function update(dt) {
     p.y += (p.gy - p.y) * Math.min(1, dt * 12);
   }
 
-  var narrow = (W / H) > 0.52;
-  var dist = narrow ? 6.9 : 6.1, free = dist;
-  var wantY = p.y + (narrow ? 5.2 : 4.6);
+  var aspect = W / H, narrow = aspect > 0.52, wide = aspect > 1.15;
+  var dist = wide ? 5.5 : (narrow ? 6.9 : 6.1), free = dist;
+  var wantY = p.y + (wide ? 3.7 : (narrow ? 5.2 : 4.6));
   var tx, tz, cgy;
   if (VOXEL_MODE) {
     for (var cd2 = dist; cd2 >= 3.2; cd2 -= 0.5) {
@@ -3141,31 +3219,34 @@ function drawPlayerModel(p) {
   for (i = 0; i < 2; i++) {
     var side = i ? -0.10 : 0.10;
     var ph = i ? -sw : sw;
-    var hip = P(side, 0.88, 0);
+    var hip = P(side * 1.06, 0.90, 0);
     var jt = jy > 0.05 ? 1 : 0;
     var knee = P(side, 0.47 - jt * 0.11, jt ? 0.26 : Math.sin(ph) * 0.21);
     var ank = P(side, 0.10 + jt * 0.13, jt ? 0.07 : Math.sin(ph) * 0.31 + Math.max(0, Math.sin(ph)) * 0.08);
-    seg(hip.x, hip.y, hip.z, knee.x, knee.y, knee.z, 0.092, 'cloth', dark);
-    seg(knee.x, knee.y, knee.z, ank.x, ank.y, ank.z, 0.078, 'cloth', dark);
+    seg(hip.x, hip.y, hip.z, knee.x, knee.y, knee.z, 0.108, 'cloth', dark);
+    seg(knee.x, knee.y, knee.z, ank.x, ank.y, ank.z, 0.092, 'cloth', dark);
     box(P(side, 0.055 + jt * 0.13, jt ? 0.07 : Math.sin(ph) * 0.31 + 0.06), 0.24, 0.11, 0.15, 'bark', leather);
   }
   var hp = P(0, 0.84, 0);
   drawMesh(SH.cyl8, m4model(hp.x, y0 + 0.84, hp.z, f, 0.165, 0.16, 0.125), TEX.cloth, dark);
-  var tp = P(0, 0.92, 0);
-  drawMesh(SH.cyl8, m4model(tp.x, y0 + 0.92, tp.z, f, 0.175, 0.40, 0.135), TEX.cloth, cloth);
-  var cp = P(0, 1.26, 0);
-  drawMesh(SH.cylT, m4model(cp.x, y0 + 1.26, cp.z, f, 0.20, 0.22, 0.15), TEX.cloth, shade(cloth, 1.06));
+  var tp = P(0, 0.94, 0);
+  drawMesh(SH.cyl8, m4model(tp.x, y0 + 0.94, tp.z, f, 0.185, 0.42, 0.135), TEX.cloth, cloth);
+  var cp = P(0, 1.27, 0);
+  drawMesh(SH.cylT, m4model(cp.x, y0 + 1.27, cp.z, f, 0.235, 0.24, 0.155), TEX.cloth, shade(cloth, 0.9));
+  ball(P(0.20, 1.34, 0), 0.10, 'cloth', shade(cloth, 0.78), 0.07);
+  ball(P(-0.20, 1.34, 0), 0.10, 'cloth', shade(cloth, 0.78), 0.07);
   var bp2 = P(0, 0.86, 0);
   drawMesh(SH.cyl8, m4model(bp2.x, y0 + 0.86, bp2.z, f, 0.178, 0.075, 0.14), TEX.bark, leather);
   ball(P(0.20, 1.44, 0), 0.095, 'cloth', shade(cloth, 1.1), 0.085);
   ball(P(-0.20, 1.44, 0), 0.095, 'cloth', shade(cloth, 1.1), 0.085);
-  var nk = P(0, 1.46, 0);
-  drawMesh(SH.cyl8, m4model(nk.x, y0 + 1.46, nk.z, f, 0.052, 0.10, 0.052), TEX.skin, skin);
-  ball(P(0, 1.65, 0.005), 0.148, 'skin', skin, 0.155);
-  ball(P(0, 1.70, -0.02), 0.152, 'bark', hair, 0.105);
-  ball(P(0, 1.63, -0.10), 0.135, 'bark', hair, 0.125);
-  ball(P(0.055, 1.665, 0.132), 0.024, 'bark', hex('#14100c'), 0.026);
-  ball(P(-0.055, 1.665, 0.132), 0.024, 'bark', hex('#14100c'), 0.026);
+  var nk = P(0, 1.44, 0);
+  drawMesh(SH.cyl8, m4model(nk.x, y0 + 1.44, nk.z, f, 0.058, 0.07, 0.058), TEX.skin, skin);
+  ball(P(0, 1.60, 0.005), 0.132, 'skin', skin, 0.142);
+  ball(P(0, 1.65, -0.02), 0.142, 'bark', hair, 0.100);
+  ball(P(0, 1.58, -0.095), 0.126, 'bark', hair, 0.118);
+  drawMesh(SH.cylT, m4model(p.x, y0 + 1.70, p.z, f, 0.155, 0.10, 0.155), TEX.bark, hex('#3a2f24'));
+  ball(P(0.050, 1.615, 0.120), 0.022, 'bark', hex('#14100c'), 0.024);
+  ball(P(-0.050, 1.615, 0.120), 0.022, 'bark', hex('#14100c'), 0.024);
   var swing = Math.sin(sw) * 0.32;
   var aR = swing, aL = -swing;
   if (p.atkT > 0) { var prog = 1 - p.atkT / 0.24; aR = -1.35 + prog * 2.75; aL = 0.35 - prog * 0.5; }
@@ -3177,9 +3258,9 @@ function drawPlayerModel(p) {
     var el = P(sd2 + (i ? -0.02 : 0.02), 1.42 - Math.cos(aa) * 0.27, Math.sin(aa) * 0.27);
     var hh = P(sd2 + (i ? -0.02 : 0.02), 1.42 - Math.cos(aa) * 0.52, Math.sin(aa) * 0.52);
     if (!i) hd = hh;
-    seg(sh.x, sh.y, sh.z, el.x, el.y, el.z, 0.062, 'cloth', shade(cloth, 0.92));
-    seg(el.x, el.y, el.z, hh.x, hh.y, hh.z, 0.052, 'skin', skin);
-    ball(hh, 0.062, 'skin', skin, 0.055);
+    seg(sh.x, sh.y, sh.z, el.x, el.y, el.z, 0.072, 'cloth', shade(cloth, 0.82));
+    seg(el.x, el.y, el.z, hh.x, hh.y, hh.z, 0.060, 'skin', skin);
+    ball(hh, 0.070, 'skin', skin, 0.062);
   }
   var wu = -Math.cos(aR + 0.55), wf2 = Math.sin(aR + 0.55);
   function wp(d) { return { x: hd.x + cf * (wf2 * d), y: hd.y + wu * d, z: hd.z + sf * (wf2 * d) }; }
@@ -3400,7 +3481,8 @@ var vigEl = null, vigLast = -1;
 function camLook() {
   var p = G.player;
   if (G.cut && G.cut.look) return { x: G.cut.look[0], y: G.cut.look[1], z: G.cut.look[2] };
-  return { x: p.x + Math.cos(G.cam.yaw) * 2.4, y: p.y + 1.6, z: p.z + Math.sin(G.cam.yaw) * 2.4 };
+  var lx = p.x + Math.cos(G.cam.yaw) * 2.4 + (p.vx || 0) * 0.22, lz = p.z + Math.sin(G.cam.yaw) * 2.4 + (p.vz || 0) * 0.22;
+  return { x: lx, y: p.y + 1.6, z: lz };
 }
 
 function render() {
@@ -3434,7 +3516,7 @@ function render() {
   gl.uniform3f(U.skyCol, L.sky[0], L.sky[1], L.sky[2]);
   gl.uniform3f(U.groundCol, L.gnd[0], L.gnd[1], L.gnd[2]);
   gl.uniform3f(U.fogCol, fogCol[0], fogCol[1], fogCol[2]);
-  gl.uniform1f(U.fogD, R.fogD * 0.8);
+  gl.uniform1f(U.fogD, R.fogD * 0.8 * (OPT.fog ? 1 : 0.45));
   gl.uniform3f(U.cam, G.cam.x, G.cam.y, G.cam.z);
   gl.uniformMatrix4fv(U.lightVP, false, lightVP);
   gl.uniform1f(U.shadowOn, shadow.ok ? 1 : 0);
