@@ -4038,9 +4038,9 @@ function drawOverlay() {
 }
 /* ================= the starting hut ================= */
 /* soft radial quad (alpha-blended), used for the lantern's light on the ground */
-function drawSoftQuad(x, y, z, size, col, alpha, flat) {
+function drawSoftQuad(x, y, z, size, col, alpha, flat, yaw) {
   gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
-  var m = m4model(x, y, z, 0, size, size, 1);
+  var m = m4model(x, y, z, yaw || 0, size, size, 1);
   if (flat !== false) m = m4mul(m, m4rx(-1.5708));
   drawMesh(SH.quad, m, TEX.soft, col, alpha, 1);
   gl.depthMask(true); gl.disable(gl.BLEND);
@@ -4090,9 +4090,10 @@ function buildHut() {
 function drawHut() {
   if (!hutExists()) return;
   var h = G.hut, y0 = h.floor;
-  var logC = hex('#6f5233'), logD = hex('#573d26'), logL = hex('#836140');
-  var thatch = hex('#a08a52'), thatchD = hex('#84703c');
-  var plank = hex('#7d5636'), metal = hex('#b3bcc6');
+  var nb = 1 + 0.85 * (G.nightMix || 0);
+  var logC = shade(hex('#6f5233'), nb), logD = shade(hex('#573d26'), nb), logL = shade(hex('#836140'), nb);
+  var thatch = shade(hex('#a08a52'), nb), thatchD = shade(hex('#84703c'), nb);
+  var plank = shade(hex('#7d5636'), nb), metal = hex('#b3bcc6');
   var i;
   /* stone footing + floor */
   part(SH.box, h.x, y0 + 0.05, h.z, 0, h.hw * 2.2, 0.14, h.hd * 2.2, 'stone', hex('#7b776d'));
@@ -4139,7 +4140,7 @@ function drawHut() {
   part(SH.box, lx, ly, lz, 0, 0.20, 0.26, 0.20, 'metal', metal);
   part(SH.box, lx, ly - 0.02, lz, 0, 0.15, 0.19, 0.15, 'lava', hex('#ffe0a0'));
   part(SH.box, lx, ly + 0.15, lz, 0, 0.10, 0.05, 0.10, 'metal', hex('#7d848c'));
-  drawSoftQuad(lx, ly + 0.02, lz + 0.14, 2.6, hex('#ffc878'), 0.70, false);
+  drawSoftQuad(lx, ly + 0.02, lz + 0.10, 0.95, hex('#ffd08a'), 0.50, false);
   /* chest */
   var ch = h.chest;
   part(SH.box, ch.x, y0 + 0.26, ch.z, 0.1, 0.78, 0.44, 0.52, 'bark', plank);
@@ -4162,8 +4163,11 @@ function drawHut() {
   var doorZ = h.z - h.hd;
   drawSoftQuad(h.x, y0 + 1.00, doorZ - 0.03, 2.6, hex('#ff9c4a'), 0.86 + 0.08 * Math.sin(G.time * 5.3), false);
   drawSoftQuad(h.x, y0 + 0.06, doorZ - 0.85, 5.0, hex('#ffb35a'), 0.92 + 0.10 * Math.sin(G.time * 3.1));
-  drawSoftQuad(h.x, y0 + 1.20, doorZ - 0.06, 4.6, hex('#ff9a4a'), 0.16, false);
-  drawSoftQuad(lx, y0 + 0.05, lz, 3.0, hex('#ffc878'), 0.60);
+  drawSoftQuad(h.x, y0 + 1.05, doorZ - 0.06, 4.2, hex('#ff9a4a'), 0.30, false);
+  drawSoftQuad(lx, y0 + 0.05, lz, 2.4, hex('#ffc878'), 0.50);
+  /* warm light leaking out of the window */
+  drawSoftQuad(h.x + h.hw + 0.05, y0 + 1.32, h.z + 0.05, 1.5, hex('#ffb268'), 0.62, false, Math.PI / 2);
+  drawSoftQuad(h.x + h.hw + 0.9, y0 + 0.06, h.z + 0.05, 2.0, hex('#ffb268'), 0.30);
 }
 
 /* ---------- interaction ---------- */
