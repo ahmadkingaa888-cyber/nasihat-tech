@@ -439,7 +439,7 @@ var FS = [
   '#ifdef GL_FRAGMENT_PRECISION_HIGH','precision highp float;','#else','precision mediump float;','#endif',
   'uniform sampler2D uTex;uniform sampler2D uShadow;uniform vec3 uTint;uniform vec3 uFogCol;',
   'uniform vec3 uLightPos;uniform vec3 uLightCol;uniform float uLightR;',
-  'uniform float uShadowOn;uniform float uAlpha;',
+  'uniform float uShadowOn;uniform float uAlpha;uniform float uSoft;',
   'varying vec3 vNor;varying vec2 vUV;varying vec3 vLit;varying float vFog;varying vec4 vSC;varying vec3 vWP;',
   'float unpack(vec4 c){return dot(c,vec4(1.0,1.0/255.0,1.0/65025.0,1.0/16581375.0));}',
   'float shadowFactor(){',
@@ -463,7 +463,7 @@ var FS = [
   'float ndl=max(dot(normalize(vNor),normalize(lp)),0.0);',
   'c+=(base*0.55+vec3(0.14,0.12,0.10))*uLightCol*att*(0.30+0.70*ndl);',
   'c=mix(c,uFogCol,vFog);',
-  'gl_FragColor=vec4(c,uAlpha);}'
+  'gl_FragColor=vec4(c,uAlpha*mix(1.0,texture2D(uTex,vUV).a,uSoft));}'
 ].join('\n');
 
 var prog = null, A = {}, U = {};
@@ -483,7 +483,7 @@ function initGL() {
   A.pos = gl.getAttribLocation(prog, 'aPos');
   A.nor = gl.getAttribLocation(prog, 'aNor');
   A.uv = gl.getAttribLocation(prog, 'aUV');
-  var UMAP = { uMVP: 'mvp', uModel: 'model', uLightVP: 'lightVP', uSunDir: 'sunDir', uSunCol: 'sunCol', uSkyCol: 'skyCol', uGroundCol: 'groundCol', uFogCol: 'fogCol', uFogD: 'fogD', uCam: 'cam', uShadowOn: 'shadowOn', uTex: 'tex', uShadow: 'shadow', uTint: 'tint', uAlpha: 'alpha', uLightPos: 'lightPos', uLightCol: 'lightCol', uLightR: 'lightR' };
+  var UMAP = { uMVP: 'mvp', uModel: 'model', uLightVP: 'lightVP', uSunDir: 'sunDir', uSunCol: 'sunCol', uSkyCol: 'skyCol', uGroundCol: 'groundCol', uFogCol: 'fogCol', uFogD: 'fogD', uCam: 'cam', uShadowOn: 'shadowOn', uTex: 'tex', uShadow: 'shadow', uTint: 'tint', uAlpha: 'alpha', uSoft: 'soft', uLightPos: 'lightPos', uLightCol: 'lightCol', uLightR: 'lightR' };
   Object.keys(UMAP).forEach(function (n) { U[UMAP[n]] = gl.getUniformLocation(prog, n); });
   [A.pos, A.nor, A.uv].forEach(function (a) { if (a >= 0) gl.enableVertexAttribArray(a); });
 
@@ -658,6 +658,14 @@ function buildTextures() {
   });
   TEX.water = texFrom(function (x, s) { noiseFill(x, s, '#2b5a66', 126, '#1d4550', '#3f7a86'); });
   TEX.swamp = texFrom(function (x, s) { noiseFill(x, s, '#33463a', 144, '#23342a', '#456052'); });
+  TEX.soft = texFrom(function (x, s) {
+    var g = x.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+    g.addColorStop(0, 'rgba(255,255,255,1)');
+    g.addColorStop(0.42, 'rgba(255,255,255,0.5)');
+    g.addColorStop(0.78, 'rgba(255,255,255,0.14)');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = g; x.fillRect(0, 0, s, s);
+  }, 64);
 }
 
 /* ---------- shapes (pos, nor, uv, idx) ---------- */
@@ -794,11 +802,12 @@ function bindMesh(mesh) {
   gl.vertexAttribPointer(A.uv, 2, gl.FLOAT, false, 32, 24);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.ibo);
 }
-function drawMesh(mesh, model, tex, tint, alpha) {
+function drawMesh(mesh, model, tex, tint, alpha, soft) {
   gl.uniformMatrix4fv(U.mvp, false, m4mul(VP, model));
   gl.uniformMatrix4fv(U.model, false, model);
   gl.uniform3f(U.tint, tint[0], tint[1], tint[2]);
   if (U.alpha) gl.uniform1f(U.alpha, alpha === undefined ? 1 : alpha);
+  if (U.soft) gl.uniform1f(U.soft, soft ? 1 : 0);
   gl.activeTexture(gl.TEXTURE0);
   gl.bindTexture(gl.TEXTURE_2D, tex);
   bindMesh(mesh);
@@ -3648,6 +3657,30 @@ function drawPortal() {
     var rt = P(0, 3.12, -0.06);
     drawMesh(SH.box, m4model(rt.x, rt.y, rt.z, a + 1.5708, 1.36, 0.055, 0.03), TEX.cloth,
       [rim[0] * op * 1.8, rim[1] * op * 1.8, rim[2] * op * 1.8]);
+    /* slow drifting fog inside the doorway, in the level colour */
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+    var fc0 = Math.min(1, col[0] * 1.25 + 0.18), fc1 = Math.min(1, col[1] * 1.25 + 0.20), fc2 = Math.min(1, col[2] * 1.25 + 0.18);
+    for (var fi = 0; fi < 4; fi++) {
+      var fp2 = (G.time * 0.055 + fi * 0.25) % 1;
+      var fy2 = 0.30 + fp2 * 2.5;
+      var fx2 = Math.sin(G.time * 0.24 + fi * 1.9) * 0.22;
+      var fsz = 1.15 + 0.2 * Math.sin(fi * 2.1 + G.time * 0.3);
+      var fa = 0.40 * op * Math.sin(fp2 * 3.1416);
+      var fq = P(fx2, fy2, -0.16 - fi * 0.01);
+      drawMesh(SH.quad, m4model(fq.x, fq.y, fq.z, a, fsz, fsz * 0.9, 1), TEX.soft,
+        [fc0 * 0.95, fc1 * 2.0, fc2 * 0.95], fa, 1);
+    }
+    for (var fj = 0; fj < 8; fj++) {
+      var gp = (G.time * 0.11 + fj * 0.125) % 1;
+      var gy2 = 0.28 + gp * 2.55;
+      var gx2 = Math.sin(G.time * 0.42 + fj * 1.31) * 0.34 + Math.sin(G.time * 0.17 + fj) * 0.08;
+      var gsz = 0.42 + 0.22 * ((fj * 7) % 5) / 5;
+      var ga = 0.46 * op * Math.sin(gp * 3.1416);
+      var gq = P(gx2, gy2, -0.21 - (fj % 3) * 0.012);
+      drawMesh(SH.quad, m4model(gq.x, gq.y, gq.z, a + 0.5 * Math.sin(G.time * 0.3 + fj), gsz, gsz, 1), TEX.soft,
+        [fc0 * 1.15, fc1 * 2.3, fc2 * 1.15], ga, 1);
+    }
+    gl.depthMask(true); gl.disable(gl.BLEND);
     /* light pooling just inside the threshold */
     var th = P(0, 0.55, -0.05);
     drawMesh(SH.box, m4model(th.x, th.y, th.z, a + 1.5708, 1.28, 0.9, 0.02), TEX.cloth,
