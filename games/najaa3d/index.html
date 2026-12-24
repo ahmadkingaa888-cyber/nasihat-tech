@@ -1791,6 +1791,23 @@ function buildTerrain(B, R) {
     g.idx.push(b0, b0 + 2, b0 + 1, b0 + 1, b0 + 2, b0 + 3);
   }
   for (i = 0; i < groups.length; i++) if (groups[i].idx.length) B.add(groups[i], surf.tex, IDENTM, tints[i]);
+  /* ground skirt: the world keeps going past the play area instead of ending in sky */
+  var sk = { pos: [], nor: [], uv: [], idx: [] };
+  var SH = 52, SS = 6.5;
+  for (var sx2 = -SH; sx2 < SH; sx2 += SS) {
+    for (var sz2 = -SH; sz2 < SH; sz2 += SS) {
+      if (Math.abs(sx2 + SS * 0.5) < 21.0 && Math.abs(sz2 + SS * 0.5) < 21.0) continue;
+      var b1 = sk.pos.length / 3;
+      var cn = [[sx2, sz2], [sx2 + SS, sz2], [sx2, sz2 + SS], [sx2 + SS, sz2 + SS]];
+      for (var c2 = 0; c2 < 4; c2++) {
+        var px = cn[c2][0], pz = cn[c2][1];
+        var hh = terrH(R, px, pz);
+        sk.pos.push(px, hh - 1.6, pz); sk.nor.push(0, 1, 0); sk.uv.push(px * 0.30, pz * 0.30);
+      }
+      sk.idx.push(b1, b1 + 2, b1 + 1, b1 + 1, b1 + 2, b1 + 3);
+    }
+  }
+  if (sk.idx.length) B.add(sk, surf.tex, IDENTM, shade(baseTint, 0.42));
   return { hs: hs, N: N, half: half, step: step };
 }
 
