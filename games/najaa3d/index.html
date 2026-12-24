@@ -1108,7 +1108,7 @@ var G = {
   equipped: 'axe',
   campfire: null,
   nodes: [], props: [], built: [], voxZone: -1, enemies: [], texts: [], sparks: [], shots: [],
-  player: null, boss: null, stranger: null, cut: null,
+  player: null, boss: null, stranger: null, cut: null, hitStop: 0,
   banner: { t: 0, el: document.getElementById('banner') },
   cam: { yaw: -Math.PI / 2, x: 0, y: 4.4, z: 12 }
 };
@@ -1120,13 +1120,22 @@ function angDiff(a, b) { var d = a - b; while (d > Math.PI) d -= Math.PI * 2; wh
 
 /* weapon stats in world units */
 var WRANGE = { axe: 1.9, sword: 2.3, spear: 3.2, bow: 13 };
-var WCD = { axe: 0.30, sword: 0.34, spear: 0.46, bow: 0.62 };
+var WCD = { axe: 0.38, sword: 0.30, spear: 0.52, bow: 0.66 };
 var WARC = { axe: 1.55, sword: 1.15, spear: 0.55, bow: 0.16 };
+/* attack timing, as a share of each weapon's cooldown:
+   windup (raise) -> active (the frame damage lands) -> follow-through, plus hit-stop in seconds */
+var WTIME = {
+  axe:   { wind: 0.34, active: 0.15, follow: 0.51, stop: 0.055 },
+  sword: { wind: 0.27, active: 0.17, follow: 0.56, stop: 0.045 },
+  spear: { wind: 0.40, active: 0.12, follow: 0.48, stop: 0.035 },
+  bow:   { wind: 0.56, active: 0.08, follow: 0.36, stop: 0 }
+};
 
 function wStats() {
   var id = G.equipped;
   return {
     id: id, range: WRANGE[id], arc: WARC[id], cd: WCD[id],
+    tm: WTIME[id] || WTIME.axe,
     dmg: wDmg(id), ranged: id === 'bow'
   };
 }
@@ -2802,10 +2811,36 @@ function doJump() {
 function doAttack() {
   var p = G.player;
   if (G.state !== 'playing' || G.paused || !p) return;
-  if (p.atkCd > 0) return;
-  var st = wStats();
-  p.atkCd = st.cd; p.atkT = Math.min(0.24, st.cd * 0.72);
+  if (p.atkCd > 0 || p.atk) return;
+  var st = wStats(), tm = st.tm;
+  p.atkCd = st.cd;
+  p.atkT = st.cd;
   p.atkRange = st.range; p.atkArc = st.arc;
+  p.atk = {
+    id: st.id, st: st, t: 0, dur: st.cd,
+    wind: st.cd * tm.wind, active: st.cd * tm.active, follow: st.cd * tm.follow,
+    stop: tm.stop || 0, fired: false, hits: 0
+  };
+}
+
+/* advance the current swing: damage lands once, at the start of the active window */
+function tickAttack(dt) {
+  var p = G.player;
+  if (!p.atk) return;
+  var a = p.atk;
+  a.t += dt;
+  if (!a.fired && a.t >= a.wind) {
+    a.fired = true;
+    a.hits = resolveAttack(a);
+    if (a.hits > 0 && a.stop > 0) G.hitStop = a.stop;
+  }
+  if (a.t >= a.dur) { p.atk = null; p.atkT = 0; }
+  else p.atkT = a.dur - a.t;
+}
+
+/* the hit itself: called from tickAttack at the active frame, not on the button press */
+function resolveAttack(a) {
+  var p = G.player, st = a.st;
   if (st.ranged) {
     var best = null, bd = 1e9;
     for (var bi = 0; bi < G.enemies.length; bi++) {
@@ -2819,17 +2854,17 @@ function doAttack() {
     }
     if (best) p.face = Math.atan2(best.z - p.z, best.x - p.x);
     fireArrow(st);
-    return;
+    return 0;
   }
   beep(220, 0.07, 'square', 0.035, 140);
-  var hitAny = false;
+  var hits = 0;
   for (var i = 0; i < G.nodes.length; i++) {
     var n = G.nodes[i];
     if (n.dead) continue;
     var d = dist2(n.x, n.z, p.x, p.z);
     if (d > st.range + n.r) continue;
     if (Math.abs(angDiff(Math.atan2(n.z - p.z, n.x - p.x), p.face)) > st.arc / 2) continue;
-    hitNode(n); hitAny = true;
+    hitNode(n); hits++;
   }
   for (var j = 0; j < G.enemies.length; j++) {
     var e = G.enemies[j];
@@ -2837,12 +2872,13 @@ function doAttack() {
     var de = dist2(e.x, e.z, p.x, p.z);
     if (de > st.range + e.r) continue;
     if (Math.abs(angDiff(Math.atan2(e.z - p.z, e.x - p.x), p.face)) > st.arc / 2) continue;
-    hitEnemy(e, st.dmg); hitAny = true;
+    hitEnemy(e, st.dmg); hits++;
   }
-  if (!hitAny) {
+  if (!hits) {
     if (VOXEL_MODE) { if (!digBlock()) beep(140, 0.05, 'sine', 0.02, 90); }
     else beep(140, 0.05, 'sine', 0.02, 90);
   }
+  return hits;
 }
 
 function fireArrow(st) {
@@ -2979,6 +3015,7 @@ function tickPhase(dt) {
 
 function update(dt) {
   var p = G.player;
+  if (G.hitStop > 0) { G.hitStop -= dt; dt *= 0.16; }
   G.time += dt;
   if (G.paused) {
     if (G.cut) tickCut(dt);
@@ -3054,6 +3091,7 @@ function update(dt) {
   var aspect = W / H, narrow = aspect > 0.52, wide = aspect > 1.15;
   var dist = wide ? 5.5 : (narrow ? 6.9 : 6.1), free = dist;
   var wantY = p.y + (wide ? 3.7 : (narrow ? 5.2 : 4.6));
+  if (G.camForce) { dist = free = G.camForce.dist; wantY = p.y + G.camForce.y; }
   var tx, tz, cgy;
   if (VOXEL_MODE) {
     for (var cd2 = dist; cd2 >= 3.2; cd2 -= 0.5) {
@@ -3090,7 +3128,7 @@ function update(dt) {
   } else if (p.jumpY !== 0) { p.jumpY = 0; p.jumpV = 0; }
   if (p.landT > 0) p.landT -= dt;
   if (p.atkCd > 0) p.atkCd -= dt;
-  if (p.atkT > 0) p.atkT -= dt;
+  tickAttack(dt);
   if (p.hitT > 0) p.hitT -= dt;
   if (G.hintAt && G.time > G.hintAt) { G.hintAt = 0; showBanner(t('bannerNoteHint'), 2.2); }
 
@@ -3250,6 +3288,7 @@ function restartLevel() {
   G.day++;
   G.player.hp = G.player.maxhp; G.player.hunger = 100;
   G.player.x = 0; G.player.z = 7; G.player.atkCd = 0; G.player.atkT = 0; G.player.hitT = 0;
+  G.player.atk = null; G.hitStop = 0; G.camForce = null;
   G.cam = { yaw: G.player.face, x: 0, y: 4.2, z: 14 };
   G.phase = 'day'; G.phaseT = CFG.dayLen;
   buildWorld();
@@ -3342,6 +3381,39 @@ function part(shape, x, y, z, ry, sx, sy, sz, tex, col, rx, rz) {
 function seg(ax, ay, az, bx, by, bz, r, tex, col) {
   drawMesh(SH.cyl8, m4seg(ax, ay, az, bx, by, bz, r), TEX[tex] || TEX.cloth, col || [1, 1, 1]);
 }
+/* swing pose per weapon: windup -> active -> follow-through, read from the attack timer */
+function atkPose(a) {
+  if (!a) return { on: false, aR: 0, aL: 0, lunge: 0 };
+  var sm = function (x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+  var w = a.wind, ac = a.active, fo = a.follow || 0.001, t = a.t;
+  var p1 = sm(t / w);
+  var p2 = t <= w ? 0 : sm((t - w) / ac);
+  var p3 = t <= w + ac ? 0 : sm((t - w - ac) / fo);
+  var id = a.id, aR = 0, aL = 0, lunge = 0;
+  if (id === 'axe') {
+    aR = -2.35 * p1; aL = 0.28 * p1;
+    if (p2 > 0) { aR = -2.35 + 3.95 * p2; aL = 0.28 - 0.62 * p2; }
+    if (p3 > 0) { aR = 1.60 - 0.70 * p3; aL = -0.34 + 0.20 * p3; }
+    lunge = 0.07 * p1 + 0.20 * Math.sin(p2 * Math.PI) - 0.05 * p3;
+  } else if (id === 'sword') {
+    aR = -1.95 * p1; aL = -0.30 * p1;
+    if (p2 > 0) { aR = -1.95 + 3.85 * p2; aL = -0.30 + 0.45 * p2; }
+    if (p3 > 0) { aR = 1.90 - 0.95 * p3; aL = 0.15 - 0.25 * p3; }
+    lunge = 0.05 * p1 + 0.24 * Math.sin(p2 * Math.PI);
+  } else if (id === 'spear') {
+    aR = -0.34 * p1; aL = 0.20 * p1;
+    if (p2 > 0) { aR = -0.34 + 1.86 * p2; aL = 0.20 - 0.35 * p2; }
+    if (p3 > 0) { aR = 1.52 - 0.42 * p3; aL = -0.15 + 0.15 * p3; }
+    lunge = 0.04 * p1 + 0.40 * Math.sin(p2 * Math.PI) - 0.08 * p3;
+  } else {
+    aR = 1.15 * p1; aL = -0.60 * p1;
+    if (p2 > 0) { aR = 1.15 + 0.15 * p2; aL = -0.60 + 1.15 * p2; }
+    if (p3 > 0) { aR = 1.30 - 0.35 * p3; aL = 0.55 - 0.45 * p3; }
+    lunge = 0.03 * p1;
+  }
+  return { on: true, aR: aR, aL: aL, lunge: lunge };
+}
+
 function drawPlayerRim(p) {
   var nm = G.nightMix || 0;
   if (nm < 0.28) return;
@@ -3366,7 +3438,8 @@ function drawPlayerModel(p) {
   var hair = hex('#241b14');
   var sw = p.moving ? Math.sin(p.walk) : 0;
   var cf = Math.cos(f), sf = Math.sin(f);
-  var lunge = p.atkT > 0 ? Math.sin((1 - p.atkT / 0.24) * Math.PI) * 0.16 : 0;
+  var ap = atkPose(p.atk);
+  var lunge = ap.lunge;
   function P(side, up, fwd) { var lz = lean * Math.max(0, up - 0.85) + lunge; return { x: p.x + cf * (fwd + lz) - sf * side, y: y0 + up, z: p.z + sf * (fwd + lz) + cf * side }; }
   function box(pt, fw, h, sd, tex, col) { drawMesh(SH.box, m4model(pt.x, pt.y, pt.z, f, fw, h, sd), TEX[tex] || TEX.cloth, col || [1, 1, 1]); }
   function ball(pt, r, tex, col, sy) { drawMesh(SH.sphere, m4model(pt.x, pt.y, pt.z, f, r, sy || r, r), TEX[tex] || TEX.skin, col || [1, 1, 1]); }
@@ -3404,7 +3477,7 @@ function drawPlayerModel(p) {
   ball(P(-0.050, 1.615, 0.120), 0.022, 'bark', hex('#14100c'), 0.024);
   var swing = Math.sin(sw) * 0.32;
   var aR = swing, aL = -swing;
-  if (p.atkT > 0) { var prog = 1 - p.atkT / 0.24; aR = -1.35 + prog * 2.75; aL = 0.35 - prog * 0.5; }
+  if (ap.on) { aR = ap.aR; aL = ap.aL; }
   var hd = null;
   for (i = 0; i < 2; i++) {
     var sd2 = i ? -0.20 : 0.20;
@@ -4384,11 +4457,42 @@ window.__dbg = {
     G.player.y = groundAt(G.player.x, G.player.z); G.player.gy = G.player.y;
     G.player.face = Math.atan2(best.z - G.player.z, best.x - G.player.x);
     var before = { wood: G.wood, stone: G.stone }, hits = 0;
-    for (i = 0; i < 12 && !best.dead; i++) { G.player.atkCd = 0; G.player.atkT = 0; doAttack(); hits++; }
+    for (i = 0; i < 12 && !best.dead; i++) {
+      G.player.atkCd = 0; G.player.atk = null; G.player.atkT = 0;
+      doAttack();
+      if (G.player.atk) { G.player.atk.t = G.player.atk.wind; tickAttack(0.0001); G.player.atk = null; G.player.atkT = 0; }
+      hits++;
+    }
     return { ok: best.dead, hits: hits, node: { x: +best.x.toFixed(2), z: +best.z.toFixed(2), kind: best.kind },
       before: before, after: { wood: G.wood, stone: G.stone }, verts: this.voxInfo().verts };
   },
   dig: function () { return digBlock(); },
+  cam: function (dist, y, yaw) {
+    if (dist == null) { G.camForce = null; return null; }
+    G.camForce = { dist: dist, y: y == null ? 1.7 : y };
+    if (yaw != null) { G.camManual = 1e9; G.cam.yaw = yaw; }
+    return G.camForce;
+  },
+  atkTiming: function () {
+    var out = {};
+    for (var k in WTIME) {
+      var tm = WTIME[k], cd = WCD[k];
+      out[k] = {
+        total: Math.round(cd * 1000), wind: Math.round(cd * tm.wind * 1000),
+        active: Math.round(cd * tm.active * 1000), follow: Math.round(cd * tm.follow * 1000),
+        hitAt: Math.round(cd * tm.wind * 1000), stop: Math.round((tm.stop || 0) * 1000)
+      };
+    }
+    return out;
+  },
+  atkProbe: function (id) {
+    if (id) { G.equipped = id; refreshWeaponBtn(); }
+    G.player.atkCd = 0; G.player.atk = null; doAttack();
+    var a = G.player.atk;
+    if (!a) return { ok: false };
+    return { ok: true, id: a.id, dur: Math.round(a.dur * 1000), wind: Math.round(a.wind * 1000),
+      active: Math.round(a.active * 1000), follow: Math.round(a.follow * 1000), stop: Math.round(a.stop * 1000) };
+  },
   goNote: function () {
     if (!G.note) return null;
     G.player.x = G.note.x; G.player.z = G.note.z + 1.1;
