@@ -65,12 +65,19 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
 #stickKnob{position:absolute;width:56px;height:56px;border-radius:50%;left:35px;top:35px;
   background:radial-gradient(circle at 40% 35%,#f4f0e6,#b9b3a2);box-shadow:0 3px 8px #0008}
 #useBtn{position:fixed;z-index:6;right:calc(44px + env(safe-area-inset-right));
-  bottom:calc(176px + env(safe-area-inset-bottom));width:92px;height:92px;border-radius:50%;
+  bottom:calc(220px + env(safe-area-inset-bottom));width:92px;height:92px;border-radius:50%;
   border:3px solid #ffffff2e;background:radial-gradient(circle at 45% 35%,#6b4f2c,#2e2214);
   color:#fff;font-size:13px;font-weight:800;font-family:inherit;display:none;
   flex-direction:column;align-items:center;justify-content:center;gap:2px;
   box-shadow:0 6px 18px #0009;touch-action:none}
 #useBtn:active{transform:scale(.94)}
+#wpnPill{position:fixed;z-index:6;right:calc(26px + env(safe-area-inset-right));
+  bottom:calc(168px + env(safe-area-inset-bottom));width:118px;height:40px;border-radius:14px;
+  border:1px solid #6b5432;background:#1c1710dd;color:#e9d9b6;font-family:inherit;font-weight:800;
+  font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 8px}
+#wpnPill:active{transform:scale(.96)}
+#wpnPips i{display:inline-block;width:5px;height:5px;border-radius:50%;background:#4a4238;margin:0 1px}
+#wpnPips i.on{background:#e0c070}
 #hutFade{position:fixed;inset:0;z-index:40;background:#000;opacity:0;pointer-events:none;
   transition:opacity .38s ease}
 #menuPanel{position:fixed;inset:0;z-index:21;background:#00000066;display:flex;align-items:center;justify-content:center;padding:16px}
@@ -318,6 +325,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
   <span id="attackLbl">اضرب</span>
 </button>
 
+<button id="wpnPill"><span id="wpnName">فاس</span><span id="wpnPips"></span></button>
 <button id="useBtn"><span id="useLbl">افتح</span></button>
 
 <div id="menuPanel" class="hidden">
@@ -2300,6 +2308,13 @@ function wSpeedWord(id) {
 function refreshWeaponBtn() {
   var n = document.getElementById('weaponName');
   if (n) n.textContent = wName(G.equipped);
+  var pn = document.getElementById('wpnName');
+  if (pn) pn.textContent = wName(G.equipped);
+  var pp = document.getElementById('wpnPips');
+  if (pp) {
+    var tier0 = G.inv[G.equipped] || 1;
+    pp.innerHTML = '<i class="' + 'on' + '"></i><i class="' + (tier0 > 1 ? 'on' : '') + '"></i><i class="' + (tier0 > 2 ? 'on' : '') + '"></i>';
+  }
   var pips = document.getElementById('weaponPips');
   if (pips) {
     var tier = G.inv[G.equipped] || 1;
@@ -4610,7 +4625,7 @@ function nextZone() {
 /* ================= HUD ================= */
 var ui = {};
 function setHudVisible(on) {
-  var els = ['hud', 'stickZone', 'attackBtn', 'weaponBtn', 'craftBtn', 'buildBtn', 'musicBtn', 'gearBtn', 'bossBar', 'useBtn'];
+  var els = ['hud', 'stickZone', 'attackBtn', 'weaponBtn', 'craftBtn', 'buildBtn', 'musicBtn', 'gearBtn', 'bossBar', 'useBtn', 'wpnPill'];
   var mp = document.getElementById('menuPanel'); if (mp) mp.classList.add('hidden');
   els.forEach(function (id) {
     var e = document.getElementById(id);
@@ -4710,6 +4725,9 @@ function init() {
   document.getElementById('noteClose').addEventListener('click', closeNote);
   document.getElementById('attackBtn').addEventListener('pointerdown', function (e) { e.preventDefault(); doHeavy(); });
   document.getElementById('gearBtn').addEventListener('click', function (e) { e.preventDefault(); openMenu(); });
+  document.getElementById('wpnPill').addEventListener('click', function (e) {
+    e.preventDefault(); cycleWeapon(); refreshWeaponBtn(); beep(340, 0.05, 'sine', 0.03, 420);
+  });
   /* the play screen keeps one big attack button; everything rare lives in the menu */
   ['jumpBtn', 'craftBtn', 'buildBtn', 'weaponBtn', 'musicBtn', 'camL', 'camR'].forEach(function (id) {
     var el = document.getElementById(id);
