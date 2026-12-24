@@ -56,6 +56,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
 #gearBtn{top:calc(120px + env(safe-area-inset-top))}
 #musicBtn.off{color:#6d756d;text-decoration:line-through}
 #stickZone{position:fixed;left:0;bottom:0;width:47%;height:44%;touch-action:none;z-index:5}
+#stickBase{opacity:.5;transition:opacity .15s}
+#stickBase.on{opacity:.85}
 #stickBase{position:absolute;width:126px;height:126px;border-radius:50%;
   background:radial-gradient(circle at 50% 50%,#ffffff14,#ffffff08 70%,#ffffff04);
   border:2px solid #ffffff2e;left:20px;bottom:calc(24px + env(safe-area-inset-bottom));
@@ -2712,11 +2714,21 @@ function initStick() {
     e.preventDefault();
     stick.active = true; stick.id = e.pointerId;
     var r = stick.zone.getBoundingClientRect();
-    stick.cx = clamp(e.clientX, r.left + stick.R, r.right - stick.R);
-    stick.cy = clamp(e.clientY, r.top + stick.R, r.bottom - stick.R);
+    /* hybrid: a thumb that lands on the resting stick keeps it still,
+       a thumb that lands anywhere else gets the stick under it */
+    var br = stick.base.getBoundingClientRect();
+    var bcx = br.left + br.width / 2, bcy = br.top + br.height / 2;
+    var near = Math.sqrt((e.clientX - bcx) * (e.clientX - bcx) + (e.clientY - bcy) * (e.clientY - bcy));
     stick.base.style.transition = 'none';
-    stick.base.style.left = (stick.cx - r.left - stick.R) + 'px';
-    stick.base.style.bottom = (r.bottom - stick.cy - stick.R) + 'px';
+    if (near < br.width * 0.62) {
+      stick.cx = bcx; stick.cy = bcy;
+    } else {
+      stick.cx = clamp(e.clientX, r.left + stick.R, r.right - stick.R);
+      stick.cy = clamp(e.clientY, r.top + stick.R, r.bottom - stick.R);
+      stick.base.style.left = (stick.cx - r.left - stick.R) + 'px';
+      stick.base.style.bottom = (r.bottom - stick.cy - stick.R) + 'px';
+    }
+    stick.base.classList.add('on');
     updateStick(e.clientX, e.clientY);
   });
   window.addEventListener('pointermove', function (e) {
@@ -2734,6 +2746,7 @@ function endStick(e) {
 }
 function resetStick() {
   stick.active = false; stick.id = null;
+  if (stick.base) stick.base.classList.remove('on');
   input.x = 0; input.y = 0; input.mag = 0;
   if (!stick.base) return;
   stick.base.style.transition = 'left .12s, bottom .12s';
