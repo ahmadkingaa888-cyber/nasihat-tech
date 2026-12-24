@@ -28,10 +28,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
 .bar .fill.hunger{background:linear-gradient(#f0b95c,#b9772a)}
 .bar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   font-size:13px;font-weight:700;text-shadow:0 1px 2px #000b;letter-spacing:.3px}
-#chips{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap;font-size:14px;font-weight:700}
-.chip{background:#0d140fee;border:1px solid #ffffff1f;border-radius:9px;padding:4px 9px;
+#chips{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap;font-size:13.5px;font-weight:700}
+.chip{flex:0 0 auto;white-space:nowrap;background:#0d140fee;border:1px solid #ffffff1f;border-radius:9px;padding:3px 8px;
   display:flex;align-items:center;gap:5px;text-shadow:0 1px 2px #0008}
 .dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+.chip .lbl{font-size:11.5px;font-weight:700;opacity:.85}
 .dot.wood{background:var(--wood)} .dot.stone{background:var(--stone)} .dot.kill{background:#d0574f}
 #zoneLabel{margin-top:6px;font-size:12px;color:#c9a06a;letter-spacing:.5px;opacity:.9;text-shadow:0 1px 2px #000a}
 #chipPhase.night{background:#241436ee;border-color:#8b6cff55;color:#d8c8ff}
@@ -203,9 +204,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
   </div>
   <div id="chips">
     <span class="chip" id="chipDay">اليوم 1</span>
-    <span class="chip"><i class="dot wood"></i><b id="woodTxt">0</b></span>
-    <span class="chip"><i class="dot stone"></i><b id="stoneTxt">0</b></span>
-    <span class="chip"><i class="dot kill"></i><b id="killTxt">0</b></span>
+    <span class="chip"><i class="dot wood"></i><b id="woodTxt">0</b><span class="lbl" id="woodLbl">خشب</span></span>
+    <span class="chip"><i class="dot stone"></i><b id="stoneTxt">0</b><span class="lbl" id="stoneLbl">حجر</span></span>
+    <span class="chip"><i class="dot kill"></i><b id="killTxt">0</b><span class="lbl" id="killLbl">قتل</span></span>
     <span class="chip" id="chipNotes">ورق 0/4</span>
     <span class="chip" id="chipPhase">نهار</span>
   </div>
@@ -497,7 +498,7 @@ var TX = {
     start: 'ابدأ',
     titleSmall: 'اسحب على شمال الشاشة عشان تمشي<br>دوس على الزرار الأحمر عشان تضرب',
     day: 'اليوم %1', phaseDay: 'نهار', phaseNight: 'ليل',
-    notesChip: 'ورق %1/%2', levelLbl: 'المرحلة %1/%2 · %3',
+    notesChip: 'أوراق %1/%2', levelLbl: 'المرحلة %1/%2 · %3',
     attack: 'اضرب', craft: 'صناعة',
     deadTitle: 'متت',
     deadLine: 'المرحلة هتبدأ من الأول، وكل اللي جمعته معاك.',
@@ -505,7 +506,7 @@ var TX = {
     restartAll: 'أو ابدأ اللعبة كلها من الأول',
     startOver: 'من الأول',
     statDays: 'يوم عشتهم', statKills: 'وحش قتلتهم', statRes: 'موارد جمعتها',
-    statDaysShort: 'يوم', statKillsShort: 'وحش', statNotesShort: 'ورق',
+    statDaysShort: 'يوم', statKillsShort: 'وحش', statNotesShort: 'أوراق',
     zoneDone: 'خلصت المرحلة %1',
     zoneSub: '%1 خلصت. فاضل %2 مراحل قبل أخوك.',
     nextZone: 'المرحلة اللي بعدها',
@@ -982,61 +983,61 @@ function spark(x, y, z, color, n) {
 /* ================= ten regions: each level is its own place ================= */
 var REGIONS = [
   { id: 'forest', tag: { ar: 'غابة', en: 'Forest' }, tagCol: '#7fbf7f',
-    sky: '#0c1710', fog: '#13221a', fogD: 0.030, light: [-0.35, 0.92, 0.36],
+    skyDay: '#3a5a44', fogDay: '#4a6a50', sky: '#0c1710', fog: '#13221a', fogD: 0.030, light: [-0.35, 0.92, 0.36],
     pal: { floor: ['#16241a', '#1d2e1f', '#111c14'], trunk: '#4a3626', leaf: ['#2f6b3a', '#3f8a49'], rock: ['#5c6b60', '#8b9a8e'] },
     tree: 'pine', rockStyle: 'boulder',
     mon: { walker: 5, dog: 1 }, mcol: { body: '#3d4a3a', dark: '#28332a' } },
 
   { id: 'mud', tag: { ar: 'طين ووحل', en: 'Mudflats' }, tagCol: '#b08a5a',
-    sky: '#14100c', fog: '#1d1712', fogD: 0.033, light: [-0.4, 0.86, -0.3],
+    skyDay: '#5a4a34', fogDay: '#6a5640', sky: '#14100c', fog: '#1d1712', fogD: 0.033, light: [-0.4, 0.86, -0.3],
     pal: { floor: ['#241d17', '#2d241b', '#1a1510'], trunk: '#3a2b20', leaf: ['#3a3128', '#4a3f33'], rock: ['#5c5852', '#8b867e'] },
     tree: 'dead', rockStyle: 'boulder',
     mon: { walker: 4, dog: 2 }, mcol: { body: '#4a3a2e', dark: '#2f241c' } },
 
   { id: 'village', tag: { ar: 'قرية محروقة', en: 'Burnt village' }, tagCol: '#d98a5a',
-    sky: '#171312', fog: '#211b18', fogD: 0.030, light: [0.4, 0.88, 0.3],
+    skyDay: '#4a423c', fogDay: '#5a5048', sky: '#171312', fog: '#211b18', fogD: 0.030, light: [0.4, 0.88, 0.3],
     pal: { floor: ['#221e1c', '#2b2624', '#161312'], trunk: '#3a3230', leaf: ['#2a2624', '#3a3431'], rock: ['#6a6560', '#9a948d'] },
     tree: 'charred', rockStyle: 'boulder',
     mon: { walker: 4, dog: 2, brute: 1 }, mcol: { body: '#4a4038', dark: '#2b2521' } },
 
   { id: 'desert', tag: { ar: 'صحرا', en: 'Desert' }, tagCol: '#e0b96a',
-    sky: '#231a10', fog: '#332716', fogD: 0.024, light: [0.55, 0.95, 0.25],
+    skyDay: '#7a6242', fogDay: '#9a7a52', sky: '#231a10', fog: '#332716', fogD: 0.024, light: [0.55, 0.95, 0.25],
     pal: { floor: ['#4a3a22', '#5c4828', '#3a2c19'], trunk: '#6b5a3a', leaf: ['#5f7a3a', '#7a9445'], rock: ['#7a5c3a', '#a8825a'] },
     tree: 'cactus', rockStyle: 'spire',
     mon: { walker: 2, dog: 3, flyer: 2 }, mcol: { body: '#6a5334', dark: '#3f3120' } },
 
   { id: 'swamp', tag: { ar: 'مستنقع', en: 'Swamp' }, tagCol: '#6fae8a',
-    sky: '#0b1512', fog: '#11201a', fogD: 0.038, light: [-0.3, 0.85, -0.4],
+    skyDay: '#3a5244', fogDay: '#46604e', sky: '#0b1512', fog: '#11201a', fogD: 0.038, light: [-0.3, 0.85, -0.4],
     pal: { floor: ['#152320', '#1c2e29', '#101a18'], trunk: '#3d3a2c', leaf: ['#2c4a3f', '#3a6152'], rock: ['#4f5f58', '#7a8a80'] },
     tree: 'cypress', rockStyle: 'boulder',
     mon: { walker: 3, brute: 2, dog: 2 }, mcol: { body: '#2f4438', dark: '#1d2b24' } },
 
   { id: 'snow', tag: { ar: 'تلج وضباب', en: 'Snow and fog' }, tagCol: '#a9c8e0',
-    sky: '#151d26', fog: '#202c38', fogD: 0.045, light: [-0.25, 0.9, 0.35],
+    skyDay: '#5a7086', fogDay: '#7a90a4', sky: '#151d26', fog: '#202c38', fogD: 0.045, light: [-0.25, 0.9, 0.35],
     pal: { floor: ['#2a3340', '#36414f', '#1e252f'], trunk: '#3a3f45', leaf: ['#9fb6c6', '#c2d4e0'], rock: ['#8fa2b0', '#c3d2dc'] },
     tree: 'pine', rockStyle: 'ice',
     mon: { walker: 2, dog: 2, flyer: 3 }, mcol: { body: '#4a5a68', dark: '#2d3a44' } },
 
   { id: 'island', tag: { ar: 'جزيرة', en: 'Island' }, tagCol: '#6fc0d0',
-    sky: '#0a1a20', fog: '#123039', fogD: 0.026, light: [0.35, 0.9, 0.3],
+    skyDay: '#2a5a68', fogDay: '#3a6f7c', sky: '#0a1a20', fog: '#123039', fogD: 0.026, light: [0.35, 0.9, 0.3],
     pal: { floor: ['#3a3222', '#4a3f2a', '#2a2418'], trunk: '#5a4630', leaf: ['#2f6b4a', '#3f8a5a'], rock: ['#6a7078', '#9aa2aa'] },
     tree: 'palm', rockStyle: 'boulder',
     mon: { dog: 3, flyer: 3, brute: 1 }, mcol: { body: '#3a4a44', dark: '#243029' } },
 
   { id: 'keep', tag: { ar: 'سور القلعة', en: 'Keep wall' }, tagCol: '#9aa6b4',
-    sky: '#12151a', fog: '#1a1f26', fogD: 0.030, light: [0.45, 0.9, -0.2],
+    skyDay: '#4a5058', fogDay: '#5c626a', sky: '#12151a', fog: '#1a1f26', fogD: 0.030, light: [0.45, 0.9, -0.2],
     pal: { floor: ['#23272c', '#2c3138', '#181b1f'], trunk: '#4a4238', leaf: ['#3a3a40', '#4d4d55'], rock: ['#6f7278', '#a2a6ad'] },
     tree: 'beam', rockStyle: 'boulder',
     mon: { walker: 3, brute: 3, flyer: 1 }, mcol: { body: '#4a4a52', dark: '#2b2b31' } },
 
   { id: 'court', tag: { ar: 'فناء القلعة', en: 'Courtyard' }, tagCol: '#e0b06a',
-    sky: '#191410', fog: '#241c15', fogD: 0.028, light: [0.3, 0.86, 0.45],
+    skyDay: '#5a4e40', fogDay: '#6a5c4c', sky: '#191410', fog: '#241c15', fogD: 0.028, light: [0.3, 0.86, 0.45],
     pal: { floor: ['#2a2620', '#35302a', '#1c1916'], trunk: '#4a3a28', leaf: ['#3a3430', '#4d463f'], rock: ['#7a7468', '#a8a196'] },
     tree: 'beam', rockStyle: 'boulder',
     mon: { walker: 2, brute: 3, dog: 2, flyer: 2 }, mcol: { body: '#54463a', dark: '#302720' } },
 
   { id: 'door', tag: { ar: 'نار وجحيم', en: 'Fire and ash' }, tagCol: '#ff7a44',
-    sky: '#1c0d0a', fog: '#2a110c', fogD: 0.032, light: [0.2, 0.8, 0.5],
+    skyDay: '#5a2a20', fogDay: '#6e3526', sky: '#1c0d0a', fog: '#2a110c', fogD: 0.032, light: [0.2, 0.8, 0.5],
     pal: { floor: ['#241312', '#2e1815', '#170c0b'], trunk: '#33221c', leaf: ['#2a1a16', '#3a2320'], rock: ['#3a2a26', '#5c403a'] },
     tree: 'charred', rockStyle: 'lava',
     mon: { walker: 3, dog: 3, brute: 2, flyer: 2 }, mcol: { body: '#5a2a22', dark: '#33150f' } }
@@ -1516,10 +1517,20 @@ function genRegion() {
       var bi = p[0], bk = p[1], bh = 2;
       for (i = bi; i <= bi + 4; i++) for (k = bk; k <= bk + 4; k++) {
         var edge = (i === bi || i === bi + 4 || k === bk || k === bk + 4);
-        if (edge && !(i === bi + 2 && k === bk + 4)) { put(i, bh, k, STONE); put(i, bh + 1, k, STONE); }
-        if (edge) put(i, bh + 2, k, WOOD);
-        if (!edge) put(i, bh + 2, k, WOOD);
+        var door = (k === bk + 4 && (i === bi + 2));
+        if (edge && !door) {
+          put(i, bh, k, STONE); put(i, bh + 1, k, STONE);
+          if (i === bi || i === bi + 4 || k === bk) put(i, bh + 2, k, WOOD);
+        }
+        put(i, bh + 3, k, WOOD);
+        if (edge) put(i, bh + 4, k, STONE);
       }
+      put(bi + 1, bh + 2, bk + 1, ACC);
+    }
+    /* a well in the village square */
+    for (i = 0; i < 3; i++) for (k = 0; k < 3; k++) {
+      if (i === 1 && k === 1) continue;
+      put(13 + i - 1, 2, 10 + k - 1, STONE);
     }
     for (n = 0; n < 8; n++) { p = freeSpotI(2); if (p) { var h3 = colH(p[0], p[1]); put(p[0], h3, p[1], ACC); } }
   } else if (id === 'desert') {
@@ -1560,9 +1571,15 @@ function genRegion() {
     }
     for (i = 3; i < VOX.nx - 3; i += 4) for (k = 3; k < VOX.nz - 3; k += 4) put(i, 1, k, ACC);
   } else {
-    for (n = 0; n < 8; n++) { p = freeSpotI(2); if (p) { var lh = colH(p[0], p[1]); put(p[0], Math.max(0, lh - 1), p[1], LAVA); } }
-    for (n = 0; n < 6; n++) { p = freeSpotI(3); if (p) { var dh = colH(p[0], p[1]); for (j = 0; j < 2; j++) put(p[0], dh + j, p[1], STONE); } }
-    for (n = 0; n < 4; n++) { p = freeSpotI(3); if (p) { var fh = colH(p[0], p[1]); put(p[0], fh, p[1], ACC); put(p[0], fh + 1, p[1], ACC); } }
+    for (n = 0; n < 14; n++) { p = freeSpotI(2); if (p) { var lh = colH(p[0], p[1]); put(p[0], Math.max(0, lh - 1), p[1], LAVA); if (n % 3 === 0) put(p[0] + 1, Math.max(0, lh - 1), p[1], LAVA); } }
+    for (n = 0; n < 8; n++) { p = freeSpotI(3); if (p) { var dh = colH(p[0], p[1]); for (j = 0; j < 3; j++) put(p[0], dh + j, p[1], STONE); put(p[0], dh + 3, p[1], ACC); } }
+    for (n = 0; n < 7; n++) { p = freeSpotI(3); if (p) { var fh = colH(p[0], p[1]); put(p[0], fh, p[1], ACC); put(p[0], fh + 1, p[1], ACC); put(p[0], fh + 2, p[1], LAVA); } }
+    /* the burning gate frame */
+    for (i = 9; i <= 17; i++) for (j = 2; j <= 6; j++) {
+      if (i > 11 && i < 15 && j < 6) continue;
+      put(i, j, 2, STONE); put(i, j, 3, STONE);
+    }
+    for (i = 12; i <= 14; i++) { put(i, 2, 3, LAVA); put(i, 3, 3, LAVA); }
   }
   /* surface stone outcrops so stone is reachable everywhere */
   for (n = 0; n < 7; n++) {
@@ -1696,6 +1713,8 @@ try { var _sl = localStorage.getItem('najaa_lang'); if (_sl === 'en') LANG = 'en
 TX.ar.build = 'ابني'; TX.en.build = 'Build';
 TX.ar.stoneWord = 'حجر'; TX.en.stoneWord = 'Stone';
 TX.ar.woodWord = 'خشب'; TX.en.woodWord = 'Wood';
+TX.ar.killWord = 'قتل'; TX.en.killWord = 'kills';
+TX.ar.notesShort = 'أوراق'; TX.en.notesShort = 'notes';
 TX.ar.noBlocks = 'معندكش بلوك تحطه'; TX.en.noBlocks = 'No blocks to place';
 TX.ar.titleP = 'أخوك دخل الغابة ومخرجش.<br>عشر مناطق، كل واحدة عالم تاني.<br>اقطع خشب، احفر حجر، ابني، اصنع سلاحك، وعدّي الليل... واقرا اللي تلاقيه.';
 TX.en.titleP = 'Your brother walked into the forest and never came out.<br>Ten regions, each one its own world.<br>Cut wood, dig stone, build, make your weapon, survive the night... and read what you find.';
@@ -2097,6 +2116,9 @@ function applyLang(save) {
   document.getElementById('attackLbl').textContent = t('attack');
   var bl = document.getElementById('buildLbl');
   if (bl) bl.textContent = t('build');
+  var wl = document.getElementById('woodLbl'); if (wl) wl.textContent = t('woodWord');
+  var sl2 = document.getElementById('stoneLbl'); if (sl2) sl2.textContent = t('stoneWord');
+  var kl = document.getElementById('killLbl'); if (kl) kl.textContent = t('killWord');
   var cb = document.getElementById('craftBtn');
   if (cb) cb.innerHTML = t('craft') + '<span class="badge" id="craftBadge">!</span>';
   var eq = document.getElementById('endTitle');
@@ -2606,6 +2628,7 @@ function update(dt) {
   }
   if (p.hp <= 0) { p.hp = 0; die(); return; }
 
+  G.nightMix = (G.nightMix || 0) + (((G.phase === 'night') ? 1 : 0) - (G.nightMix || 0)) * Math.min(1, dt * 0.7);
   tickPhase(dt);
   if (G.zone === ZONES.length - 1 && G.phase === 'night' && !G.cutStarted) {
     G.nightT += dt;
@@ -2863,9 +2886,11 @@ function render() {
   var p = G.player;
   if (!p) return;
   var R = region();
-  fogCol = hex(R.fog);
-  var sky = hex(R.sky);
-  gl.clearColor(sky[0], sky[1], sky[2], 1);
+  var nm = G.nightMix || 0;
+  var fd = hex(R.fogDay || R.fog), fn = hex(R.fog);
+  fogCol = [fd[0] + (fn[0] - fd[0]) * nm, fd[1] + (fn[1] - fd[1]) * nm, fd[2] + (fn[2] - fd[2]) * nm];
+  var sd = hex(R.skyDay || R.sky), sn = hex(R.sky);
+  gl.clearColor(sd[0] + (sn[0] - sd[0]) * nm, sd[1] + (sn[1] - sd[1]) * nm, sd[2] + (sn[2] - sd[2]) * nm, 1);
 
   var proj = m4perspective(1.02, W / H, 0.12, 70);
   var lookX = p.x + Math.cos(G.cam.yaw) * 2.4, lookZ = p.z + Math.sin(G.cam.yaw) * 2.4;
