@@ -3709,10 +3709,10 @@ function drawPlayerModel(p) {
 
 function drawEnemyRim(e) {
   var nm = G.nightMix || 0;
-  if (nm < 0.30 || e.dead) return;
-  var k = Math.min(1, (nm - 0.30) / 0.6);
-  var c = [0.14 + 0.20 * k, 0.17 + 0.21 * k, 0.24 + 0.24 * k];
-  var rr = (e.r || 0.45) * 1.20, hh = (e.h || 1.4);
+  if (nm < 0.08 || e.dead) return;
+  var k = Math.min(1, (nm - 0.08) / 0.45);
+  var c = [0.40 + 0.34 * k, 0.43 + 0.34 * k, 0.50 + 0.36 * k];
+  var rr = (e.r || 0.45) * 1.12, hh = (e.h || 1.4) * 0.99;
   part(SH.cylT, e.x, e.y + hh * 0.52, e.z, e.face, rr, hh * 0.98, rr * 0.9, 'cloth', c);
   part(SH.sphereLo, e.x, e.y + hh * 0.94, e.z, e.face, rr * 0.92, rr * 0.92, rr * 0.92, 'cloth', c);
 }
@@ -3721,8 +3721,10 @@ function drawEnemyModel(e) {
   var f = e.face, y = e.y;
   var ca = Math.cos(f), sa = Math.sin(f);
   var hit = e.hitT > 0;
-  var body = hit ? [1, 1, 1] : shade(e.c1 || '#4a4238', 1.62);
-  var dark = hit ? [1, 1, 1] : shade(e.c2 || '#2b2521', 1.68);
+  var nmv = G.nightMix || 0;
+  var lit = 1.62 + 0.95 * nmv;
+  var body = hit ? [1, 1, 1] : shade(e.c1 || '#4a4238', lit);
+  var dark = hit ? [1, 1, 1] : shade(e.c2 || '#2b2521', lit + 0.06);
   var glow = hex('#ff3a18');
   var hot = hex('#fff6dc');
   var bone = hex('#f7efd6');
