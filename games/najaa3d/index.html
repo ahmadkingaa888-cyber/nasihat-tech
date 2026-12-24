@@ -73,9 +73,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
   transition:opacity .38s ease}
 #menuPanel{position:fixed;inset:0;z-index:21;background:#00000066;display:flex;align-items:center;justify-content:center;padding:16px}
 #menuPanel.hidden{display:none}
-#menuPanel .sheet{width:min(360px,94vw)}
-.menuRow{display:block;width:100%;margin:7px 0;padding:13px 14px;border-radius:12px;border:1px solid #6b5432;background:linear-gradient(#4b3a22,#2a2114);color:#f2e6cc;font-family:inherit;font-weight:800;font-size:15px;text-align:start}
+#menuPanel .sheet{width:min(430px,94vw);max-height:90vh;overflow-y:auto}
+#menuBody{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:2px}
+.menuRow{display:flex;align-items:center;justify-content:center;min-height:50px;width:100%;margin:0;padding:10px 8px;border-radius:12px;border:1px solid #6b5432;background:linear-gradient(#4b3a22,#2a2114);color:#f2e6cc;font-family:inherit;font-weight:800;font-size:15px;text-align:start}
 .menuRow:active{transform:scale(.98)}
+@media (max-height:400px){.menuRow{min-height:44px;font-size:14px}#menuBody{gap:6px}}
 #storePanel{position:fixed;inset:0;z-index:20;background:#00000066;display:flex;
   align-items:center;justify-content:center;padding:16px}
 #storePanel.hidden{display:none}
