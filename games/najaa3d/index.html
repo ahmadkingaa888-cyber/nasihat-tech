@@ -228,6 +228,16 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
   #voiceBox{top:calc(58px + env(safe-area-inset-top));max-width:300px;font-size:12px}
   #bossBar{width:44%}
 }
+#camL,#camR{position:fixed;z-index:7;width:46px;height:46px;border-radius:50%;
+  border:2px solid #4a3a26;background:linear-gradient(#3a3126,#1d1710);color:#d8c8a4;
+  font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 12px #0009;touch-action:none}
+#camL{right:70px;bottom:calc(300px + env(safe-area-inset-bottom))}
+#camR{right:16px;bottom:calc(300px + env(safe-area-inset-bottom))}
+@media (orientation:landscape) and (max-height:560px){
+  #camL{right:56px;bottom:calc(198px + env(safe-area-inset-bottom));width:42px;height:42px}
+  #camR{right:10px;bottom:calc(198px + env(safe-area-inset-bottom));width:42px;height:42px}
+}
 </style>
 </head>
 <body>
@@ -254,6 +264,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
 
 <button id="musicBtn" aria-label="music">♪</button>
 <button id="gearBtn" aria-label="settings">⚙</button>
+<button id="camL" aria-label="rotate camera left">‹</button>
+<button id="camR" aria-label="rotate camera right">›</button>
 
 <div id="stickZone"><div id="stickBase"><div id="stickKnob"></div></div></div>
 
@@ -544,12 +556,13 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var OPT = { fog: 1, grain: 1, debris: 1 };
+var OPT = { fog: 1, grain: 1, debris: 1, far: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
   if (_o && _o.fog === 0) OPT.fog = 0;
   if (_o && _o.grain === 0) OPT.grain = 0;
   if (_o && _o.debris === 0) OPT.debris = 0;
+  if (_o && _o.far === 0) OPT.far = 0;
 } catch (e) { }
 function saveOpt() { try { localStorage.setItem('najaa_opt', JSON.stringify(OPT)); } catch (e) { } }
 function applyOpt() {
@@ -2038,6 +2051,20 @@ function buildRegionWorld() {
     var rx = -9 + i * 2.9, rz = -9.6 + (i % 3) * 1.4, ry2 = groundAt(rx, rz);
     B.add(S.md.box, 'stone', m4model(rx, ry2 + 0.14, rz, i * 0.9, 0.42, 0.28, 0.36), hex('#5e605c'));
   }
+  /* far forest ring: hides the map edge and gives depth */
+  var ringLayers = OPT.far ? 3 : 1;
+  for (var L2 = 0; L2 < ringLayers; L2++) {
+    var rad = 14.5 + L2 * 7.5, cnt = Math.round(48 - L2 * 10);
+    for (i = 0; i < cnt; i++) {
+      var a2 = (i / cnt) * 6.283 + wrnd() * 0.16;
+      var rx2 = Math.cos(a2) * (rad + wrnd() * 3.4), rz2 = Math.sin(a2) * (rad + wrnd() * 3.4);
+      var hy = groundAt(clamp(rx2, -38, 38), clamp(rz2, -38, 38));
+      var hgt = 2.8 + wrnd() * 2.6 + L2 * 0.8;
+      var tint2 = shade(hex(regSurf().leaf), 0.62 - L2 * 0.14);
+      B.add(S.md.cone, 'leaf', m4model(rx2, hy + hgt * 0.52, rz2, wrnd() * 6.28, 0.95 + wrnd() * 0.6, hgt, 0.95 + wrnd() * 0.6), tint2);
+      if (L2 === 0 && wrnd() < 0.55) B.add(S.md.cyl8, 'bark', m4model(rx2, hy + hgt * 0.22, rz2, 0, 0.16, hgt * 0.5, 0.16), hex('#332a22'));
+    }
+  }
   /* player-built pieces */
   for (i = 0; i < G.built.length; i++) {
     var bp = G.built[i];
@@ -2452,7 +2479,10 @@ function buildSettings() {
     '<button class="tgl' + (OPT.grain ? ' on' : '') + '" data-tgl="grain" aria-label="grain"></button></div>' +
     '<div class="srow"><div class="sl"><b>' + (LANG === 'en' ? 'Debris and props' : 'الحطام والديكور') + '</b><small>' +
     (LANG === 'en' ? 'Applies on the next level' : 'بيتطبق في المرحلة الجاية') + '</small></div>' +
-    '<button class="tgl' + (OPT.debris ? ' on' : '') + '" data-tgl="debris" aria-label="debris"></button></div>';
+    '<button class="tgl' + (OPT.debris ? ' on' : '') + '" data-tgl="debris" aria-label="debris"></button></div>' +
+    '<div class="srow"><div class="sl"><b>' + (LANG === 'en' ? 'Far forest' : 'الغابة البعيدة') + '</b><small>' +
+    (LANG === 'en' ? 'Applies on the next level' : 'بيتطبق في المرحلة الجاية') + '</small></div>' +
+    '<button class="tgl' + (OPT.far ? ' on' : '') + '" data-tgl="far" aria-label="far"></button></div>';
   host.onclick = function (e) {
     var lb = e.target.closest('[data-lang]');
     if (lb) { setLang(lb.getAttribute('data-lang')); return; }
@@ -2620,21 +2650,60 @@ function goLandscape() {
     }).catch(function () { });
   } catch (e) { }
 }
-var rotateShownAt = 0;
+var rotateShownAt = 0, rotateDone = false;
 function checkRotate() {
   var h = document.getElementById('rotateHint');
   if (!h) return;
   var portrait = window.innerHeight > window.innerWidth;
   var playing = (typeof G !== 'undefined') && G && G.state === 'playing';
-  if (portrait && playing && !rotateShownAt) rotateShownAt = Date.now();
+  if (portrait && playing && !rotateShownAt && !rotateDone) rotateShownAt = Date.now();
   if (!playing) rotateShownAt = 0;
-  var brief = rotateShownAt && (Date.now() - rotateShownAt) < 4200;
+  var brief = rotateShownAt && (Date.now() - rotateShownAt) < 3000;
+  if (rotateShownAt && !brief) rotateDone = true;
   h.classList.toggle('show', !!(portrait && playing && brief));
   h.textContent = (typeof LANG !== 'undefined' && LANG === 'en') ? 'Rotate your phone to landscape' : 'لف الموبايل بالعرض';
 }
 window.addEventListener('resize', checkRotate);
 window.addEventListener('orientationchange', checkRotate);
 setInterval(checkRotate, 800);
+
+(function () {
+  var drag = null;
+  var block = { stickZone: 1, attackBtn: 1, jumpBtn: 1, craftBtn: 1, buildBtn: 1, weaponBtn: 1, gearBtn: 1, musicBtn: 1, camL: 1, camR: 1 };
+  function blocked(t) { while (t && t.id === undefined) t = t.parentNode; return t && block[t.id]; }
+  document.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) { drag = null; return; }
+    var t = e.target;
+    if (blocked(t)) { drag = null; return; }
+    drag = { x: e.touches[0].clientX, y: e.touches[0].clientY, moved: 0 };
+  }, { passive: true });
+  document.addEventListener('touchmove', function (e) {
+    if (!drag || e.touches.length !== 1) return;
+    var dx = e.touches[0].clientX - drag.x;
+    if (Math.abs(dx) > 0.5) {
+      G.cam.yaw -= dx * 0.0085;
+      drag.x = e.touches[0].clientX;
+      drag.moved += Math.abs(dx);
+      G.camManual = G.time;
+    }
+  }, { passive: true });
+  document.addEventListener('touchend', function () { drag = null; }, { passive: true });
+  function holdBtn(id, dir) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var timer = null;
+    function step() { G.cam.yaw += dir * 0.055; G.camManual = G.time; }
+    function down(e) { e.preventDefault(); step(); if (timer) clearInterval(timer); timer = setInterval(step, 16); }
+    function up() { if (timer) { clearInterval(timer); timer = null; } }
+    el.addEventListener('touchstart', down, { passive: false });
+    el.addEventListener('touchend', up);
+    el.addEventListener('touchcancel', up);
+    el.addEventListener('mousedown', down);
+    el.addEventListener('mouseup', up);
+    el.addEventListener('mouseleave', up);
+  }
+  holdBtn('camL', -1); holdBtn('camR', 1);
+})();
 /* ================= combat + run control ================= */
 function showBanner(txt, secs) {
   G.banner.el.textContent = txt;
@@ -2925,7 +2994,7 @@ function update(dt) {
     p.vx = Math.cos(p.face) * CFG.speed * v.mag; p.vz = Math.sin(p.face) * CFG.speed * v.mag;
     p.walk += dt * (6.2 + 5.4 * v.mag) * Math.max(0.25, v.mag);
     p.moving = true;
-    G.cam.yaw += angDiff(p.face, G.cam.yaw) * Math.min(1, dt * 2.4);
+    if (!G.camManual || G.time - G.camManual > 3.0) G.cam.yaw += angDiff(p.face, G.cam.yaw) * Math.min(1, dt * 2.4);
   } else { p.moving = false; p.vx = 0; p.vz = 0; p.walk += dt * 1.2; }
   if (!VOXEL_MODE) {
     for (var i3 = 0; i3 < G.nodes.length; i3++) {
