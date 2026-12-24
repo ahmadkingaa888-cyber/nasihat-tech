@@ -2616,12 +2616,16 @@ function goLandscape() {
     }).catch(function () { });
   } catch (e) { }
 }
+var rotateShownAt = 0;
 function checkRotate() {
   var h = document.getElementById('rotateHint');
   if (!h) return;
   var portrait = window.innerHeight > window.innerWidth;
   var playing = (typeof G !== 'undefined') && G && G.state === 'playing';
-  h.classList.toggle('show', !!(portrait && playing));
+  if (portrait && playing && !rotateShownAt) rotateShownAt = Date.now();
+  if (!playing) rotateShownAt = 0;
+  var brief = rotateShownAt && (Date.now() - rotateShownAt) < 4200;
+  h.classList.toggle('show', !!(portrait && playing && brief));
   h.textContent = (typeof LANG !== 'undefined' && LANG === 'en') ? 'Rotate your phone to landscape' : 'لف الموبايل بالعرض';
 }
 window.addEventListener('resize', checkRotate);
@@ -2678,8 +2682,9 @@ function setPlayControlsDim(dim) {
 function doJump() {
   var p = G.player;
   if (G.state !== 'playing' || G.paused || !p) return;
-  if (p.jumpT > 0) return;
-  p.jumpT = 0.55; p.jumpY = 0.02;
+  if (p.jumpV > 0 || p.jumpY > 0) return;
+  if (p.atkT > 0) return;
+  p.jumpV = 6.4; p.jumpY = 0.02; p.jumpHold = 1;
   beep(430, 0.09, 'sine', 0.03, 640);
 }
 
@@ -2934,8 +2939,20 @@ function update(dt) {
   G.cam.z += (tz - G.cam.z) * k;
   G.cam.y += (wantY - G.cam.y) * k;
 
-  if (p.jumpT > 0) { p.jumpT = Math.max(0, p.jumpT - dt); p.jumpY = Math.sin((1 - p.jumpT / 0.55) * Math.PI) * 0.85; }
-  else p.jumpY = 0;
+  if (p.jumpV > 0 || p.jumpY > 0) {
+    if (p.jumpHold && p.jumpV > 0 && p.jumpY < 1.0) p.jumpV += 9.5 * dt;
+    p.jumpV -= 21.0 * dt;
+    p.jumpY += p.jumpV * dt;
+    if (p.jumpY <= 0) {
+      if (p.jumpV < -3.0) {
+        p.landT = 0.22;
+        spark(p.x, 0.15, p.z, '#8a8474', 7);
+        beep(150, 0.09, 'sine', 0.035, 80);
+      }
+      p.jumpY = 0; p.jumpV = 0; p.jumpHold = 0;
+    }
+  } else if (p.jumpY !== 0) { p.jumpY = 0; p.jumpV = 0; }
+  if (p.landT > 0) p.landT -= dt;
   if (p.atkCd > 0) p.atkCd -= dt;
   if (p.atkT > 0) p.atkT -= dt;
   if (p.hitT > 0) p.hitT -= dt;
@@ -3200,8 +3217,9 @@ function drawPlayerRim(p) {
 function drawPlayerModel(p) {
   var f = p.face;
   var jy = p.jumpY || 0;
+  var land = p.landT > 0 ? Math.sin((p.landT / 0.22) * Math.PI) : 0;
   var bob = p.moving ? Math.abs(Math.sin(p.walk)) * 0.055 : Math.sin(G.time * 2.2) * 0.012;
-  var y0 = p.y + bob + jy;
+  var y0 = p.y + bob + jy - land * 0.10;
   var lean = p.moving ? 0.13 : 0.02;
   var hurt = p.hitT > 0 && Math.sin(G.time * 40) > 0;
   var skin = hurt ? [1, 1, 1] : hex('#d8b189');
@@ -3220,7 +3238,7 @@ function drawPlayerModel(p) {
     var side = i ? -0.10 : 0.10;
     var ph = i ? -sw : sw;
     var hip = P(side * 1.06, 0.90, 0);
-    var jt = jy > 0.05 ? 1 : 0;
+    var jt = jy > 0.05 ? (p.jumpV > 0 ? 1 : 0.35) : 0;
     var knee = P(side, 0.47 - jt * 0.11, jt ? 0.26 : Math.sin(ph) * 0.21);
     var ank = P(side, 0.10 + jt * 0.13, jt ? 0.07 : Math.sin(ph) * 0.31 + Math.max(0, Math.sin(ph)) * 0.08);
     seg(hip.x, hip.y, hip.z, knee.x, knee.y, knee.z, 0.108, 'cloth', dark);
@@ -3266,6 +3284,7 @@ function drawPlayerModel(p) {
   function wp(d) { return { x: hd.x + cf * (wf2 * d), y: hd.y + wu * d, z: hd.z + sf * (wf2 * d) }; }
   var eq = G.equipped;
   var w0 = wp(0), w1 = wp(1);
+  ball(hd, 0.085, 'skin', skin, 0.075);
   if (eq === 'bow') {
     seg(w0.x, w0.y, w0.z, wp(1.05).x, wp(1.05).y, wp(1.05).z, 0.026, 'bark', hex('#8a5a2b'));
     var bs = wp(0.12), be = wp(0.92);
