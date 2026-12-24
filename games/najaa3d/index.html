@@ -241,6 +241,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
 #fade{position:fixed;inset:0;z-index:40;background:#05070a;opacity:0;pointer-events:none;
   transition:opacity .42s ease}
 #fade.on{opacity:1}
+#portalMark{position:fixed;z-index:8;transform:translate(-50%,-50%);display:none;
+  width:34px;height:34px;border-radius:50%;background:#0f1512e0;border:2px solid #7fd6a8;
+  color:#c8f0d6;font-size:16px;font-weight:800;align-items:center;justify-content:center;
+  box-shadow:0 3px 10px #000a;pointer-events:none;display:none}
+#portalMark.show{display:flex}
 </style>
 </head>
 <body>
@@ -302,6 +307,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
 
 <div id="banner"></div>
 
+<div id="portalMark">▲</div>
 <div id="fade"></div>
 <div id="rotateHint">لف الموبايل بالعرض</div>
 <div id="vignette"></div>
@@ -3590,39 +3596,87 @@ function drawPortal() {
   var q = G.portal;
   if (!q) return;
   var up = q.up, op = q.open;
-  var lift = (1 - up) * -3.4;
+  var lift = (1 - up) * -3.6;
   var y = q.y + lift, R = region();
   var col = hex(R.tagCol || '#8fd6c0');
-  var stone = hex('#4a4740');
-  var a = q.ang;
-  var cf = Math.cos(a), sf = Math.sin(a);
+  var base = hex('#4c4a44');
+  var a = q.ang, cf = Math.cos(a), sf = Math.sin(a);
+  var moss = hex(R.id === 'snow' ? '#a8b8c4' : '#3d5a3a');
   function P(side, up2, fwd) { return { x: q.x + cf * fwd - sf * side, z: q.z + sf * fwd + cf * side, y: y + up2 }; }
-  for (var i = 0; i < 2; i++) {
-    var side = i ? 0.95 : -0.95;
-    var p1 = P(side, 1.55, 0);
-    drawMesh(SH.box, m4model(p1.x, p1.y, p1.z, a, 0.55, 3.1, 0.55), TEX.stone, stone);
-    drawMesh(SH.box, m4model(p1.x, p1.y + 1.62, p1.z, a, 0.62, 0.28, 0.62), TEX.stone, shade(stone, 1.15));
+  var i, k;
+  /* pillars: stacked stone blocks, chipped and tinted */
+  for (i = 0; i < 2; i++) {
+    var side = i ? 1.0 : -1.0;
+    for (k = 0; k < 5; k++) {
+      var bh = 0.58, yy = 0.3 + k * bh + (k % 2 ? 0.02 : -0.02);
+      var wob = ((k * 7 + i * 3) % 5 - 2) * 0.022;
+      var pp = P(side + wob, yy, wob * 0.6);
+      var tw = 0.60 + ((k + i) % 3) * 0.03;
+      drawMesh(SH.box, m4model(pp.x, pp.y, pp.z, a + wob * 2, tw, bh - 0.05, tw), TEX.stone, shade(base, 0.92 + ((k * 3 + i) % 4) * 0.05));
+      if (k < 2) drawMesh(SH.box, m4model(pp.x, pp.y - 0.1, pp.z, a, tw * 0.7, 0.18, tw * 0.7), TEX.stone, moss);
+    }
+    var cap = P(side, 3.35, 0);
+    drawMesh(SH.box, m4model(cap.x, cap.y, cap.z, a, 0.74, 0.26, 0.74), TEX.stone, shade(base, 1.14));
   }
-  var top = P(0, 3.05, 0);
-  drawMesh(SH.box, m4model(top.x, top.y, top.z, a, 2.5, 0.5, 0.6), TEX.stone, shade(stone, 0.92));
-  drawMesh(SH.box, m4model(top.x, top.y + 0.34, top.z, a, 1.7, 0.26, 0.5), TEX.stone, shade(stone, 1.1));
+  /* lintel */
+  var top = P(0, 3.66, 0);
+  drawMesh(SH.box, m4model(top.x, top.y, top.z, a, 2.7, 0.36, 0.66), TEX.stone, shade(base, 0.98));
+  drawMesh(SH.box, m4model(top.x, top.y + 0.26, top.z, a, 1.9, 0.18, 0.56), TEX.stone, shade(base, 1.1));
+  /* ground ring: stone tiles set into the earth, each with a light line */
+  for (i = 0; i < 10; i++) {
+    var ra = i / 10 * 6.283;
+    var rp = P(Math.cos(ra) * 1.55, 0.03, Math.sin(ra) * 1.25);
+    drawMesh(SH.box, m4model(rp.x, q.y + 0.03, rp.z, ra, 0.46, 0.07, 0.30), TEX.stone, shade(base, 0.86));
+    drawMesh(SH.box, m4model(rp.x, q.y + 0.075, rp.z, ra, 0.34, 0.02, 0.06), TEX.cloth, [col[0] * 1.3, col[1] * 1.3, col[2] * 1.3]);
+  }
+  /* doorway: soft vertical glow in the level colour */
   if (op > 0.01) {
-    var c = P(0, 1.5, 0);
-    drawMesh(SH.box, m4model(c.x, c.y, c.z, a + 1.5708, 1.75 * op, 2.9 * op, 0.05), TEX.lava, [col[0] * 1.9 + 0.2, col[1] * 1.9 + 0.2, col[2] * 1.9 + 0.2]);
-    drawMesh(SH.box, m4model(c.x, c.y, c.z - 0.04, a + 1.5708, 1.15 * op, 2.4 * op, 0.04), TEX.lava, [1.8, 1.7, 1.5]);
-    for (var k = 0; k < 3; k++) {
-      var ang2 = G.time * 1.6 + k * 2.09;
-      drawMesh(SH.box, m4model(c.x + Math.cos(ang2) * 0.45, c.y + Math.sin(ang2 * 1.7) * 0.7, c.z + Math.sin(ang2) * 0.18, ang2, 0.34, 0.34, 0.05), TEX.lava, [1, 1, 1]);
+    var c = P(0, 1.72, 0);
+    /* the opening itself: a dark throat, not a painted door */
+    var bp = P(0, 1.72, 0.07);
+    drawMesh(SH.box, m4model(bp.x, bp.y, bp.z, a + 1.5708, 1.42, 2.96, 0.05), TEX.cloth, [0.018, 0.022, 0.026]);
+    var bp2 = P(0, 1.72, -0.02);
+    drawMesh(SH.box, m4model(bp2.x, bp2.y, bp2.z, a + 1.5708, 1.40, 2.92, 0.03), TEX.cloth,
+      [0.02 + col[0] * 0.05, 0.024 + col[1] * 0.06, 0.028 + col[2] * 0.05]);
+    /* light rim along the inside of the frame */
+    var rim = [Math.min(1, col[0] * 1.9 + 0.22), Math.min(1, col[1] * 1.9 + 0.24), Math.min(1, col[2] * 1.9 + 0.22)];
+    for (var sgn = -1; sgn <= 1; sgn += 2) {
+      var rp = P(sgn * 0.665, 1.72, -0.06);
+      drawMesh(SH.box, m4model(rp.x, rp.y, rp.z, a + 1.5708, 0.055, 2.86, 0.03), TEX.cloth,
+        [rim[0] * op * 2.2, rim[1] * op * 2.2, rim[2] * op * 2.2]);
+    }
+    var rt = P(0, 3.12, -0.06);
+    drawMesh(SH.box, m4model(rt.x, rt.y, rt.z, a + 1.5708, 1.36, 0.055, 0.03), TEX.cloth,
+      [rim[0] * op * 1.8, rim[1] * op * 1.8, rim[2] * op * 1.8]);
+    /* light pooling just inside the threshold */
+    var th = P(0, 0.55, -0.05);
+    drawMesh(SH.box, m4model(th.x, th.y, th.z, a + 1.5708, 1.28, 0.9, 0.02), TEX.cloth,
+      [col[0] * 0.75 * op + 0.03, col[1] * 0.85 * op + 0.04, col[2] * 0.75 * op + 0.04]);
+    /* light spilling on the ground in front of the gate */
+    var fp = P(0, 0.05, -0.55);
+    drawMesh(SH.box, m4model(fp.x, q.y + 0.05, fp.z, a, 1.55, 0.02, 1.5), TEX.cloth,
+      [col[0] * 0.55 * op + 0.02, col[1] * 0.6 * op + 0.03, col[2] * 0.55 * op + 0.03]);
+    /* slow smoke and rising motes */
+    for (k = 0; k < 6; k++) {
+      var mt = (G.time * 0.42 + k * 0.17) % 1;
+      drawMesh(SH.box, m4model(c.x + Math.sin(k * 2.1 + G.time * 0.8) * 0.5, q.y + 0.3 + mt * 2.7, c.z, a, 0.05, 0.05, 0.05),
+        TEX.cloth, [col[0] * 1.6 + 0.25, col[1] * 1.6 + 0.25, col[2] * 1.6 + 0.25]);
     }
   }
-  for (var b2 = 0; b2 < 8; b2++) {
-    var ba = b2 / 8 * 6.283 + G.time * 0.4;
-    var bp = P(Math.cos(ba) * 1.45, 0.10, Math.sin(ba) * 1.1);
-    drawMesh(SH.box, m4model(bp.x, bp.y, bp.z, ba, 0.34, 0.10, 0.16), TEX.lava, [col[0] * 1.2, col[1] * 1.2, col[2] * 1.2]);
-  }
-  var bob = Math.sin(G.time * 3.2) * 0.16;
-  var arrow = P(0, 4.15 + bob, 0);
-  drawMesh(SH.cone, m4model(arrow.x, arrow.y, arrow.z, 0, 0.30, -0.62, 0.30), TEX.metal, [1.5, 1.35, 1.0]);
+  markPortal(q, op);
+}
+
+function markPortal(q, op) {
+  var el = document.getElementById('portalMark');
+  if (!el) return;
+  var p = G.player;
+  var d = dist2(p.x, p.z, q.x, q.z);
+  if (d < 2.6 || op < 0.2) { el.style.display = 'none'; return; }
+  var sp = project(q.x, q.y + 3.9, q.z);
+  if (!sp) { el.style.display = 'none'; return; }
+  el.style.display = 'flex';
+  el.style.left = Math.max(24, Math.min(W - 24, sp.x)) + 'px';
+  el.style.top = Math.max(80, Math.min(H - 120, sp.y)) + 'px';
 }
 
 function drawStrangerModel(s) {
@@ -3710,8 +3764,9 @@ function render() {
   if (G.portal && G.portal.open > 0.3) {
     var pq = G.portal, pcol = hex(region().tagCol || '#8fd6c0');
     gl.uniform3f(U.lightPos, pq.x, pq.y + 1.6, pq.z);
-    gl.uniform3f(U.lightCol, (0.5 + pcol[0] * 0.9) * (0.6 + 0.5 * nmix), (0.5 + pcol[1] * 0.9) * (0.6 + 0.5 * nmix), (0.5 + pcol[2] * 0.9) * (0.6 + 0.5 * nmix));
-    gl.uniform1f(U.lightR, 9.0);
+    var lk2 = 0.42 + 0.34 * nmix;
+    gl.uniform3f(U.lightCol, (0.25 + pcol[0] * 0.75) * lk2, (0.25 + pcol[1] * 0.75) * lk2, (0.25 + pcol[2] * 0.75) * lk2);
+    gl.uniform1f(U.lightR, 11.0);
     cfx = { x: pq.x, z: pq.z, y: pq.y, own: 1, portal: 1 };
   }
   if (!cfx && nmix > 0.32) {
@@ -3967,7 +4022,7 @@ function spawnPortal() {
   G.portal = { x: px, z: pz, y: groundAt(px, pz), t: 0, up: 0, open: 0, ang: ang, done: false };
   showBanner(t('bannerPortal'), 2.4);
   beep(180, 0.5, 'sine', 0.05, 420);
-  spark(px, 0.4, pz, '#c9b98a', 18);
+  spark(px, 0.3, pz, '#9a9482', 16);
 }
 
 function tickPortal(dt) {
@@ -3975,7 +4030,7 @@ function tickPortal(dt) {
   if (!q || q.done) return;
   q.t += dt;
   q.up = Math.min(1, q.t / 1.15);
-  if (q.up < 1 && Math.random() < 0.55) spark(q.x + (Math.random() - 0.5) * 2.4, 0.15, q.z + (Math.random() - 0.5) * 2.4, '#a89a72', 1);
+  if (q.up < 1 && Math.random() < 0.55) spark(q.x + (Math.random() - 0.5) * 2.2, 0.12, q.z + (Math.random() - 0.5) * 2.2, '#8a8578', 1);
   if (q.up >= 1) {
     if (q.open === 0) beep(520, 0.4, 'sine', 0.05, 780);
     q.open = Math.min(1, (q.t - 1.15) / 0.7);
