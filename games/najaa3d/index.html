@@ -239,9 +239,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
 #craftBtn,#buildBtn,#weaponBtn{background:linear-gradient(#3a3126,#1d1710);border-color:#4a3a26;color:#d8c8a4}
 #craftBtn,#attackBtn,#jumpBtn,#buildBtn,#weaponBtn{box-shadow:0 5px 16px #000b,inset 0 1px 0 #ffffff14}
 #vignette{position:fixed;inset:0;z-index:5;pointer-events:none;
-  background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 30%,rgba(0,0,0,.30) 68%,rgba(0,0,0,.58) 100%)}
+  background:radial-gradient(ellipse at 50% 48%,rgba(0,0,0,0) 46%,rgba(0,0,0,.14) 78%,rgba(0,0,0,.34) 100%)}
 #grade{position:fixed;inset:0;z-index:5;pointer-events:none;mix-blend-mode:soft-light;
-  background:linear-gradient(180deg,#ffd7a52e 0%,#00000000 40%,#0b1a2bcc 100%)}
+  background:linear-gradient(180deg,#ffd9a01a 0%,#00000000 45%,#0d1c2a66 100%)}
 #grain{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.07;background-repeat:repeat}
 #rotateHint{position:fixed;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);
   padding:10px 18px;border-radius:14px;background:#0f1310f2;border:1px solid #ffffff30;
@@ -493,7 +493,7 @@ var VS = [
   'vec3 amb=mix(uGroundCol,uSkyCol,n.y*0.5+0.5);',
   'vLit=amb+uSunCol*d;',
   'vSC=uLightVP*wp;',
-  'vFog=clamp(length(wp.xyz-uCam)*uFogD,0.0,0.82);',
+  'vFog=clamp(max(0.0,length(wp.xyz-uCam)-9.0)*uFogD,0.0,0.80);',
   'gl_Position=uMVP*vec4(aPos,1.0);}'
 ].join('\n');
 var FS = [
@@ -522,8 +522,11 @@ var FS = [
   '}',
   'void main(){',
   'vec3 base=texture2D(uTex,vUV).rgb*uTint;',
-  'float sh=mix(0.26,1.0,shadowFactor());',
-  'vec3 c=base*vLit*sh;',
+  'float sf=shadowFactor();',
+  'vec3 litC=base*vLit*mix(0.62,1.0,sf);',
+  'vec3 shadeC=base*vec3(0.44,0.54,0.76)*(0.52+0.56*max(vLit.y,0.0));',
+  'vec3 c=mix(shadeC,litC,sf);',
+  'float sh=1.0;',
   'vec3 N2=normalize(vNor);vec3 V2=normalize(uCam-vWP);',
   'vec3 H2=normalize(normalize(uSunDir)+V2);',
   'float spec=pow(max(dot(N2,H2),0.0),26.0)*0.30*sh;',
@@ -642,7 +645,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-25-0400';
+var BUILD = 'nj3-2026-12-25-0404';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -687,10 +690,10 @@ function noiseFill(x, size, base, spots, dark, light) {
 var TEX = {};
 function buildTextures() {
   TEX.grass = texFrom(function (x, s) {
-    noiseFill(x, s, '#3f6b31', 162, '#2b4d22', '#5c8a42');
+    noiseFill(x, s, '#4f7a33', 168, '#31541f', '#7ea24a');
     for (var q = 0; q < 16; q++) {
       var qx = Math.random() * s, qy = Math.random() * s, qr = 4 + Math.random() * 9;
-      x.fillStyle = Math.random() < 0.55 ? '#2a4a20' : '#57833f';
+      x.fillStyle = Math.random() < 0.5 ? '#2f4d1f' : '#8aa64e';
       x.globalAlpha = 0.16 + Math.random() * 0.22;
       x.beginPath(); x.arc(qx, qy, qr, 0, 6.283); x.fill();
     }
@@ -703,7 +706,7 @@ function buildTextures() {
   });
   TEX.dirt = texFrom(function (x, s) { noiseFill(x, s, '#5a4630', 198, '#3d2f20', '#775c3f'); });
   TEX.stone = texFrom(function (x, s) {
-    noiseFill(x, s, '#6b6b70', 180, '#4a4a50', '#8e8e96');
+    noiseFill(x, s, '#6a7382', 180, '#48505e', '#93a0b2');
     x.strokeStyle = '#3f3f46'; x.lineWidth = 1;
     for (var i = 0; i < 8; i++) {
       x.beginPath(); x.moveTo(Math.random() * s, Math.random() * s);
@@ -711,7 +714,7 @@ function buildTextures() {
     }
   });
   TEX.bark = texFrom(function (x, s) {
-    x.fillStyle = '#4a3524'; x.fillRect(0, 0, s, s);
+    x.fillStyle = '#543a24'; x.fillRect(0, 0, s, s);
     for (var i = 0; i < 26; i++) {
       x.fillStyle = i % 2 ? '#3a2a1c' : '#5c442d';
       x.fillRect(Math.random() * s, 0, 1 + Math.random() * 3, s);
@@ -1447,31 +1450,31 @@ function spark(x, y, z, color, n) {
 /* ================= ten regions: each level is its own place ================= */
 var REGIONS = [
   { id: 'forest', tag: { ar: 'غابة', en: 'Forest' }, tagCol: '#7fbf7f',
-    skyDay: '#6d7a7c', fogDay: '#59645c', sky: '#151d24', fog: '#2b3540', fogD: 0.030, light: [-0.44, 0.78, 0.44],
+    skyDay: '#8fb8e2', fogDay: '#b9c8d6', sky: '#1b2634', fog: '#2f3d4c', fogD: 0.020, light: [-0.44, 0.78, 0.44],
     pal: { floor: ['#2a2620', '#332e25', '#1f1c18'], trunk: '#3a3128', leaf: ['#2b3a2c', '#394a33'], rock: ['#5a5c5a', '#83837e'] },
     tree: 'pine', rockStyle: 'boulder',
     mon: { walker: 5, dog: 1 }, mcol: { body: '#2c2a28', dark: '#1c1b1a' } },
 
   { id: 'mud', tag: { ar: 'طين ووحل', en: 'Mudflats' }, tagCol: '#b08a5a',
-    skyDay: '#72695a', fogDay: '#645c4f', sky: '#282f36', fog: '#2b3238', fogD: 0.0389, light: [-0.4, 0.86, -0.3],
+    skyDay: '#9fa8b0', fogDay: '#c0c4c4', sky: '#282f36', fog: '#2b3238', fogD: 0.0389, light: [-0.4, 0.86, -0.3],
     pal: { floor: ['#1d1a17', '#24201b', '#151210'], trunk: '#2e2721', leaf: ['#302b26', '#3d3731'], rock: ['#4f4d4a', '#787571'] },
     tree: 'dead', rockStyle: 'boulder',
     mon: { walker: 4, dog: 2 }, mcol: { body: '#3c342d', dark: '#26201c' } },
 
   { id: 'village', tag: { ar: 'قرية محروقة', en: 'Burnt village' }, tagCol: '#d98a5a',
-    skyDay: '#696460', fogDay: '#5a5652', sky: '#2a3137', fog: '#2d333a', fogD: 0.0354, light: [0.4, 0.88, 0.3],
+    skyDay: '#9aa6b4', fogDay: '#c2c9cf', sky: '#2a3137', fog: '#2d333a', fogD: 0.0354, light: [0.4, 0.88, 0.3],
     pal: { floor: ['#1d1b1a', '#252221', '#131111'], trunk: '#312d2c', leaf: ['#242221', '#312e2d'], rock: ['#5c5956', '#86827d'] },
     tree: 'charred', rockStyle: 'boulder',
     mon: { walker: 4, dog: 2, brute: 1 }, mcol: { body: '#3e3934', dark: '#24211f' } },
 
   { id: 'desert', tag: { ar: 'صحرا', en: 'Desert' }, tagCol: '#e0b96a',
-    skyDay: '#95866a', fogDay: '#897860', sky: '#2d3338', fog: '#31373b', fogD: 0.0283, light: [0.55, 0.95, 0.25],
+    skyDay: '#b9c2cc', fogDay: '#d8d2c2', sky: '#2d3338', fog: '#31373b', fogD: 0.0283, light: [0.55, 0.95, 0.25],
     pal: { floor: ['#3a3225', '#483d2c', '#2d261c'], trunk: '#564d3c', leaf: ['#52603e', '#67744b'], rock: ['#60503e', '#87725c'] },
     tree: 'cactus', rockStyle: 'spire',
     mon: { walker: 2, dog: 3, flyer: 2 }, mcol: { body: '#544837', dark: '#322b22' } },
 
   { id: 'swamp', tag: { ar: 'مستنقع', en: 'Swamp' }, tagCol: '#6fae8a',
-    skyDay: '#626e67', fogDay: '#505d54', sky: '#273037', fog: '#2a3439', fogD: 0.0448, light: [-0.3, 0.85, -0.4],
+    skyDay: '#93aeb4', fogDay: '#b8c6c4', sky: '#273037', fog: '#2a3439', fogD: 0.0448, light: [-0.3, 0.85, -0.4],
     pal: { floor: ['#151c1b', '#1c2523', '#101514'], trunk: '#33312a', leaf: ['#2c3c36', '#3a4e47'], rock: ['#48514d', '#6e7771'] },
     tree: 'cypress', rockStyle: 'boulder',
     mon: { walker: 3, brute: 2, dog: 2 }, mcol: { body: '#2d3832', dark: '#1c2320' } },
@@ -1969,7 +1972,7 @@ function groundAt(x, z) {
 /* ---------- prop builders ---------- */
 function addTree(B, S, R, x, z, y, seed) {
   var surf = regSurf(), id = R.id;
-  var s = 0.9 + (seed % 5) * 0.11;
+  var s = 1.02 + (seed % 5) * 0.12;
   if (dist2(x, z, 0, 7) < 42) s *= 0.74;
   var barkC = hex(surf.bark), leafC = hex(surf.leaf);
   var kind = R.tree || 'pine';
@@ -2136,8 +2139,8 @@ function buildRegionWorld() {
   for (n = 0; n < 11; n++) { p = freeSpot(1.8); if (p) addBush(B, S, R, p.x, p.z, groundAt(p.x, p.z), n); }
   for (n = 0; n < 13; n++) { p = freeSpot(1.4); if (p) addFern(B, S, R, p.x, p.z, groundAt(p.x, p.z), n * 1.7); }
   for (n = 0; n < 3; n++) { p = freeSpot(2.6); if (p) addLog(B, S, R, p.x, p.z, groundAt(p.x, p.z), n * 2.3); }
-  for (n = 0; n < 12; n++) { p = freeSpot(1.2); if (p) addPebbles(B, S, R, p.x, p.z, groundAt(p.x, p.z), n * 0.9); }
-  for (n = 0; n < 90; n++) {
+  for (n = 0; n < 20; n++) { p = freeSpot(1.2); if (p) addPebbles(B, S, R, p.x, p.z, groundAt(p.x, p.z), n * 0.9); }
+  for (n = 0; n < 130; n++) {
     p = freeSpot(0.9); if (!p) continue;
     addGrassTuft(B, S, R, p.x, p.z, groundAt(p.x, p.z), n * 0.7);
   }
@@ -3548,7 +3551,7 @@ function sunDir() {
 }
 function regionLight() {
   var R = region(), id = R.id, nm = G.nightMix || 0;
-  var day = { sun: [1.06, 0.95, 0.78], sky: [0.54, 0.64, 0.78], gnd: [0.31, 0.28, 0.23] };
+  var day = { sun: [1.30, 1.18, 0.96], sky: [0.60, 0.72, 0.94], gnd: [0.36, 0.31, 0.24] };
   if (id === 'desert') day = { sun: [1.0, 0.93, 0.76], sky: [0.62, 0.66, 0.74], gnd: [0.44, 0.36, 0.24] };
   if (id === 'snow') day = { sun: [0.96, 0.98, 1.0], sky: [0.62, 0.72, 0.86], gnd: [0.42, 0.46, 0.52] };
   if (id === 'swamp') day = { sun: [0.86, 0.94, 0.80], sky: [0.40, 0.52, 0.48], gnd: [0.22, 0.28, 0.22] };
@@ -4073,8 +4076,8 @@ function render() {
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   gl.viewport(0, 0, cv.width, cv.height);
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-  var skyTop = [sky[0] * 0.55 + fogCol[0] * 0.25, sky[1] * 0.58 + fogCol[1] * 0.25, sky[2] * 0.62 + fogCol[2] * 0.25];
-  drawSky(skyTop, fogCol, 0.5 + sdir[0] * 0.45, 0.45 + sdir[1] * 0.35);
+  var skyTop = [sky[0] * 0.92 + fogCol[0] * 0.10, sky[1] * 0.95 + fogCol[1] * 0.10, sky[2] * 1.02 + fogCol[2] * 0.10];
+  drawSky(skyTop, fogCol, 0.5 + sdir[0] * 0.42, 0.50 + sdir[1] * 0.44);
   gl.useProgram(prog);
   var proj = m4perspective(1.02, W / H, 0.12, 90);
   var lk = camLook();
