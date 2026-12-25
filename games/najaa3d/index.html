@@ -710,7 +710,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-25-2116';
+var BUILD = 'nj3-2026-12-25-2132';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -2109,30 +2109,30 @@ function addTree(B, S, R, x, z, y, seed, sMul) {
   y = Math.min(y, groundAt(x + foot, z), groundAt(x - foot, z), groundAt(x, z + foot), groundAt(x, z - foot)) + 0.06;
   var trunkH = (kind === 'pine' || kind === 'cypress') ? 2.3 * s : 2.0 * s;
   B.add(S.md.cylT, 'bark', m4model(x, y - 0.15, z, seed, 0.21 * s, trunkH, 0.21 * s), barkC);
-  B.add(S.md.cyl8, 'bark', m4model(x, y - 0.2, z, seed, 0.34 * s, 0.36 * s, 0.34 * s), shade(barkC, 0.92));
+  B.add(S.md.cyl8, 'bark', m4model(x, y - 0.2, z, seed, 0.34 * s, 0.36 * s, 0.34 * s), barkC);
   /* root flare: a wide low cone half-buried, so the trunk visibly widens into the soil */
-  B.add(S.md.cone, 'bark', m4model(x, y + 0.12, z, seed * 0.7, 0.62 * s, 0.95 * s, 0.62 * s), shade(barkC, 0.88));
+  B.add(S.md.cone, 'bark', m4model(x, y + 0.12, z, seed * 0.7, 0.62 * s, 0.95 * s, 0.62 * s), barkC);
   var i, a;
   if (kind === 'dead' || kind === 'charred') {
     for (i = 0; i < 4; i++) {
       a = seed + i * 1.9;
       var bh = trunkH * (0.55 + i * 0.12);
-      B.add(S.md.cyl6, 'bark', m4model(x, y + bh, z, 0, 0.085 * s, 0.9 * s, 0.085 * s), shade(barkC, 1.42 + i * 0.06));
-      B.add(S.md.cyl6, 'bark', m4seg(x, y + bh, z, x + Math.cos(a) * 0.9 * s, y + bh + 0.75 * s, z + Math.sin(a) * 0.9 * s, 0.075 * s), shade(barkC, 1.55 + i * 0.05));
+      B.add(S.md.cyl6, 'bark', m4model(x, y + bh, z, 0, 0.085 * s, 0.9 * s, 0.085 * s), barkC);
+      B.add(S.md.cyl6, 'bark', m4seg(x, y + bh, z, x + Math.cos(a) * 0.9 * s, y + bh + 0.75 * s, z + Math.sin(a) * 0.9 * s, 0.075 * s), barkC);
     }
-    if (kind === 'charred') B.add(S.md.sphereLo, 'bark', m4model(x, y + trunkH * 0.7, z, seed, 0.5 * s, 0.4 * s, 0.5 * s), shade(barkC, 1.2));
+    if (kind === 'charred') B.add(S.md.sphereLo, 'bark', m4model(x, y + trunkH * 0.7, z, seed, 0.5 * s, 0.4 * s, 0.5 * s), barkC);
     return;
   }
   if (kind === 'cactus') {
     B.add(S.md.cyl8, 'leaf', m4model(x, y - 0.1, z, seed, 0.3 * s, trunkH * 1.1, 0.3 * s), leafC);
-    B.add(S.md.cyl8, 'leaf', m4model(x + 0.36 * s, y + trunkH * 0.45, z, 0, 0.16 * s, 0.7 * s, 0.16 * s), shade(leafC, 1.08));
-    B.add(S.md.cyl8, 'leaf', m4model(x - 0.34 * s, y + trunkH * 0.32, z + 0.06, 0, 0.14 * s, 0.6 * s, 0.14 * s), shade(leafC, 0.95));
+    B.add(S.md.cyl8, 'leaf', m4model(x + 0.36 * s, y + trunkH * 0.45, z, 0, 0.16 * s, 0.7 * s, 0.16 * s), leafC);
+    B.add(S.md.cyl8, 'leaf', m4model(x - 0.34 * s, y + trunkH * 0.32, z + 0.06, 0, 0.14 * s, 0.6 * s, 0.14 * s), leafC);
     return;
   }
   if (kind === 'cypress') {
     for (i = 0; i < 3; i++) {
       B.add(S.md.cone, 'leaf', m4model(x, y + trunkH * (0.22 + i * 0.22), z, seed + i,
-        (0.95 - i * 0.22) * s, 1.5 * s, (0.95 - i * 0.22) * s), shade(leafC, 0.9 + i * 0.09));
+        (0.95 - i * 0.22) * s, 1.5 * s, (0.95 - i * 0.22) * s), leafC);
     }
     return;
   }
@@ -2146,9 +2146,9 @@ function addTree(B, S, R, x, z, y, seed, sMul) {
       var jx = Math.sin(seed * 1.7 + i * 2.3) * 0.11 * s;
       var jz = Math.cos(seed * 2.1 + i * 1.9) * 0.11 * s;
       B.add(S.md.cone, 'leaf', m4model(x + jx, y + trunkH * 0.24 + i * 0.60 * s, z + jz, seed + i * 0.7,
-        rr, 1.10 * s, rr), shade(leafC, 0.96 + i * 0.12 + ((seed + i) % 3) * 0.03));
+        rr, 1.10 * s, rr), leafC);
     }
-    B.add(S.md.sphereLo, 'leaf', m4model(x, y + trunkH * 0.24 + (0.60 * layers + 0.35) * s, z, seed, 0.34 * s, 0.3 * s, 0.34 * s), shade(leafC, 1.18));
+    B.add(S.md.sphereLo, 'leaf', m4model(x, y + trunkH * 0.24 + (0.60 * layers + 0.35) * s, z, seed, 0.34 * s, 0.3 * s, 0.34 * s), leafC);
     return;
   }
   var blobs = [[0, 1.0, 0, 1.05], [0.46, 0.78, 0.28, 0.72], [-0.5, 0.82, -0.22, 0.68], [0.08, 1.32, -0.34, 0.62], [-0.12, 1.1, 0.42, 0.58]];
@@ -2157,7 +2157,7 @@ function addTree(B, S, R, x, z, y, seed, sMul) {
     B.add(S.md.sphereLo, 'leaf',
       m4model(x + b2[0] * s, y + trunkH * b2[1] + 0.45 * s, z + b2[2] * s, seed + i,
         0.98 * b2[3] * s, 0.82 * b2[3] * s, 0.98 * b2[3] * s),
-      shade(leafC, 0.86 + i * 0.07));
+      leafC);
   }
 }
 function addBush(B, S, R, x, z, y, seed) {
@@ -2189,7 +2189,7 @@ function addRock(B, S, R, x, z, y, seed) {
   var surf = regSurf();
   var s = 0.5 + (seed % 4) * 0.16;
   B.add(S.md.sphereLo, 'stone', m4model(x, y + s * 0.55, z, seed * 1.7, s * 1.25, s * 0.85, s * 1.1), hex(surf.rock));
-  B.add(S.md.sphereLo, 'stone', m4model(x + s * 0.7, y + s * 0.32, z + s * 0.2, seed, s * 0.6, s * 0.45, s * 0.55), shade(hex(surf.rock), 1.08));
+  B.add(S.md.sphereLo, 'stone', m4model(x + s * 0.7, y + s * 0.32, z + s * 0.2, seed, s * 0.6, s * 0.45, s * 0.55), hex(surf.rock));
 }
 function addGrassTuft(B, S, R, x, z, y, seed) {
   var surf = regSurf();
