@@ -701,7 +701,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'ms-2026-12-25-04';
+var BUILD = 'ms-2026-12-25-05';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -5276,13 +5276,13 @@ init();
 REGIONS.length = 1;
 REGIONS[0] = {
   id: 'forest', tag: { ar: 'الأرض الملعونة', en: 'Cursed ground' }, tagCol: '#8fbf9a',
-  skyDay: '#161d26', fogDay: '#1b232a', sky: '#0e141c', fog: '#141b22', fogD: 0.030,
-  light: [-0.34, 0.78, 0.42],
+  skyDay: '#161d26', fogDay: '#1b232a', sky: '#16202a', fog: '#1e2830', fogD: 0.020,
+  light: [-0.34, 0.90, 0.42],
   pal: { floor: ['#22221c', '#2a2a22', '#191913'], trunk: '#2c2620', leaf: ['#26302a', '#31403a'], rock: ['#4a4c48', '#6c6e68'] },
   tree: 'dead', rockStyle: 'boulder',
   mon: { walker: 4, skeleton: 3, brute: 1 }, mcol: { body: '#3a3f38', dark: '#22261f' }
 };
-REG_SURF.forest = { tex: 'ash', tint: '#4a4638', rock: '#4c4c47', bark: '#332b23', leaf: '#2e3a2c' };
+REG_SURF.forest = { tex: 'ash', tint: '#565040', rock: '#4c4c47', bark: '#332b23', leaf: '#2e3a2c' };
 CFG.ax = 13; CFG.az = 13; CFG.playerR = 0.42; CFG.hungerDrain = 0.85; CFG.speed = 4.6;
 MT.raider = { hp: 2.6, spd: 1.0, dmg: 1.0, r: 0.42, h: 1.78 };
 MT.skeleton = { hp: 0.75, spd: 1.15, dmg: 0.95, r: 0.42, h: 1.66 };
@@ -5480,7 +5480,7 @@ startRun = function () {
   _startRun();
   msReset();
   G.state = 'playing'; G.paused = false;
-  G.nightMix = 0.64;
+  G.nightMix = 0.52;
   G.phase = 'day'; G.phaseT = CFG.dayLen;
   G.player.hp = 100; G.player.maxhp = 100; G.player.hunger = 100;
   G.player.x = 0; G.player.z = 9; G.player.face = -Math.PI / 2;
@@ -5500,7 +5500,6 @@ startRun = function () {
   for (i = 0; i < 3; i++) msSpawnZombie();
   G.alive = 9;
   refreshWeaponBtn(); refreshRecipes(); refreshHUD(true);
-  msFeed('الجولة بدأت — 9 عايشين', '#e0c07a');
   showBanner('الجولة بدأت', 2.2);
   hideBossBar();
   beep(300, 0.2, 'triangle', 0.05, 460);
@@ -5605,6 +5604,8 @@ function msHeal() {
 }
 
 /* ---------------- 7) القتال والموارد ---------------- */
+var _spark = spark;
+spark = function (x, y, z, color, n) { return _spark(x, y, z, color, Math.min(n || 4, 3)); };
 var _hurtPlayer = hurtPlayer;
 hurtPlayer = function (amount) {
   var p = G.player;
@@ -5616,6 +5617,8 @@ hurtPlayer = function (amount) {
   }
   _hurtPlayer(dmg);
   if (G.armor < 0) G.armor = 0;
+  var last = G.texts[G.texts.length - 1];
+  if (last) { last.txt = '\u200e-' + Math.round(dmg); last.y = 2.95 + Math.random() * 0.2; last.x += rnd(-0.35, 0.35); }
 };
 
 hitNode = function (n) {
@@ -5783,8 +5786,8 @@ update = function (dt) {
   }
 
   var aspect = W / H, narrow = aspect > 0.52, wide = aspect > 1.15;
-  var dist = wide ? 5.5 : (narrow ? 6.9 : 6.1), free = dist;
-  var wantY = p.y + (wide ? 3.7 : (narrow ? 5.2 : 4.6));
+  var dist = wide ? 6.4 : (narrow ? 8.2 : 7.0), free = dist;
+  var wantY = p.y + (wide ? 4.0 : (narrow ? 5.9 : 5.0));
   var camR = 0.55, sol = G.solids || [], ci, si, fx2, fz2, blk;
   for (ci = 0; ci < 12; ci++) {
     fx2 = p.x - Math.cos(G.cam.yaw) * free; fz2 = p.z - Math.sin(G.cam.yaw) * free; blk = false;
@@ -5953,10 +5956,10 @@ function msSyncUI() {
   var bars = document.querySelector('#hud .bars');
   if (bars && !document.getElementById('arFill')) {
     bars.innerHTML =
-      '<div class="bar"><i class="fill hp" id="hpFill"></i><span id="hpTxt">100</span></div>' +
-      '<div class="bar"><i class="fill ar" id="arFill"></i><span id="arTxt">0</span></div>' +
-      '<div class="bar"><i class="fill hunger" id="hgFill"></i><span id="hgTxt">100</span></div>' +
-      '<div class="bar"><i class="fill en" id="enFill"></i><span id="enTxt">100</span></div>';
+      '<div class="bar"><i class="fill hp" id="hpFill"></i><span id="hpTxt">صحة 100</span></div>' +
+      '<div class="bar"><i class="fill ar" id="arFill"></i><span id="arTxt">درع 0</span></div>' +
+      '<div class="bar"><i class="fill hunger" id="hgFill"></i><span id="hgTxt">جوع 100</span></div>' +
+      '<div class="bar"><i class="fill en" id="enFill"></i><span id="enTxt">طاقة 100</span></div>';
   }
   var chips = document.getElementById('chips');
   if (chips) {
@@ -5998,7 +6001,7 @@ function msSyncUI() {
       '#craftBtn{display:flex;align-items:center;justify-content:center;right:calc(30px + env(safe-area-inset-right));bottom:calc(336px + env(safe-area-inset-bottom));width:88px;height:54px;font-size:16px}',
       '#weaponBtn{display:flex;right:calc(30px + env(safe-area-inset-right));bottom:calc(404px + env(safe-area-inset-bottom));width:88px;height:52px}',
       '#killFeed{position:fixed;z-index:9;left:calc(14px + env(safe-area-inset-left));top:calc(258px + env(safe-area-inset-top));width:58%;display:flex;flex-direction:column;gap:4px;pointer-events:none}',
-      '#titleScreen{background:radial-gradient(circle at 50% 35%,#0b110dee,#04060566 70%,#040605aa)}',
+      '#titleScreen,#deadScreen,#endScreen{background:radial-gradient(circle at 50% 35%,#0a0f0bcc,#04060566 65%,#040605aa)}',
       '#killFeed div{background:#0a0f0bcc;border-inline-start:3px solid #7a9a68;border-radius:8px;padding:3px 8px;font-size:12.5px;font-weight:700;color:#e6e0d0;line-height:1.35}'
     ].join('\n');
     document.head.appendChild(st);
@@ -6022,13 +6025,13 @@ refreshHUD = function (force) {
   }
   if (!u.hpFill) return;
   u.hpFill.style.width = clamp(p.hp, 0, 100) + '%';
-  u.hpTxt.textContent = Math.max(0, Math.round(p.hp));
+  u.hpTxt.textContent = 'صحة ' + Math.max(0, Math.round(p.hp));
   u.arFill.style.width = clamp(G.armor || 0, 0, 100) + '%';
-  u.arTxt.textContent = Math.round(G.armor || 0);
+  u.arTxt.textContent = 'درع ' + Math.round(G.armor || 0);
   u.hgFill.style.width = clamp(p.hunger, 0, 100) + '%';
-  u.hgTxt.textContent = Math.round(p.hunger);
+  u.hgTxt.textContent = 'جوع ' + Math.round(p.hunger);
   u.enFill.style.width = clamp(G.energy || 0, 0, 100) + '%';
-  u.enTxt.textContent = Math.round(G.energy || 0);
+  u.enTxt.textContent = 'طاقة ' + Math.round(G.energy || 0);
   u.alive.textContent = G.alive || 1;
   u.kills.textContent = G.botKills || 0;
   var c = G.circle;
@@ -6044,7 +6047,7 @@ refreshHUD = function (force) {
     u.useLbl.textContent = ch ? chestLabel(ch) : 'لم';
   }
   if (u.zoneLine) {
-    u.zoneLine.textContent = G.outside ? 'بره الدايرة — صحتك بتنزل' : (G.state === 'playing' ? 'فاضل ' + (G.alive || 1) + ' عايشين' : '');
+    u.zoneLine.textContent = G.outside ? 'بره الدايرة — صحتك بتنزل' : '';
     u.zoneLine.style.color = G.outside ? '#ff9a8a' : '#c9a06a';
   }
   var wn = document.getElementById('weaponName');
@@ -6098,6 +6101,15 @@ function msDraw3D() {
       var w = G.graveMesh[i];
       var ml = MAT_LIGHT[w.mat] || null;
       drawMesh(w.mesh, IDENTM, w.tex, w.tint, 1, 0, ml ? ml.spec : 0.2, ml ? ml.shine : 22, ml ? ml.bump : 0.6);
+    }
+  }
+  if (G.torches) {
+    for (var ti = 0; ti < G.torches.length; ti++) {
+      var tt = G.torches[ti];
+      if (dist2(tt.x, tt.z, G.player.x, G.player.z) > 30) continue;
+      drawGlowAdd(tt.x, tt.y + 0.78, tt.z, 3.1, hex('#ffc27a'), 0.26 + 0.05 * Math.sin(G.time * 6 + ti), true);
+      drawMesh(SH.sphereLo, m4model(tt.x, tt.y + 0.72, tt.z, 0, 0.12, 0.17, 0.12), TEX.lava, [1.6, 1.0, 0.6]);
+      drawSoftQuad(tt.x, tt.y - 1.5, tt.z, 4.2, hex('#ffb35a'), 0.16 + 0.04 * Math.sin(G.time * 5 + ti));
     }
   }
   if (G.chests) {
@@ -6196,7 +6208,7 @@ die = function () {
   if (s3) s3.textContent = G.gathered || 0;
   var rb = document.getElementById('retryBtn'), rb2 = document.getElementById('restartBtn');
   if (rb) rb.textContent = 'العب تاني';
-  if (rb2) rb2.textContent = 'ابدا من الأول';
+  if (rb2) rb2.style.display = 'none';
   setHudVisible(false);
 };
 
