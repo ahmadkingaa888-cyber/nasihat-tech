@@ -701,7 +701,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'ms-2026-12-25-17';
+var BUILD = 'ms-2026-12-25-25';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -5516,6 +5516,13 @@ startRun = function () {
       }
     }
   }
+  /* أول 9 ثواني: أول وحوش الجولة واقفين مكانهم، عشان اللاعب يشوف اللعبة قبل ما يتضرب */
+  for (i = 0; i < G.enemies.length; i++) {
+    var g0 = G.enemies[i];
+    if (!g0 || g0.isBot || g0._grace) continue;
+    g0._grace = 9; g0._sp = g0.speed; g0._dm = g0.dmg;
+    g0.speed = 0; g0.dmg = 0;
+  }
   G.alive = 9;
   refreshWeaponBtn(); refreshRecipes(); refreshHUD(true);
   showBanner('الجولة بدأت', 2.2);
@@ -6018,6 +6025,13 @@ update = function (dt) {
     if (gone) G.shots.splice(shi, 1);
   }
 
+  for (var gi = 0; gi < G.enemies.length; gi++) {
+    var ge = G.enemies[gi];
+    if (ge && ge._grace > 0) {
+      ge._grace -= dt;
+      if (ge._grace <= 0) { ge.speed = ge._sp; ge.dmg = ge._dm; ge._grace = 0; }
+    }
+  }
   circleTick(dt);
 
   var drain = CFG.hungerDrain;
@@ -6462,6 +6476,96 @@ rebuildSolids = function () {
   G.solids = G.solids.filter(function (s) { return !(s.node && s.node.kind === 'herb'); });
 };
 
+})();
+
+/* ---------------- 14) هوية «الدايرة الملعونة» ---------------- */
+(function () {
+  var css = [
+    'body{--ms-amber:#e8a33d;--ms-bone:#efe7d6;--ms-blood:#c0392b}',
+    '#hud .bars{position:fixed!important;top:calc(5px + env(safe-area-inset-top))!important;left:10px!important;right:10px!important;bottom:auto!important;width:auto!important;display:flex!important;flex-direction:row!important;gap:4px!important;margin:0!important}',
+    '#hud .bars .bar{flex:1 1 0!important;height:9px!important;border-radius:1px!important;background:#080a0ce6!important;border:1px solid #ffffff26!important;overflow:hidden!important;position:relative!important;box-shadow:none!important;margin:0!important}',
+    '#hud .bars .bar .fill{height:100%!important;border-radius:0!important;box-shadow:none!important;transition:none!important}',
+    '#hud .bars .bar span{position:absolute!important;inset:0!important;font-size:8px!important;line-height:9px!important;text-align:center!important;letter-spacing:.2px!important;color:#f7f2e8!important;font-weight:800!important;text-shadow:0 1px 2px #000d!important}',
+    '#hud .bars .bar:nth-child(1) .fill{background:linear-gradient(90deg,#cfd6de,#f4f7fa)!important}',
+    '#hud .bars .bar:nth-child(2) .fill{background:linear-gradient(90deg,#55636f,#a7b7c6)!important}',
+    '#hud .bars .bar:nth-child(3) .fill{background:linear-gradient(90deg,#6d5528,#c79a4c)!important}',
+    '#hud .bars .bar:nth-child(4) .fill{background:linear-gradient(90deg,#265a55,#5fb0a3)!important}',
+    '#chips{gap:4px!important}',
+    '#chips .chip{background:#0b0e11e0!important;border:1px solid #ffffff1f!important;border-radius:1px!important;color:#d9d2c4!important;font-size:11px!important;letter-spacing:.2px!important;padding:2px 6px!important;text-transform:none!important}',
+    '#chips .chip b{color:#f0b34a!important}',
+    '#resChip{opacity:.92}',
+    '#killFeed{top:calc(196px + env(safe-area-inset-top))!important;width:62%!important;gap:3px!important}',
+    '#killFeed div{background:#080a0ce8!important;border:0!important;border-inline-start:2px solid #e8a33d!important;border-radius:0!important;font-size:11.5px!important;font-weight:700!important;color:#e9e2d4!important;padding:2px 7px!important;letter-spacing:.2px!important}',
+    '#weaponBtn{background:#0b0e11e6!important;border:1px solid #e8a33d66!important;border-radius:1px!important;color:#f2e9d8!important;box-shadow:none!important;padding:0 8px!important}',
+    '#weaponBtn .wn{font-size:12px!important;letter-spacing:.2px!important}',
+    '#useBtn,#craftBtn,#healBtn{border-radius:1px!important;background:#0b0e11e6!important;border:1px solid #e8a33d66!important;color:#f2e9d8!important;box-shadow:none!important;font-weight:800!important;letter-spacing:.3px!important}',
+    '#attackBtn{border-radius:2px!important;background:linear-gradient(#3d1712,#1a0a08)!important;border:1px solid #c0392b!important;color:#ffd9c9!important;box-shadow:0 0 0 1px #0009 inset!important;font-weight:900!important;letter-spacing:.5px!important}',
+    '#healBtn b{color:#f0b34a!important}',
+    '#titleH1{font-family:"Trebuchet MS",Tahoma,sans-serif!important;letter-spacing:2px!important;color:#efe7d6!important;text-shadow:0 0 18px #e8a33d55,0 3px 0 #000!important}',
+    '#titleH1 em{font-style:normal!important;color:#e8a33d!important}',
+    '#titleP{color:#c9c0b0!important;line-height:1.6!important}',
+    '#startBtn{background:#e8a33d!important;color:#12100c!important;border-radius:1px!important;font-weight:900!important;letter-spacing:.5px!important;box-shadow:0 6px 0 #6d4a12!important}',
+    '#titleSmall{color:#a89e8c!important}',
+    '#deadTitle,#endTitle{font-family:"Trebuchet MS",Tahoma,sans-serif!important;letter-spacing:2px!important;color:#efe7d6!important}',
+    '#msTag{position:fixed;z-index:12;top:calc(26px + env(safe-area-inset-top));right:12px;font-size:9px;letter-spacing:2px;color:#e8a33d99;font-weight:800;pointer-events:none}',
+    '#deadScreen .big,#endScreen .big,#retryBtn,#restartBtn,#endRestart{background:#e8a33d!important;color:#12100c!important;border-radius:1px!important;font-weight:900!important;letter-spacing:.5px!important;box-shadow:0 6px 0 #6d4a12!important}',
+    '#deadScreen .score div,#endScreen .score div{background:#0b0e11e6!important;border:1px solid #ffffff1f!important;border-radius:1px!important}',
+    '#deadScreen .score b,#endScreen .score b{color:#f0b34a!important}',
+    '#deadLine,#endText{color:#c9c0b0!important}',
+    '#msAmmo{position:fixed;z-index:8;right:calc(14px + env(safe-area-inset-right));top:calc(60px + env(safe-area-inset-top));bottom:auto;text-align:right;pointer-events:none;font-family:"Trebuchet MS",Tahoma,sans-serif}',
+    '#msAmmo b{display:block;font-size:26px;line-height:1;color:#f4efe6;text-shadow:0 2px 4px #000}',
+    '#msAmmo span{font-size:9px;letter-spacing:1.6px;color:#e8a33daa;font-weight:800}'
+  ].join('\n');
+  var st = document.createElement('style');
+  st.id = 'msSkin';
+  st.textContent = css;
+  document.head.appendChild(st);
+
+  var tag = document.createElement('div');
+  tag.id = 'msTag';
+  tag.textContent = 'CURSED CIRCLE';
+  var _ts = document.getElementById('titleScreen');
+  (_ts || document.body).appendChild(tag);
+
+  var am = document.createElement('div');
+  am.id = 'msAmmo';
+  am.innerHTML = '<b id="msAmmoN">0</b><span id="msAmmoL">AMMO</span>';
+  document.body.appendChild(am);
+
+  function retitle() {
+    var h1 = document.getElementById('titleH1');
+    if (h1) h1.innerHTML = 'الدايرة <em>الملعونة</em>';
+    var tp = document.getElementById('titleP');
+    if (tp) tp.innerHTML = 'أرض ملعونة، ضلمة، ونار. ٩ نازلين الميدان وواحد بس بيطلع.<br>اقفل الدايرة، افتح الصناديق، اصنع سلاحك، واقتل آخر واحد.';
+    var sb = document.getElementById('startBtn');
+    if (sb) sb.textContent = 'انزل الميدان';
+    var ts = document.getElementById('titleSmall');
+    if (ts) ts.innerHTML = 'العصاية شمال = حركة · «اضرب» = هجوم · «لم» = صندوق · «صناعة» = سلاحك';
+    document.title = 'الدايرة الملعونة';
+  }
+  retitle();
+  var _sync = msSyncUI;
+  msSyncUI = function () { _sync(); retitle(); };
+
+  setInterval(function () {
+    var am2 = document.getElementById('msAmmo');
+    if (am2) am2.style.display = (G.state === 'playing') ? 'block' : 'none';
+    var tg2 = document.getElementById('msTag');
+    if (tg2) tg2.style.display = (G.state === 'title') ? 'block' : 'none';
+  }, 350);
+  var _rh = refreshHUD;
+  refreshHUD = function (f) {
+    _rh(f);
+    var tg = document.getElementById('msTag');
+    if (tg) tg.style.display = (G.state === 'title') ? 'block' : 'none';
+    var am2 = document.getElementById('msAmmo');
+    if (am2) am2.style.display = (G.state === 'playing') ? 'block' : 'none';
+    var n = document.getElementById('msAmmoN'), l = document.getElementById('msAmmoL');
+    if (n && G.player) {
+      if (G.equipped === 'gun') { n.textContent = G.ammo || 0; l.textContent = 'AMMO'; }
+      else { n.textContent = Math.max(0, Math.round(G.player.hp)); l.textContent = 'HP'; }
+    }
+  };
 })();
 </script>
 
