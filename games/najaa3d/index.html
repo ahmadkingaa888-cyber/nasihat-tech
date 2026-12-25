@@ -685,7 +685,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-25-1320';
+var BUILD = 'nj3-2026-12-25-1322';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -2208,18 +2208,6 @@ function buildRegionWorld() {
     addTree(NBt, S, R, p.x, p.z, y, n);
     G.nodes.push({ kind: 'tree', x: p.x, z: p.z, y: y, r: 0.42, hp: 4, maxHp: 4, dead: false, shake: 0, seed: n, mesh: NBt.upload() });
   }
-  /* edge treeline: a taller ring at the rim of the play area, so the horizon haze sits
-     behind dark trunks instead of reading as a bright band or a lake */
-  G.edge = [];
-  var ringN = 52;
-  for (n = 0; n < ringN; n++) {
-    var ang = (n / ringN) * 6.28318 + (wrnd() - 0.5) * 0.14;
-    var rr = 16.2 + wrnd() * 1.6;
-    var ex = Math.cos(ang) * rr, ez = Math.sin(ang) * rr + 2.0;
-    var ey = groundAt(ex, ez);
-    addTree(B, S, R, ex, ez, ey, n * 7 + 3, 1.90 + wrnd() * 0.45);
-    G.edge.push([ex, ez]);
-  }
   for (n = 0; n < 8; n++) {
     p = freeSpot(2.4); if (!p) continue;
     var ry2 = groundAt(p.x, p.z);
@@ -2344,6 +2332,18 @@ function buildRegionWorld() {
   for (i = 0; i < G.built.length; i++) {
     var bp = G.built[i];
     addWallSeg(B, S, R, bp.x, bp.z, bp.y, bp.ry, 1.5, 1.1, bp.mat);
+  }
+  /* edge treeline: a taller ring at the rim of the play area, so the horizon haze sits
+     behind dark trunks instead of reading as a bright band or a lake */
+  G.edge = [];
+  var ringN = 52;
+  for (n = 0; n < ringN; n++) {
+    var ang = (n / ringN) * 6.28318 + (wrnd() - 0.5) * 0.14;
+    var rr = 16.2 + wrnd() * 1.6;
+    var ex = Math.cos(ang) * rr, ez = Math.sin(ang) * rr + 2.0;
+    var ey = groundAt(ex, ez);
+    addTree(B, S, R, ex, ez, ey, n * 7 + 3, 1.90 + wrnd() * 0.45);
+    G.edge.push([ex, ez]);
   }
   addHutGeometry(B);
   if (G.world) { for (i = 0; i < G.world.length; i++) { try { gl.deleteBuffer(G.world[i].mesh.vbo); gl.deleteBuffer(G.world[i].mesh.ibo); } catch (e) { } } }
