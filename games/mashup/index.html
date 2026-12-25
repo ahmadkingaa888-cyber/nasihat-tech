@@ -701,7 +701,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'ms-2026-12-25-25';
+var BUILD = 'ms-2026-12-25-36';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -1535,62 +1535,62 @@ function spark(x, y, z, color, n) {
 /* ================= ten regions: each level is its own place ================= */
 var REGIONS = [
   { id: 'forest', tag: { ar: 'غابة', en: 'Forest' }, tagCol: '#7fbf7f',
-    skyDay: '#8fb8e2', fogDay: '#b9c8d6', sky: '#1b2634', fog: '#2f3d4c', fogD: 0.020, light: [-0.44, 0.78, 0.44],
-    pal: { floor: ['#2a2620', '#332e25', '#1f1c18'], trunk: '#3a3128', leaf: ['#2b3a2c', '#394a33'], rock: ['#5a5c5a', '#83837e'] },
-    tree: 'pine', rockStyle: 'boulder',
+    skyDay: '#8fb8e2', fogDay: '#b9c8d6', sky: '#1b2634', fog: '#3d4a56', fogD: 0.052, light: [-0.44, 0.78, 0.44],
+    pal: { floor: ['#141110', '#1c1714', '#0c0a09'], trunk: '#211a14', leaf: ['#33241a', '#402c1f'], rock: ['#332f2b', '#63605a'] },
+    tree: 'charred', rockStyle: 'boulder',
     mon: { walker: 5, dog: 1 }, mcol: { body: '#2c2a28', dark: '#1c1b1a' } },
 
   { id: 'mud', tag: { ar: 'طين ووحل', en: 'Mudflats' }, tagCol: '#b08a5a',
-    skyDay: '#9fa8b0', fogDay: '#c0c4c4', sky: '#282f36', fog: '#2b3238', fogD: 0.0389, light: [-0.4, 0.86, -0.3],
-    pal: { floor: ['#1d1a17', '#24201b', '#151210'], trunk: '#2e2721', leaf: ['#302b26', '#3d3731'], rock: ['#4f4d4a', '#787571'] },
+    skyDay: '#9fa8b0', fogDay: '#c0c4c4', sky: '#282f36', fog: '#3d4a56', fogD: 0.052, light: [-0.4, 0.86, -0.3],
+    pal: { floor: ['#141110', '#1c1714', '#0c0a09'], trunk: '#211a14', leaf: ['#33241a', '#402c1f'], rock: ['#332f2b', '#63605a'] },
     tree: 'dead', rockStyle: 'boulder',
     mon: { walker: 4, dog: 2 }, mcol: { body: '#3c342d', dark: '#26201c' } },
 
   { id: 'village', tag: { ar: 'قرية محروقة', en: 'Burnt village' }, tagCol: '#d98a5a',
-    skyDay: '#9aa6b4', fogDay: '#c2c9cf', sky: '#2a3137', fog: '#2d333a', fogD: 0.0354, light: [0.4, 0.88, 0.3],
-    pal: { floor: ['#1d1b1a', '#252221', '#131111'], trunk: '#312d2c', leaf: ['#242221', '#312e2d'], rock: ['#5c5956', '#86827d'] },
+    skyDay: '#9aa6b4', fogDay: '#c2c9cf', sky: '#2a3137', fog: '#3d4a56', fogD: 0.052, light: [0.4, 0.88, 0.3],
+    pal: { floor: ['#141110', '#1c1714', '#0c0a09'], trunk: '#211a14', leaf: ['#33241a', '#402c1f'], rock: ['#332f2b', '#63605a'] },
     tree: 'charred', rockStyle: 'boulder',
     mon: { walker: 4, dog: 2, brute: 1 }, mcol: { body: '#3e3934', dark: '#24211f' } },
 
   { id: 'desert', tag: { ar: 'صحرا', en: 'Desert' }, tagCol: '#e0b96a',
-    skyDay: '#b9c2cc', fogDay: '#d8d2c2', sky: '#2d3338', fog: '#31373b', fogD: 0.0283, light: [0.55, 0.95, 0.25],
-    pal: { floor: ['#3a3225', '#483d2c', '#2d261c'], trunk: '#564d3c', leaf: ['#52603e', '#67744b'], rock: ['#60503e', '#87725c'] },
+    skyDay: '#b9c2cc', fogDay: '#d8d2c2', sky: '#2d3338', fog: '#3d4a56', fogD: 0.052, light: [0.55, 0.95, 0.25],
+    pal: { floor: ['#141110', '#1c1714', '#0c0a09'], trunk: '#211a14', leaf: ['#33241a', '#402c1f'], rock: ['#332f2b', '#63605a'] },
     tree: 'cactus', rockStyle: 'spire',
     mon: { walker: 2, dog: 3, flyer: 2 }, mcol: { body: '#544837', dark: '#322b22' } },
 
   { id: 'swamp', tag: { ar: 'مستنقع', en: 'Swamp' }, tagCol: '#6fae8a',
-    skyDay: '#93aeb4', fogDay: '#b8c6c4', sky: '#273037', fog: '#2a3439', fogD: 0.0448, light: [-0.3, 0.85, -0.4],
-    pal: { floor: ['#151c1b', '#1c2523', '#101514'], trunk: '#33312a', leaf: ['#2c3c36', '#3a4e47'], rock: ['#48514d', '#6e7771'] },
+    skyDay: '#93aeb4', fogDay: '#b8c6c4', sky: '#273037', fog: '#3d4a56', fogD: 0.052, light: [-0.3, 0.85, -0.4],
+    pal: { floor: ['#141110', '#1c1714', '#0c0a09'], trunk: '#211a14', leaf: ['#33241a', '#402c1f'], rock: ['#332f2b', '#63605a'] },
     tree: 'cypress', rockStyle: 'boulder',
     mon: { walker: 3, brute: 2, dog: 2 }, mcol: { body: '#2d3832', dark: '#1c2320' } },
 
   { id: 'snow', tag: { ar: 'تلج وضباب', en: 'Snow and fog' }, tagCol: '#e1ecf4',
-    skyDay: '#cbd2d8', fogDay: '#c6cdd4', sky: '#3e4b57', fog: '#46535e', fogD: 0.040, light: [-0.25, 0.9, 0.35],
-    pal: { floor: ['#3b434b', '#4b545e', '#2a3037'], trunk: '#4d5156', leaf: ['#dfe4e8', '#e7ebef'], rock: ['#c6ccd0', '#e7ebee'] },
-    tree: 'pine', rockStyle: 'ice',
+    skyDay: '#cbd2d8', fogDay: '#c6cdd4', sky: '#3e4b57', fog: '#3d4a56', fogD: 0.052, light: [-0.25, 0.9, 0.35],
+    pal: { floor: ['#141110', '#1c1714', '#0c0a09'], trunk: '#211a14', leaf: ['#33241a', '#402c1f'], rock: ['#332f2b', '#63605a'] },
+    tree: 'charred', rockStyle: 'ice',
     mon: { walker: 2, dog: 2, flyer: 3 }, mcol: { body: '#464f56', dark: '#2c3338' } },
 
   { id: 'island', tag: { ar: 'جزيرة', en: 'Island' }, tagCol: '#6fc0d0',
-    skyDay: '#304951', fogDay: '#3f5b62', sky: '#283239', fog: '#2d3840', fogD: 0.0307, light: [0.35, 0.9, 0.3],
-    pal: { floor: ['#2f2b22', '#3b362b', '#221f18'], trunk: '#483d32', leaf: ['#345442', '#456c53'], rock: ['#606367', '#898f94'] },
+    skyDay: '#304951', fogDay: '#3f5b62', sky: '#283239', fog: '#3d4a56', fogD: 0.052, light: [0.35, 0.9, 0.3],
+    pal: { floor: ['#141110', '#1c1714', '#0c0a09'], trunk: '#211a14', leaf: ['#33241a', '#402c1f'], rock: ['#332f2b', '#63605a'] },
     tree: 'palm', rockStyle: 'boulder',
     mon: { dog: 3, flyer: 3, brute: 1 }, mcol: { body: '#363e3b', dark: '#222824' } },
 
   { id: 'keep', tag: { ar: 'سور القلعة', en: 'Keep wall' }, tagCol: '#9aa6b4',
-    skyDay: '#44474b', fogDay: '#53575b', sky: '#2a3139', fog: '#2d353c', fogD: 0.0354, light: [0.45, 0.9, -0.2],
-    pal: { floor: ['#202225', '#292b2f', '#16181a'], trunk: '#3e3a34', leaf: ['#343437', '#454549'], rock: ['#636568', '#8f9297'] },
+    skyDay: '#44474b', fogDay: '#53575b', sky: '#2a3139', fog: '#3d4a56', fogD: 0.052, light: [0.45, 0.9, -0.2],
+    pal: { floor: ['#141110', '#1c1714', '#0c0a09'], trunk: '#211a14', leaf: ['#33241a', '#402c1f'], rock: ['#332f2b', '#63605a'] },
     tree: 'beam', rockStyle: 'boulder',
     mon: { walker: 3, brute: 3, flyer: 1 }, mcol: { body: '#434347', dark: '#27272a' } },
 
   { id: 'court', tag: { ar: 'فناء القلعة', en: 'Courtyard' }, tagCol: '#e0b06a',
-    skyDay: '#4b443d', fogDay: '#585148', sky: '#2a3137', fog: '#2d3439', fogD: 0.033, light: [0.3, 0.86, 0.45],
-    pal: { floor: ['#23211e', '#2d2a27', '#181614'], trunk: '#3b3329', leaf: ['#312e2c', '#413e3a'], rock: ['#68655f', '#928d85'] },
+    skyDay: '#4b443d', fogDay: '#585148', sky: '#2a3137', fog: '#3d4a56', fogD: 0.052, light: [0.3, 0.86, 0.45],
+    pal: { floor: ['#141110', '#1c1714', '#0c0a09'], trunk: '#211a14', leaf: ['#33241a', '#402c1f'], rock: ['#332f2b', '#63605a'] },
     tree: 'beam', rockStyle: 'boulder',
     mon: { walker: 2, brute: 3, dog: 2, flyer: 2 }, mcol: { body: '#453e38', dark: '#27231f' } },
 
   { id: 'door', tag: { ar: 'نار وجحيم', en: 'Fire and ash' }, tagCol: '#ff7a44',
-    skyDay: '#452c26', fogDay: '#54362e', sky: '#2a3036', fog: '#2e3238', fogD: 0.0378, light: [0.2, 0.8, 0.5],
-    pal: { floor: ['#1d1413', '#241817', '#120c0c'], trunk: '#29201d', leaf: ['#211917', '#2e2221'], rock: ['#302725', '#4b3c39'] },
+    skyDay: '#452c26', fogDay: '#54362e', sky: '#2a3036', fog: '#3d4a56', fogD: 0.052, light: [0.2, 0.8, 0.5],
+    pal: { floor: ['#141110', '#1c1714', '#0c0a09'], trunk: '#211a14', leaf: ['#33241a', '#402c1f'], rock: ['#332f2b', '#63605a'] },
     tree: 'charred', rockStyle: 'lava',
     mon: { walker: 3, dog: 3, brute: 2, flyer: 2 }, mcol: { body: '#452c28', dark: '#271714' } }
 ];
@@ -2085,7 +2085,7 @@ function addTree(B, S, R, x, z, y, seed, sMul) {
   var s = (0.82 + (seed % 5) * 0.07) * (sMul || 1);
   if (dist2(x, z, 0, 7) < 42) s *= 0.74;
   var barkC = hex(surf.bark), leafC = hex(surf.leaf);
-  var kind = R.tree || 'pine';
+  var kind = R.tree || 'charred';
   if (kind === 'pine' && seed % 4 === 3) kind = 'broad';
   /* ground contact: sit on the lowest terrain under the trunk footprint and bury the base,
      so nothing floats when the ground undulates */
@@ -5278,11 +5278,11 @@ REGIONS[0] = {
   id: 'forest', tag: { ar: 'الأرض الملعونة', en: 'Cursed ground' }, tagCol: '#8fbf9a',
   skyDay: '#161d26', fogDay: '#1b232a', sky: '#16202a', fog: '#1e2830', fogD: 0.020,
   light: [-0.34, 0.90, 0.42],
-  pal: { floor: ['#22221c', '#2a2a22', '#191913'], trunk: '#2c2620', leaf: ['#26302a', '#31403a'], rock: ['#4a4c48', '#6c6e68'] },
+  pal: { floor: ['#22221c', '#2a2a22', '#191913'], trunk: '#2c2620', leaf: ['#3a342c', '#463f35'], rock: ['#4a4c48', '#6c6e68'] },
   tree: 'dead', rockStyle: 'boulder',
   mon: { walker: 4, skeleton: 3, brute: 1 }, mcol: { body: '#1f231d', dark: '#0f120e' }
 };
-REG_SURF.forest = { tex: 'ash', tint: '#565040', rock: '#4c4c47', bark: '#241c15', leaf: '#2e3a2c' };
+REG_SURF.forest = { tex: 'ash', tint: '#565040', rock: '#4c4c47', bark: '#241c15', leaf: '#4a463c' };
 CFG.ax = 13; CFG.az = 13; CFG.playerR = 0.42; CFG.hungerDrain = 0.85; CFG.speed = 4.6;
 MT.raider = { hp: 2.6, spd: 1.0, dmg: 1.0, r: 0.42, h: 1.78 };
 MT.skeleton = { hp: 0.75, spd: 1.15, dmg: 0.95, r: 0.42, h: 1.66 };
@@ -5783,6 +5783,7 @@ doHeavy = function () { msAttack(); };
 var _drawPlayerModel = drawPlayerModel;
 drawPlayerModel = function (p) {
   try { msPlayerModel(p); } catch (e) { _drawPlayerModel(p); }
+  try { msDrawTower(); window.__towerErr = 'ok'; } catch (e2) { window.__towerErr = String(e2 && e2.message); }
 };
 function msPlayerModel(p) {
   var f = p.face, jy = p.jumpY || 0;
@@ -6251,19 +6252,21 @@ function msDraw3D() {
 }
 function msDraw2D() {
   if (G.state === 'title' || !G.player) return;
-  var cx = 64, cy = 196, R = 42;
+  var S = 104, M = 12;
+  var vw = (typeof W === 'number' && W > 0) ? W : window.innerWidth;
+  var R = S / 2, cx = vw - M - R, cy = 120 + R;
   fxc.save();
-  fxc.beginPath(); fxc.arc(cx, cy, R, 0, 6.2832);
-  fxc.fillStyle = 'rgba(7,11,9,0.74)'; fxc.fill();
-  fxc.beginPath(); fxc.arc(cx, cy, R, 0, 6.2832); fxc.clip();
-  var scale = R / (CFG.ax + 0.5);
+  fxc.beginPath(); fxc.rect(cx - R, cy - R, S, S);
+  fxc.fillStyle = 'rgba(7,11,9,0.72)'; fxc.fill();
+  fxc.clip();
+  var scale = S / (2 * (CFG.ax + 0.5));
   function mx(x) { return cx + x * scale; }
   function my(z) { return cy + z * scale; }
+  var i;
   if (G.circle) {
-    fxc.beginPath(); fxc.arc(mx(G.circle.x), my(G.circle.z), Math.max(1.5, G.circle.r * scale), 0, 6.2832);
+    fxc.beginPath(); fxc.rect(mx(G.circle.x) - G.circle.r * scale, my(G.circle.z) - G.circle.r * scale, G.circle.r * scale * 2, G.circle.r * scale * 2);
     fxc.strokeStyle = 'rgba(150,220,140,0.85)'; fxc.lineWidth = 2; fxc.stroke();
   }
-  var i;
   if (G.chests) for (i = 0; i < G.chests.length; i++) {
     var c = G.chests[i];
     if (c.taken) continue;
@@ -6279,13 +6282,13 @@ function msDraw2D() {
   fxc.beginPath(); fxc.arc(mx(G.player.x), my(G.player.z), 3.2, 0, 6.2832);
   fxc.fillStyle = '#9ad07a'; fxc.fill();
   fxc.restore();
-  fxc.beginPath(); fxc.arc(cx, cy, R, 0, 6.2832);
-  fxc.strokeStyle = 'rgba(190,210,180,0.45)'; fxc.lineWidth = 2; fxc.stroke();
+  fxc.beginPath(); fxc.rect(cx - R, cy - R, S, S);
+  fxc.strokeStyle = 'rgba(190,210,180,0.5)'; fxc.lineWidth = 2; fxc.stroke();
   if (G.outside) {
     fxc.font = '800 12px system-ui, Tahoma, sans-serif';
-    fxc.textAlign = 'center';
+    fxc.textAlign = 'right';
     fxc.fillStyle = '#ff9a8a';
-    fxc.fillText('بره الدايرة', cx, cy + R + 15);
+    fxc.fillText('بره الدايرة', cx + R, cy + R + 16);
   }
 }
 var _drawOverlay = drawOverlay;
@@ -6356,6 +6359,31 @@ setHudVisible = function (on) {
 };
 hutUse = function () { msInteract(); };
 addHutGeometry = function () { };
+/* مفيش بيوت خشب من عالم النجاة: البيت الخشبي بيتشال من الميدان */
+if (typeof addHouse === 'function') addHouse = function () { };
+try { if (typeof WALLP === 'object' && WALLP.forest) { WALLP.forest.col = '#2b2824'; } } catch (eW) { }
+/* عشب رمادي-فحمي بدل الأخضر */
+try {
+  if (typeof texFrom === 'function' && typeof noiseFill === 'function' && window.TEX) {
+    TEX.grass = texFrom(function (x, s) {
+      noiseFill(x, s, '#4a453c', 168, '#332f28', '#6b6558');
+      x.strokeStyle = '#5c564a'; x.lineWidth = 1;
+      for (var gi = 0; gi < 40; gi++) {
+        var gx = Math.random() * s, gy = Math.random() * s;
+        x.beginPath(); x.moveTo(gx, gy); x.lineTo(gx + Math.random() * 3 - 1.5, gy - 2 - Math.random() * 3); x.stroke();
+      }
+    });
+    TEX.leaf = texFrom(function (x, s) {
+      noiseFill(x, s, '#413a30', 150, '#2a251f', '#5f574a');
+      x.strokeStyle = '#514839'; x.lineWidth = 1;
+      for (var li = 0; li < 30; li++) {
+        var lx2 = Math.random() * s, ly2 = Math.random() * s;
+        x.beginPath(); x.moveTo(lx2, ly2); x.lineTo(lx2 + Math.random() * 4 - 2, ly2 - 2 - Math.random() * 4); x.stroke();
+      }
+    });
+    window.__grassOk = 'yes';
+  }
+} catch (eG) { window.__grassOk = String(eG && eG.message); }
 /* الهالات الليلية (rim) كانت بتترسم كأسطوانة فاتحة حوالين كل وحش وبتخفي الموديل */
 drawEnemyRim = function () { };
 drawPlayerRim = function () { };
@@ -6440,8 +6468,9 @@ window.__ms = {
 
 
 /* أشجار ميتة بفروع واضحة، عشان متبقاش شكلها بلوكات واقفة */
-var _addTree = addTree;
+var _addTree = (typeof addTree === 'function') ? addTree : null;
 addTree = function (B, S, R, x, z, y, seed, sMul) {
+  if (!_addTree) return;
   _addTree(B, S, R, x, z, y, seed, sMul);
   try {
     var s = (0.82 + (seed % 5) * 0.07) * (sMul || 1);
@@ -6544,18 +6573,20 @@ rebuildSolids = function () {
     document.title = 'الدايرة الملعونة';
   }
   retitle();
-  var _sync = msSyncUI;
-  msSyncUI = function () { _sync(); retitle(); };
+  if (typeof msSyncUI === 'function') {
+    var _sync = msSyncUI;
+    msSyncUI = function () { _sync(); retitle(); };
+  }
 
   setInterval(function () {
     var am2 = document.getElementById('msAmmo');
     if (am2) am2.style.display = (G.state === 'playing') ? 'block' : 'none';
     var tg2 = document.getElementById('msTag');
     if (tg2) tg2.style.display = (G.state === 'title') ? 'block' : 'none';
-  }, 350);
-  var _rh = refreshHUD;
+  }, 150);
+  var _rh = (typeof refreshHUD === 'function') ? refreshHUD : null;
   refreshHUD = function (f) {
-    _rh(f);
+    if (_rh) _rh(f);
     var tg = document.getElementById('msTag');
     if (tg) tg.style.display = (G.state === 'title') ? 'block' : 'none';
     var am2 = document.getElementById('msAmmo');
@@ -6567,6 +6598,88 @@ rebuildSolids = function () {
     }
   };
 })();
+
+
+try {
+/* كل شجر العالم يتحول لشجر محروق — شكل مختلف خالص عن شجر النجاة */
+var _addTree = addTree;
+addTree = function (B, S, R, x, z, y, seed, sMul) {
+  var R2 = R;
+  try { R2 = Object.assign({}, R, { tree: 'charred' }); } catch (e) { }
+  return _addTree(B, S, R2, x, z, y, seed, sMul);
+};
+
+
+/* كل «كراون» مخروطي في العالم يتحول لعمود محروق — غابة ميتة مش شجر النجاة */
+(function () {
+  try {
+    var _msS = shapes();
+    var _Badd = Builder.prototype.add;
+    Builder.prototype.add = function (mesh, mat, mtx, col) {
+      var a = [].slice.call(arguments);
+      if (mesh === _msS.md.cone && mat === 'leaf' && mtx && mtx.length >= 15) {
+        var k3 = 0.30;
+        mtx[0] *= k3; mtx[1] *= k3; mtx[2] *= k3;
+        mtx[8] *= k3; mtx[9] *= k3; mtx[10] *= k3;
+        a[0] = _msS.md.cyl6;
+        a[3] = [0.052, 0.046, 0.040];
+      }
+      return _Badd.apply(this, a);
+    };
+  } catch (e) { window.__treeErr = String(e && e.message); }
+})();
+
+/* ---------------- 15) عالم «الدايرة الملعونة»: برج مهدود + نار أدفأ ---------------- */
+function msTowerY() { return groundAt(7.5, -9.0); }
+function msDrawTower() {
+  var x = 7.5, z = -9.0, y = msTowerY();
+  var st = hex('#2f2c28'), st3 = hex('#221f1b'), crack = hex('#131211');
+  var i;
+  part(SH.box, x, y + 0.16, z, 0.10, 3.2, 0.32, 3.2, 'stone', st3);
+  for (i = 0; i < 9; i++) {
+    var ra = i * 0.9 + 0.4, rr = 1.7 + (i % 3) * 0.45;
+    var rx = x + Math.cos(ra) * rr, rz = z + Math.sin(ra) * rr, ry = groundAt(rx, rz);
+    part(SH.box, rx, ry + 0.12 + (i % 2) * 0.07, rz, ra * 1.7, 0.42 + (i % 3) * 0.22, 0.22 + (i % 2) * 0.1, 0.5 + (i % 4) * 0.2, 'stone', shade(st, 0.72 + (i % 4) * 0.09));
+  }
+  var cols = [[0.00, 0.00, 1.05, 5.6], [0.62, -0.30, 0.78, 3.4], [-0.55, 0.35, 0.72, 2.6], [0.25, 0.62, 0.62, 1.9], [-0.30, -0.55, 0.58, 1.3]];
+  for (i = 0; i < cols.length; i++) {
+    var ox = cols[i][0], oz = cols[i][1], cw = cols[i][2], ch = cols[i][3];
+    part(SH.box, x + ox, y + 0.32 + ch * 0.5, z + oz, (i % 2 ? 0.05 : -0.04), cw, ch, cw, 'stone', shade(st, 0.84 + i * 0.05));
+    part(SH.box, x + ox + cw * 0.22, y + 0.32 + ch + 0.05, z + oz, 0.3, cw * 0.5, 0.16, cw * 0.9, 'stone', st3);
+    part(SH.box, x + ox, y + 0.32 + ch * 0.62, z + oz, 0.02, cw * 1.03, 0.055, cw * 1.03, 'stone', crack);
+    part(SH.box, x + ox, y + 0.32 + ch * 0.33, z + oz, 0.9, cw * 1.03, 0.05, cw * 1.03, 'stone', crack);
+  }
+  part(SH.box, x - 1.7, y + 0.28, z + 1.3, 0.7, 1.0, 0.6, 0.8, 'stone', shade(st, 0.76));
+  part(SH.box, x + 1.6, y + 0.22, z - 1.1, 0.4, 0.85, 0.5, 0.7, 'stone', shade(st, 0.70));
+  for (i = 0; i < 6; i++) {
+    var wa = i * 1.05 + 0.3, wr = 4.2;
+    var wx = x + Math.cos(wa) * wr, wz = z + Math.sin(wa) * wr, wy = groundAt(wx, wz);
+    part(SH.box, wx, wy + 0.40, wz, wa + 0.2, 1.5, 0.7 + (i % 3) * 0.28, 0.45, 'stone', shade(st, 0.68 + (i % 3) * 0.07));
+  }
+  var fl = 0.85 + Math.sin(G.time * 7.7) * 0.15;
+  drawGlowAdd(x, y + 1.2, z + 1.5, 3.2 * fl, hex('#ffb055'), 0.40, true);
+  part(SH.cone, x, y + 0.9, z + 1.5, 0, 0.32, 0.85 * fl, 0.32, 'lava', [1, 0.85, 0.6]);
+}
+
+if (typeof drawHut === 'function') {
+  drawHut = function () { };
+}
+
+/* نار أدفأ: أي توهج دافي (مشاعل/نار) يبقى أكبر وأقوى */
+if (typeof drawGlowAdd === 'function') {
+  var _glowAdd = drawGlowAdd;
+  drawGlowAdd = function (x, y, z, size, col, alpha, vertical) {
+    if (col && col[0] > 0.9 && col[1] > 0.45 && col[2] < 0.8) {
+      size *= 1.75;
+      alpha = Math.min(0.62, (alpha || 0) * 1.9);
+    }
+    return _glowAdd(x, y, z, size, col, alpha, vertical);
+  };
+}
+
+
+} catch (eS15) { window.__s15 = String(eS15 && eS15.message); }
+try { buildWorld(); } catch (e3) { window.__worldErr = String(e3 && e3.message); }
 </script>
 
 <!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "eb4d721d2b014fdc8c842e7251f630bb"}'></script><!-- Cloudflare Pages Analytics --></body></html>
