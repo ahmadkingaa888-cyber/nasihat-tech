@@ -710,7 +710,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-25-2132';
+var BUILD = 'nj3-2026-12-25-2144';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -2620,8 +2620,10 @@ function buildRecipes() {
   });
   host.onclick = function (e) {
     var b = e.target.closest('[data-craft]');
-    if (!b) return;
-    craft(b.getAttribute('data-craft'));
+    if (b) { craft(b.getAttribute('data-craft')); return; }
+    /* the whole row is a touch target on a phone, not just the small button */
+    var row = e.target.closest('[data-recipe]');
+    if (row) craft(row.getAttribute('data-recipe'));
   };
   refreshRecipes();
 }
@@ -2841,7 +2843,7 @@ function buildSettings() {
   if (!host) return;
   var voiceOk = !!voice[langKey()];
   host.innerHTML =
-    '<div class="srow"><div class="sl"><b>' + t('voiceL') + '</b><small>' +
+    '<div class="srow" data-row="voice"><div class="sl"><b>' + t('voiceL') + '</b><small>' +
     (voiceOk ? t('voiceHint') : t('voiceMissing')) + '</small></div>' +
     '<button class="tgl' + (VOICE_ON ? ' on' : '') + '" data-tgl="voice" aria-label="voice"></button></div>' +
     '<div class="srow"><div class="sl"><b>' + t('musicL') + '</b></div>' +
@@ -2850,16 +2852,16 @@ function buildSettings() {
     '<div class="srow"><div class="sl"><b>' + 'الجودة' + '</b><small>' +
     ['خفيف: رندر أقل و30 إطار', 'متوسط: رندر أقل', 'عالي: ظل ووهج ودقة كاملة'][Math.max(0, Math.min(2, OPT.qv | 0))] + '</small></div>' +
     '<button class="qbtn" data-qv="1">' + ['خفيف', 'متوسط', 'عالي'][Math.max(0, Math.min(2, OPT.qv | 0))] + '</button></div>' +
-    '<div class="srow"><div class="sl"><b>' + (LANG === 'en' ? 'Fog' : 'الضباب') + '</b><small>' +
+    '<div class="srow" data-row="fog"><div class="sl"><b>' + (LANG === 'en' ? 'Fog' : 'الضباب') + '</b><small>' +
     (LANG === 'en' ? 'Turn off for speed' : 'اقفله لو الجهاز تقل') + '</small></div>' +
     '<button class="tgl' + (OPT.fog ? ' on' : '') + '" data-tgl="fog" aria-label="fog"></button></div>' +
-    '<div class="srow"><div class="sl"><b>' + (LANG === 'en' ? 'Film grain' : 'حبيبات الشاشة') + '</b><small>' +
+    '<div class="srow" data-row="grain"><div class="sl"><b>' + (LANG === 'en' ? 'Film grain' : 'حبيبات الشاشة') + '</b><small>' +
     (LANG === 'en' ? 'Turn off for speed' : 'اقفله لو الجهاز تقل') + '</small></div>' +
     '<button class="tgl' + (OPT.grain ? ' on' : '') + '" data-tgl="grain" aria-label="grain"></button></div>' +
-    '<div class="srow"><div class="sl"><b>' + (LANG === 'en' ? 'Debris and props' : 'الحطام والديكور') + '</b><small>' +
+    '<div class="srow" data-row="debris"><div class="sl"><b>' + (LANG === 'en' ? 'Debris and props' : 'الحطام والديكور') + '</b><small>' +
     (LANG === 'en' ? 'Applies on the next level' : 'بيتطبق في المرحلة الجاية') + '</small></div>' +
     '<button class="tgl' + (OPT.debris ? ' on' : '') + '" data-tgl="debris" aria-label="debris"></button></div>' +
-    '<div class="srow"><div class="sl"><b>' + (LANG === 'en' ? 'Far forest' : 'الغابة البعيدة') + '</b><small>' +
+    '<div class="srow" data-row="far"><div class="sl"><b>' + (LANG === 'en' ? 'Far forest' : 'الغابة البعيدة') + '</b><small>' +
     (LANG === 'en' ? 'Applies on the next level' : 'بيتطبق في المرحلة الجاية') + '</small></div>' +
     '<button class="tgl' + (OPT.far ? ' on' : '') + '" data-tgl="far" aria-label="far"></button></div>';
   host.onclick = function (e) {
@@ -2872,9 +2874,9 @@ function buildSettings() {
     }
     var lb = e.target.closest('[data-lang]');
     if (lb) { setLang(lb.getAttribute('data-lang')); return; }
-    var tb = e.target.closest('[data-tgl]');
+    var tb = e.target.closest('[data-tgl]') || e.target.closest('[data-row]');
     if (tb) {
-      var tg = tb.getAttribute('data-tgl');
+      var tg = tb.getAttribute('data-tgl') || tb.getAttribute('data-row');
       if (tg === 'voice') toggleVoice();
       else if (tg === 'music') toggleMusic();
       else { OPT[tg] = OPT[tg] ? 0 : 1; saveOpt(); applyOpt(); }
