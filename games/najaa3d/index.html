@@ -710,7 +710,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-25-2062';
+var BUILD = 'nj3-2026-12-25-2071';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -3924,10 +3924,13 @@ function drawPlayerModel(p) {
     drawMesh(SH.box, m4model(gp.x, gp.y, gp.z, f + aR, 0.06, 0.05, 0.24), TEX.metal, hex('#d8b25a'));
   } else {
     seg(w0.x, w0.y, w0.z, wp(0.62).x, wp(0.62).y, wp(0.62).z, 0.033, 'bark', hex('#8a5a2b'));
-    var cl = wp(0.80);
-    drawMesh(SH.box, m4model(cl.x, cl.y, cl.z, f + aR, 0.26, 0.15, 0.16), TEX.bark, hex('#6b4a2f'));
+    var ox = -sf * 0.10, oz = cf * 0.10;
+    var hs = wp(1.06);
+    seg(w0.x, w0.y, w0.z, hs.x + ox, hs.y, hs.z + oz, 0.028, 'bark', hex('#8a5a2b'));
+    var cl = wp(0.82);
+    drawMesh(SH.box, m4model(cl.x + ox, cl.y, cl.z + oz, f + aR + 1.5708, 0.34, 0.26, 0.055), TEX.metal, hex('#8e9aa6'));
     var cl2 = wp(0.86);
-    drawMesh(SH.box, m4model(cl2.x, cl2.y, cl2.z, f + aR, 0.40, 0.06, 0.23), TEX.metal, hex('#c8d2dc'));
+    drawMesh(SH.box, m4model(cl2.x + ox, cl2.y, cl2.z + oz, f + aR + 1.5708, 0.38, 0.30, 0.032), TEX.metal, hex('#dbe4ec'));
   }
 }
 
