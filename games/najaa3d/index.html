@@ -512,8 +512,13 @@ var FS = [
   'uniform vec3 uLightPos;uniform vec3 uLightCol;uniform float uLightR;',
   'uniform float uShadowOn;uniform float uAlpha;uniform float uSoft;',
   'uniform vec3 uSunDir;uniform vec3 uSunCol;uniform vec3 uSkyCol;uniform vec3 uCam;uniform float uSpec;uniform float uShine;uniform float uBump;',
+  'uniform float uGnd;uniform vec3 uDirt;uniform vec4 uP0;uniform vec4 uP1;uniform vec4 uP2;uniform float uPathW;',
   'varying vec3 vNor;varying vec2 vUV;varying vec3 vLit;varying float vFog;varying vec4 vSC;varying vec3 vWP;',
   'float unpack(vec4 c){return dot(c,vec4(1.0,1.0/255.0,1.0/65025.0,1.0/16581375.0));}',
+  'float h21(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5453);}',
+  'float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);',
+  '  return mix(mix(h21(i),h21(i+vec2(1.0,0.0)),f.x),mix(h21(i+vec2(0.0,1.0)),h21(i+vec2(1.0,1.0)),f.x),f.y);}',
+  'float segD(vec2 p,vec2 a,vec2 b){vec2 pa=p-a,ba=b-a;float hh=clamp(dot(pa,ba)/max(dot(ba,ba),0.0001),0.0,1.0);return length(pa-ba*hh);}',
   '#BUMP_FN',
   'float shadowFactor(){',
   '  if(uShadowOn<0.5) return 1.0;',
@@ -533,6 +538,16 @@ var FS = [
   '}',
   'void main(){',
   'vec3 base=texture2D(uTex,vUV).rgb*uTint;',
+  'if(uGnd>0.5){',
+  '  vec2 P=vWP.xz;',
+  '  float n1=vn(P*0.55)*0.62+vn(P*1.9)*0.38;',
+  '  base*=mix(0.82,1.14,n1);',
+  '  base=mix(base,base*vec3(1.14,1.04,0.72),smoothstep(0.60,0.86,vn(P*0.31+3.7))*0.50);',
+  '  float dp=min(segD(P,uP0.xy,uP0.zw),min(segD(P,uP1.xy,uP1.zw),segD(P,uP2.xy,uP2.zw)));',
+  '  float wd=uPathW*(0.80+0.40*vn(P*2.4));',
+  '  float pm=1.0-smoothstep(wd*0.55,wd,dp);',
+  '  base=mix(base,uDirt*(0.84+0.30*vn(P*3.1)),pm*0.88);',
+  '}',
   'float sf=shadowFactor();',
   'vec3 litC=base*vLit*mix(0.70,1.0,sf);',
   'vec3 shadeC=base*vec3(0.44,0.54,0.76)*(0.60+0.60*max(vLit.y,0.0));',
@@ -595,7 +610,7 @@ function initGL() {
   A.pos = gl.getAttribLocation(prog, 'aPos');
   A.nor = gl.getAttribLocation(prog, 'aNor');
   A.uv = gl.getAttribLocation(prog, 'aUV');
-  var UMAP = { uMVP: 'mvp', uModel: 'model', uLightVP: 'lightVP', uSunDir: 'sunDir', uSunCol: 'sunCol', uSkyCol: 'skyCol', uGroundCol: 'groundCol', uFogCol: 'fogCol', uFogD: 'fogD', uCam: 'cam', uShadowOn: 'shadowOn', uTex: 'tex', uShadow: 'shadow', uTint: 'tint', uAlpha: 'alpha', uSoft: 'soft', uLightPos: 'lightPos', uLightCol: 'lightCol', uLightR: 'lightR', uSpec: 'spec', uShine: 'shine', uBump: 'bump' };
+  var UMAP = { uMVP: 'mvp', uModel: 'model', uLightVP: 'lightVP', uSunDir: 'sunDir', uSunCol: 'sunCol', uSkyCol: 'skyCol', uGroundCol: 'groundCol', uFogCol: 'fogCol', uFogD: 'fogD', uCam: 'cam', uShadowOn: 'shadowOn', uTex: 'tex', uShadow: 'shadow', uTint: 'tint', uAlpha: 'alpha', uSoft: 'soft', uLightPos: 'lightPos', uLightCol: 'lightCol', uLightR: 'lightR', uSpec: 'spec', uShine: 'shine', uBump: 'bump', uGnd: 'gnd', uDirt: 'dirt', uP0: 'p0', uP1: 'p1', uP2: 'p2', uPathW: 'pathW' };
   Object.keys(UMAP).forEach(function (n) { U[UMAP[n]] = gl.getUniformLocation(prog, n); });
   [A.pos, A.nor, A.uv].forEach(function (a) { if (a >= 0) gl.enableVertexAttribArray(a); });
 
@@ -685,7 +700,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-25-1324';
+var BUILD = 'nj3-2026-12-25-1334';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -896,7 +911,7 @@ function makeMesh(md) {
 function Builder() { this.groups = {}; }
 Builder.prototype.add = function (md, mat, mtx, tint) {
   tint = tint || [1, 1, 1];
-  var key = mat + '|' + tint[0].toFixed(2) + ',' + tint[1].toFixed(2) + ',' + tint[2].toFixed(2);
+  var key = mat + '|' + tint[0].toFixed(2) + ',' + tint[1].toFixed(2) + ',' + tint[2].toFixed(2) + '|' + (tint[3] || 0);
   var g = this.groups[key] || (this.groups[key] = { pos: [], nor: [], uv: [], idx: [], n: 0, tint: tint, mat: mat });
   var n = md.pos.length / 3;
   for (var i = 0; i < n; i++) {
@@ -933,13 +948,14 @@ function bindMesh(mesh) {
   gl.vertexAttribPointer(A.uv, 2, gl.FLOAT, false, 32, 24);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.ibo);
 }
-function drawMesh(mesh, model, tex, tint, alpha, soft, spec, shine, bump) {
+function drawMesh(mesh, model, tex, tint, alpha, soft, spec, shine, bump, gnd) {
   gl.uniformMatrix4fv(U.mvp, false, m4mul(VP, model));
   gl.uniformMatrix4fv(U.model, false, model);
   gl.uniform3f(U.tint, tint[0], tint[1], tint[2]);
   if (U.spec) gl.uniform1f(U.spec, spec === undefined ? 0.18 : spec);
   if (U.shine) gl.uniform1f(U.shine, shine === undefined ? 26 : shine);
   if (U.bump) gl.uniform1f(U.bump, bump === undefined ? 0.45 : bump);
+  if (U.gnd) gl.uniform1f(U.gnd, gnd || 0);
   if (U.alpha) gl.uniform1f(U.alpha, alpha === undefined ? 1 : alpha);
   if (U.soft) gl.uniform1f(U.soft, soft ? 1 : 0);
   gl.activeTexture(gl.TEXTURE0);
@@ -1997,7 +2013,7 @@ function buildTerrain(B, R) {
     }
     g.idx.push(b0, b0 + 2, b0 + 1, b0 + 1, b0 + 2, b0 + 3);
   }
-  for (i = 0; i < groups.length; i++) if (groups[i].idx.length) B.add(groups[i], surf.tex, IDENTM, tints[i]);
+  for (i = 0; i < groups.length; i++) if (groups[i].idx.length) B.add(groups[i], surf.tex, IDENTM, [tints[i][0], tints[i][1], tints[i][2], 1]);
   /* ground skirt: the world keeps going past the play area instead of ending in sky */
   var sk = { pos: [], nor: [], uv: [], idx: [] };
   var SH = 52, SS = 6.5;
@@ -4210,6 +4226,14 @@ function render() {
   gl.uniform3f(U.fogCol, fogCol[0], fogCol[1], fogCol[2]);
   gl.uniform1f(U.fogD, R.fogD * 0.8 * (OPT.fog ? 1 : 0.45));
   gl.uniform3f(U.cam, G.cam.x, G.cam.y, G.cam.z);
+  if (U.dirt) {
+    var sf0 = regSurf(), dt0 = hex(sf0.tint);
+    gl.uniform3f(U.dirt, dt0[0] * 0.50 + 0.16, dt0[1] * 0.44 + 0.12, dt0[2] * 0.34 + 0.07);
+    gl.uniform4f(U.p0, -5.6, 11.9, -2.6, 9.2);
+    gl.uniform4f(U.p1, -2.6, 9.2, 0.4, 6.4);
+    gl.uniform4f(U.p2, 0.4, 6.4, 2.6, 2.6);
+    gl.uniform1f(U.pathW, 1.15);
+  }
   gl.uniformMatrix4fv(U.lightVP, false, lightVP);
   gl.uniform1f(U.shadowOn, (shadow.ok && OPT.q) ? 1 : 0);
   var nmix = G.nightMix || 0, lix = 0.10 + 1.35 * nmix;
@@ -4255,7 +4279,7 @@ function render() {
   if (G.world) for (i = 0; i < G.world.length; i++) {
     var w = G.world[i];
     var ml = MAT_LIGHT[w.mat] || null;
-    drawMesh(w.mesh, IDENTM, w.tex, w.tint, 1, 0, ml ? ml.spec : 0.14, ml ? ml.shine : 22, ml ? ml.bump : 0.5);
+    drawMesh(w.mesh, IDENTM, w.tex, w.tint, 1, 0, ml ? ml.spec : 0.14, ml ? ml.shine : 22, ml ? ml.bump : 0.5, w.tint[3] || 0);
   }
   /* resource nodes live in their own meshes, so a depleted one can leave the world */
   for (i = 0; i < G.nodes.length; i++) {
@@ -4414,7 +4438,10 @@ function addHutGeometry(B) {
   function box(x, y, z, w, hh, d, col, tex) { B.add(S.md.box, tex || 'bark', m4model(x, y, z, 0, w, hh, d), col); }
   function log(x1, z1, x2, z2, yy, col) { B.add(S.md.cyl8, 'bark', m4seg(x1, y0 + yy, z1, x2, y0 + yy, z2, 0.135), col); }
   var i;
-  box(h.x, y0 + 0.05, h.z, h.hw * 2.2, 0.14, h.hd * 2.2, C.stone, 'stone');
+  /* earthen plinth, coloured from the ground family so it never reads as a lit stone strip */
+  var gt = hex(regSurf().tint);
+  var plinth = [gt[0] * 0.72 + 0.13, gt[1] * 0.62 + 0.10, gt[2] * 0.48 + 0.06];
+  box(h.x, y0 + 0.02, h.z, h.hw * 2.06, 0.10, h.hd * 2.06, plinth, 'dirt');
   box(h.x, y0 + 0.10, h.z, h.hw * 2.0, 0.06, h.hd * 2.0, C.logD);
   for (i = 0; i < 6; i++) {
     var yy = 0.26 + i * 0.34;
