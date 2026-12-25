@@ -41,6 +41,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
 #chipPhase.night{background:#241436ee;border-color:#8b6cff55;color:#d8c8ff}
 
 /* boss bar */
+body.lh #stickZone{left:auto;right:0}
+body.lh #stickBase{left:auto;right:24px}
+body.lh #attackBtn{right:auto;left:30px}
 #compass{position:fixed;z-index:7;left:50%;transform:translateX(-50%);
   top:calc(104px + env(safe-area-inset-top));display:flex;align-items:center;gap:6px;
   padding:3px 9px;border-radius:11px;background:#0d140fcc;border:1px solid #ffffff1f;
@@ -63,7 +66,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
   border:1px solid #ffffff26;background:#101710dd;color:#cfe6cf;font-size:19px;font-family:inherit;line-height:1}
 #gearBtn{top:calc(120px + env(safe-area-inset-top))}
 #musicBtn.off{color:#6d756d;text-decoration:line-through}
-#stickZone{position:fixed;left:0;bottom:0;width:56%;height:50%;touch-action:none;z-index:5}
+#stickZone{position:fixed;left:0;bottom:0;width:60%;height:50%;touch-action:none;z-index:5}
 #stickBase{opacity:.62;transition:opacity .15s}
 #stickBase.on{opacity:.92}
 #stickBase{position:absolute;width:156px;height:156px;border-radius:50%;
@@ -712,8 +715,8 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-25-2150';
-var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2 };
+var BUILD = 'nj3-2026-12-25-2156';
+var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
   if (_o && _o.fog === 0) OPT.fog = 0;
@@ -723,11 +726,13 @@ try {
   OPT.q = OPT.qv > 0 ? 1 : 0;
   if (_o && _o.debris === 0) OPT.debris = 0;
   if (_o && _o.far === 0) OPT.far = 0;
+  if (_o && _o.lh) OPT.lh = 1;
 } catch (e) { }
 function saveOpt() { try { localStorage.setItem('najaa_opt', JSON.stringify(OPT)); } catch (e) { } }
 function applyOpt() {
   var g = document.getElementById('grain');
   if (g) g.style.display = OPT.grain ? '' : 'none';
+  if (document.body) document.body.classList.toggle('lh', !!OPT.lh);
   if (typeof resize === 'function') resize();
 }
 
@@ -2851,6 +2856,9 @@ function buildSettings() {
     '<div class="srow"><div class="sl"><b>' + t('musicL') + '</b></div>' +
     '<button class="tgl' + (MUSIC_ON ? ' on' : '') + '" data-tgl="music" aria-label="music"></button></div>' +
 
+    '<div class="srow" data-row="lh"><div class="sl"><b>' + 'الإيد الشمال' + '</b><small>' +
+    (OPT.lh ? 'زرار الضرب على الشمال والعصا على اليمين' : 'اقلبها لو بتلعب بإيدك الشمال') + '</small></div>' +
+    '<button class="tgl' + (OPT.lh ? ' on' : '') + '" data-tgl="lh" aria-label="left hand"></button></div>' +
     '<div class="srow"><div class="sl"><b>' + 'الجودة' + '</b><small>' +
     ['خفيف: رندر أقل و30 إطار', 'متوسط: رندر أقل', 'عالي: ظل ووهج ودقة كاملة'][Math.max(0, Math.min(2, OPT.qv | 0))] + '</small></div>' +
     '<button class="qbtn" data-qv="1">' + ['خفيف', 'متوسط', 'عالي'][Math.max(0, Math.min(2, OPT.qv | 0))] + '</button></div>' +
@@ -3010,8 +3018,9 @@ function resetStick() {
   input.x = 0; input.y = 0; input.mag = 0;
   if (!stick.base) return;
   stick.base.style.transition = 'left .12s, bottom .12s';
-  stick.base.style.left = BASE_X + 'px';
-  stick.base.style.bottom = 'calc(24px + env(safe-area-inset-bottom))';
+  if (OPT.lh) { stick.base.style.left = 'auto'; stick.base.style.right = BASE_X + 'px'; }
+  else { stick.base.style.right = 'auto'; stick.base.style.left = BASE_X + 'px'; }
+  stick.base.style.bottom = 'calc(26px + env(safe-area-inset-bottom))';
   stick.knob.style.transform = 'translate(0px,0px)';
 }
 function updateStick(x, y) {
