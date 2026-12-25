@@ -31,6 +31,17 @@
   fill('[data-count="cases"]', totalCases);
   fill('[data-count="fams"]', fams.length);
 
+  /* the hero dossier shows the first pack on the shelf, so it can never drift */
+  var obj = document.querySelector('.packobj');
+  if (obj && packs[0]) {
+    var p0 = packs[0];
+    var on = obj.querySelector('.no'), oh = obj.querySelector('h3'), ot = obj.querySelector('.tab');
+    var p0pk = p0.querySelector('.pk'), p0h = p0.querySelector('h3'), p0n = p0.querySelectorAll('.citem').length;
+    if (on && p0pk) on.textContent = p0pk.textContent.trim();
+    if (oh && p0h) oh.textContent = p0h.textContent.trim();
+    if (ot && p0n) ot.textContent = p0n + ' ' + arabicCount(p0n, 'حالة', 'حالتين', 'حالات');
+  }
+
   /* ---------- family rail + select, built from the groups ---------- */
   function buildRail() {
     if (!chipsBox) return;
