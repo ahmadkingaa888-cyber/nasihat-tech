@@ -701,7 +701,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'ms-2026-12-25-08';
+var BUILD = 'ms-2026-12-25-09';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -5511,6 +5511,8 @@ startRun = function () {
 function circleTick(dt) {
   var c = G.circle;
   if (!c) return;
+  if (c.phase > CIRCLE_STEPS.length) c.phase = CIRCLE_STEPS.length;
+  if (c.shrinking && !CIRCLE_STEPS[c.phase]) { c.shrinking = false; c.phase = CIRCLE_STEPS.length; c.t = 999; }
   c.t -= dt;
   if (!c.shrinking) {
     if (c.t <= 0) {
@@ -5526,10 +5528,15 @@ function circleTick(dt) {
       }
     }
   } else {
-    var k = 1 - Math.max(0, c.t) / CIRCLE_STEPS[c.phase].shrink;
+    var stc = CIRCLE_STEPS[c.phase] || CIRCLE_STEPS[CIRCLE_STEPS.length - 1];
+    var k = 1 - Math.max(0, c.t) / stc.shrink;
     c.r = c.from + (c.to - c.from) * k;
     if (c.nx !== undefined) { c.x = c.fx0 + (c.nx - c.fx0) * k; c.z = c.fz0 + (c.nz - c.fz0) * k; }
-    if (c.t <= 0) { c.shrinking = false; c.phase++; c.t = c.phase < CIRCLE_STEPS.length ? CIRCLE_STEPS[c.phase].wait : 999; }
+    if (c.t <= 0) {
+      c.shrinking = false; c.phase++;
+      if (c.phase > CIRCLE_STEPS.length) c.phase = CIRCLE_STEPS.length;
+      c.t = c.phase < CIRCLE_STEPS.length ? CIRCLE_STEPS[c.phase].wait : 999;
+    }
   }
   var p = G.player;
   if (dist2(p.x, p.z, c.x, c.z) > c.r) {
@@ -5621,6 +5628,7 @@ var _hurtPlayer = hurtPlayer;
 hurtPlayer = function (amount) {
   var p = G.player;
   if (!p || G.state !== 'playing') return;
+  if (G.god) { p.hp = p.maxhp; return; }
   var dmg = amount;
   if (G.armor > 0) {
     var abs = Math.min(G.armor, dmg * 0.6);
@@ -5629,7 +5637,7 @@ hurtPlayer = function (amount) {
   _hurtPlayer(dmg);
   if (G.armor < 0) G.armor = 0;
   var last = G.texts[G.texts.length - 1];
-  if (last) { last.txt = '\u200e-' + Math.round(dmg); last.y = 2.95 + Math.random() * 0.2; last.x += rnd(-0.35, 0.35); }
+  if (last) { last.txt = String(Math.round(dmg)); last.y = 2.95 + Math.random() * 0.2; last.x += rnd(-0.35, 0.35); last.color = '#ff7b6a'; }
 };
 
 hitNode = function (n) {
@@ -6050,7 +6058,8 @@ function msSyncUI() {
       '#craftBtn{display:flex;align-items:center;justify-content:center;right:calc(30px + env(safe-area-inset-right));bottom:calc(336px + env(safe-area-inset-bottom));width:88px;height:54px;font-size:16px}',
       '#weaponBtn{display:flex;right:calc(30px + env(safe-area-inset-right));bottom:calc(404px + env(safe-area-inset-bottom));width:88px;height:52px}',
       '#killFeed{position:fixed;z-index:9;left:calc(14px + env(safe-area-inset-left));top:calc(258px + env(safe-area-inset-top));width:58%;display:flex;flex-direction:column;gap:4px;pointer-events:none}',
-      '#titleScreen small,#deadScreen small{color:#d8d2c4}',
+      '#titleScreen small,#deadScreen small{color:#efe9dc;font-size:13.5px}',
+      '#titleSmall{color:#efe9dc !important;opacity:1}',
       '#titleScreen,#deadScreen,#endScreen{background:radial-gradient(circle at 50% 35%,#0a0f0bcc,#04060566 65%,#040605aa)}',
       '#killFeed div{background:#0a0f0bcc;border-inline-start:3px solid #7a9a68;border-radius:8px;padding:3px 8px;font-size:12.5px;font-weight:700;color:#e6e0d0;line-height:1.35}'
     ].join('\n');
@@ -6077,7 +6086,7 @@ refreshHUD = function (force) {
   u.hpFill.style.width = clamp(p.hp, 0, 100) + '%';
   u.hpTxt.textContent = 'صحة ' + Math.max(0, Math.round(p.hp));
   u.arFill.style.width = clamp(G.armor || 0, 0, 100) + '%';
-  u.arTxt.textContent = 'درع ' + Math.round(G.armor || 0);
+  u.arTxt.textContent = 'درع ' + Math.round(clamp(G.armor || 0, 0, 100));
   u.hgFill.style.width = clamp(p.hunger, 0, 100) + '%';
   u.hgTxt.textContent = 'جوع ' + Math.round(p.hunger);
   u.enFill.style.width = clamp(G.energy || 0, 0, 100) + '%';
@@ -6358,7 +6367,7 @@ window.__ms = {
     for (i = 0; i < n; i++) { if (G.state !== 'playing') break; update(step); }
     return window.__ms.state();
   },
-  invuln: function (on) { G.player.hp = G.player.maxhp; G.armor = on ? 999 : 0; return true; }
+  invuln: function (on) { G.player.hp = G.player.maxhp; G.armor = 0; G.god = !!on; return true; }
 };
 
 
