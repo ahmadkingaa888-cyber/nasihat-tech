@@ -701,7 +701,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'ms-2026-12-25-06';
+var BUILD = 'ms-2026-12-25-07';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -5282,7 +5282,7 @@ REGIONS[0] = {
   tree: 'dead', rockStyle: 'boulder',
   mon: { walker: 4, skeleton: 3, brute: 1 }, mcol: { body: '#3a3f38', dark: '#22261f' }
 };
-REG_SURF.forest = { tex: 'ash', tint: '#565040', rock: '#4c4c47', bark: '#332b23', leaf: '#2e3a2c' };
+REG_SURF.forest = { tex: 'ash', tint: '#565040', rock: '#4c4c47', bark: '#241c15', leaf: '#2e3a2c' };
 CFG.ax = 13; CFG.az = 13; CFG.playerR = 0.42; CFG.hungerDrain = 0.85; CFG.speed = 4.6;
 MT.raider = { hp: 2.6, spd: 1.0, dmg: 1.0, r: 0.42, h: 1.78 };
 MT.skeleton = { hp: 0.75, spd: 1.15, dmg: 0.95, r: 0.42, h: 1.66 };
@@ -5738,14 +5738,47 @@ doHeavy = function () { msAttack(); };
 
 var _drawPlayerModel = drawPlayerModel;
 drawPlayerModel = function (p) {
-  if (G.equipped === 'gun') {
-    var save = G.equipped; G.equipped = 'spear';
-    _drawPlayerModel(p);
-    G.equipped = save;
-    return;
-  }
-  _drawPlayerModel(p);
+  try { msPlayerModel(p); } catch (e) { _drawPlayerModel(p); }
 };
+function msPlayerModel(p) {
+  var f = p.face, jy = p.jumpY || 0;
+  var bob = p.moving ? Math.abs(Math.sin(p.walk)) * 0.05 : Math.sin(G.time * 2.2) * 0.012;
+  var y0 = p.y + bob + jy;
+  var ca = Math.cos(f), sa = Math.sin(f);
+  function P(side, up, fwd) { return { x: p.x + ca * fwd - sa * side, y: y0 + up, z: p.z + sa * fwd + ca * side }; }
+  var skin = hex('#c9a07a'), cloth = hex('#41505a'), dark = hex('#252d34'), boot = hex('#1a1917');
+  var sw = p.moving ? Math.sin(p.walk) : Math.sin(G.time * 1.4) * 0.08;
+  var ap = p.atk ? atkPose(p.atk) : { on: false, aR: 0 };
+  var i;
+  for (i = 0; i < 2; i++) {
+    var sd = i ? -0.13 : 0.13, ph = i ? -sw : sw;
+    var hip = P(sd, 0.90, 0), kn = P(sd, 0.50, Math.sin(ph) * 0.16), ft = P(sd, 0.07, Math.sin(ph) * 0.28);
+    seg(hip.x, hip.y, hip.z, kn.x, kn.y, kn.z, 0.092, 'cloth', dark);
+    seg(kn.x, kn.y, kn.z, ft.x, ft.y, ft.z, 0.078, 'cloth', dark);
+    drawMesh(SH.box, m4model(ft.x, ft.y, ft.z, f, 0.15, 0.10, 0.25), TEX.bark, boot);
+  }
+  drawMesh(SH.cyl8, m4model(p.x, y0 + 0.98, p.z, f, 0.195, 0.17, 0.155), TEX.cloth, dark);
+  drawMesh(SH.cylT, m4model(p.x, y0 + 1.22, p.z, f, 0.225, 0.46, 0.165), TEX.cloth, cloth);
+  var aR = ap.on ? ap.aR : sw * 0.55;
+  for (i = 0; i < 2; i++) {
+    var sd2 = i ? -0.235 : 0.235, aa = i ? -aR * 0.5 : aR;
+    var sh = P(sd2, 1.34, 0);
+    var el = P(sd2 * 1.04, 1.34 - Math.cos(aa) * 0.25, Math.sin(aa) * 0.25);
+    var hd2 = P(sd2 * 1.07, 1.34 - Math.cos(aa) * 0.48, Math.sin(aa) * 0.48);
+    seg(sh.x, sh.y, sh.z, el.x, el.y, el.z, 0.068, 'cloth', cloth);
+    seg(el.x, el.y, el.z, hd2.x, hd2.y, hd2.z, 0.056, 'skin', skin);
+    drawMesh(SH.sphereLo, m4model(hd2.x, hd2.y, hd2.z, 0, 0.072, 0.072, 0.072), TEX.skin, skin);
+    if (!i) {
+      var eq = G.equipped;
+      var len = (eq === 'spear' || eq === 'gun') ? 1.45 : (eq === 'sword' ? 0.95 : (eq === 'bow' ? 0.8 : 0.6));
+      var w0 = { x: hd2.x + ca * 0.08, y: hd2.y, z: hd2.z + sa * 0.08 };
+      var tip = { x: w0.x + ca * len, y: w0.y + 0.12, z: w0.z + sa * len };
+      seg(w0.x, w0.y, w0.z, tip.x, tip.y, tip.z, 0.032, eq === 'sword' ? 'metal' : 'bark', eq === 'sword' ? hex('#dfe7ee') : hex('#6b4a2f'));
+    }
+  }
+  drawMesh(SH.sphereLo, m4model(p.x, y0 + 1.64, p.z, f, 0.125, 0.135, 0.125), TEX.skin, skin);
+  drawMesh(SH.cylT, m4model(p.x, y0 + 1.68, p.z - ca * 0.02, f, 0.15, 0.15, 0.15), TEX.bark, hex('#2b2b27'));
+}
 var _drawEnemyModel = drawEnemyModel;
 drawEnemyModel = function (e) {
   _drawEnemyModel(e);
@@ -5980,6 +6013,10 @@ function msSyncUI() {
       '<span class="chip" id="resChip">خشب 0 · حديد 0 · قماش 0 · عشب 0</span>' +
       '<span class="chip" id="ammoChip">علاج 1</span>';
   }
+  ['healBtn', 'useBtn', 'craftBtn', 'weaponBtn', 'attackBtn', 'stickZone', 'hud', 'killFeed'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el && G.state !== 'playing') { el.style.opacity = '0'; el.style.pointerEvents = 'none'; }
+  });
   if (!document.getElementById('healBtn')) {
     var hb = document.createElement('button');
     hb.id = 'healBtn';
@@ -6012,6 +6049,7 @@ function msSyncUI() {
       '#craftBtn{display:flex;align-items:center;justify-content:center;right:calc(30px + env(safe-area-inset-right));bottom:calc(336px + env(safe-area-inset-bottom));width:88px;height:54px;font-size:16px}',
       '#weaponBtn{display:flex;right:calc(30px + env(safe-area-inset-right));bottom:calc(404px + env(safe-area-inset-bottom));width:88px;height:52px}',
       '#killFeed{position:fixed;z-index:9;left:calc(14px + env(safe-area-inset-left));top:calc(258px + env(safe-area-inset-top));width:58%;display:flex;flex-direction:column;gap:4px;pointer-events:none}',
+      '#titleScreen small,#deadScreen small{color:#d8d2c4}',
       '#titleScreen,#deadScreen,#endScreen{background:radial-gradient(circle at 50% 35%,#0a0f0bcc,#04060566 65%,#040605aa)}',
       '#killFeed div{background:#0a0f0bcc;border-inline-start:3px solid #7a9a68;border-radius:8px;padding:3px 8px;font-size:12.5px;font-weight:700;color:#e6e0d0;line-height:1.35}'
     ].join('\n');
@@ -6204,6 +6242,8 @@ function win() {
   var es2 = document.getElementById('endScreen');
   if (es2) es2.classList.remove('hidden');
   setHudVisible(false);
+  var cp = document.getElementById('craftPanel'); if (cp) cp.classList.add('hidden');
+  G.texts = [];
   beep(660, 0.5, 'triangle', 0.06, 880);
 }
 var _die = die;
@@ -6224,6 +6264,8 @@ die = function () {
   var rb = document.getElementById('retryBtn'), rb2 = document.getElementById('restartBtn');
   if (rb) rb.textContent = 'العب تاني';
   if (rb2) rb2.style.display = 'none';
+  var cp2 = document.getElementById('craftPanel'); if (cp2) cp2.classList.add('hidden');
+  G.texts = [];
   setHudVisible(false);
 };
 
@@ -6270,6 +6312,7 @@ placeBlock = function () { return false; };
   var dt = document.getElementById('deadTitle');
   if (dt) dt.textContent = 'متت';
   msSyncUI();
+  setHudVisible(false);
 })();
 
 /* ---------------- 13) أدوات اختبار ---------------- */
@@ -6317,6 +6360,24 @@ window.__ms = {
   invuln: function (on) { G.player.hp = G.player.maxhp; G.armor = on ? 999 : 0; return true; }
 };
 
+
+/* أشجار ميتة بفروع واضحة، عشان متبقاش شكلها بلوكات واقفة */
+var _addTree = addTree;
+addTree = function (B, S, R, x, z, y, seed, sMul) {
+  _addTree(B, S, R, x, z, y, seed, sMul);
+  try {
+    var s = (0.82 + (seed % 5) * 0.07) * (sMul || 1);
+    var barkC = hex(regSurf().bark);
+    for (var i = 0; i < 4; i++) {
+      var a = seed * 1.7 + i * 1.9;
+      var by = y + (1.0 + i * 0.18) * s;
+      var mx = x + Math.cos(a) * 0.8 * s, mz = z + Math.sin(a) * 0.8 * s, my = by + 0.5 * s;
+      B.add(S.md.cyl6, 'bark', m4seg(x, by, z, mx, my, mz, 0.055 * s), shade(barkC, 1.35));
+      B.add(S.md.cyl6, 'bark', m4seg(mx, my, mz, mx + Math.cos(a + 0.5) * 0.55 * s, my + 0.55 * s, mz + Math.sin(a + 0.5) * 0.55 * s, 0.04 * s), shade(barkC, 1.5));
+      B.add(S.md.cyl6, 'bark', m4seg(mx, my, mz, mx + Math.cos(a - 0.6) * 0.45 * s, my + 0.35 * s, mz + Math.sin(a - 0.6) * 0.45 * s, 0.032 * s), shade(barkC, 1.42));
+    }
+  } catch (e) { }
+};
 
 /* أعشاب للتصنيع */
 function msAddHerbs() {
