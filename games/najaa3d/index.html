@@ -645,12 +645,13 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-25-0404';
-var OPT = { fog: 1, grain: 1, debris: 1, far: 1 };
+var BUILD = 'nj3-2026-12-25-0406';
+var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
   if (_o && _o.fog === 0) OPT.fog = 0;
   if (_o && _o.grain === 0) OPT.grain = 0;
+  if (_o && _o.q === 0) OPT.q = 0;
   if (_o && _o.debris === 0) OPT.debris = 0;
   if (_o && _o.far === 0) OPT.far = 0;
 } catch (e) { }
@@ -2020,7 +2021,7 @@ function addTree(B, S, R, x, z, y, seed) {
       var jx = Math.sin(seed * 1.7 + i * 2.3) * 0.11 * s;
       var jz = Math.cos(seed * 2.1 + i * 1.9) * 0.11 * s;
       B.add(S.md.cone, 'leaf', m4model(x + jx, y + trunkH * 0.24 + i * 0.60 * s, z + jz, seed + i * 0.7,
-        rr, 1.10 * s, rr), shade(leafC, 0.82 + i * 0.10));
+        rr, 1.10 * s, rr), shade(leafC, 0.96 + i * 0.12 + ((seed + i) % 3) * 0.03));
     }
     B.add(S.md.sphereLo, 'leaf', m4model(x, y + trunkH * 0.24 + (0.60 * layers + 0.35) * s, z, seed, 0.34 * s, 0.3 * s, 0.34 * s), shade(leafC, 1.18));
     return;
@@ -2709,6 +2710,9 @@ function buildSettings() {
     '<div class="srow"><div class="sl"><b>' + t('musicL') + '</b></div>' +
     '<button class="tgl' + (MUSIC_ON ? ' on' : '') + '" data-tgl="music" aria-label="music"></button></div>' +
 
+    '<div class="srow"><div class="sl"><b>' + (LANG === 'en' ? 'High quality' : 'جودة عالية') + '</b><small>' +
+    (LANG === 'en' ? 'Shadows and colour grade. Turn off if it stutters' : 'الظل وتدرج الألوان. اقفلها لو الجهاز تقل') + '</small></div>' +
+    '<button class="tgl' + (OPT.q ? ' on' : '') + '" data-tgl="q" aria-label="quality"></button></div>' +
     '<div class="srow"><div class="sl"><b>' + (LANG === 'en' ? 'Fog' : 'الضباب') + '</b><small>' +
     (LANG === 'en' ? 'Turn off for speed' : 'اقفله لو الجهاز تقل') + '</small></div>' +
     '<button class="tgl' + (OPT.fog ? ' on' : '') + '" data-tgl="fog" aria-label="fog"></button></div>' +
@@ -4084,6 +4088,8 @@ function render() {
   var view = m4lookAt(G.cam.x, G.cam.y, G.cam.z, lk.x, lk.y, lk.z, 0, 1, 0);
   VP = m4mul(proj, view);
   if (vigEl && Math.abs(nmix - vigLast) > 0.05) { vigLast = nmix; vigEl.style.opacity = (0.82 - 0.42 * nmix).toFixed(2); }
+  var grEl = document.getElementById('grade');
+  if (grEl) grEl.style.display = OPT.q ? '' : 'none';
   gl.uniform3f(U.sunDir, sdir[0], sdir[1], sdir[2]);
   gl.uniform3f(U.sunCol, L.sun[0], L.sun[1], L.sun[2]);
   gl.uniform3f(U.skyCol, L.sky[0], L.sky[1], L.sky[2]);
@@ -4092,7 +4098,7 @@ function render() {
   gl.uniform1f(U.fogD, R.fogD * 0.8 * (OPT.fog ? 1 : 0.45));
   gl.uniform3f(U.cam, G.cam.x, G.cam.y, G.cam.z);
   gl.uniformMatrix4fv(U.lightVP, false, lightVP);
-  gl.uniform1f(U.shadowOn, shadow.ok ? 1 : 0);
+  gl.uniform1f(U.shadowOn, (shadow.ok && OPT.q) ? 1 : 0);
   var nmix = G.nightMix || 0, lix = 0.10 + 1.35 * nmix;
   var cfx = G.campfire, bestL = cfx, bdL = 1e9;
   if (G.torches) for (var ti = 0; ti < G.torches.length; ti++) {
