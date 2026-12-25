@@ -703,7 +703,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-25-2045';
+var BUILD = 'nj3-2026-12-25-2048';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -2241,6 +2241,7 @@ function buildRegionWorld() {
   }
   var i, p, n;
   var K = (CFG.ax * CFG.az) / (12.2 * 12.2);
+  var QK = ((OPT.qv | 0) >= 2) ? 1 : 0.6;   /* medium/light dress the map thinner */
   var treeN = Math.round(((R.id === 'forest') ? 15 : (R.id === 'snow' ? 12 : (R.id === 'swamp' ? 10 : 9))) * Math.min(2.6, K));
   for (n = 0; n < treeN; n++) {
     p = freeSpot(3.1); if (!p) continue;
@@ -2256,11 +2257,11 @@ function buildRegionWorld() {
     addRock(NBr, S, R, p.x, p.z, ry2, n);
     G.nodes.push({ kind: 'rock', x: p.x, z: p.z, y: ry2, r: 0.78, hp: 5, maxHp: 5, dead: false, shake: 0, seed: n, mesh: NBr.upload() });
   }
-  for (n = 0; n < Math.round(11 * Math.min(2.4, K)); n++) { p = freeSpot(1.8); if (p) addBush(B, S, R, p.x, p.z, groundAt(p.x, p.z), n); }
-  for (n = 0; n < Math.round(13 * Math.min(2.4, K)); n++) { p = freeSpot(1.4); if (p) addFern(B, S, R, p.x, p.z, groundAt(p.x, p.z), n * 1.7); }
+  for (n = 0; n < Math.round(11 * Math.min(2.4, K) * QK); n++) { p = freeSpot(1.8); if (p) addBush(B, S, R, p.x, p.z, groundAt(p.x, p.z), n); }
+  for (n = 0; n < Math.round(13 * Math.min(2.4, K) * QK); n++) { p = freeSpot(1.4); if (p) addFern(B, S, R, p.x, p.z, groundAt(p.x, p.z), n * 1.7); }
   for (n = 0; n < Math.round(3 * Math.min(2.4, K)); n++) { p = freeSpot(2.6); if (p) addLog(B, S, R, p.x, p.z, groundAt(p.x, p.z), n * 2.3); }
-  for (n = 0; n < Math.round(20 * Math.min(2.4, K)); n++) { p = freeSpot(1.2); if (p) addPebbles(B, S, R, p.x, p.z, groundAt(p.x, p.z), n * 0.9); }
-  for (n = 0; n < Math.round(130 * Math.min(2.2, K)); n++) {
+  for (n = 0; n < Math.round(20 * Math.min(2.4, K) * QK); n++) { p = freeSpot(1.2); if (p) addPebbles(B, S, R, p.x, p.z, groundAt(p.x, p.z), n * 0.9); }
+  for (n = 0; n < Math.round(130 * Math.min(2.2, K) * QK); n++) {
     p = freeSpot(0.9); if (!p) continue;
     addGrassTuft(B, S, R, p.x, p.z, groundAt(p.x, p.z), n * 0.7);
   }
