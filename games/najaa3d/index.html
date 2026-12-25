@@ -239,7 +239,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
 #craftBtn,#buildBtn,#weaponBtn{background:linear-gradient(#3a3126,#1d1710);border-color:#4a3a26;color:#d8c8a4}
 #craftBtn,#attackBtn,#jumpBtn,#buildBtn,#weaponBtn{box-shadow:0 5px 16px #000b,inset 0 1px 0 #ffffff14}
 #vignette{position:fixed;inset:0;z-index:5;pointer-events:none;
-  background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 34%,rgba(0,0,0,.28) 70%,rgba(0,0,0,.52) 100%)}
+  background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 30%,rgba(0,0,0,.30) 68%,rgba(0,0,0,.58) 100%)}
+#grade{position:fixed;inset:0;z-index:5;pointer-events:none;mix-blend-mode:soft-light;
+  background:linear-gradient(180deg,#ffd7a52e 0%,#00000000 40%,#0b1a2bcc 100%)}
 #grain{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.07;background-repeat:repeat}
 #rotateHint{position:fixed;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);
   padding:10px 18px;border-radius:14px;background:#0f1310f2;border:1px solid #ffffff30;
@@ -368,6 +370,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
 <div id="portalMark">▲</div>
 <div id="fade"></div>
 <div id="rotateHint">لف الموبايل بالعرض</div>
+<div id="grade"></div>
 <div id="vignette"></div>
 <div id="grain"></div>
 <div id="voiceBox" class="hidden">
@@ -498,24 +501,34 @@ var FS = [
   'uniform sampler2D uTex;uniform sampler2D uShadow;uniform vec3 uTint;uniform vec3 uFogCol;',
   'uniform vec3 uLightPos;uniform vec3 uLightCol;uniform float uLightR;',
   'uniform float uShadowOn;uniform float uAlpha;uniform float uSoft;',
+  'uniform vec3 uSunDir;uniform vec3 uSunCol;uniform vec3 uSkyCol;uniform vec3 uCam;',
   'varying vec3 vNor;varying vec2 vUV;varying vec3 vLit;varying float vFog;varying vec4 vSC;varying vec3 vWP;',
   'float unpack(vec4 c){return dot(c,vec4(1.0,1.0/255.0,1.0/65025.0,1.0/16581375.0));}',
   'float shadowFactor(){',
   '  if(uShadowOn<0.5) return 1.0;',
   '  vec3 p=vSC.xyz/vSC.w;p=p*0.5+0.5;',
   '  if(p.x<0.002||p.x>0.998||p.y<0.002||p.y>0.998||p.z>0.999) return 1.0;',
-  '  float b=0.0022;float s=0.0;',
+  '  float b=0.0016;float s=0.0;float o=0.0016;',
   '  s+=step(p.z-b,unpack(texture2D(uShadow,p.xy)));',
-  '  s+=step(p.z-b,unpack(texture2D(uShadow,p.xy+vec2(0.0018,0.0))));',
-  '  s+=step(p.z-b,unpack(texture2D(uShadow,p.xy+vec2(-0.0018,0.0))));',
-  '  s+=step(p.z-b,unpack(texture2D(uShadow,p.xy+vec2(0.0,0.0018))));',
-  '  s+=step(p.z-b,unpack(texture2D(uShadow,p.xy+vec2(0.0,-0.0018))));',
-  '  return s/5.0;',
+  '  s+=step(p.z-b,unpack(texture2D(uShadow,p.xy+vec2(o,0.0))));',
+  '  s+=step(p.z-b,unpack(texture2D(uShadow,p.xy+vec2(-o,0.0))));',
+  '  s+=step(p.z-b,unpack(texture2D(uShadow,p.xy+vec2(0.0,o))));',
+  '  s+=step(p.z-b,unpack(texture2D(uShadow,p.xy+vec2(0.0,-o))));',
+  '  s+=step(p.z-b,unpack(texture2D(uShadow,p.xy+vec2(o*0.7,o*0.7))));',
+  '  s+=step(p.z-b,unpack(texture2D(uShadow,p.xy+vec2(-o*0.7,o*0.7))));',
+  '  s+=step(p.z-b,unpack(texture2D(uShadow,p.xy+vec2(o*0.7,-o*0.7))));',
+  '  s+=step(p.z-b,unpack(texture2D(uShadow,p.xy+vec2(-o*0.7,-o*0.7))));',
+  '  return s/9.0;',
   '}',
   'void main(){',
   'vec3 base=texture2D(uTex,vUV).rgb*uTint;',
-  'float sh=mix(0.34,1.0,shadowFactor());',
+  'float sh=mix(0.26,1.0,shadowFactor());',
   'vec3 c=base*vLit*sh;',
+  'vec3 N2=normalize(vNor);vec3 V2=normalize(uCam-vWP);',
+  'vec3 H2=normalize(normalize(uSunDir)+V2);',
+  'float spec=pow(max(dot(N2,H2),0.0),26.0)*0.30*sh;',
+  'float rim=pow(1.0-max(dot(N2,V2),0.0),3.0)*0.18;',
+  'c+=uSunCol*spec+uSkyCol*rim;',
   'vec3 lp=uLightPos-vWP;float ld=length(lp);',
   'float att=max(0.0,1.0-ld/uLightR);att=att*att;',
   'float ndl=max(dot(normalize(vNor),normalize(lp)),0.0);',
@@ -624,7 +637,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-25-0345';
+var BUILD = 'nj3-2026-12-25-0354';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -3518,12 +3531,13 @@ var IDENTM = new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]);
 function sunDir() {
   var R = region();
   var l = R.light || [0.45, 0.78, 0.35];
+  l = [l[0] * 1.05, l[1] * 0.68, l[2] * 1.05];   /* lower sun: longer, more readable shadows */
   var n = Math.sqrt(l[0]*l[0] + l[1]*l[1] + l[2]*l[2]) || 1;
   return [l[0]/n, l[1]/n, l[2]/n];
 }
 function regionLight() {
   var R = region(), id = R.id, nm = G.nightMix || 0;
-  var day = { sun: [1.0, 0.95, 0.85], sky: [0.52, 0.62, 0.74], gnd: [0.30, 0.28, 0.24] };
+  var day = { sun: [1.06, 0.95, 0.78], sky: [0.54, 0.64, 0.78], gnd: [0.31, 0.28, 0.23] };
   if (id === 'desert') day = { sun: [1.0, 0.93, 0.76], sky: [0.62, 0.66, 0.74], gnd: [0.44, 0.36, 0.24] };
   if (id === 'snow') day = { sun: [0.96, 0.98, 1.0], sky: [0.62, 0.72, 0.86], gnd: [0.42, 0.46, 0.52] };
   if (id === 'swamp') day = { sun: [0.86, 0.94, 0.80], sky: [0.40, 0.52, 0.48], gnd: [0.22, 0.28, 0.22] };
