@@ -701,7 +701,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'ms-2026-12-25-05';
+var BUILD = 'ms-2026-12-25-06';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -5435,9 +5435,9 @@ function msSpawnBot(idx) {
   }
   var e = spawnEnemy('walker', x, z);
   e.type = 'raider'; e.isBot = true;
-  e.hp = e.maxhp = 46 + idx * 2; e.speed = 2.15 + Math.random() * 0.25; e.dmg = 7;
+  e.hp = e.maxhp = 46 + idx * 2; e.speed = 2.15 + Math.random() * 0.25; e.dmg = 5;
   e.r = 0.42; e.h = 1.78;
-  e.fireCd = 0.9 + Math.random() * 1.2;
+  e.fireCd = 1.4 + Math.random() * 1.6;
   e.c1 = hex(['#2f3a44', '#3a2f3a', '#2f4038', '#40382c'][idx % 4]);
   e.c2 = shade(e.c1, 0.6);
   e.name = BOT_NAMES[idx % BOT_NAMES.length];
@@ -5604,6 +5604,16 @@ function msHeal() {
 }
 
 /* ---------------- 7) القتال والموارد ---------------- */
+var _part = part;
+part = function (shape, x, y, z, ry, sx, sy, sz, tex, col, rx, rz) {
+  if (shape === SH.cyl8 && Math.abs(sx - 0.045) < 0.002 && Math.abs(sy - 0.5) < 0.002) {
+    return _part(SH.sphereLo, x, y, z, 0, 0.075, 0.075, 0.075, tex, col);
+  }
+  if (shape === SH.sphereLo && Math.abs(sx - 0.06) < 0.002 && Math.abs(sy - 0.06) < 0.002) {
+    return _part(SH.sphereLo, x, y, z, 0, 0.035, 0.035, 0.035, tex, col);
+  }
+  return _part(shape, x, y, z, ry, sx, sy, sz, tex, col, rx, rz);
+};
 var _spark = spark;
 spark = function (x, y, z, color, n) { return _spark(x, y, z, color, Math.min(n || 4, 3)); };
 var _hurtPlayer = hurtPlayer;
@@ -5705,7 +5715,7 @@ resolveAttack = function (a) {
 
 function botShot(e) {
   var p = G.player;
-  var ang = Math.atan2(p.z - e.z, p.x - e.x) + rnd(-0.09, 0.09);
+  var ang = Math.atan2(p.z - e.z, p.x - e.x) + rnd(-0.16, 0.16);
   G.shots.push({
     x: e.x + Math.cos(ang) * 0.5, y: e.y + 1.15, z: e.z + Math.sin(ang) * 0.5,
     vx: Math.cos(ang) * 15, vy: 0, vz: Math.sin(ang) * 15,
@@ -5870,7 +5880,7 @@ update = function (dt) {
         e.z += Math.cos(e.face) * side * spd * 0.4 * dt;
       }
       e.fireCd -= dt;
-      if (e.fireCd <= 0 && de < 13) { botShot(e); e.fireCd = 1.35 + Math.random() * 0.8; e.atkT = 0.18; }
+      if (e.fireCd <= 0 && de < 10) { botShot(e); e.fireCd = 2.0 + Math.random() * 1.1; e.atkT = 0.18; }
       if (de < e.r + CFG.playerR + 0.3) {
         e.cd -= dt;
         if (e.cd <= 0) { e.cd = 1.5; e.atkT = 0.26; hurtPlayer(Math.round(e.dmg * 1.1)); }
@@ -5977,6 +5987,7 @@ function msSyncUI() {
     document.body.appendChild(hb);
     hb.addEventListener('pointerdown', function (e) { e.preventDefault(); msHeal(); });
   }
+  try { buildRecipes(); renderWeaponList(); } catch (e) { }
   var zl0 = document.getElementById('zoneLabel');
   if (zl0) zl0.textContent = '';
   if (!document.getElementById('killFeed')) {
@@ -6107,7 +6118,11 @@ function msDraw3D() {
     for (var ti = 0; ti < G.torches.length; ti++) {
       var tt = G.torches[ti];
       if (dist2(tt.x, tt.z, G.player.x, G.player.z) > 30) continue;
-      drawGlowAdd(tt.x, tt.y + 0.78, tt.z, 3.1, hex('#ffc27a'), 0.26 + 0.05 * Math.sin(G.time * 6 + ti), true);
+      var tgy = groundAt(tt.x, tt.z);
+      part(SH.cyl8, tt.x, tgy + 0.95, tt.z, 0, 0.085, 1.9, 0.085, 'bark', hex('#4a3a2a'));
+      part(SH.cyl8, tt.x, tgy + 1.92, tt.z, 0, 0.13, 0.14, 0.13, 'metal', hex('#5a5a60'));
+      drawGlowAdd(tt.x, tt.y + 0.78, tt.z, 3.4, hex('#ffc27a'), 0.30 + 0.06 * Math.sin(G.time * 6 + ti), true);
+      drawSoftQuad(tt.x, tgy + 0.03, tt.z, 4.6, hex('#ff9a4a'), 0.20);
       drawMesh(SH.sphereLo, m4model(tt.x, tt.y + 0.72, tt.z, 0, 0.12, 0.17, 0.12), TEX.lava, [1.6, 1.0, 0.6]);
       drawSoftQuad(tt.x, tt.y - 1.5, tt.z, 4.2, hex('#ffb35a'), 0.16 + 0.04 * Math.sin(G.time * 5 + ti));
     }
