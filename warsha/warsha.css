@@ -41,7 +41,7 @@
 .packobj .ln{height:5px;background:#E7EBE8;border-radius:2px;margin-top:7px}
 .packobj .ln.s{width:72%}
 .packobj .ln.m{width:88%}
-.packobj .pg{display:flex;gap:6px;margin-top:auto;align-items:flex-end}
+.packobj .pg{display:flex;gap:6px;margin-top:auto;margin-inline-end:80px;align-items:flex-end}
 .packobj .pg i{display:block;height:34px;flex:1;background:#F1F4F2;border:1px solid var(--rule);border-radius:1px}
 .packobj .pg i:nth-child(2){height:40px}
 .packobj .stamp{position:absolute;bottom:16px;inset-inline-end:16px;width:64px;height:64px;border:1.5px solid rgba(15,106,95,.45);
@@ -201,6 +201,7 @@ body.lock{overflow:hidden}
   .packobj .face{padding:18px 16px 14px}
   .packobj h3{font-size:17px}
   .packobj .stamp{width:56px;height:56px;bottom:12px;inset-inline-end:12px}
+  .packobj .pg{margin-inline-end:64px}
 }
 
 /* phone: keep the order button on one line, cases link drops to its own row */
