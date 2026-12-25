@@ -28,13 +28,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
 .bar .fill.hunger{background:linear-gradient(#f0b95c,#b9772a)}
 .bar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   font-size:13px;font-weight:700;text-shadow:0 1px 2px #000b;letter-spacing:.3px}
-#chips{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap;font-size:13.5px;font-weight:700}
+#hudTop{margin-top:7px;display:flex;flex-direction:column;align-items:flex-end;gap:5px;max-width:100%}
+#chips{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;font-size:13.5px;font-weight:700;max-width:100%}
+#zoneLine{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
 .chip{flex:0 0 auto;white-space:nowrap;background:#0d140fee;border:1px solid #ffffff1f;border-radius:9px;padding:3px 8px;
   display:flex;align-items:center;gap:5px;text-shadow:0 1px 2px #0008}
 .dot{width:10px;height:10px;border-radius:3px;display:inline-block}
 .chip .lbl{font-size:11.5px;font-weight:700;opacity:.85}
 .dot.wood{background:var(--wood)} .dot.stone{background:var(--stone)} .dot.kill{background:#d0574f}
-#zoneLabel{margin-top:6px;font-size:12px;color:#c9a06a;letter-spacing:.5px;opacity:.9;text-shadow:0 1px 2px #000a}
+#zoneLabel{font-size:12px;color:#c9a06a;letter-spacing:.5px;opacity:.9;text-shadow:0 1px 2px #000a;background:#0d140faa;border-radius:7px;padding:1px 7px}
 #chipPhase.night{background:#241436ee;border-color:#8b6cff55;color:#d8c8ff}
 
 /* boss bar */
@@ -296,6 +298,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
     <div class="bar"><i class="fill hp" id="hpFill"></i><span id="hpTxt">100</span></div>
     <div class="bar"><i class="fill hunger" id="hungerFill"></i><span id="hungerTxt">100</span></div>
   </div>
+  <div id="hudTop">
   <div id="chips">
     <span class="chip" id="chipDay">اليوم 1</span>
     <span class="chip"><i class="dot wood"></i><b id="woodTxt">0</b><span class="lbl" id="woodLbl">خشب</span></span>
@@ -304,7 +307,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
     <span class="chip" id="chipNotes">ورق 0/4</span>
     <span class="chip" id="chipPhase">نهار</span>
   </div>
-  <div id="zoneLabel">الغابة السودة</div>
+  <div id="zoneLine"><span id="zoneLabel">الغابة السودة</span><span id="regionTag"></span></div>
+  </div>
 </div>
 
 <div id="bossBar"><i class="bfill" id="bossFill"></i><div class="bname" id="bossName">الزعيم</div></div>
@@ -499,13 +503,15 @@ var VS = [
   'gl_Position=uMVP*vec4(aPos,1.0);}'
 ].join('\n');
 var FS = [
+  '#BUMP_EXT',
   '#ifdef GL_FRAGMENT_PRECISION_HIGH','precision highp float;','#else','precision mediump float;','#endif',
   'uniform sampler2D uTex;uniform sampler2D uShadow;uniform vec3 uTint;uniform vec3 uFogCol;',
   'uniform vec3 uLightPos;uniform vec3 uLightCol;uniform float uLightR;',
   'uniform float uShadowOn;uniform float uAlpha;uniform float uSoft;',
-  'uniform vec3 uSunDir;uniform vec3 uSunCol;uniform vec3 uSkyCol;uniform vec3 uCam;uniform float uSpec;uniform float uShine;',
+  'uniform vec3 uSunDir;uniform vec3 uSunCol;uniform vec3 uSkyCol;uniform vec3 uCam;uniform float uSpec;uniform float uShine;uniform float uBump;',
   'varying vec3 vNor;varying vec2 vUV;varying vec3 vLit;varying float vFog;varying vec4 vSC;varying vec3 vWP;',
   'float unpack(vec4 c){return dot(c,vec4(1.0,1.0/255.0,1.0/65025.0,1.0/16581375.0));}',
+  '#BUMP_FN',
   'float shadowFactor(){',
   '  if(uShadowOn<0.5) return 1.0;',
   '  vec3 p=vSC.xyz/vSC.w;p=p*0.5+0.5;',
@@ -529,11 +535,13 @@ var FS = [
   'vec3 shadeC=base*vec3(0.44,0.54,0.76)*(0.52+0.56*max(vLit.y,0.0));',
   'vec3 c=mix(shadeC,litC,sf);',
   'float sh=1.0;',
-  'vec3 N2=normalize(vNor);vec3 V2=normalize(uCam-vWP);',
+  'vec3 N2=#BUMP_CALL;vec3 V2=normalize(uCam-vWP);',
+  'float det2=1.0;',
+  '#BUMP_DETAIL',
   'vec3 H2=normalize(normalize(uSunDir)+V2);',
   'float spec=pow(max(dot(N2,H2),0.0),uShine)*uSpec*sh;',
   'float rim=pow(1.0-max(dot(N2,V2),0.0),3.0)*0.18;',
-  'c+=uSunCol*spec+uSkyCol*rim;',
+  'c=(c+uSunCol*spec+uSkyCol*rim)*det2;',
   'vec3 lp=uLightPos-vWP;float ld=length(lp);',
   'float att=max(0.0,1.0-ld/uLightR);att=att*att;',
   'float ndl=max(dot(normalize(vNor),normalize(lp)),0.0);',
@@ -542,7 +550,16 @@ var FS = [
   'gl_FragColor=vec4(c,uAlpha*mix(1.0,texture2D(uTex,vUV).a,uSoft));}'
 ].join('\n');
 
-var prog = null, A = {}, U = {};
+var BUMP_FN = 'float bh(vec2 uv){return dot(texture2D(uTex,uv).rgb,vec3(0.3333));}\n' +
+  'vec3 bumpNormal(vec3 N){ if(uBump<0.5) return N;\n' +
+  '  float h=bh(vUV);\n' +
+  '  vec3 dpx=dFdx(vWP),dpy=dFdy(vWP);\n' +
+  '  float hx=dFdx(h),hy=dFdy(h);\n' +
+  '  vec3 r1=cross(dpy,N),r2=cross(N,dpx);\n' +
+  '  float det=dot(dpx,r1);\n' +
+  '  vec3 grad=sign(det)*(hx*r1+hy*r2);\n' +
+  '  return normalize(abs(det)*N-grad*0.22); }\n';
+var prog = null, A = {}, U = {}, HAS_DERIV = false;
 var dprog = null, dA = {}, dU = {};
 function initGL() {
   function sh(type, src) {
@@ -550,16 +567,31 @@ function initGL() {
     if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error('shader: ' + gl.getShaderInfoLog(s));
     return s;
   }
+  HAS_DERIV = !!gl.getExtension('OES_standard_derivatives');
+  var fsSrc = FS;
+  if (HAS_DERIV) {
+    fsSrc = fsSrc
+      .replace('#BUMP_EXT', '#extension GL_OES_standard_derivatives : enable')
+      .replace('#BUMP_CALL', 'bumpNormal(normalize(vNor))')
+      .replace('#BUMP_DETAIL', 'det2=mix(1.0,0.72+0.56*max(dot(N2,uSunDir),0.0),uBump*0.55);')
+      .replace('#BUMP_FN', BUMP_FN);
+  } else {
+    fsSrc = fsSrc
+      .replace('#BUMP_EXT', '')
+      .replace('#BUMP_CALL', 'normalize(vNor)')
+      .replace('#BUMP_DETAIL', '')
+      .replace('#BUMP_FN', '');
+  }
   prog = gl.createProgram();
   gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
-  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fsSrc));
   gl.linkProgram(prog);
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('link: ' + gl.getProgramInfoLog(prog));
   gl.useProgram(prog);
   A.pos = gl.getAttribLocation(prog, 'aPos');
   A.nor = gl.getAttribLocation(prog, 'aNor');
   A.uv = gl.getAttribLocation(prog, 'aUV');
-  var UMAP = { uMVP: 'mvp', uModel: 'model', uLightVP: 'lightVP', uSunDir: 'sunDir', uSunCol: 'sunCol', uSkyCol: 'skyCol', uGroundCol: 'groundCol', uFogCol: 'fogCol', uFogD: 'fogD', uCam: 'cam', uShadowOn: 'shadowOn', uTex: 'tex', uShadow: 'shadow', uTint: 'tint', uAlpha: 'alpha', uSoft: 'soft', uLightPos: 'lightPos', uLightCol: 'lightCol', uLightR: 'lightR', uSpec: 'spec', uShine: 'shine' };
+  var UMAP = { uMVP: 'mvp', uModel: 'model', uLightVP: 'lightVP', uSunDir: 'sunDir', uSunCol: 'sunCol', uSkyCol: 'skyCol', uGroundCol: 'groundCol', uFogCol: 'fogCol', uFogD: 'fogD', uCam: 'cam', uShadowOn: 'shadowOn', uTex: 'tex', uShadow: 'shadow', uTint: 'tint', uAlpha: 'alpha', uSoft: 'soft', uLightPos: 'lightPos', uLightCol: 'lightCol', uLightR: 'lightR', uSpec: 'spec', uShine: 'shine', uBump: 'bump' };
   Object.keys(UMAP).forEach(function (n) { U[UMAP[n]] = gl.getUniformLocation(prog, n); });
   [A.pos, A.nor, A.uv].forEach(function (a) { if (a >= 0) gl.enableVertexAttribArray(a); });
 
@@ -647,7 +679,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-25-1250';
+var BUILD = 'nj3-2026-12-25-1256';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -691,14 +723,14 @@ function noiseFill(x, size, base, spots, dark, light) {
   x.globalAlpha = 1;
 }
 var MAT_LIGHT = {
-  bark:  { spec: 0.06, shine: 14 },   /* matte timber */
-  leaf:  { spec: 0.10, shine: 18 },
-  grass: { spec: 0.07, shine: 16 },
-  dirt:  { spec: 0.05, shine: 12 },
-  stone: { spec: 0.34, shine: 30 },   /* slightly rough stone */
-  metal: { spec: 0.95, shine: 64 },   /* glossy metal, catches the sun */
-  cloth: { spec: 0.05, shine: 12 },
-  lava:  { spec: 0.60, shine: 48 }
+  bark:  { spec: 0.06, shine: 14, bump: 1.0 },   /* matte timber, strong grain */
+  leaf:  { spec: 0.10, shine: 18, bump: 0.5 },
+  grass: { spec: 0.07, shine: 16, bump: 0.9 },
+  dirt:  { spec: 0.05, shine: 12, bump: 0.8 },
+  stone: { spec: 0.34, shine: 30, bump: 1.0 },   /* rough stone, cracks catch light */
+  metal: { spec: 0.95, shine: 64, bump: 0.35 },  /* glossy metal */
+  cloth: { spec: 0.05, shine: 12, bump: 0.45 },
+  lava:  { spec: 0.60, shine: 48, bump: 0.2 }
 };
 var TEX = {};
 function buildTextures() {
@@ -895,12 +927,13 @@ function bindMesh(mesh) {
   gl.vertexAttribPointer(A.uv, 2, gl.FLOAT, false, 32, 24);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.ibo);
 }
-function drawMesh(mesh, model, tex, tint, alpha, soft, spec, shine) {
+function drawMesh(mesh, model, tex, tint, alpha, soft, spec, shine, bump) {
   gl.uniformMatrix4fv(U.mvp, false, m4mul(VP, model));
   gl.uniformMatrix4fv(U.model, false, model);
   gl.uniform3f(U.tint, tint[0], tint[1], tint[2]);
   if (U.spec) gl.uniform1f(U.spec, spec === undefined ? 0.18 : spec);
   if (U.shine) gl.uniform1f(U.shine, shine === undefined ? 26 : shine);
+  if (U.bump) gl.uniform1f(U.bump, bump === undefined ? 0.45 : bump);
   if (U.alpha) gl.uniform1f(U.alpha, alpha === undefined ? 1 : alpha);
   if (U.soft) gl.uniform1f(U.soft, soft ? 1 : 0);
   gl.activeTexture(gl.TEXTURE0);
@@ -1925,7 +1958,7 @@ function terrH(R, x, z) {
 
 function buildTerrain(B, R) {
   var S = shapes(), surf = regSurf();
-  var N = 22, half = 13, step = (half * 2) / N;
+  var N = 26, half = 18, step = (half * 2) / N;
   var hs = [], i, k;
   for (i = 0; i <= N; i++) {
     hs[i] = [];
@@ -1964,18 +1997,18 @@ function buildTerrain(B, R) {
   var SH = 52, SS = 6.5;
   for (var sx2 = -SH; sx2 < SH; sx2 += SS) {
     for (var sz2 = -SH; sz2 < SH; sz2 += SS) {
-      if (Math.abs(sx2 + SS * 0.5) < 21.0 && Math.abs(sz2 + SS * 0.5) < 21.0) continue;
+      if (Math.abs(sx2 + SS * 0.5) < 24.0 && Math.abs(sz2 + SS * 0.5) < 24.0) continue;
       var b1 = sk.pos.length / 3;
       var cn = [[sx2, sz2], [sx2 + SS, sz2], [sx2, sz2 + SS], [sx2 + SS, sz2 + SS]];
       for (var c2 = 0; c2 < 4; c2++) {
         var px = cn[c2][0], pz = cn[c2][1];
         var hh = terrH(R, px, pz);
-        sk.pos.push(px, hh - 1.6, pz); sk.nor.push(0, 1, 0); sk.uv.push(px * 0.30, pz * 0.30);
+        sk.pos.push(px, hh - 2.6, pz); sk.nor.push(0, 1, 0); sk.uv.push(px * 0.30, pz * 0.30);
       }
       sk.idx.push(b1, b1 + 2, b1 + 1, b1 + 1, b1 + 2, b1 + 3);
     }
   }
-  if (sk.idx.length) B.add(sk, surf.tex, IDENTM, shade(baseTint, 0.42));
+  if (sk.idx.length) B.add(sk, surf.tex, IDENTM, shade(baseTint, 0.55));
   return { hs: hs, N: N, half: half, step: step };
 }
 
@@ -1987,7 +2020,7 @@ function groundAt(x, z) {
 /* ---------- prop builders ---------- */
 function addTree(B, S, R, x, z, y, seed) {
   var surf = regSurf(), id = R.id;
-  var s = 1.02 + (seed % 5) * 0.12;
+  var s = 0.82 + (seed % 5) * 0.07;
   if (dist2(x, z, 0, 7) < 42) s *= 0.74;
   var barkC = hex(surf.bark), leafC = hex(surf.leaf);
   var kind = R.tree || 'pine';
@@ -1996,8 +2029,8 @@ function addTree(B, S, R, x, z, y, seed) {
      so nothing floats when the ground undulates */
   var foot = 0.8 * s;
   y = Math.min(y, groundAt(x + foot, z), groundAt(x - foot, z), groundAt(x, z + foot), groundAt(x, z - foot)) + 0.06;
-  var trunkH = (kind === 'pine' || kind === 'cypress') ? 2.6 * s : 2.2 * s;
-  B.add(S.md.cylT, 'bark', m4model(x, y - 0.15, z, seed, 0.25 * s, trunkH, 0.25 * s), barkC);
+  var trunkH = (kind === 'pine' || kind === 'cypress') ? 2.3 * s : 2.0 * s;
+  B.add(S.md.cylT, 'bark', m4model(x, y - 0.15, z, seed, 0.21 * s, trunkH, 0.21 * s), barkC);
   B.add(S.md.cyl8, 'bark', m4model(x, y - 0.2, z, seed, 0.34 * s, 0.36 * s, 0.34 * s), shade(barkC, 0.92));
   /* root flare: a wide low cone half-buried, so the trunk visibly widens into the soil */
   B.add(S.md.cone, 'bark', m4model(x, y + 0.12, z, seed * 0.7, 0.62 * s, 0.95 * s, 0.62 * s), shade(barkC, 0.88));
@@ -4156,7 +4189,7 @@ function render() {
   if (G.world) for (i = 0; i < G.world.length; i++) {
     var w = G.world[i];
     var ml = MAT_LIGHT[w.mat] || null;
-    drawMesh(w.mesh, IDENTM, w.tex, w.tint, 1, 0, ml ? ml.spec : 0.14, ml ? ml.shine : 22);
+    drawMesh(w.mesh, IDENTM, w.tex, w.tint, 1, 0, ml ? ml.spec : 0.14, ml ? ml.shine : 22, ml ? ml.bump : 0.5);
   }
   /* resource nodes live in their own meshes, so a depleted one can leave the world */
   for (i = 0; i < G.nodes.length; i++) {
@@ -4167,7 +4200,7 @@ function render() {
     for (var mi = 0; mi < nd2.mesh.length; mi++) {
       var mm = nd2.mesh[mi];
       var ml2 = MAT_LIGHT[mm.mat] || null;
-      drawMesh(mm.mesh, IDENTM, mm.tex, mm.tint, 1, 0, ml2 ? ml2.spec : 0.14, ml2 ? ml2.shine : 22);
+      drawMesh(mm.mesh, IDENTM, mm.tex, mm.tint, 1, 0, ml2 ? ml2.spec : 0.14, ml2 ? ml2.shine : 22, ml2 ? ml2.bump : 0.5);
     }
   }
   drawHut();
@@ -4188,6 +4221,7 @@ function render() {
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
     drawMesh(SH.cyl8, m4model(tg.x, tg.y + 0.05, tg.z, 0, tg.r * 1.5, 0.02, tg.r * 1.5), TEX.cloth, [1, 0.28, 0.2], 0.48, 0);
     gl.depthMask(true); gl.disable(gl.BLEND);
+    if (OPT.q) drawGlowAdd(tg.x, tg.y + 0.10, tg.z, tg.r * 4.2, [1, 0.30, 0.20], 0.13 + 0.05 * Math.sin(G.time * 7.0), false);
   }
   if (G.state !== 'title') { drawPlayerRim(p); drawPlayerModel(p); }
   if (G.cut) drawCut(G.cut);
@@ -4241,6 +4275,15 @@ function drawOverlay() {
 }
 /* ================= the starting hut ================= */
 /* soft radial quad (alpha-blended), used for the lantern's light on the ground */
+/* additive glow: the cheap stand-in for a bloom pass, used only on the lantern and the target ring */
+function drawGlowAdd(x, y, z, size, col, alpha, vertical) {
+  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE); gl.depthMask(false);
+  var m = m4model(x, y, z, vertical ? Math.atan2(G.cam.x - x, G.cam.z - z) : 0, size, size, 1);
+  if (!vertical) m = m4mul(m, m4rx(-1.5708));
+  drawMesh(SH.quad, m, TEX.soft, col, alpha, 1);
+  gl.depthMask(true); gl.disable(gl.BLEND);
+}
+
 function drawSoftQuad(x, y, z, size, col, alpha, flat, yaw) {
   gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
   var m = m4model(x, y, z, yaw || 0, size, size, 1);
@@ -4359,13 +4402,15 @@ function drawHut() {
   if (far) return;
   var doorZ = h.z - h.hd;
   drawSoftQuad(lx, ly - 0.02, lz + 0.10, 0.66, hex('#ffd08a'), 0.50, false);
-  drawSoftQuad(h.x, y0 + 0.90, doorZ - 0.03, 1.8, hex('#ffa552'), 0.98 + 0.08 * Math.sin(G.time * 5.3), false);
+  drawGlowAdd(lx, ly + 0.02, lz + 0.06, 2.4, hex('#ffcf8c'), 0.16 + 0.05 * Math.sin(G.time * 6.1), true);
+  drawGlowAdd(lx, ly + 0.02, lz + 0.06, 0.9, hex('#fff0cf'), 0.22, true);
+  drawSoftQuad(h.x, y0 + 0.90, doorZ - 0.03, 1.6, hex('#ffa552'), (0.22 + 0.78 * nm) * (0.98 + 0.08 * Math.sin(G.time * 5.3)), false);
   part(SH.box, h.x, y0 + 0.22, doorZ + 0.55, 0, 0.34, 0.14, 0.34, 'lava', hex('#ffb060'));
-  drawSoftQuad(h.x, y0 + 0.06, doorZ - 0.85, 5.0, hex('#ffb35a'), 0.92 + 0.10 * Math.sin(G.time * 3.1));
-  drawSoftQuad(h.x, y0 + 0.85, doorZ - 0.06, 2.2, hex('#ff9a4a'), 0.26 + 0.30 * nm, false);
+  drawSoftQuad(h.x, y0 + 0.06, doorZ - 0.85, 4.2, hex('#ffb35a'), (0.10 + 0.80 * nm) * (0.94 + 0.10 * Math.sin(G.time * 3.1)));
+  drawSoftQuad(h.x, y0 + 0.85, doorZ - 0.06, 2.2, hex('#ff9a4a'), 0.05 + 0.34 * nm, false);
   drawSoftQuad(h.x + 1.35, y0 + 1.25, doorZ - 0.05, 1.25, hex('#ffb268'), 0.22 + 0.16 * nm, false);
-  drawSoftQuad(lx, y0 + 0.05, lz, 2.2, hex('#ffc878'), 0.46);
-  drawSoftQuad(h.x + h.hw + 0.05, y0 + 1.30, h.z + 0.05, 1.1, hex('#ffb268'), 0.62, false, Math.PI / 2);
+  drawSoftQuad(lx, y0 + 0.05, lz, 2.2, hex('#ffc878'), 0.08 + 0.40 * nm);
+  drawSoftQuad(h.x + h.hw + 0.05, y0 + 1.30, h.z + 0.05, 1.1, hex('#ffb268'), 0.12 + 0.52 * nm, false, Math.PI / 2);
   drawSoftQuad(h.x + h.hw + 0.9, y0 + 0.06, h.z + 0.05, 2.0, hex('#ffb268'), 0.30);
 }
 
@@ -4740,9 +4785,8 @@ function cacheUI() {
   if (zl && !document.getElementById('regionTag')) {
     var rt = document.createElement('div');
     rt.id = 'regionTag';
-    rt.style.cssText = 'margin-top:4px;font-size:11.5px;font-weight:800;letter-spacing:.4px;' +
-      'display:inline-block;background:#0d140fdd;border:1px solid #ffffff24;border-radius:8px;padding:2px 9px';
-    zl.parentNode.insertBefore(rt, zl.nextSibling);
+    rt.style.cssText = 'font-size:11.5px;font-weight:800;letter-spacing:.4px;' +
+      'display:inline-block;background:#0d140fdd;border:1px solid #ffffff24;border-radius:8px;padding:1px 8px';
   }
   ui.regionTag = document.getElementById('regionTag');
 }
