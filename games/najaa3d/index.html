@@ -723,8 +723,9 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-25-2350';
+var BUILD = 'nj3-2026-12-26-0039';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
+var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
   if (_o && _o.fog === 0) OPT.fog = 0;
@@ -984,7 +985,8 @@ function drawMesh(mesh, model, tex, tint, alpha, soft, spec, shine, bump, gnd) {
   if (U.shine) gl.uniform1f(U.shine, shine === undefined ? 26 : shine);
   if (U.bump) gl.uniform1f(U.bump, bump === undefined ? 0.45 : bump);
   if (U.gnd) gl.uniform1f(U.gnd, gnd || 0);
-  if (U.alpha) gl.uniform1f(U.alpha, alpha === undefined ? 1 : alpha);
+  var _a = alpha === undefined ? (MESH_A === null ? 1 : MESH_A) : alpha;
+  if (U.alpha) gl.uniform1f(U.alpha, _a);
   if (U.soft) gl.uniform1f(U.soft, soft ? 1 : 0);
   gl.activeTexture(gl.TEXTURE0);
   gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -3874,10 +3876,14 @@ function drawPlayerRim(p) {
   var nm = G.nightMix || 0;
   if (nm < 0.28) return;
   var S = shapes(), k = Math.min(1, (nm - 0.28) / 0.5);
-  var c = [0.10 + 0.20 * k, 0.13 + 0.21 * k, 0.24 + 0.24 * k];
-  drawMesh(S.cylT, m4model(p.x, p.y + 0.74, p.z, p.face, 0.345, 0.88, 0.30), TEX.cloth, c);
-  drawMesh(S.sphereLo, m4model(p.x, p.y + 1.44, p.z, p.face, 0.255, 0.255, 0.255), TEX.cloth, c);
-  drawMesh(S.cylT, m4model(p.x, p.y + 0.24, p.z, p.face, 0.315, 0.46, 0.28), TEX.cloth, c);
+  var c = [0.14 + 0.22 * k, 0.17 + 0.23 * k, 0.30 + 0.26 * k];
+  /* additive, so the player's own colours still read at night instead of being
+     buried under an opaque dark shell */
+  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE); gl.depthMask(false);
+  drawMesh(S.cylT, m4model(p.x, p.y + 0.74, p.z, p.face, 0.345, 0.88, 0.30), TEX.cloth, c, 0.13);
+  drawMesh(S.sphereLo, m4model(p.x, p.y + 1.44, p.z, p.face, 0.255, 0.255, 0.255), TEX.cloth, c, 0.13);
+  drawMesh(S.cylT, m4model(p.x, p.y + 0.24, p.z, p.face, 0.315, 0.46, 0.28), TEX.cloth, c, 0.13);
+  gl.depthMask(true); gl.disable(gl.BLEND);
 }
 function drawPlayerModel(p) {
   var f = p.face;
@@ -3981,11 +3987,19 @@ function drawPlayerModel(p) {
 function drawEnemyRim(e) {
   var nm = G.nightMix || 0;
   if (nm < 0.08 || e.dead) return;
+  /* the rim is a silhouette aid for distant enemies; up close it would wrap the
+     camera in a pale column, so it only draws past a few metres */
+  var rdx = e.x - G.cam.x, rdy = e.y - G.cam.y, rdz = e.z - G.cam.z;
+  if (Math.sqrt(rdx * rdx + rdy * rdy + rdz * rdz) < 5.5) return;
   var k = Math.min(1, (nm - 0.08) / 0.45);
-  var c = [0.40 + 0.34 * k, 0.43 + 0.34 * k, 0.50 + 0.36 * k];
-  var rr = (e.r || 0.45) * 1.12, hh = (e.h || 1.4) * 0.99;
-  part(SH.cylT, e.x, e.y + hh * 0.52, e.z, e.face, rr, hh * 0.98, rr * 0.9, 'cloth', c);
-  part(SH.sphereLo, e.x, e.y + hh * 0.94, e.z, e.face, rr * 0.92, rr * 0.92, rr * 0.92, 'cloth', c);
+  var c = [0.34 + 0.30 * k, 0.37 + 0.30 * k, 0.44 + 0.32 * k];
+  var rr = (e.r || 0.45) * 1.06, hh = (e.h || 1.4) * 0.99;
+  /* additive halo, not a solid shell: an opaque rim covered the body from the
+     camera and turned every night enemy into a pale block */
+  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE); gl.depthMask(false);
+  drawMesh(SH.cylT, m4model(e.x, e.y + hh * 0.52, e.z, e.face, rr, hh * 0.98, rr * 0.9), TEX.cloth, c, 0.16);
+  drawMesh(SH.sphereLo, m4model(e.x, e.y + hh * 0.94, e.z, e.face, rr * 0.92, rr * 0.92, rr * 0.92), TEX.cloth, c, 0.16);
+  gl.depthMask(true); gl.disable(gl.BLEND);
 }
 
 function drawEnemyModel(e) {
@@ -3993,7 +4007,8 @@ function drawEnemyModel(e) {
   var ca = Math.cos(f), sa = Math.sin(f);
   var hit = e.hitT > 0;
   var nmv = G.nightMix || 0;
-  var lit = 1.62 + 0.95 * nmv;
+  /* day stays as before; at night the halo carries visibility, so the body does not have to be bleached */
+  var lit = 1.62 - 0.30 * nmv;
   var body = hit ? [1, 1, 1] : shade(e.c1 || '#4a4238', lit);
   var dark = hit ? [1, 1, 1] : shade(e.c2 || '#2b2521', lit + 0.06);
   var glow = hex('#ff3a18');
@@ -4412,7 +4427,17 @@ function render() {
   drawCampfire();
   drawPortal();
   if (G.stranger) drawStrangerModel(G.stranger);
-  for (i = 0; i < G.enemies.length; i++) { drawEnemyRim(G.enemies[i]); drawEnemyModel(G.enemies[i]); }
+  /* an enemy that walks between the camera and the player must not turn into a wall:
+     fade it out as it gets close to the lens */
+  for (i = 0; i < G.enemies.length; i++) {
+    var ee = G.enemies[i];
+    var cdx = ee.x - G.cam.x, cdy = ee.y + 0.8 - G.cam.y, cdz = ee.z - G.cam.z;
+    var cd = Math.sqrt(cdx * cdx + cdy * cdy + cdz * cdz);
+    var ea = cd < 3.6 ? Math.max(0.18, (cd - 0.7) / 2.9) : 1;
+    if (ea < 0.99) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); MESH_A = ea; }
+    drawEnemyRim(ee); drawEnemyModel(ee);
+    if (ea < 0.99) { MESH_A = null; gl.depthMask(true); gl.disable(gl.BLEND); }
+  }
   if (G.targetEnemy && !G.targetEnemy.dead) {
     var tg = G.targetEnemy;
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
