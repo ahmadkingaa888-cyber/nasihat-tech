@@ -701,7 +701,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'ms-2026-12-25-02';
+var BUILD = 'ms-2026-12-25-03';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -5276,13 +5276,13 @@ init();
 REGIONS.length = 1;
 REGIONS[0] = {
   id: 'forest', tag: { ar: 'الأرض الملعونة', en: 'Cursed ground' }, tagCol: '#8fbf9a',
-  skyDay: '#161d26', fogDay: '#1b232a', sky: '#0b1016', fog: '#0e141a', fogD: 0.062,
-  light: [-0.34, 0.70, 0.42],
+  skyDay: '#161d26', fogDay: '#1b232a', sky: '#0e141c', fog: '#141b22', fogD: 0.030,
+  light: [-0.34, 0.78, 0.42],
   pal: { floor: ['#22221c', '#2a2a22', '#191913'], trunk: '#2c2620', leaf: ['#26302a', '#31403a'], rock: ['#4a4c48', '#6c6e68'] },
   tree: 'dead', rockStyle: 'boulder',
   mon: { walker: 4, skeleton: 3, brute: 1 }, mcol: { body: '#3a3f38', dark: '#22261f' }
 };
-REG_SURF.forest = { tex: 'ash', tint: '#3d3c33', rock: '#4c4c47', bark: '#332b23', leaf: '#2e3a2c' };
+REG_SURF.forest = { tex: 'ash', tint: '#4a4638', rock: '#4c4c47', bark: '#332b23', leaf: '#2e3a2c' };
 CFG.ax = 13; CFG.az = 13; CFG.playerR = 0.42; CFG.hungerDrain = 0.85; CFG.speed = 4.6;
 MT.raider = { hp: 2.6, spd: 1.0, dmg: 1.0, r: 0.42, h: 1.78 };
 MT.skeleton = { hp: 0.75, spd: 1.15, dmg: 0.95, r: 0.42, h: 1.66 };
@@ -5480,7 +5480,7 @@ startRun = function () {
   _startRun();
   msReset();
   G.state = 'playing'; G.paused = false;
-  G.nightMix = 0.86;
+  G.nightMix = 0.70;
   G.phase = 'day'; G.phaseT = CFG.dayLen;
   G.player.hp = 100; G.player.maxhp = 100; G.player.hunger = 100;
   G.player.x = 0; G.player.z = 9; G.player.face = -Math.PI / 2;
@@ -5544,7 +5544,7 @@ function circleTick(dt) {
     var e = G.enemies[i];
     if (e.dead) continue;
     if (dist2(e.x, e.z, c.x, c.z) > c.r) {
-      e.hp -= c.dmg * dt * 1.4;
+      e.hp -= c.dmg * dt * 0.75;
       if (e.hp <= 0) { e.zoneKill = true; killEnemy(e); }
     }
   }
@@ -5849,7 +5849,15 @@ update = function (dt) {
     if (e.isBot) {
       var keep = 5.2;
       var spd = e.speed * (e.knock > 0 ? 0.4 : 1);
-      if (de > keep + 1.2) {
+      var dc = G.circle ? dist2(e.x, e.z, G.circle.x, G.circle.z) : 0;
+      if (G.circle && dc > G.circle.r - 1.6) {
+        /* البوت بره الدايرة: يجري ناحية النص زى ما اللعبة بتعمل */
+        var kx = G.circle.x - e.x, kz = G.circle.z - e.z, kd = Math.sqrt(kx * kx + kz * kz) || 1;
+        e.x += kx / kd * spd * 1.35 * dt; e.z += kz / kd * spd * 1.35 * dt;
+        e.face = Math.atan2(kz, kx);
+        e.fireCd -= dt;
+        if (e.fireCd <= 0 && de < 11) { botShot(e); e.fireCd = 1.8 + Math.random(); }
+      } else if (de > keep + 1.2) {
         e.x += (p.x - e.x) / de * spd * dt; e.z += (p.z - e.z) / de * spd * dt;
       } else if (de < keep - 1.4) {
         e.x -= (p.x - e.x) / de * spd * 0.7 * dt; e.z -= (p.z - e.z) / de * spd * 0.7 * dt;
@@ -5989,7 +5997,7 @@ function msSyncUI() {
       '#useBtn{display:flex;flex-direction:column;align-items:center;justify-content:center;right:calc(34px + env(safe-area-inset-right));bottom:calc(206px + env(safe-area-inset-bottom));width:98px;height:98px;font-size:14px}',
       '#craftBtn{display:flex;align-items:center;justify-content:center;right:calc(30px + env(safe-area-inset-right));bottom:calc(336px + env(safe-area-inset-bottom));width:88px;height:54px;font-size:16px}',
       '#weaponBtn{display:flex;right:calc(30px + env(safe-area-inset-right));bottom:calc(404px + env(safe-area-inset-bottom));width:88px;height:52px}',
-      '#killFeed{position:fixed;z-index:9;left:calc(14px + env(safe-area-inset-left));top:calc(214px + env(safe-area-inset-top));width:62%;display:flex;flex-direction:column;gap:4px;pointer-events:none}',
+      '#killFeed{position:fixed;z-index:9;left:calc(14px + env(safe-area-inset-left));top:calc(258px + env(safe-area-inset-top));width:58%;display:flex;flex-direction:column;gap:4px;pointer-events:none}',
       '#titleScreen{background:radial-gradient(circle at 50% 35%,#0b110dee,#04060566 70%,#040605aa)}',
       '#killFeed div{background:#0a0f0bcc;border-inline-start:3px solid #7a9a68;border-radius:8px;padding:3px 8px;font-size:12.5px;font-weight:700;color:#e6e0d0;line-height:1.35}'
     ].join('\n');
@@ -6104,7 +6112,7 @@ function msDraw3D() {
 }
 function msDraw2D() {
   if (G.state === 'title' || !G.player) return;
-  var cx = 64, cy = 150, R = 44;
+  var cx = 64, cy = 196, R = 42;
   fxc.save();
   fxc.beginPath(); fxc.arc(cx, cy, R, 0, 6.2832);
   fxc.fillStyle = 'rgba(7,11,9,0.74)'; fxc.fill();
@@ -6153,7 +6161,7 @@ function msAlive() {
   var n = 0, i;
   for (i = 0; i < G.enemies.length; i++) if (G.enemies[i].isBot && !G.enemies[i].dead) n++;
   G.alive = 1 + n;
-  if (n === 0 && G.state === 'playing') win();
+  if (n === 0 && G.state === 'playing' && G.time > 12) win();
   return G.alive;
 }
 function win() {
