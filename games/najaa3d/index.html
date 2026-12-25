@@ -501,7 +501,7 @@ var FS = [
   'uniform sampler2D uTex;uniform sampler2D uShadow;uniform vec3 uTint;uniform vec3 uFogCol;',
   'uniform vec3 uLightPos;uniform vec3 uLightCol;uniform float uLightR;',
   'uniform float uShadowOn;uniform float uAlpha;uniform float uSoft;',
-  'uniform vec3 uSunDir;uniform vec3 uSunCol;uniform vec3 uSkyCol;uniform vec3 uCam;',
+  'uniform vec3 uSunDir;uniform vec3 uSunCol;uniform vec3 uSkyCol;uniform vec3 uCam;uniform float uSpec;uniform float uShine;',
   'varying vec3 vNor;varying vec2 vUV;varying vec3 vLit;varying float vFog;varying vec4 vSC;varying vec3 vWP;',
   'float unpack(vec4 c){return dot(c,vec4(1.0,1.0/255.0,1.0/65025.0,1.0/16581375.0));}',
   'float shadowFactor(){',
@@ -529,7 +529,7 @@ var FS = [
   'float sh=1.0;',
   'vec3 N2=normalize(vNor);vec3 V2=normalize(uCam-vWP);',
   'vec3 H2=normalize(normalize(uSunDir)+V2);',
-  'float spec=pow(max(dot(N2,H2),0.0),26.0)*0.30*sh;',
+  'float spec=pow(max(dot(N2,H2),0.0),uShine)*uSpec*sh;',
   'float rim=pow(1.0-max(dot(N2,V2),0.0),3.0)*0.18;',
   'c+=uSunCol*spec+uSkyCol*rim;',
   'vec3 lp=uLightPos-vWP;float ld=length(lp);',
@@ -557,7 +557,7 @@ function initGL() {
   A.pos = gl.getAttribLocation(prog, 'aPos');
   A.nor = gl.getAttribLocation(prog, 'aNor');
   A.uv = gl.getAttribLocation(prog, 'aUV');
-  var UMAP = { uMVP: 'mvp', uModel: 'model', uLightVP: 'lightVP', uSunDir: 'sunDir', uSunCol: 'sunCol', uSkyCol: 'skyCol', uGroundCol: 'groundCol', uFogCol: 'fogCol', uFogD: 'fogD', uCam: 'cam', uShadowOn: 'shadowOn', uTex: 'tex', uShadow: 'shadow', uTint: 'tint', uAlpha: 'alpha', uSoft: 'soft', uLightPos: 'lightPos', uLightCol: 'lightCol', uLightR: 'lightR' };
+  var UMAP = { uMVP: 'mvp', uModel: 'model', uLightVP: 'lightVP', uSunDir: 'sunDir', uSunCol: 'sunCol', uSkyCol: 'skyCol', uGroundCol: 'groundCol', uFogCol: 'fogCol', uFogD: 'fogD', uCam: 'cam', uShadowOn: 'shadowOn', uTex: 'tex', uShadow: 'shadow', uTint: 'tint', uAlpha: 'alpha', uSoft: 'soft', uLightPos: 'lightPos', uLightCol: 'lightCol', uLightR: 'lightR', uSpec: 'spec', uShine: 'shine' };
   Object.keys(UMAP).forEach(function (n) { U[UMAP[n]] = gl.getUniformLocation(prog, n); });
   [A.pos, A.nor, A.uv].forEach(function (a) { if (a >= 0) gl.enableVertexAttribArray(a); });
 
@@ -645,7 +645,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-25-0406';
+var BUILD = 'nj3-2026-12-25-0409';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -688,6 +688,16 @@ function noiseFill(x, size, base, spots, dark, light) {
   }
   x.globalAlpha = 1;
 }
+var MAT_LIGHT = {
+  bark:  { spec: 0.06, shine: 14 },   /* matte timber */
+  leaf:  { spec: 0.10, shine: 18 },
+  grass: { spec: 0.07, shine: 16 },
+  dirt:  { spec: 0.05, shine: 12 },
+  stone: { spec: 0.34, shine: 30 },   /* slightly rough stone */
+  metal: { spec: 0.95, shine: 64 },   /* glossy metal, catches the sun */
+  cloth: { spec: 0.05, shine: 12 },
+  lava:  { spec: 0.60, shine: 48 }
+};
 var TEX = {};
 function buildTextures() {
   TEX.grass = texFrom(function (x, s) {
@@ -883,10 +893,12 @@ function bindMesh(mesh) {
   gl.vertexAttribPointer(A.uv, 2, gl.FLOAT, false, 32, 24);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.ibo);
 }
-function drawMesh(mesh, model, tex, tint, alpha, soft) {
+function drawMesh(mesh, model, tex, tint, alpha, soft, spec, shine) {
   gl.uniformMatrix4fv(U.mvp, false, m4mul(VP, model));
   gl.uniformMatrix4fv(U.model, false, model);
   gl.uniform3f(U.tint, tint[0], tint[1], tint[2]);
+  if (U.spec) gl.uniform1f(U.spec, spec === undefined ? 0.18 : spec);
+  if (U.shine) gl.uniform1f(U.shine, shine === undefined ? 26 : shine);
   if (U.alpha) gl.uniform1f(U.alpha, alpha === undefined ? 1 : alpha);
   if (U.soft) gl.uniform1f(U.soft, soft ? 1 : 0);
   gl.activeTexture(gl.TEXTURE0);
@@ -4141,7 +4153,8 @@ function render() {
   var i;
   if (G.world) for (i = 0; i < G.world.length; i++) {
     var w = G.world[i];
-    drawMesh(w.mesh, IDENTM, w.tex, w.tint, 1);
+    var ml = MAT_LIGHT[w.mat] || null;
+    drawMesh(w.mesh, IDENTM, w.tex, w.tint, 1, 0, ml ? ml.spec : 0.14, ml ? ml.shine : 22);
   }
   /* resource nodes live in their own meshes, so a depleted one can leave the world */
   for (i = 0; i < G.nodes.length; i++) {
@@ -4151,7 +4164,8 @@ function render() {
     if (ddx * ddx + ddz * ddz > 1156) continue;
     for (var mi = 0; mi < nd2.mesh.length; mi++) {
       var mm = nd2.mesh[mi];
-      drawMesh(mm.mesh, IDENTM, mm.tex, mm.tint, 1);
+      var ml2 = MAT_LIGHT[mm.mat] || null;
+      drawMesh(mm.mesh, IDENTM, mm.tex, mm.tint, 1, 0, ml2 ? ml2.spec : 0.14, ml2 ? ml2.shine : 22);
     }
   }
   drawHut();
