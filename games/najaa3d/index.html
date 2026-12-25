@@ -36,6 +36,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
   display:flex;align-items:center;gap:5px;text-shadow:0 1px 2px #0008}
 .dot{width:10px;height:10px;border-radius:3px;display:inline-block}
 .chip .lbl{font-size:11.5px;font-weight:700;opacity:.85}
+/* context-adaptive HUD: low-urgency chrome steps back while a fight is on */
+#chips .chip,#buildBtn,#craftBtn{transition:opacity .3s ease}
+body.combat #chips .chip:not(#chipPhase){opacity:.3}
+body.combat #buildBtn,body.combat #craftBtn{opacity:.38}
+/* starvation is rare but urgent, so it earns a loud cue instead of a permanent one */
+body.starving #hungerFill{animation:starvePulse .9s ease-in-out infinite}
+body.starving #hungerTxt{color:#ffd08a}
+@keyframes starvePulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.8)}}
 .dot.wood{background:var(--wood)} .dot.stone{background:var(--stone)} .dot.kill{background:#d0574f}
 #zoneLabel{font-size:11.5px;color:#c9a06a;letter-spacing:.4px;opacity:.9;text-shadow:0 1px 2px #000a;background:#0d140faa;border-radius:7px;padding:1px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0}
 #chipPhase.night{background:#241436ee;border-color:#8b6cff55;color:#d8c8ff}
@@ -715,7 +723,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-25-2156';
+var BUILD = 'nj3-2026-12-25-2350';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -3093,6 +3101,29 @@ window.addEventListener('orientationchange', checkRotate);
 setInterval(checkRotate, 800);
 
 /* camera is fully automatic now: no drag, no turn buttons */
+
+/* ---------- context-adaptive HUD ----------
+   Guidance: keep only what the moment needs on screen (Fortnite mobile
+   design doc), and give rare-but-urgent states a loud cue instead of a
+   permanent one (Wandr, game HUD principles). */
+var _hudLast = 0, _hudCombat = false, _hudStarve = false;
+function hudState() {
+  var now = (window.performance && performance.now) ? performance.now() : Date.now();
+  if (now - _hudLast < 250) return;
+  _hudLast = now;
+  var combat = false, starve = false;
+  if (G.state === 'playing' && !G.paused && G.player) {
+    var p = G.player;
+    starve = p.hunger < 25;
+    for (var i = 0; i < G.enemies.length; i++) {
+      var e = G.enemies[i];
+      if (e.dead) continue;
+      if (dist2(e.x, e.z, p.x, p.z) < 9) { combat = true; break; }
+    }
+  }
+  if (combat !== _hudCombat) { _hudCombat = combat; document.body.classList.toggle('combat', combat); }
+  if (starve !== _hudStarve) { _hudStarve = starve; document.body.classList.toggle('starving', starve); }
+}
 /* ================= combat + run control ================= */
 function showBanner(txt, secs, cls) {
   G.banner.el.textContent = txt;
@@ -5082,6 +5113,7 @@ function loop(ts) {
     }
   }
   if (G.state === 'playing') update(dt);
+  hudState();
   render();
   requestAnimationFrame(loop);
 }
