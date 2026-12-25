@@ -703,7 +703,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-25-2051';
+var BUILD = 'nj3-2026-12-25-2057';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -3820,7 +3820,7 @@ function drawPlayerModel(p) {
   var hurt = p.hitT > 0 && Math.sin(G.time * 40) > 0;
   var skin = hurt ? [1, 1, 1] : hex('#d8b189');
   var cloth = hurt ? [1, 1, 1] : hex('#6f8f5c');
-  var dark = hex('#33302a');
+  var dark = hex('#3b3730');
   var leather = hex('#6b4a2f');
   var hair = hex('#241b14');
   var sw = p.moving ? Math.sin(p.walk) : 0;
@@ -3832,14 +3832,15 @@ function drawPlayerModel(p) {
   function ball(pt, r, tex, col, sy) { drawMesh(SH.sphere, m4model(pt.x, pt.y, pt.z, f, r, sy || r, r), TEX[tex] || TEX.skin, col || [1, 1, 1]); }
   var i;
   for (i = 0; i < 2; i++) {
-    var side = i ? -0.10 : 0.10;
+    var side = i ? -0.135 : 0.135;
     var ph = i ? -sw : sw;
     var hip = P(side * 1.06, 0.90, 0);
     var jt = jy > 0.05 ? (p.jumpV > 0 ? 1 : 0.35) : 0;
     var knee = P(side, 0.47 - jt * 0.11, jt ? 0.26 : Math.sin(ph) * 0.21);
     var ank = P(side, 0.10 + jt * 0.13, jt ? 0.07 : Math.sin(ph) * 0.31 + Math.max(0, Math.sin(ph)) * 0.08);
-    seg(hip.x, hip.y, hip.z, knee.x, knee.y, knee.z, 0.108, 'cloth', dark);
-    seg(knee.x, knee.y, knee.z, ank.x, ank.y, ank.z, 0.092, 'cloth', dark);
+    var legC = shade(dark, i ? 0.90 : 1.08);
+    seg(hip.x, hip.y, hip.z, knee.x, knee.y, knee.z, 0.100, 'cloth', legC);
+    seg(knee.x, knee.y, knee.z, ank.x, ank.y, ank.z, 0.086, 'cloth', shade(legC, 0.96));
     box(P(side, 0.055 + jt * 0.13, jt ? 0.07 : Math.sin(ph) * 0.31 + 0.06), 0.24, 0.11, 0.15, 'bark', leather);
   }
   var hp = P(0, 0.84, 0);
@@ -3877,7 +3878,7 @@ function drawPlayerModel(p) {
     seg(el.x, el.y, el.z, hh.x, hh.y, hh.z, 0.060, 'skin', skin);
     ball(hh, 0.070, 'skin', skin, 0.062);
   }
-  var wu = -Math.cos(aR + 0.55), wf2 = Math.sin(aR + 0.55);
+  var wu = -Math.cos(aR + 0.32), wf2 = Math.sin(aR + 0.32);
   function wp(d) { return { x: hd.x + cf * (wf2 * d), y: hd.y + wu * d, z: hd.z + sf * (wf2 * d) }; }
   var eq = G.equipped;
   var w0 = wp(0), w1 = wp(1);
@@ -3898,10 +3899,10 @@ function drawPlayerModel(p) {
     drawMesh(SH.box, m4model(gp.x, gp.y, gp.z, f + aR, 0.06, 0.05, 0.24), TEX.metal, hex('#d8b25a'));
   } else {
     seg(w0.x, w0.y, w0.z, wp(0.62).x, wp(0.62).y, wp(0.62).z, 0.033, 'bark', hex('#8a5a2b'));
-    var cl = wp(0.82);
-    drawMesh(SH.box, m4model(cl.x, cl.y, cl.z, f + aR, 0.30, 0.16, 0.17), TEX.bark, hex('#6b4a2f'));
-    var cl2 = wp(0.90);
-    drawMesh(SH.box, m4model(cl2.x, cl2.y, cl2.z, f + aR, 0.34, 0.05, 0.19), TEX.metal, hex('#9aa4ae'));
+    var cl = wp(0.80);
+    drawMesh(SH.box, m4model(cl.x, cl.y, cl.z, f + aR, 0.26, 0.15, 0.16), TEX.bark, hex('#6b4a2f'));
+    var cl2 = wp(0.86);
+    drawMesh(SH.box, m4model(cl2.x, cl2.y, cl2.z, f + aR, 0.40, 0.06, 0.23), TEX.metal, hex('#c8d2dc'));
   }
 }
 
