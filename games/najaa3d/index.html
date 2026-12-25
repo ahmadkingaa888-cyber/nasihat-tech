@@ -703,7 +703,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-25-2048';
+var BUILD = 'nj3-2026-12-25-2051';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -5020,7 +5020,7 @@ function init() {
   requestAnimationFrame(loop);
 }
 
-var lastT = 0;
+var lastT = 0, fpsAcc = 0, fpsN = 0, fpsHinted = false;
 function loop(ts) {
   if (!lastT) lastT = ts;
   if ((OPT.qv | 0) === 0 && ts - lastT < 32) { requestAnimationFrame(loop); return; }
@@ -5028,6 +5028,17 @@ function loop(ts) {
   lastT = ts;
   if (dt > 0.08) dt = 0.08;
   G.frames = (G.frames || 0) + 1;
+  /* one gentle hint if the device is struggling on the high preset */
+  if (G.state === 'playing' && dt > 0) {
+    fpsAcc += dt; fpsN++;
+    if (fpsAcc >= 1.0) {
+      var _fps = fpsN / fpsAcc; fpsAcc = 0; fpsN = 0;
+      if (_fps < 24 && !fpsHinted && (OPT.qv | 0) >= 2 && G.time > 3) {
+        fpsHinted = true;
+        showBanner('اللعبة بتتقل؟ خفف الجودة من الإعدادات', 3.6, 'pickup');
+      }
+    }
+  }
   if (G.state === 'playing') update(dt);
   render();
   requestAnimationFrame(loop);
