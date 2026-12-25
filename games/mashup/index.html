@@ -701,7 +701,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'ms-2026-12-25-01';
+var BUILD = 'ms-2026-12-25-02';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -5966,6 +5966,8 @@ function msSyncUI() {
     document.body.appendChild(hb);
     hb.addEventListener('pointerdown', function (e) { e.preventDefault(); msHeal(); });
   }
+  var zl0 = document.getElementById('zoneLabel');
+  if (zl0) zl0.textContent = '';
   if (!document.getElementById('killFeed')) {
     var kf = document.createElement('div');
     kf.id = 'killFeed';
@@ -5984,10 +5986,11 @@ function msSyncUI() {
       '#healBtn{position:fixed;z-index:7;left:calc(24px + env(safe-area-inset-left));bottom:calc(196px + env(safe-area-inset-bottom));width:80px;height:80px;border-radius:50%;border:3px solid #ffffff2e;background:radial-gradient(circle at 45% 35%,#2f5a35,#152318);color:#e8f0e4;font-family:inherit;font-size:13px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 5px 14px #0009;touch-action:none}',
       '#healBtn b{font-size:16px;color:#bfe3b0}',
       '#healBtn:active{transform:scale(.94)}',
-      '#useBtn{right:calc(34px + env(safe-area-inset-right));bottom:calc(206px + env(safe-area-inset-bottom));width:98px;height:98px;font-size:14px}',
+      '#useBtn{display:flex;flex-direction:column;align-items:center;justify-content:center;right:calc(34px + env(safe-area-inset-right));bottom:calc(206px + env(safe-area-inset-bottom));width:98px;height:98px;font-size:14px}',
       '#craftBtn{display:flex;align-items:center;justify-content:center;right:calc(30px + env(safe-area-inset-right));bottom:calc(336px + env(safe-area-inset-bottom));width:88px;height:54px;font-size:16px}',
       '#weaponBtn{display:flex;right:calc(30px + env(safe-area-inset-right));bottom:calc(404px + env(safe-area-inset-bottom));width:88px;height:52px}',
       '#killFeed{position:fixed;z-index:9;left:calc(14px + env(safe-area-inset-left));top:calc(214px + env(safe-area-inset-top));width:62%;display:flex;flex-direction:column;gap:4px;pointer-events:none}',
+      '#titleScreen{background:radial-gradient(circle at 50% 35%,#0b110dee,#04060566 70%,#040605aa)}',
       '#killFeed div{background:#0a0f0bcc;border-inline-start:3px solid #7a9a68;border-radius:8px;padding:3px 8px;font-size:12.5px;font-weight:700;color:#e6e0d0;line-height:1.35}'
     ].join('\n');
     document.head.appendChild(st);
@@ -6275,26 +6278,6 @@ window.__ms = {
     return window.__ms.state();
   },
   invuln: function (on) { G.player.hp = G.player.maxhp; G.armor = on ? 999 : 0; return true; }
-};
-
-
-/* أعشاب للتصنيع */
-function msAddHerbs() {
-  var S = shapes(), R = region(), n;
-  var spots = [[-3.2, -3.6], [4.4, 3.2], [-6.4, -0.6], [2.6, 6.4], [7.6, -3.4], [-8.4, 4.6],
-               [0.6, -6.2], [9.0, 3.4], [-2.0, 9.4], [6.2, 8.6], [-10.2, -6.0], [11.0, 6.0]];
-  for (n = 0; n < spots.length; n++) {
-    var x = spots[n][0], z = spots[n][1], y = groundAt(x, z);
-    if (Math.abs(x) > CFG.ax - 1 || Math.abs(z) > CFG.az - 1) continue;
-    var NB = new Builder();
-    addBush(NB, S, R, x, z, y, n);
-    G.nodes.push({ kind: 'herb', x: x, z: z, y: y, r: 0.30, hp: 2, maxHp: 2, dead: false, shake: 0, seed: n, mesh: NB.upload() });
-  }
-}
-var _rebuildSolids = rebuildSolids;
-rebuildSolids = function () {
-  _rebuildSolids();
-  G.solids = G.solids.filter(function (s) { return !(s.node && s.node.kind === 'herb'); });
 };
 
 
