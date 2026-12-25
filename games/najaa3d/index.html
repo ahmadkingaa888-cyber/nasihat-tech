@@ -493,7 +493,9 @@ var VS = [
   'vec3 amb=mix(uGroundCol,uSkyCol,n.y*0.5+0.5);',
   'vLit=amb+uSunCol*d;',
   'vSC=uLightVP*wp;',
-  'vFog=clamp(max(0.0,length(wp.xyz-uCam)-9.0)*uFogD,0.0,0.80);',
+  'float fogLen=max(0.0,length(wp.xyz-uCam)-9.0);',
+  'float fogH=clamp(1.28-(wp.y-uCam.y)*0.16,0.55,1.45);',
+  'vFog=clamp(fogLen*uFogD*fogH,0.0,0.84);',
   'gl_Position=uMVP*vec4(aPos,1.0);}'
 ].join('\n');
 var FS = [
@@ -645,7 +647,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-25-0409';
+var BUILD = 'nj3-2026-12-25-1250';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
