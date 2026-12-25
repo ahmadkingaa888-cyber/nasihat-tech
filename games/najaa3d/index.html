@@ -239,6 +239,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
   font-size:26px;font-weight:900;color:#ffd9a0;text-shadow:0 3px 12px #000,0 0 24px #ff8a2a88;
   pointer-events:none;opacity:0;transition:opacity .4s;padding:0 16px}
 #banner.show{opacity:1}
+#banner.pickup{top:11.5%;font-size:19px;color:#ffe0b0}
 #jumpBtn{background:radial-gradient(circle at 45% 35%,#3a3126,#1a1510);border-color:#4a3a26}
 #attackBtn{background:radial-gradient(circle at 45% 35%,#5e2a20,#241310);border-color:#4a3128}
 #craftBtn,#buildBtn,#weaponBtn{background:linear-gradient(#3a3126,#1d1710);border-color:#4a3a26;color:#d8c8a4}
@@ -641,8 +642,8 @@ function initSky() {
     + 'float low=smoothstep(0.66,0.30,vP.y);'
     + 'c=mix(c,uBot*0.97,low*0.88);'
     + 'float d=length((vP-uSun)*vec2(1.0,1.45));'
-    + 'c+=vec3(0.50,0.38,0.20)*pow(max(0.0,1.0-d*1.20),3.0);'
-    + 'c+=vec3(1.0,0.93,0.74)*smoothstep(0.075,0.0,d)*0.85;'
+    + 'c+=vec3(0.46,0.34,0.18)*pow(max(0.0,1.0-d*1.55),4.0)*0.55;'
+    + 'c+=vec3(1.0,0.96,0.82)*smoothstep(0.031,0.021,d)*0.95;'
     + 'gl_FragColor=vec4(c,1.0);}';
   function sh2(t, src) { var o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error('sky: ' + gl.getShaderInfoLog(o)); return o; }
   skyProg = gl.createProgram();
@@ -700,7 +701,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-25-1420';
+var BUILD = 'nj3-2026-12-25-1434';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -1405,14 +1406,15 @@ function freeSpot(minD, taken) {
 }
 
 function placeAway(minD, taken) {
-  var p = G.player;
-  for (var i = 0; i < 80; i++) {
-    var a = Math.random() * 6.283, r = rnd(minD, minD + 3);
-    var x = clamp(p.x + Math.cos(a) * r, -CFG.ax + 1.2, CFG.ax - 1.2);
-    var z = clamp(p.z + Math.sin(a) * r, -CFG.az + 1.8, CFG.az - 1.2);
-    if (dist2(x, z, p.x, p.z) < minD * 0.85) continue;
-    var ok = true;
-    for (var j = 0; j < G.nodes.length; j++) {
+  var p = G.player, md = Math.max(5.2, minD || 0);
+  var i, j, x, z, a, r, ok;
+  for (i = 0; i < 160; i++) {
+    a = Math.random() * 6.283; r = rnd(md, md + 2.4);
+    x = p.x + Math.cos(a) * r; z = p.z + Math.sin(a) * r;
+    if (x < -CFG.ax + 1.2 || x > CFG.ax - 1.2 || z < -CFG.az + 1.8 || z > CFG.az - 1.2) continue;
+    if (dist2(x, z, p.x, p.z) < md * md * 0.96) continue;
+    ok = true;
+    for (j = 0; j < G.nodes.length; j++) {
       if (G.nodes[j].dead) continue;
       if (dist2(x, z, G.nodes[j].x, G.nodes[j].z) < G.nodes[j].r + 0.9) { ok = false; break; }
     }
@@ -1425,18 +1427,26 @@ function placeAway(minD, taken) {
     }
     if (ok && groundAt(x, z) >= 1) return { x: x, z: z };
   }
-  return { x: clamp(p.x + rnd(-4, 4), -CFG.ax + 1.5, CFG.ax - 1.5), z: clamp(p.z + rnd(-4, 4), -CFG.az + 2, CFG.az - 2) };
+  /* fallback: walk toward the map centre in small steps so a clamp can never pull it back onto the player */
+  var ca = Math.atan2(-p.z, -p.x);
+  for (i = 0; i < 40; i++) {
+    a = ca + (i - 20) * 0.16;
+    x = clamp(p.x + Math.cos(a) * md, -CFG.ax + 1.2, CFG.ax - 1.2);
+    z = clamp(p.z + Math.sin(a) * md, -CFG.az + 1.8, CFG.az - 1.2);
+    if (dist2(x, z, p.x, p.z) >= md * md * 0.9) return { x: x, z: z };
+  }
+  return { x: clamp(p.x * 0.15, -CFG.ax + 1.5, CFG.ax - 1.5), z: clamp(p.z * 0.15, -CFG.az + 2, CFG.az - 2) };
 }
 
 function spawnNote() {
-  var s = placeAway(4.2);
+  var s = placeAway(5.6);
   G.note = { x: s.x, z: s.z, y: groundAt(s.x, s.z), taken: false, bob: Math.random() * 6 };
 }
 function spawnPickup() {
   G.pickups = [];
   var id = PICKUP_BY_ZONE[G.zone];
   if (!id) return;
-  var s = placeAway(3.8);
+  var s = placeAway(5.2);
   G.pickups.push({ id: id, x: s.x, z: s.z, y: groundAt(s.x, s.z), taken: false, bob: Math.random() * 6 });
 }
 
@@ -3028,10 +3038,10 @@ setInterval(checkRotate, 800);
 
 /* camera is fully automatic now: no drag, no turn buttons */
 /* ================= combat + run control ================= */
-function showBanner(txt, secs) {
+function showBanner(txt, secs, cls) {
   G.banner.el.textContent = txt;
   G.banner.el.style.opacity = '';
-  G.banner.el.classList.add('show');
+  G.banner.el.className = (cls ? cls + ' ' : '') + 'show';
   G.banner.t = secs || 2;
 }
 
@@ -3295,7 +3305,7 @@ function giveWeapon(id, quiet) {
   G.equipped = id;
   refreshWeaponBtn();
   if (!quiet) {
-    showBanner(before === 0 ? t('bannerFound', wName(id)) : t('bannerUpgrade', wName(id)), 2.4);
+    showBanner(before === 0 ? t('bannerFound', wName(id)) : t('bannerUpgrade', wName(id)), 2.0, 'pickup');
     beep(620, 0.18, 'triangle', 0.06, 880);
   }
   refreshHUD(true);
@@ -3719,7 +3729,7 @@ function shadowPass() {
     gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0);
   }
   var p = G.player;
-  if (p && G.state !== 'title') shadowProxy(p.x, p.y + 0.55, p.z, 0.16, 1.05);
+  if (p && G.state !== 'title') shadowProxy(p.x, p.y + 0.46, p.z, 0.125, 0.92);
   for (j = 0; j < G.enemies.length; j++) {
     var e = G.enemies[j];
     if (!e.dead) shadowProxy(e.x, e.y, e.z, e.r * 1.1, e.h);
@@ -4228,7 +4238,7 @@ function render() {
   gl.uniform3f(U.cam, G.cam.x, G.cam.y, G.cam.z);
   if (U.dirt) {
     var sf0 = regSurf(), dt0 = hex(sf0.tint);
-    gl.uniform3f(U.dirt, dt0[0] * 0.38 + 0.11, dt0[1] * 0.34 + 0.09, dt0[2] * 0.26 + 0.05);
+    gl.uniform3f(U.dirt, dt0[0] * 0.50 + 0.16, dt0[1] * 0.44 + 0.12, dt0[2] * 0.34 + 0.07);
     gl.uniform4f(U.p0, -5.6, 11.9, -2.6, 9.2);
     gl.uniform4f(U.p1, -2.6, 9.2, 0.4, 6.4);
     gl.uniform4f(U.p2, 0.4, 6.4, 2.6, 2.6);
@@ -4305,12 +4315,6 @@ function render() {
   for (i = 0; i < G.pickups.length; i++) drawPickupItem(G.pickups[i]);
   drawCampfire();
   drawPortal();
-  for (var lv = 0; lv < 9; lv++) {
-    var lt = G.time * 0.5 + lv * 0.73, la = lv * 2.4 + Math.sin(lt) * 0.9, lr = 2.0 + (lv % 3) * 1.5;
-    var lxp = p.x + Math.cos(la) * lr, lzp = p.z + Math.sin(la) * lr;
-    var lyp = groundAt(lxp, lzp) + 1.5 + Math.sin(lt * 1.7 + lv) * 0.55;
-    part(SH.box, lxp, lyp, lzp, lt * 1.8, 0.10, 0.02, 0.14, 'grass', hex('#6d9c4a'));
-  }
   if (G.stranger) drawStrangerModel(G.stranger);
   for (i = 0; i < G.enemies.length; i++) { drawEnemyRim(G.enemies[i]); drawEnemyModel(G.enemies[i]); }
   if (G.targetEnemy && !G.targetEnemy.dead) {
