@@ -248,10 +248,14 @@
 
   /* ---------- sticky rail shadow ---------- */
   if (chipsBox) {
+    var railWrap = chipsBox.parentNode && chipsBox.parentNode.classList &&
+      chipsBox.parentNode.classList.contains('railwrap') ? chipsBox.parentNode : null;
+    var stickEl = railWrap || chipsBox;
     var onScroll = function () {
-      var stickTop = parseFloat(getComputedStyle(chipsBox).top) || 0;
-      var stuck = chipsBox.getBoundingClientRect().top <= stickTop + 1;
+      var stickTop = parseFloat(getComputedStyle(stickEl).top) || 0;
+      var stuck = stickEl.getBoundingClientRect().top <= stickTop + 1;
       chipsBox.classList.toggle('stuck', stuck);
+      if (railWrap) railWrap.classList.toggle('stuck', stuck);
       document.body.classList.toggle('rail-stuck', stuck);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
