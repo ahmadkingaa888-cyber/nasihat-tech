@@ -1,0 +1,190 @@
+/* ورشة موبايل — الرف، الباكات، ولوحة الباك.
+   كل حاجة بتتقرا من الـ DOM: أي باك جديد بيتضاف كـ <article class="pack"> جوه <div class="fam">
+   بيظهر لوحده في الرف والعدادات ولوحة الباك، من غير أي تعديل تاني. */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  root.classList.add('js');
+
+  var fams = [].slice.call(document.querySelectorAll('.fam'));
+  var chipsBox = document.querySelector('.fams');
+  var select = document.getElementById('famsel');
+  var packs = [].slice.call(document.querySelectorAll('.fam .pack'));
+
+  function casesOf(p) { return p.querySelectorAll('.citem').length; }
+  function famName(g) { var h = g.querySelector('.famh h3'); return h ? h.textContent.trim() : ''; }
+  function packCount(g) { return g.querySelectorAll('.pack').length; }
+  function casesCount(g) {
+    var n = 0; [].forEach.call(g.querySelectorAll('.pack'), function (p) { n += casesOf(p); }); return n;
+  }
+  function arabicCount(n, one, two, many) {
+    if (n === 1) return one; if (n === 2) return two; return many;
+  }
+
+  /* ---------- counters ---------- */
+  var totalPacks = packs.length;
+  var totalCases = packs.reduce(function (a, p) { return a + casesOf(p); }, 0);
+  function fill(sel, val) {
+    [].forEach.call(document.querySelectorAll(sel), function (el) { el.textContent = val; });
+  }
+  fill('[data-count="packs"]', totalPacks);
+  fill('[data-count="cases"]', totalCases);
+  fill('[data-count="fams"]', fams.length);
+
+  /* ---------- family rail + select, built from the groups ---------- */
+  function buildRail() {
+    if (!chipsBox) return;
+    var html = '<button class="fam-chip on" data-f="all" type="button">الكل <b>' + totalPacks + '</b></button>';
+    fams.forEach(function (g) {
+      var f = g.getAttribute('data-fam') || '';
+      html += '<button class="fam-chip" data-f="' + f + '" type="button">' + famName(g) + ' <b>' + packCount(g) + '</b></button>';
+    });
+    chipsBox.innerHTML = html;
+    if (select) {
+      var opts = '<option value="all">كل الباكات (' + totalPacks + ')</option>';
+      fams.forEach(function (g) {
+        opts += '<option value="' + (g.getAttribute('data-fam') || '') + '">' + famName(g) + ' (' + packCount(g) + ')</option>';
+      });
+      select.innerHTML = opts;
+    }
+  }
+  buildRail();
+
+  fams.forEach(function (g) {
+    var s = g.querySelector('.famh span');
+    if (s) s.textContent = packCount(g) + ' ' + arabicCount(packCount(g), 'باك', 'باكات', 'باكات') + ' · ' + casesCount(g) + ' حالة';
+  });
+
+  /* ---------- filter ---------- */
+  function applyFilter(f) {
+    [].forEach.call(document.querySelectorAll('.fam-chip'), function (x) {
+      x.classList.toggle('on', x.getAttribute('data-f') === f);
+    });
+    fams.forEach(function (g) { g.hidden = !(f === 'all' || g.getAttribute('data-fam') === f); });
+    if (select && select.value !== f) select.value = f;
+  }
+  if (chipsBox) {
+    chipsBox.addEventListener('click', function (e) {
+      var b = e.target.closest('.fam-chip'); if (!b) return;
+      applyFilter(b.getAttribute('data-f'));
+    });
+  }
+  if (select) select.addEventListener('change', function () { applyFilter(select.value); });
+
+  /* ---------- open button on every dossier ---------- */
+  var OPEN_SVG = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 4.5h12M2 8h12M2 11.5h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  packs.forEach(function (p, i) {
+    var buy = p.querySelector('.pack-buy');
+    if (!buy || buy.querySelector('.pk-open')) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pk-open';
+    b.setAttribute('aria-label', 'افتح تفاصيل ' + (p.querySelector('h3') ? p.querySelector('h3').textContent.trim() : 'الباك'));
+    b.innerHTML = OPEN_SVG + '<span>الحالات</span>';
+    b.addEventListener('click', function () { openInspector(p); });
+    buy.appendChild(b);
+    /* the whole card is clickable except the order button */
+    p.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;
+      openInspector(p);
+    });
+    p.style.setProperty('--i', i % 6);
+  });
+
+  /* ---------- inspector ---------- */
+  var insp = document.getElementById('insp');
+  var inspBody = insp ? insp.querySelector('.insp-body') : null;
+  var lastFocus = null;
+
+  function famOf(p) {
+    var g = p.closest('.fam'); return g ? famName(g) : '';
+  }
+  function esc(s) { return String(s == null ? '' : s); }
+
+  function openInspector(p) {
+    if (!insp) return;
+    lastFocus = document.activeElement;
+    var num = p.querySelector('.pk') ? p.querySelector('.pk').textContent.trim() : '';
+    var title = p.querySelector('h3') ? p.querySelector('h3').textContent.trim() : '';
+    var desc = p.querySelector('.pd') ? p.querySelector('.pd').textContent.trim() : '';
+    var meta = '';
+    var pm = p.querySelector('.pm');
+    if (pm) { [].forEach.call(pm.children, function (c) { meta += '<span>' + c.innerHTML + '</span>'; }); }
+    var buyLink = p.querySelector('.pack-buy a.btn');
+    var amountEl = p.querySelector('.pack-buy .amount');
+    var items = p.querySelectorAll('.citem');
+    var cases = '';
+    [].forEach.call(items, function (it) {
+      var cn = it.querySelector('.cn'), ct = it.querySelector('.ct'), cd = it.querySelector('.cd');
+      cases += '<div class="ic"><span class="cn">' + esc(cn && cn.textContent) + '</span><div>' +
+        '<div class="ct">' + esc(ct && ct.textContent) + '</div>' +
+        '<div class="cd">' + esc(cd && cd.textContent) + '</div></div></div>';
+    });
+    insp.querySelector('.fam-tag').textContent = famOf(p);
+    inspBody.innerHTML =
+      '<div class="pk">' + num + '</div>' +
+      '<h3>' + title + '</h3>' +
+      '<p class="pd">' + desc + '</p>' +
+      '<div class="pm">' + meta + '</div>' +
+      '<div class="insp-cases"><h4><span>' + items.length + ' حالة</span><span>دوس على حالة تشوف سطرها</span></h4>' + cases + '</div>' +
+      '<div class="insp-buy">' + (amountEl ? '<span class="amount">' + amountEl.innerHTML + '</span>' : '') +
+      (buyLink ? '<a class="btn" href="' + buyLink.getAttribute('href') + '" target="_blank" rel="noopener">' + buyLink.textContent.trim() +
+        '<svg class="ar" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>' : '') +
+      '</div>';
+    [].forEach.call(inspBody.querySelectorAll('.ic'), function (ic) {
+      ic.addEventListener('click', function () { ic.classList.toggle('open'); });
+    });
+    insp.classList.add('on');
+    document.body.classList.add('lock');
+    inspBody.scrollTop = 0;
+    var closeBtn = insp.querySelector('.insp-close');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeInspector() {
+    if (!insp || !insp.classList.contains('on')) return;
+    insp.classList.remove('on');
+    document.body.classList.remove('lock');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  if (insp) {
+    insp.addEventListener('click', function (e) {
+      if (e.target.closest('.insp-close') || e.target.classList.contains('bd')) closeInspector();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeInspector();
+    });
+  }
+
+  /* ---------- the three pages of a case ---------- */
+  var tabs = [].slice.call(document.querySelectorAll('.ptab'));
+  var panes = [].slice.call(document.querySelectorAll('.ppane'));
+  function showPage(i) {
+    tabs.forEach(function (t, k) { t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+    panes.forEach(function (p, k) { p.classList.toggle('on', k === i); });
+  }
+  tabs.forEach(function (t, i) { t.addEventListener('click', function () { showPage(i); }); });
+  if (tabs.length) showPage(0);
+
+  /* ---------- sticky rail shadow ---------- */
+  if (chipsBox) {
+    var onScroll = function () { chipsBox.classList.toggle('stuck', chipsBox.getBoundingClientRect().top <= 1); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* ---------- reveals ---------- */
+  var targets = [].slice.call(document.querySelectorAll('.pack, .famh, .shead, .inside, .hstats, .packobj'));
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    targets.forEach(function (t) { t.classList.add('in'); });
+  } else {
+    targets.forEach(function (t) { t.classList.add('rv'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    targets.forEach(function (t) { io.observe(t); });
+    setTimeout(function () { targets.forEach(function (t) { t.classList.add('in'); }); }, 2500);
+  }
+})();
