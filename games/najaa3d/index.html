@@ -41,6 +41,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
 #chipPhase.night{background:#241436ee;border-color:#8b6cff55;color:#d8c8ff}
 
 /* boss bar */
+#compass{position:fixed;z-index:7;left:50%;transform:translateX(-50%);
+  top:calc(104px + env(safe-area-inset-top));display:flex;align-items:center;gap:6px;
+  padding:3px 9px;border-radius:11px;background:#0d140fcc;border:1px solid #ffffff1f;
+  color:#d9e2d2;font-size:11.5px;font-weight:700;pointer-events:none;opacity:.9}
+#cmpArrow{display:inline-block;color:#ffd08a;font-size:13px;line-height:1;transition:transform .12s linear}
 #bossBar{position:fixed;z-index:7;left:50%;transform:translateX(-50%);
   top:calc(102px + env(safe-area-inset-top));width:min(300px,74vw);height:20px;border-radius:10px;
   background:#190a0cee;border:1px solid #ff5a3c66;overflow:hidden;display:none;
@@ -316,6 +321,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
   <div id="zoneLine"><span id="zoneLabel">الغابة السودة</span></div>
   </div>
 </div>
+
+<div id="compass"><div id="cmpArrow">▲</div><div id="cmpTxt">ملاحظة</div></div>
 
 <div id="bossBar"><i class="bfill" id="bossFill"></i><div class="bname" id="bossName">الزعيم</div></div>
 
@@ -703,7 +710,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-25-2057';
+var BUILD = 'nj3-2026-12-25-2062';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -2933,6 +2940,23 @@ function applyLang(save) {
   if (G.boss) showBossBar();
 }
 
+function tickCompass() {
+  var ar = document.getElementById('cmpArrow'), tx = document.getElementById('cmpTxt');
+  var host = document.getElementById('compass');
+  if (!ar || !tx) return;
+  var show = (G.state === 'playing');
+  if (host) host.style.display = show ? '' : 'none';
+  if (!show || !G.player) return;
+  var p = G.player, t = null, lbl = '';
+  if (G.note && !G.note.taken) { t = G.note; lbl = 'ملاحظة'; }
+  else if (G.portal) { t = G.portal; lbl = 'البوابة'; }
+  else { t = { x: 0, z: -CFG.az + 1.6 }; lbl = 'البوابة'; }
+  var dx = t.x - p.x, dz = t.z - p.z;
+  var deg = (Math.atan2(dz, dx) - G.cam.yaw) * 180 / Math.PI;
+  ar.style.transform = 'rotate(' + deg.toFixed(0) + 'deg)';
+  tx.textContent = lbl + ' ' + Math.round(Math.hypot(dx, dz)) + 'م';
+}
+
 /* ---------- input ---------- */
 var input = { x: 0, y: 0, mag: 0, keys: {} };
 var stick = { zone: null, base: null, knob: null, active: false, id: null, cx: 0, cy: 0, R: 78 };
@@ -3512,6 +3536,7 @@ function update(dt) {
   if (p.hitT > 0) p.hitT -= dt;
   tickHut(dt);
   if (G.hintAt && G.time > G.hintAt) { G.hintAt = 0; }
+  if (!G._cmpT || G.time - G._cmpT > 0.12) { G._cmpT = G.time; tickCompass(); }
 
   if (G.zone === 0 && !G.metStranger && G.time > 6) meetStranger();
   if (G.stranger) tickStranger(dt);
