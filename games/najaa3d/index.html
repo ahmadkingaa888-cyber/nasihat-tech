@@ -266,7 +266,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
   #hud .bar{height:12px}
   #stickZone{left:12px;bottom:12px;width:112px;height:112px}
   #stickKnob{width:58px;height:58px;left:36px;top:36px}
-  #attackBtn{right:18px;bottom:18px;width:98px;height:98px;font-size:14px}
+  #attackBtn{right:24px;bottom:24px;width:104px;height:104px;font-size:14px}
   #attackBtn svg{width:24px;height:24px}
   #jumpBtn{right:102px;bottom:16px;width:56px;height:56px}
   #jumpBtn svg{width:22px;height:22px}
@@ -710,7 +710,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-25-2071';
+var BUILD = 'nj3-2026-12-25-2116';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
