@@ -82,6 +82,41 @@
   }
   if (select) select.addEventListener('change', function () { applyFilter(select.value); });
 
+  /* fade cue on the rail's overflowing edge, only when it really overflows */
+  function railFade() {
+    if (!chipsBox) return;
+    var max = chipsBox.scrollWidth - chipsBox.clientWidth;
+    var x = Math.abs(chipsBox.scrollLeft);
+    var canNext = max > 2 && x < max - 2, canPrev = max > 2 && x > 2;
+    chipsBox.classList.toggle('fade-l', canNext);
+    chipsBox.classList.toggle('fade-r', canPrev);
+    if (navNext) navNext.hidden = !canNext;
+    if (navPrev) navPrev.hidden = !canPrev;
+  }
+  /* arrows for mouse users: the rail hides its scrollbar, so give it a handle */
+  var navNext = null, navPrev = null;
+  if (chipsBox && chipsBox.parentNode) {
+    var nav = document.createElement('div');
+    nav.className = 'railnav';
+    nav.innerHTML = '<button class="rn" data-dir="-1" type="button" aria-label="عائلات تانية">' +
+        '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+      '<button class="rn" data-dir="1" type="button" aria-label="العائلات اللي قبلها">' +
+        '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+    chipsBox.parentNode.insertBefore(nav, chipsBox);
+    navNext = nav.children[0];
+    navPrev = nav.children[1];
+    nav.addEventListener('click', function (e) {
+      var b = e.target.closest('.rn');
+      if (!b || !chipsBox) return;
+      chipsBox.scrollBy({ left: (+b.getAttribute('data-dir')) * Math.round(chipsBox.clientWidth * 0.7), behavior: 'smooth' });
+    });
+  }
+
+  railFade();
+  if (chipsBox) chipsBox.addEventListener('scroll', railFade, { passive: true });
+  window.addEventListener('resize', railFade);
+  window.addEventListener('load', railFade);
+
   /* ---------- open button on every dossier ---------- */
   var OPEN_SVG = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 4.5h12M2 8h12M2 11.5h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
   packs.forEach(function (p, i) {

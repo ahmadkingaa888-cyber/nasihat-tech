@@ -52,10 +52,26 @@
 #pack{position:relative}
 .famsel{display:none}
 .fams{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;padding:11px 0 12px;margin-top:clamp(20px,3vw,30px);
-  position:sticky;top:0;z-index:7;background:rgba(250,249,245,.93);backdrop-filter:blur(10px);
+  position:sticky;top:0;z-index:7;background:var(--paper);
   border-bottom:1px solid var(--rule-2);scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .fams::-webkit-scrollbar{display:none}
 .fams.stuck{box-shadow:0 10px 18px -18px rgba(13,27,24,.7)}
+.railnav{position:sticky;top:0;height:0;z-index:8;pointer-events:none}
+.railnav .rn{position:absolute;top:16px;width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid var(--rule-2);
+  box-shadow:0 8px 16px -10px rgba(13,27,24,.65);display:grid;place-items:center;color:var(--teal);cursor:pointer;pointer-events:auto;
+  transition:background .2s,color .2s,border-color .2s}
+.railnav .rn:hover{background:var(--teal);border-color:var(--teal);color:#fff}
+.railnav .rn[hidden]{display:none}
+.railnav .rn:first-child{left:4px}
+.railnav .rn:last-child{right:4px}
+.railnav .rn svg{width:15px;height:15px}
+@media(max-width:699px){.railnav{display:none}}
+.fams.fade-l{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 42px),transparent);
+  mask-image:linear-gradient(to left,#000 calc(100% - 42px),transparent)}
+.fams.fade-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 42px),transparent);
+  mask-image:linear-gradient(to right,#000 calc(100% - 42px),transparent)}
+.fams.fade-l.fade-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 42px,#000 calc(100% - 42px),transparent);
+  mask-image:linear-gradient(to right,transparent,#000 42px,#000 calc(100% - 42px),transparent)}
 .fam-chip{flex:none;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid var(--rule-2);
   background:#fff;border-radius:999px;font-family:"Plex Arabic",system-ui,sans-serif;font-size:13px;color:var(--muted);
   cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
@@ -73,8 +89,13 @@
 .famh{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:2px}
 .famh h3{font-family:"Alexandria";font-size:clamp(15px,1.6vw,17px);font-weight:600;color:var(--ink)}
 .famh span{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-@media(min-width:700px){.fam{grid-template-columns:repeat(2,1fr);gap:16px}}
-@media(min-width:1080px){.fam{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:700px){
+  .fam{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+  /* a two-pack family fills its row instead of hugging the right edge */
+  .fam:has(> .pack:nth-of-type(2)):not(:has(> .pack:nth-of-type(3))){grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* a family with one pack keeps a card-sized card instead of stretching the whole row */
+  .fam:has(> .pack:only-of-type){grid-template-columns:minmax(300px,345px)}
+}
 
 .pack{display:flex;flex-direction:column;position:relative;padding:0;border:1px solid var(--rule-2);background:#fff;
   box-shadow:var(--sh-1);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;overflow:hidden}
