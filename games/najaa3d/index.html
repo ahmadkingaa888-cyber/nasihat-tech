@@ -58,15 +58,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
   border:1px solid #ffffff26;background:#101710dd;color:#cfe6cf;font-size:19px;font-family:inherit;line-height:1}
 #gearBtn{top:calc(120px + env(safe-area-inset-top))}
 #musicBtn.off{color:#6d756d;text-decoration:line-through}
-#stickZone{position:fixed;left:0;bottom:0;width:47%;height:44%;touch-action:none;z-index:5}
+#stickZone{position:fixed;left:0;bottom:0;width:56%;height:50%;touch-action:none;z-index:5}
 #stickBase{opacity:.62;transition:opacity .15s}
 #stickBase.on{opacity:.92}
-#stickBase{position:absolute;width:126px;height:126px;border-radius:50%;
+#stickBase{position:absolute;width:156px;height:156px;border-radius:50%;
   background:radial-gradient(circle at 50% 50%,#0000004d,#00000033 70%,#00000022);
-  border:2px solid #ffffff77;left:20px;bottom:calc(24px + env(safe-area-inset-bottom));
+  border:2px solid #ffffff77;left:24px;bottom:calc(26px + env(safe-area-inset-bottom));
   box-shadow:0 0 0 2px #00000055,inset 0 0 14px #00000066;
   transition:opacity .15s}
-#stickKnob{position:absolute;width:56px;height:56px;border-radius:50%;left:35px;top:35px;
+#stickKnob{position:absolute;width:70px;height:70px;border-radius:50%;left:43px;top:43px;
   background:radial-gradient(circle at 40% 35%,#efe9dc,#8f8a7a);
   border:2px solid #00000066;box-shadow:0 3px 8px #0009}
 #useBtn{position:fixed;z-index:6;right:calc(44px + env(safe-area-inset-right));
@@ -104,8 +104,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
 .storeBtns button{flex:1;padding:11px 6px;border-radius:10px;border:1px solid #6b5432;
   background:linear-gradient(#5a4526,#332714);color:#f2e6cc;font-family:inherit;font-weight:800;font-size:14px}
 .storeBtns button:active{transform:scale(.97)}
-#attackBtn{position:fixed;z-index:6;right:calc(26px + env(safe-area-inset-right));
-  bottom:calc(40px + env(safe-area-inset-bottom));width:118px;height:118px;border-radius:50%;
+#attackBtn{position:fixed;z-index:6;right:calc(30px + env(safe-area-inset-right));
+  bottom:calc(38px + env(safe-area-inset-bottom));width:136px;height:136px;border-radius:50%;
   border:3px solid #ffffff2e;background:radial-gradient(circle at 45% 35%,#8f2a24,#4d1512);
   color:#fff;font-size:15px;font-weight:800;font-family:inherit;display:flex;
   flex-direction:column;align-items:center;justify-content:center;gap:2px;
@@ -185,6 +185,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
   border-radius:50%;background:#8d968d;transition:inset-inline-start .15s}
 .tgl.on{background:#3f7a45;border-color:#5aa862}
 .tgl.on::after{inset-inline-start:29px;background:#fff}
+.qbtn{min-width:74px;height:34px;border-radius:17px;border:1px solid #5aa862;background:#2c3a2e;
+  color:#dff0e0;font-family:inherit;font-size:13.5px;font-weight:800;padding:0 12px}
 .wrow{display:flex;align-items:center;gap:10px;background:#ffffff0d;border:1px solid #ffffff14;
   border-radius:13px;padding:8px 10px;margin-bottom:7px}
 .wrow.eq{border-color:#5aa86288;background:#26372a}
@@ -258,8 +260,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
   #hud .chip,#hud .bar{font-size:10px}
   #hud .bar{height:12px}
   #stickZone{left:12px;bottom:12px;width:112px;height:112px}
-  #stickKnob{width:48px;height:48px;left:31px;top:31px}
-  #attackBtn{right:12px;bottom:12px;width:82px;height:82px;font-size:13px}
+  #stickKnob{width:58px;height:58px;left:36px;top:36px}
+  #attackBtn{right:18px;bottom:18px;width:98px;height:98px;font-size:14px}
   #attackBtn svg{width:24px;height:24px}
   #jumpBtn{right:102px;bottom:16px;width:56px;height:56px}
   #jumpBtn svg{width:22px;height:22px}
@@ -701,13 +703,15 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-25-1442';
-var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1 };
+var BUILD = 'nj3-2026-12-25-2038';
+var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
   if (_o && _o.fog === 0) OPT.fog = 0;
   if (_o && _o.grain === 0) OPT.grain = 0;
-  if (_o && _o.q === 0) OPT.q = 0;
+  if (_o && _o.qv !== undefined && _o.qv !== null) OPT.qv = Math.max(0, Math.min(2, _o.qv | 0));
+  else if (_o && _o.q === 0) OPT.qv = 0;
+  OPT.q = OPT.qv > 0 ? 1 : 0;
   if (_o && _o.debris === 0) OPT.debris = 0;
   if (_o && _o.far === 0) OPT.far = 0;
 } catch (e) { }
@@ -715,6 +719,7 @@ function saveOpt() { try { localStorage.setItem('najaa_opt', JSON.stringify(OPT)
 function applyOpt() {
   var g = document.getElementById('grain');
   if (g) g.style.display = OPT.grain ? '' : 'none';
+  if (typeof resize === 'function') resize();
 }
 
 function texFrom(fn, size) {
@@ -1337,12 +1342,14 @@ function wStats() {
 function resize() {
   DPR = Math.min(window.devicePixelRatio || 1, 2);
   W = window.innerWidth; H = window.innerHeight;
-  var scale = Math.min(DPR, 1.6);
+  var hiQ = (OPT.qv | 0) >= 2;
+  var scale = hiQ ? Math.min(DPR, 1.6) : 1;
   cv.width = Math.round(W * scale); cv.height = Math.round(H * scale);
   cv.style.width = W + 'px'; cv.style.height = H + 'px';
-  fx.width = Math.round(W * Math.min(DPR, 2)); fx.height = Math.round(H * Math.min(DPR, 2));
+  var fs = hiQ ? Math.min(DPR, 2) : 1;
+  fx.width = Math.round(W * fs); fx.height = Math.round(H * fs);
   fx.style.width = W + 'px'; fx.style.height = H + 'px';
-  fxc.setTransform(Math.min(DPR, 2), 0, 0, Math.min(DPR, 2), 0, 0);
+  fxc.setTransform(fs, 0, 0, fs, 0, 0);
   gl.viewport(0, 0, cv.width, cv.height);
   if (G.state === 'title') buildWorld();
 }
@@ -1405,15 +1412,15 @@ function freeSpot(minD, taken) {
   return { x: rnd(-CFG.ax + 2, CFG.ax - 2), z: rnd(-CFG.az + 3, CFG.az - 3) };
 }
 
-function placeAway(minD, taken, forbid) {
+function placeAway(minD, taken, forbid, angOff) {
   var p = G.player, md = Math.max(5.2, minD || 0);
   var i, j, x, z, a, r, ok;
   for (i = 0; i < 160; i++) {
-    a = Math.random() * 6.283; r = rnd(md, md + 2.4);
+    a = Math.random() * 6.283 + (angOff || 0); r = rnd(md, md + 2.4);
     x = p.x + Math.cos(a) * r; z = p.z + Math.sin(a) * r;
     if (x < -CFG.ax + 1.2 || x > CFG.ax - 1.2 || z < -CFG.az + 1.8 || z > CFG.az - 1.2) continue;
-    if (dist2(x, z, p.x, p.z) < md * md * 0.96) continue;
-    if (forbid && dist2(x, z, forbid.x, forbid.z) < 9) continue;
+    if (dist2(x, z, p.x, p.z) < md * 0.96) continue;
+    if (forbid && dist2(x, z, forbid.x, forbid.z) < 3) continue;
     ok = true;
     for (j = 0; j < G.nodes.length; j++) {
       if (G.nodes[j].dead) continue;
@@ -1429,25 +1436,27 @@ function placeAway(minD, taken, forbid) {
     if (ok && groundAt(x, z) >= 1) return { x: x, z: z };
   }
   /* fallback: walk toward the map centre in small steps so a clamp can never pull it back onto the player */
-  var ca = Math.atan2(-p.z, -p.x);
-  for (i = 0; i < 40; i++) {
-    a = ca + (i - 20) * 0.16;
+  var ca = Math.atan2(-p.z, -p.x) + (angOff || 0);
+  for (i = 0; i < 60; i++) {
+    a = ca + (i - 30) * 0.11;
     x = clamp(p.x + Math.cos(a) * md, -CFG.ax + 1.2, CFG.ax - 1.2);
     z = clamp(p.z + Math.sin(a) * md, -CFG.az + 1.8, CFG.az - 1.2);
-    if (dist2(x, z, p.x, p.z) >= md * md * 0.9) return { x: x, z: z };
+    if (dist2(x, z, p.x, p.z) < md * 0.94) continue;
+    if (forbid && dist2(x, z, forbid.x, forbid.z) < 3) continue;
+    return { x: x, z: z };
   }
   return { x: clamp(p.x * 0.15, -CFG.ax + 1.5, CFG.ax - 1.5), z: clamp(p.z * 0.15, -CFG.az + 2, CFG.az - 2) };
 }
 
 function spawnNote() {
-  var s = placeAway(5.6);
+  var s = placeAway(5.6, null, null, 0);
   G.note = { x: s.x, z: s.z, y: groundAt(s.x, s.z), taken: false, bob: Math.random() * 6 };
 }
 function spawnPickup() {
   G.pickups = [];
   var id = PICKUP_BY_ZONE[G.zone];
   if (!id) return;
-  var s = placeAway(5.2, null, (G.note && !G.note.taken) ? G.note : null);
+  var s = placeAway(5.2, null, (G.note && !G.note.taken) ? G.note : null, 1.15);
   G.pickups.push({ id: id, x: s.x, z: s.z, y: groundAt(s.x, s.z), taken: false, bob: Math.random() * 6 });
 }
 
@@ -2347,7 +2356,7 @@ function buildRegionWorld() {
     B.add(S.md.box, 'stone', m4model(rx, ry2 + 0.14, rz, i * 0.9, 0.42, 0.28, 0.36), hex('#5e605c'));
   }
   /* far forest ring: hides the map edge and gives depth */
-  var ringLayers = OPT.far ? 3 : 1;
+  var ringLayers = (OPT.far && (OPT.qv | 0) >= 2) ? 3 : 1;
   for (var L2 = 0; L2 < ringLayers; L2++) {
     var rad = 14.5 + L2 * 7.5, cnt = Math.round(48 - L2 * 10);
     for (i = 0; i < cnt; i++) {
@@ -2829,9 +2838,9 @@ function buildSettings() {
     '<div class="srow"><div class="sl"><b>' + t('musicL') + '</b></div>' +
     '<button class="tgl' + (MUSIC_ON ? ' on' : '') + '" data-tgl="music" aria-label="music"></button></div>' +
 
-    '<div class="srow"><div class="sl"><b>' + (LANG === 'en' ? 'High quality' : 'جودة عالية') + '</b><small>' +
-    (LANG === 'en' ? 'Shadows and colour grade. Turn off if it stutters' : 'الظل وتدرج الألوان. اقفلها لو الجهاز تقل') + '</small></div>' +
-    '<button class="tgl' + (OPT.q ? ' on' : '') + '" data-tgl="q" aria-label="quality"></button></div>' +
+    '<div class="srow"><div class="sl"><b>' + 'الجودة' + '</b><small>' +
+    ['خفيف: رندر أقل و30 إطار', 'متوسط: رندر أقل', 'عالي: ظل ووهج ودقة كاملة'][Math.max(0, Math.min(2, OPT.qv | 0))] + '</small></div>' +
+    '<button class="qbtn" data-qv="1">' + ['خفيف', 'متوسط', 'عالي'][Math.max(0, Math.min(2, OPT.qv | 0))] + '</button></div>' +
     '<div class="srow"><div class="sl"><b>' + (LANG === 'en' ? 'Fog' : 'الضباب') + '</b><small>' +
     (LANG === 'en' ? 'Turn off for speed' : 'اقفله لو الجهاز تقل') + '</small></div>' +
     '<button class="tgl' + (OPT.fog ? ' on' : '') + '" data-tgl="fog" aria-label="fog"></button></div>' +
@@ -2845,6 +2854,13 @@ function buildSettings() {
     (LANG === 'en' ? 'Applies on the next level' : 'بيتطبق في المرحلة الجاية') + '</small></div>' +
     '<button class="tgl' + (OPT.far ? ' on' : '') + '" data-tgl="far" aria-label="far"></button></div>';
   host.onclick = function (e) {
+    var qb = e.target.closest('[data-qv]');
+    if (qb) {
+      OPT.qv = ((OPT.qv | 0) + 2) % 3;
+      OPT.q = OPT.qv > 0 ? 1 : 0;
+      saveOpt(); applyOpt(); buildSettings();
+      return;
+    }
     var lb = e.target.closest('[data-lang]');
     if (lb) { setLang(lb.getAttribute('data-lang')); return; }
     var tb = e.target.closest('[data-tgl]');
@@ -2917,8 +2933,8 @@ function applyLang(save) {
 
 /* ---------- input ---------- */
 var input = { x: 0, y: 0, mag: 0, keys: {} };
-var stick = { zone: null, base: null, knob: null, active: false, id: null, cx: 0, cy: 0, R: 63 };
-var BASE_X = 20;
+var stick = { zone: null, base: null, knob: null, active: false, id: null, cx: 0, cy: 0, R: 78 };
+var BASE_X = 24;
 function initStick() {
   stick.zone = document.getElementById('stickZone');
   stick.base = document.getElementById('stickBase');
@@ -2971,7 +2987,7 @@ function resetStick() {
 function updateStick(x, y) {
   var dx = x - stick.cx, dy = y - stick.cy;
   var d = Math.sqrt(dx * dx + dy * dy);
-  var max = stick.R - 14;
+  var max = stick.R - 35;
   if (d > max) { dx = dx / d * max; dy = dy / d * max; d = max; }
   stick.knob.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
   var nx = dx / max, ny = dy / max;
@@ -3404,7 +3420,8 @@ function update(dt) {
     p.moving = true;
   } else { p.moving = false; p.vx = 0; p.vz = 0; p.walk += dt * 1.2; }
   /* the camera drifts back behind the player a second after the last touch, walking or standing */
-  G.cam.yaw += angDiff(p.face, G.cam.yaw) * Math.min(1, dt * 2.6);
+  var _dy = angDiff(p.face, G.cam.yaw);
+  if (Math.abs(_dy) > 0.22) G.cam.yaw += (_dy - (0.22 * Math.sign(_dy))) * Math.min(1, dt * 2.6);
   if (!VOXEL_MODE) {
     for (var i3 = 0; i3 < G.nodes.length; i3++) {
       var n3 = G.nodes[i3];
@@ -4300,7 +4317,7 @@ function render() {
     var nd2 = G.nodes[i];
     if (nd2.dead || !nd2.mesh) continue;
     var ddx = nd2.x - p.x, ddz = nd2.z - p.z;
-    if (ddx * ddx + ddz * ddz > 1156) continue;
+    if (ddx * ddx + ddz * ddz > ((OPT.qv | 0) >= 2 ? 1156 : 484)) continue;
     for (var mi = 0; mi < nd2.mesh.length; mi++) {
       var mm = nd2.mesh[mi];
       var ml2 = MAT_LIGHT[mm.mat] || null;
@@ -5004,6 +5021,7 @@ function init() {
 var lastT = 0;
 function loop(ts) {
   if (!lastT) lastT = ts;
+  if ((OPT.qv | 0) === 0 && ts - lastT < 32) { requestAnimationFrame(loop); return; }
   var dt = (ts - lastT) / 1000;
   lastT = ts;
   if (dt > 0.08) dt = 0.08;
