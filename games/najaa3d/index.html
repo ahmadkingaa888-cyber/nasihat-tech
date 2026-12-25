@@ -701,7 +701,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-25-1434';
+var BUILD = 'nj3-2026-12-25-1442';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -1405,7 +1405,7 @@ function freeSpot(minD, taken) {
   return { x: rnd(-CFG.ax + 2, CFG.ax - 2), z: rnd(-CFG.az + 3, CFG.az - 3) };
 }
 
-function placeAway(minD, taken) {
+function placeAway(minD, taken, forbid) {
   var p = G.player, md = Math.max(5.2, minD || 0);
   var i, j, x, z, a, r, ok;
   for (i = 0; i < 160; i++) {
@@ -1413,6 +1413,7 @@ function placeAway(minD, taken) {
     x = p.x + Math.cos(a) * r; z = p.z + Math.sin(a) * r;
     if (x < -CFG.ax + 1.2 || x > CFG.ax - 1.2 || z < -CFG.az + 1.8 || z > CFG.az - 1.2) continue;
     if (dist2(x, z, p.x, p.z) < md * md * 0.96) continue;
+    if (forbid && dist2(x, z, forbid.x, forbid.z) < 9) continue;
     ok = true;
     for (j = 0; j < G.nodes.length; j++) {
       if (G.nodes[j].dead) continue;
@@ -1446,7 +1447,7 @@ function spawnPickup() {
   G.pickups = [];
   var id = PICKUP_BY_ZONE[G.zone];
   if (!id) return;
-  var s = placeAway(5.2);
+  var s = placeAway(5.2, null, (G.note && !G.note.taken) ? G.note : null);
   G.pickups.push({ id: id, x: s.x, z: s.z, y: groundAt(s.x, s.z), taken: false, bob: Math.random() * 6 });
 }
 
@@ -2100,10 +2101,10 @@ function addTree(B, S, R, x, z, y, seed, sMul) {
     for (i = 0; i < 4; i++) {
       a = seed + i * 1.9;
       var bh = trunkH * (0.55 + i * 0.12);
-      B.add(S.md.cyl6, 'bark', m4model(x, y + bh, z, 0, 0.07 * s, 0.9 * s, 0.07 * s), shade(barkC, 0.95 + i * 0.04));
-      B.add(S.md.cyl6, 'bark', m4seg(x, y + bh, z, x + Math.cos(a) * 0.9 * s, y + bh + 0.75 * s, z + Math.sin(a) * 0.9 * s, 0.055 * s), shade(barkC, 1.05));
+      B.add(S.md.cyl6, 'bark', m4model(x, y + bh, z, 0, 0.085 * s, 0.9 * s, 0.085 * s), shade(barkC, 1.42 + i * 0.06));
+      B.add(S.md.cyl6, 'bark', m4seg(x, y + bh, z, x + Math.cos(a) * 0.9 * s, y + bh + 0.75 * s, z + Math.sin(a) * 0.9 * s, 0.075 * s), shade(barkC, 1.55 + i * 0.05));
     }
-    if (kind === 'charred') B.add(S.md.sphereLo, 'leaf', m4model(x, y + trunkH * 0.7, z, seed, 0.5 * s, 0.4 * s, 0.5 * s), shade(leafC, 0.8));
+    if (kind === 'charred') B.add(S.md.sphereLo, 'bark', m4model(x, y + trunkH * 0.7, z, seed, 0.5 * s, 0.4 * s, 0.5 * s), shade(barkC, 1.2));
     return;
   }
   if (kind === 'cactus') {
@@ -4015,17 +4016,20 @@ function drawEnemyModel(e) {
 function drawNote() {
   var n = G.note;
   if (!n || n.taken) return;
-  var bob = Math.sin(G.time * 3 + n.bob) * 0.1;
-  part(SH.cyl8, n.x, (n.y || 0) + 0.05, n.z, 0, 0.06, 0.9, 0.06, 'bark', hex('#8a5a2b'));
-  part(SH.box, n.x, (n.y || 0) + 1.0 + bob, n.z, Math.sin(G.time) * 0.3, 0.42, 0.03, 0.32, 'cloth', hex('#f4f0e6'));
+  var sway = Math.sin(G.time * 1.6 + n.bob) * 0.14;
+  var ny = n.y || 0;
+  part(SH.cyl8, n.x, ny + 0.05, n.z, 0, 0.055, 1.25, 0.055, 'bark', hex('#8a5a2b'));
+  part(SH.box, n.x, ny + 1.24, n.z, 0.5, 0.30, 0.05, 0.05, 'bark', hex('#8a5a2b'));
+  part(SH.box, n.x + 0.16, ny + 1.02, n.z, sway, 0.46, 0.34, 0.02, 'cloth', hex('#efe9d8'));
+  part(SH.box, n.x + 0.16, ny + 1.02, n.z + 0.012, sway, 0.34, 0.04, 0.012, 'cloth', hex('#b9ae95'));
 }
 function drawPickupItem(pk) {
   if (!pk || pk.taken) return;
   var bob = Math.sin(G.time * 3.4 + pk.bob) * 0.1;
   var y = pk.y || 0;
-  part(SH.cyl8, pk.x, y + 0.04, pk.z, 0, 0.22, 0.05, 0.22, 'metal', hex('#d8b25a'));
-  part(SH.cyl8, pk.x, y + 0.45 + bob * 0.5, pk.z, 0, 0.03, 0.42, 0.03, 'bark', hex('#8a5a2b'));
-  part(SH.sphereLo, pk.x, y + 0.78 + bob * 0.5, pk.z, 0, 0.085, 0.085, 0.085, 'metal', hex('#ffe08a'));
+  part(SH.box, pk.x, y + 0.17 + bob * 0.35, pk.z, 0.35, 0.34, 0.30, 0.26, 'bark', hex('#7a5636'));
+  part(SH.box, pk.x, y + 0.33 + bob * 0.35, pk.z, 0.35, 0.36, 0.045, 0.28, 'metal', hex('#d8b25a'));
+  part(SH.box, pk.x, y + 0.17 + bob * 0.35, pk.z, 0.35, 0.055, 0.31, 0.27, 'metal', hex('#c09a48'));
 }
 function drawCampfire() {
   var cf = G.campfire;
