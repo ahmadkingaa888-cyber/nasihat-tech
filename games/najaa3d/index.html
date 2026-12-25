@@ -502,7 +502,7 @@ var VS = [
   'vSC=uLightVP*wp;',
   'float fogLen=max(0.0,length(wp.xyz-uCam)-9.0);',
   'float fogH=clamp(1.28-(wp.y-uCam.y)*0.16,0.55,1.45);',
-  'vFog=clamp(fogLen*uFogD*fogH,0.0,0.80);',
+  'vFog=clamp(fogLen*uFogD*fogH,0.0,0.62);',
   'gl_Position=uMVP*vec4(aPos,1.0);}'
 ].join('\n');
 var FS = [
@@ -542,11 +542,11 @@ var FS = [
   '  vec2 P=vWP.xz;',
   '  float n1=vn(P*0.55)*0.62+vn(P*1.9)*0.38;',
   '  base*=mix(0.82,1.14,n1);',
-  '  base=mix(base,base*vec3(1.14,1.04,0.72),smoothstep(0.60,0.86,vn(P*0.31+3.7))*0.50);',
+  '  base=mix(base,base*vec3(1.10,1.03,0.80),smoothstep(0.58,0.88,vn(P*0.45+3.7))*0.22);',
   '  float dp=min(segD(P,uP0.xy,uP0.zw),min(segD(P,uP1.xy,uP1.zw),segD(P,uP2.xy,uP2.zw)));',
   '  float wd=uPathW*(0.80+0.40*vn(P*2.4));',
   '  float pm=1.0-smoothstep(wd*0.55,wd,dp);',
-  '  base=mix(base,uDirt*(0.84+0.30*vn(P*3.1)),pm*0.88);',
+  '  base=mix(base,uDirt*(0.84+0.30*vn(P*3.1)),pm*0.70);',
   '}',
   'float sf=shadowFactor();',
   'vec3 litC=base*vLit*mix(0.70,1.0,sf);',
@@ -700,7 +700,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-25-1340';
+var BUILD = 'nj3-2026-12-25-1416';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -745,7 +745,7 @@ function noiseFill(x, size, base, spots, dark, light) {
 }
 var MAT_LIGHT = {
   bark:  { spec: 0.06, shine: 14, bump: 1.0 },   /* matte timber, strong grain */
-  leaf:  { spec: 0.10, shine: 18, bump: 0.5 },
+  leaf:  { spec: 0.26, shine: 26, bump: 0.5 },
   grass: { spec: 0.07, shine: 16, bump: 0.9 },
   dirt:  { spec: 0.05, shine: 12, bump: 0.8 },
   stone: { spec: 0.34, shine: 30, bump: 1.0 },   /* rough stone, cracks catch light */
@@ -981,7 +981,7 @@ var TX = {
     start: 'ابدأ',
     titleSmall: 'اسحب على شمال الشاشة عشان تمشي<br>دوس على الزرار الأحمر عشان تضرب',
     day: 'اليوم %1', phaseDay: 'نهار', phaseNight: 'ليل',
-    notesChip: 'أوراق %1/%2', levelLbl: 'المرحلة %1/%2 · %3',
+    notesChip: 'ملاحظات %1/%2', levelLbl: 'المرحلة %1/%2 · %3',
     attack: 'اضرب', craft: 'صناعة',
     deadTitle: 'متت',
     deadLine: 'المرحلة هتبدأ من الأول، وكل اللي جمعته معاك.',
@@ -989,7 +989,7 @@ var TX = {
     restartAll: 'أو ابدأ اللعبة كلها من الأول',
     startOver: 'من الأول',
     statDays: 'يوم عشتهم', statKills: 'وحش قتلتهم', statRes: 'موارد جمعتها',
-    statDaysShort: 'يوم', statKillsShort: 'وحش', statNotesShort: 'أوراق',
+    statDaysShort: 'يوم', statKillsShort: 'وحش', statNotesShort: 'ملاحظات',
     zoneDone: 'خلصت المرحلة %1',
     bannerPortal: 'البوابة فتحت، ادخل للمرحلة الجاية',
     menuTitle: 'القائمة',
@@ -1946,9 +1946,9 @@ function shapes() {
 }
 
 var REG_SURF = {
-  forest: { tex: 'grass', tint: '#6a6450', rock: '#6a6c68', bark: '#3f3227', leaf: '#37463a' },
-  mud: { tex: 'dirt', tint: '#8a6d4c', rock: '#6d6459', bark: '#3f2f22', leaf: '#5c5a3a' },
-  village: { tex: 'ash', tint: '#8f867c', rock: '#7a726a', bark: '#3a2f28', leaf: '#4a4038' },
+  forest: { tex: 'grass', tint: '#5c5a44', rock: '#616461', bark: '#3f3227', leaf: '#37463a' },
+  mud: { tex: 'dirt', tint: '#6d563a', rock: '#635b51', bark: '#3f2f22', leaf: '#4e4c32' },
+  village: { tex: 'ash', tint: '#57514c', rock: '#6a635c', bark: '#3a2f28', leaf: '#443b34' },
   desert: { tex: 'sand', tint: '#d0aa78', rock: '#9a7a52', bark: '#6b5a3a', leaf: '#6f8a3a' },
   swamp: { tex: 'swamp', tint: '#6f8a6a', rock: '#5c6a60', bark: '#4a4230', leaf: '#3f6a4a' },
   snow: { tex: 'snow', tint: '#e8f2f8', rock: '#8a9aa8', bark: '#4a5058', leaf: '#a8c4d4' },
@@ -2304,12 +2304,13 @@ function buildRegionWorld() {
   /* dark-fantasy dressing: torches, crosses, cart, barrels, rubble */
   G.torches = [];
   var dressOn = OPT.debris;
-  var torchSpots = [[-6.2, -3.6], [6.4, -5.2], [0.4, 6.2]];
+  var torchSpots = [[-8.6, -2.2], [8.4, -4.4], [-7.4, 5.4]];
   for (i = 0; i < torchSpots.length; i++) {
     var tsx = torchSpots[i][0], tsz = torchSpots[i][1], tsy = groundAt(tsx, tsz);
     B.add(S.md.cyl8, 'bark', m4model(tsx, tsy + 1.0, tsz, 0, 0.075, 2.0, 0.075), hex('#3a2c20'));
     B.add(S.md.cyl8, 'metal', m4model(tsx, tsy + 1.9, tsz, 0, 0.13, 0.16, 0.13), hex('#4a4a50'));
-    B.add(S.md.cone, 'lava', m4model(tsx, tsy + 2.14, tsz, 0, 0.17, 0.34, 0.17), [1.15, 0.8, 0.45]);
+    B.add(S.md.cone, 'lava', m4model(tsx, tsy + 2.16, tsz, 0, 0.14, 0.46, 0.14), [1.45, 1.0, 0.55]);
+    B.add(S.md.cone, 'lava', m4model(tsx, tsy + 2.34, tsz, 0, 0.075, 0.26, 0.075), [1.9, 1.5, 0.95]);
     G.torches.push({ x: tsx, z: tsz, y: tsy + 1.5 });
   }
   var deb = [[-5.4, -7.6, 0.3], [4.6, -8.4, -0.2], [-8.2, 2.2, 1.1], [7.4, 3.6, -0.7]];
@@ -2447,13 +2448,14 @@ function placeBlock() {
 }
 function digBlock() { return false; }
 /* ================= i18n + weapons + crafting + audio + settings + input ================= */
+/* the game is Arabic-only for players: no stored setting and no device locale can switch it */
 var LANG = 'ar';
-try { var _sl = localStorage.getItem('najaa_lang'); if (_sl === 'en') LANG = 'en'; } catch (e) { }
+try { if (localStorage.getItem('najaa_lang') !== 'ar') localStorage.setItem('najaa_lang', 'ar'); } catch (e) { }
 TX.ar.build = 'ابني'; TX.en.build = 'Build';
 TX.ar.stoneWord = 'حجر'; TX.en.stoneWord = 'Stone';
 TX.ar.woodWord = 'خشب'; TX.en.woodWord = 'Wood';
 TX.ar.killWord = 'قتل'; TX.en.killWord = 'kills';
-TX.ar.notesShort = 'أوراق'; TX.en.notesShort = 'notes';
+TX.ar.notesShort = 'ملاحظات'; TX.en.notesShort = 'notes';
 TX.ar.noBlocks = 'معندكش بلوك تحطه'; TX.en.noBlocks = 'No blocks to place';
 TX.ar.titleP = 'أخوك دخل الغابة ومخرجش.<br>عشر مناطق، كل واحدة عالم تاني.<br>اقطع خشب، احفر حجر، ابني، اصنع سلاحك، وعدّي الليل... واقرا اللي تلاقيه.';
 TX.en.titleP = 'Your brother walked into the forest and never came out.<br>Ten regions, each one its own world.<br>Cut wood, dig stone, build, make your weapon, survive the night... and read what you find.';
@@ -2810,11 +2812,6 @@ function buildSettings() {
   if (!host) return;
   var voiceOk = !!voice[langKey()];
   host.innerHTML =
-    '<div class="srow"><div class="sl"><b>' + t('language') + '</b></div>' +
-    '<div class="seg">' +
-    '<button data-lang="ar" class="' + (LANG === 'ar' ? 'on' : '') + '">العربية</button>' +
-    '<button data-lang="en" class="' + (LANG === 'en' ? 'on' : '') + '">English</button>' +
-    '</div></div>' +
     '<div class="srow"><div class="sl"><b>' + t('voiceL') + '</b><small>' +
     (voiceOk ? t('voiceHint') : t('voiceMissing')) + '</small></div>' +
     '<button class="tgl' + (VOICE_ON ? ' on' : '') + '" data-tgl="voice" aria-label="voice"></button></div>' +
@@ -2849,12 +2846,7 @@ function buildSettings() {
     }
   };
 }
-function setLang(l) {
-  if (l !== 'ar' && l !== 'en') return;
-  if (l === LANG) return;
-  LANG = l;
-  applyLang(true);
-}
+function setLang(l) { LANG = 'ar'; applyLang(true); }
 function applyLang(save) {
   if (save) { try { localStorage.setItem('najaa_lang', LANG); } catch (e) { } }
   document.documentElement.lang = LANG;
@@ -3019,7 +3011,8 @@ function goLandscape() {
 var rotateShownAt = 0, rotateDone = false;
 function checkRotate() {
   var h = document.getElementById('rotateHint');
-  if (!h) return;
+  if (h) { h.classList.remove('show'); h.style.display = 'none'; }
+  return;
   var portrait = window.innerHeight > window.innerWidth;
   var playing = (typeof G !== 'undefined') && G && G.state === 'playing';
   if (portrait && playing && !rotateShownAt && !rotateDone) rotateShownAt = Date.now();
@@ -3488,7 +3481,7 @@ function update(dt) {
   }
   if (p.hitT > 0) p.hitT -= dt;
   tickHut(dt);
-  if (G.hintAt && G.time > G.hintAt) { G.hintAt = 0; showBanner(t('bannerNoteHint'), 2.2); }
+  if (G.hintAt && G.time > G.hintAt) { G.hintAt = 0; }
 
   if (G.zone === 0 && !G.metStranger && G.time > 6) meetStranger();
   if (G.stranger) tickStranger(dt);
@@ -4203,7 +4196,10 @@ function render() {
   var sd = hex(R.skyDay || R.sky), sn = hex(R.sky);
   var sky = [sd[0] + (sn[0] - sd[0]) * nm, sd[1] + (sn[1] - sd[1]) * nm, sd[2] + (sn[2] - sd[2]) * nm];
   /* haze, not milk: pull the fog toward the sky hue and darken it so the far ground stops reading as a white plane */
-  fogCol = [fRaw[0] * 0.70 + sky[0] * 0.17, fRaw[1] * 0.70 + sky[1] * 0.17, fRaw[2] * 0.70 + sky[2] * 0.17];
+  var gtn = hex(regSurf().tint);
+  fogCol = [fRaw[0] * 0.55 + sky[0] * 0.09 + gtn[0] * 0.20,
+            fRaw[1] * 0.55 + sky[1] * 0.09 + gtn[1] * 0.20,
+            fRaw[2] * 0.55 + sky[2] * 0.09 + gtn[2] * 0.20];
   var L = regionLight();
   var sdir = sunDir();
   setLightMatrices();
@@ -4228,7 +4224,7 @@ function render() {
   gl.uniform3f(U.skyCol, L.sky[0], L.sky[1], L.sky[2]);
   gl.uniform3f(U.groundCol, L.gnd[0], L.gnd[1], L.gnd[2]);
   gl.uniform3f(U.fogCol, fogCol[0], fogCol[1], fogCol[2]);
-  gl.uniform1f(U.fogD, R.fogD * 0.8 * (OPT.fog ? 1 : 0.45));
+  gl.uniform1f(U.fogD, R.fogD * 0.34 * (OPT.fog ? 1 : 0.40));
   gl.uniform3f(U.cam, G.cam.x, G.cam.y, G.cam.z);
   if (U.dirt) {
     var sf0 = regSurf(), dt0 = hex(sf0.tint);
@@ -4236,7 +4232,7 @@ function render() {
     gl.uniform4f(U.p0, -5.6, 11.9, -2.6, 9.2);
     gl.uniform4f(U.p1, -2.6, 9.2, 0.4, 6.4);
     gl.uniform4f(U.p2, 0.4, 6.4, 2.6, 2.6);
-    gl.uniform1f(U.pathW, 1.15);
+    gl.uniform1f(U.pathW, 0.62);
   }
   gl.uniformMatrix4fv(U.lightVP, false, lightVP);
   gl.uniform1f(U.shadowOn, (shadow.ok && OPT.q) ? 1 : 0);
@@ -4298,6 +4294,13 @@ function render() {
     }
   }
   drawHut();
+  if (G.torches) for (var tg = 0; tg < G.torches.length; tg++) {
+    var tt = G.torches[tg];
+    if (dist2(tt.x, tt.z, G.player.x, G.player.z) > 26) continue;
+    var tf = 0.14 + 0.05 * Math.sin(G.time * 7.3 + tg * 2.1);
+    drawGlowAdd(tt.x, tt.y + 0.66, tt.z, 2.0, hex('#ffcf8c'), tf, true);
+    drawSoftQuad(tt.x, tt.y - 1.46, tt.z, 3.2, hex('#ffb35a'), 0.10 + 0.34 * nm);
+  }
   drawNote();
   for (i = 0; i < G.pickups.length; i++) drawPickupItem(G.pickups[i]);
   drawCampfire();
@@ -5124,6 +5127,7 @@ window.__dbg = {
     G.player.x = 0; G.player.z = 7; G.player.y = groundAt(0, 7); G.player.gy = G.player.y;
     G.cam = { yaw: -Math.PI / 2, x: 0, y: G.player.y + 3.4, z: 13 };
     spawnNote(); spawnPickup(); refreshHUD(true);
+    showBanner(t('bannerLevel', levelNo(), zName()), 2.6);
     return { zone: G.zone, name: zName(), tag: regionTag(), gy: G.player.y };
   },
   voxInfo: function () {
