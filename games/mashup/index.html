@@ -701,7 +701,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'ms-2026-12-25-13';
+var BUILD = 'ms-2026-12-25-14';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -6306,6 +6306,10 @@ setHudVisible = function (on) {
 };
 hutUse = function () { msInteract(); };
 addHutGeometry = function () { };
+/* الهالات الليلية (rim) كانت بتترسم كأسطوانة فاتحة حوالين كل وحش وبتخفي الموديل */
+drawEnemyRim = function () { };
+drawPlayerRim = function () { };
+
 buildHut = function () { G.hut = null; };
 goLandscape = function () { };
 placeBlock = function () { return false; };
