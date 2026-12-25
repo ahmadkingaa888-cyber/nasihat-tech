@@ -701,7 +701,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'ms-2026-12-25-15';
+var BUILD = 'ms-2026-12-25-16';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -3423,8 +3423,8 @@ function update(dt) {
   }
 
   var aspect = W / H, narrow = aspect > 0.52, wide = aspect > 1.15;
-  var dist = wide ? 5.5 : (narrow ? 6.9 : 6.1), free = dist;
-  var wantY = p.y + (wide ? 3.7 : (narrow ? 5.2 : 4.6));
+  var dist = wide ? 5.5 : (narrow ? 5.7 : 6.1), free = dist;
+  var wantY = p.y + (wide ? 3.7 : (narrow ? 4.8 : 4.6));
   if (G.camForce) { dist = free = G.camForce.dist; wantY = p.y + G.camForce.y; }
   var tx, tz, cgy;
   if (VOXEL_MODE) {
@@ -3901,7 +3901,7 @@ function drawEnemyModel(e) {
   var ca = Math.cos(f), sa = Math.sin(f);
   var hit = e.hitT > 0;
   var nmv = G.nightMix || 0;
-  var lit = 1.62 + 0.95 * nmv;
+  var lit = 2.05 + 0.62 * nmv;
   var body = hit ? [1, 1, 1] : shade(e.c1 || '#4a4238', lit);
   var dark = hit ? [1, 1, 1] : shade(e.c2 || '#2b2521', lit + 0.06);
   var glow = hex('#ff3a18');
@@ -5766,7 +5766,7 @@ function msPlayerModel(p) {
   var y0 = p.y + bob + jy;
   var ca = Math.cos(f), sa = Math.sin(f);
   function P(side, up, fwd) { return { x: p.x + ca * fwd - sa * side, y: y0 + up, z: p.z + sa * fwd + ca * side }; }
-  var skin = hex('#c9a07a'), cloth = hex('#41505a'), dark = hex('#252d34'), boot = hex('#1a1917');
+  var skin = hex('#e0b78c'), cloth = hex('#41505a'), dark = hex('#252d34'), boot = hex('#1a1917');
   var sw = p.moving ? Math.sin(p.walk) : Math.sin(G.time * 1.4) * 0.08;
   var ap = p.atk ? atkPose(p.atk) : { on: false, aR: 0 };
   var i;
@@ -5797,11 +5797,25 @@ function msPlayerModel(p) {
     }
   }
   drawMesh(SH.sphereLo, m4model(p.x, y0 + 1.64, p.z, f, 0.125, 0.135, 0.125), TEX.skin, skin);
-  drawMesh(SH.cylT, m4model(p.x, y0 + 1.68, p.z - ca * 0.02, f, 0.15, 0.15, 0.15), TEX.bark, hex('#2b2b27'));
+  drawMesh(SH.sphereLo, m4model(p.x + ca * 0.055, y0 + 1.60, p.z + sa * 0.055, f, 0.075, 0.062, 0.05), TEX.skin, shade(skin, 1.06));
+  drawMesh(SH.cylT, m4model(p.x, y0 + 1.775, p.z - ca * 0.02, f, 0.118, 0.105, 0.118), TEX.bark, hex('#464036'));
 }
+var __eye = false;
+var _drawMeshEye = drawMesh;
+drawMesh = function (mesh, model, tex, tint, alpha, soft, spec, shine, bump, gnd) {
+  if (__eye && tint && model && model.length >= 15 && tint[0] > 0.85 && (tint[1] < 0.45 || tint[2] > 0.8)) {
+    var k2 = 0.55;
+    model[0] *= k2; model[1] *= k2; model[2] *= k2;
+    model[4] *= k2; model[5] *= k2; model[6] *= k2;
+    model[8] *= k2; model[9] *= k2; model[10] *= k2;
+  }
+  return _drawMeshEye(mesh, model, tex, tint, alpha, soft, spec, shine, bump, gnd);
+};
 var _drawEnemyModel = drawEnemyModel;
 drawEnemyModel = function (e) {
+  __eye = true;
   _drawEnemyModel(e);
+  __eye = false;
   var ca = Math.cos(e.face), sa = Math.sin(e.face);
   if (e.isBot) {
     part(SH.box, e.x + ca * 0.42 - sa * 0.24, e.y + 1.06, e.z + sa * 0.42 + ca * 0.24, e.face, 0.09, 0.09, 0.66, 'metal', hex('#2b3038'));
