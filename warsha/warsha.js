@@ -248,7 +248,12 @@
 
   /* ---------- sticky rail shadow ---------- */
   if (chipsBox) {
-    var onScroll = function () { chipsBox.classList.toggle('stuck', chipsBox.getBoundingClientRect().top <= 1); };
+    var onScroll = function () {
+      var stickTop = parseFloat(getComputedStyle(chipsBox).top) || 0;
+      var stuck = chipsBox.getBoundingClientRect().top <= stickTop + 1;
+      chipsBox.classList.toggle('stuck', stuck);
+      document.body.classList.toggle('rail-stuck', stuck);
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }
@@ -267,4 +272,61 @@
     targets.forEach(function (t) { io.observe(t); });
     setTimeout(function () { targets.forEach(function (t) { t.classList.add('in'); }); }, 2500);
   }
+  /* ---------- marquee: أسماء العائلات تحت الهيرو ---------- */
+  (function marquee() {
+    var hero = document.querySelector('.hero');
+    if (!hero) return;
+    var items = fams.map(function (g) {
+      var h = g.querySelector('.famh h3');
+      return h ? { n: h.textContent.trim(), c: g.querySelectorAll('.pack').length } : null;
+    }).filter(Boolean);
+    if (!items.length) return;
+    var strip = document.createElement('div');
+    strip.className = 'marq';
+    strip.setAttribute('aria-hidden', 'true');
+    var track = document.createElement('div');
+    track.className = 'marq-t';
+    var one = items.map(function (x) { return '<i>' + x.n + ' <b>' + x.c + '</b></i>'; }).join('');
+    track.innerHTML = one + one;
+    strip.appendChild(track);
+    var wrap = hero.closest('.wrap') || hero;
+    wrap.parentNode.insertBefore(strip, wrap.nextSibling);
+  })();
+
+  /* ---------- خط التقدم فوق ---------- */
+  (function progress() {
+    var bar = document.createElement('div'), fill = document.createElement('i');
+    bar.className = 'prog'; bar.appendChild(fill);
+    document.body.appendChild(bar);
+    var queued = false;
+    function upd() {
+      queued = false;
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      var v = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
+      fill.style.setProperty('--p', v.toFixed(4));
+    }
+    window.addEventListener('scroll', function () {
+      if (!queued) { queued = true; requestAnimationFrame(upd); }
+    }, { passive: true });
+    window.addEventListener('resize', upd);
+    upd();
+  })();
+
+  /* ---------- الكارت بيتوهج تحت الصباع / الماوس ---------- */
+  var fine = window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  packs.forEach(function (p) {
+    if (fine) {
+      p.addEventListener('pointermove', function (e) {
+        var r = p.getBoundingClientRect();
+        p.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+        p.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+      }, { passive: true });
+    }
+    p.addEventListener('pointerdown', function () {
+      p.classList.add('lit');
+      clearTimeout(p._litT);
+      p._litT = setTimeout(function () { p.classList.remove('lit'); }, 700);
+    }, { passive: true });
+  });
+
 })();
