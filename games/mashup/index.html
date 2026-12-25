@@ -701,7 +701,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'ms-2026-12-25-14';
+var BUILD = 'ms-2026-12-25-15';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -5621,6 +5621,11 @@ part = function (shape, x, y, z, ry, sx, sy, sz, tex, col, rx, rz) {
     return _part(SH.sphereLo, x, y, z, 0, 0.035, 0.035, 0.035, tex, col);
   }
   return _part(shape, x, y, z, ry, sx, sy, sz, tex, col, rx, rz);
+};
+var _floatText = floatText;
+floatText = function (x, z, txt, color, h) {
+  if (typeof txt === 'string' && txt.charAt(0) === '-') txt = txt.slice(1);
+  return _floatText(x, z, txt, color, h);
 };
 var _spark = spark;
 spark = function (x, y, z, color, n) { return _spark(x, y, z, color, Math.min(n || 4, 3)); };
