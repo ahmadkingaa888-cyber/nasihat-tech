@@ -701,7 +701,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'ms-2026-12-25-07';
+var BUILD = 'ms-2026-12-25-08';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -5464,12 +5464,13 @@ function msBuildGraves() {
   for (i = 0; i < gs.length; i++) {
     var x = gs[i][0], z = gs[i][1], y = groundAt(x, z), ry = (i * 1.7) % 6.28;
     if (Math.abs(x) > CFG.ax - 1 || Math.abs(z) > CFG.az - 1) continue;
-    var st = hex('#454640');
-    B.add(S.md.box, 'stone', m4model(x, y + 0.44, z, ry, 0.48, 0.88, 0.17), shade(st, 0.92 + (i % 3) * 0.07));
-    B.add(S.md.box, 'stone', m4model(x, y + 0.90, z, ry, 0.56, 0.13, 0.24), shade(st, 1.06));
-    B.add(S.md.cyl8, 'dirt', m4model(x, y + 0.03, z, ry, 0.44, 0.05, 0.52), hex('#26261f'));
-    if (i % 2 === 0) B.add(S.md.box, 'stone', m4model(x, y + 0.58, z, ry, 0.34, 0.10, 0.06), shade(st, 0.62));
-    G.solids.push({ x: x, z: z, r: 0.44 });
+    var st = hex('#3e3f39');
+    /* قبر مسطح في الأرض: بلاطة نايمة + شاهدة قصيرة، مش بلوك واقف */
+    B.add(S.md.box, 'dirt', m4model(x, y + 0.02, z, ry, 0.95, 0.06, 0.58), hex('#211f19'));
+    B.add(S.md.box, 'stone', m4model(x, y + 0.08, z, ry, 0.78, 0.09, 0.44), shade(st, 0.95 + (i % 3) * 0.05));
+    B.add(S.md.box, 'stone', m4model(x - Math.sin(ry) * 0.34, y + 0.22, z - Math.cos(ry) * 0.34, ry, 0.30, 0.30, 0.10), shade(st, 0.80));
+    if (i % 3 === 0) B.add(S.md.box, 'stone', m4model(x - Math.sin(ry) * 0.34, y + 0.30, z - Math.cos(ry) * 0.34, ry, 0.10, 0.12, 0.06), shade(st, 0.6));
+    G.solids.push({ x: x, z: z, r: 0.30 });
   }
   G.graveMesh = B.upload();
 }
