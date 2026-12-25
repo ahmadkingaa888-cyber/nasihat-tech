@@ -83,6 +83,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
 #menuPanel{position:fixed;inset:0;z-index:21;background:#00000066;display:flex;align-items:center;justify-content:center;padding:16px}
 #menuPanel.hidden{display:none}
 #menuPanel .sheet{width:min(430px,94vw);max-height:90vh;overflow-y:auto}
+#buildStamp{margin-top:10px;text-align:center;font-size:11.5px;font-weight:700;color:#8d9a90;letter-spacing:.5px}
 #menuBody{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:2px}
 .menuRow{display:flex;align-items:center;justify-content:center;min-height:50px;width:100%;margin:0;padding:10px 8px;border-radius:12px;border:1px solid #6b5432;background:linear-gradient(#4b3a22,#2a2114);color:#f2e6cc;font-family:inherit;font-weight:800;font-size:15px;text-align:start}
 .menuRow:active{transform:scale(.98)}
@@ -308,8 +309,6 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
 
 <button id="musicBtn" aria-label="music">♪</button>
 <button id="gearBtn" aria-label="settings">⚙</button>
-<button id="camL" aria-label="rotate camera left">‹</button>
-<button id="camR" aria-label="rotate camera right">›</button>
 
 <div id="stickZone"><div id="stickBase"><div id="stickKnob"></div></div></div>
 
@@ -325,13 +324,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
   <span id="attackLbl">اضرب</span>
 </button>
 
-<button id="wpnPill"><span id="wpnName">فاس</span><span id="wpnPips"></span></button>
 <button id="useBtn"><span id="useLbl">افتح</span></button>
 
 <div id="menuPanel" class="hidden">
   <div class="sheet">
     <div class="sheetHead"><b id="menuTitle">القائمة</b><button id="closeMenu">×</button></div>
     <div id="menuBody"></div>
+    <div id="buildStamp"></div>
   </div>
 </div>
 
@@ -625,7 +624,8 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var OPT = { fog: 1, grain: 1, debris: 1, far: 1, autocam: 1 };
+var BUILD = 'nj3-2026-12-25-0345';
+var OPT = { fog: 1, grain: 1, debris: 1, far: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
   if (_o && _o.fog === 0) OPT.fog = 0;
@@ -1956,9 +1956,15 @@ function addTree(B, S, R, x, z, y, seed) {
   var barkC = hex(surf.bark), leafC = hex(surf.leaf);
   var kind = R.tree || 'pine';
   if (kind === 'pine' && seed % 4 === 3) kind = 'broad';
+  /* ground contact: sit on the lowest terrain under the trunk footprint and bury the base,
+     so nothing floats when the ground undulates */
+  var foot = 0.8 * s;
+  y = Math.min(y, groundAt(x + foot, z), groundAt(x - foot, z), groundAt(x, z + foot), groundAt(x, z - foot)) + 0.06;
   var trunkH = (kind === 'pine' || kind === 'cypress') ? 2.6 * s : 2.2 * s;
-  B.add(S.md.cylT, 'bark', m4model(x, y - 0.15, z, seed, 0.19 * s, trunkH, 0.19 * s), barkC);
-  B.add(S.md.cyl8, 'bark', m4model(x, y - 0.2, z, seed, 0.30 * s, 0.32 * s, 0.30 * s), shade(barkC, 0.92));
+  B.add(S.md.cylT, 'bark', m4model(x, y - 0.15, z, seed, 0.25 * s, trunkH, 0.25 * s), barkC);
+  B.add(S.md.cyl8, 'bark', m4model(x, y - 0.2, z, seed, 0.34 * s, 0.36 * s, 0.34 * s), shade(barkC, 0.92));
+  /* root flare: a wide low cone half-buried, so the trunk visibly widens into the soil */
+  B.add(S.md.cone, 'bark', m4model(x, y + 0.12, z, seed * 0.7, 0.62 * s, 0.95 * s, 0.62 * s), shade(barkC, 0.88));
   var i, a;
   if (kind === 'dead' || kind === 'charred') {
     for (i = 0; i < 4; i++) {
@@ -1978,7 +1984,7 @@ function addTree(B, S, R, x, z, y, seed) {
   }
   if (kind === 'cypress') {
     for (i = 0; i < 3; i++) {
-      B.add(S.md.cone, 'leaf', m4model(x, y + trunkH * (0.35 + i * 0.22), z, seed + i,
+      B.add(S.md.cone, 'leaf', m4model(x, y + trunkH * (0.22 + i * 0.22), z, seed + i,
         (0.95 - i * 0.22) * s, 1.5 * s, (0.95 - i * 0.22) * s), shade(leafC, 0.9 + i * 0.09));
     }
     return;
@@ -1986,10 +1992,10 @@ function addTree(B, S, R, x, z, y, seed) {
   if (kind === 'pine') {
     for (i = 0; i < 4; i++) {
       var rr = (1.45 - i * 0.29) * s;
-      B.add(S.md.cone, 'leaf', m4model(x, y + trunkH * 0.42 + i * 0.62 * s, z, seed + i * 0.7,
+      B.add(S.md.cone, 'leaf', m4model(x, y + trunkH * 0.24 + i * 0.62 * s, z, seed + i * 0.7,
         rr, 1.15 * s, rr), shade(leafC, 0.82 + i * 0.11));
     }
-    B.add(S.md.sphereLo, 'leaf', m4model(x, y + trunkH * 0.42 + 2.5 * s, z, seed, 0.34 * s, 0.3 * s, 0.34 * s), shade(leafC, 1.18));
+    B.add(S.md.sphereLo, 'leaf', m4model(x, y + trunkH * 0.24 + 2.5 * s, z, seed, 0.34 * s, 0.3 * s, 0.34 * s), shade(leafC, 1.18));
     return;
   }
   var blobs = [[0, 1.0, 0, 1.05], [0.46, 0.78, 0.28, 0.72], [-0.5, 0.82, -0.22, 0.68], [0.08, 1.32, -0.34, 0.62], [-0.12, 1.1, 0.42, 0.58]];
@@ -2092,14 +2098,16 @@ function buildRegionWorld() {
   for (n = 0; n < treeN; n++) {
     p = freeSpot(3.1); if (!p) continue;
     var y = groundAt(p.x, p.z);
-    addTree(B, S, R, p.x, p.z, y, n);
-    G.nodes.push({ kind: 'tree', x: p.x, z: p.z, y: y, r: 0.55, hp: 4, maxHp: 4, dead: false, shake: 0, seed: n });
+    var NBt = new Builder();
+    addTree(NBt, S, R, p.x, p.z, y, n);
+    G.nodes.push({ kind: 'tree', x: p.x, z: p.z, y: y, r: 0.42, hp: 4, maxHp: 4, dead: false, shake: 0, seed: n, mesh: NBt.upload() });
   }
   for (n = 0; n < 8; n++) {
     p = freeSpot(2.4); if (!p) continue;
     var ry2 = groundAt(p.x, p.z);
-    addRock(B, S, R, p.x, p.z, ry2, n);
-    G.nodes.push({ kind: 'rock', x: p.x, z: p.z, y: ry2, r: 0.6, hp: 5, maxHp: 5, dead: false, shake: 0, seed: n });
+    var NBr = new Builder();
+    addRock(NBr, S, R, p.x, p.z, ry2, n);
+    G.nodes.push({ kind: 'rock', x: p.x, z: p.z, y: ry2, r: 0.78, hp: 5, maxHp: 5, dead: false, shake: 0, seed: n, mesh: NBr.upload() });
   }
   for (n = 0; n < 11; n++) { p = freeSpot(1.8); if (p) addBush(B, S, R, p.x, p.z, groundAt(p.x, p.z), n); }
   for (n = 0; n < 13; n++) { p = freeSpot(1.4); if (p) addFern(B, S, R, p.x, p.z, groundAt(p.x, p.z), n * 1.7); }
@@ -2222,6 +2230,50 @@ function buildRegionWorld() {
   addHutGeometry(B);
   if (G.world) { for (i = 0; i < G.world.length; i++) { try { gl.deleteBuffer(G.world[i].mesh.vbo); gl.deleteBuffer(G.world[i].mesh.ibo); } catch (e) { } } }
   G.world = B.upload();
+  rebuildSolids();
+}
+
+/* solid colliders: every node that is still standing, plus the hut's walls */
+function rebuildSolids() {
+  var out = [], i, n;
+  for (i = 0; i < (G.nodes || []).length; i++) {
+    n = G.nodes[i];
+    if (n.dead) continue;
+    out.push({ x: n.x, z: n.z, r: (n.kind === 'tree' ? 0.40 : 0.80), node: n });
+  }
+  if (typeof hutExists === 'function' && hutExists()) {
+    var h = HUT, w = 0.22;
+    out.push({ x: h.x, z: h.z - h.hd, hw: h.hw + w, hd: w });
+    out.push({ x: h.x - h.hw, z: h.z, hw: w, hd: h.hd });
+    out.push({ x: h.x + h.hw, z: h.z, hw: w, hd: h.hd });
+    var dw = h.doorW;
+    out.push({ x: h.x - (h.hw + dw) / 2 - dw * 0.1, z: h.z + h.hd, hw: (h.hw - dw) / 2, hd: w });
+    out.push({ x: h.x + (h.hw + dw) / 2 + dw * 0.1, z: h.z + h.hd, hw: (h.hw - dw) / 2, hd: w });
+  }
+  G.solids = out;
+}
+
+/* push the player out of anything solid: circles for nodes, boxes for walls */
+function resolveSolids(p) {
+  var list = G.solids || [], pr = CFG.playerR, i, s2, dx, dz, d, min;
+  for (i = 0; i < list.length; i++) {
+    s2 = list[i];
+    dx = p.x - s2.x; dz = p.z - s2.z;
+    if (s2.hw !== undefined) {
+      if (Math.abs(dx) > s2.hw + pr || Math.abs(dz) > s2.hd + pr) continue;
+      var ox = s2.hw + pr - Math.abs(dx), oz = s2.hd + pr - Math.abs(dz);
+      if (ox < oz) p.x = s2.x + (dx < 0 ? -1 : 1) * (s2.hw + pr);
+      else p.z = s2.z + (dz < 0 ? -1 : 1) * (s2.hd + pr);
+    } else {
+      min = s2.r + pr;
+      if (Math.abs(dx) > min || Math.abs(dz) > min) continue;
+      d = Math.sqrt(dx * dx + dz * dz);
+      if (d >= min) continue;
+      if (d < 0.0001) { dx = 1; dz = 0; d = 1; }
+      p.x = s2.x + dx / d * min;
+      p.z = s2.z + dz / d * min;
+    }
+  }
 }
 
 function buildWorld() {
@@ -2629,9 +2681,7 @@ function buildSettings() {
     '<button class="tgl' + (VOICE_ON ? ' on' : '') + '" data-tgl="voice" aria-label="voice"></button></div>' +
     '<div class="srow"><div class="sl"><b>' + t('musicL') + '</b></div>' +
     '<button class="tgl' + (MUSIC_ON ? ' on' : '') + '" data-tgl="music" aria-label="music"></button></div>' +
-    '<div class="srow"><div class="sl"><b>' + (LANG === 'en' ? 'Camera follows you' : 'الكاميرا ترجع لوحدها') + '</b><small>' +
-    (LANG === 'en' ? 'Back behind you a second after you let go' : 'بترجع وراك بعد ثانية من غير لمس') + '</small></div>' +
-    '<button class="tgl' + (OPT.autocam ? ' on' : '') + '" data-tgl="autocam" aria-label="autocam"></button></div>' +
+
     '<div class="srow"><div class="sl"><b>' + (LANG === 'en' ? 'Fog' : 'الضباب') + '</b><small>' +
     (LANG === 'en' ? 'Turn off for speed' : 'اقفله لو الجهاز تقل') + '</small></div>' +
     '<button class="tgl' + (OPT.fog ? ' on' : '') + '" data-tgl="fog" aria-label="fog"></button></div>' +
@@ -2841,48 +2891,7 @@ window.addEventListener('resize', checkRotate);
 window.addEventListener('orientationchange', checkRotate);
 setInterval(checkRotate, 800);
 
-(function () {
-  var drag = null;
-  var block = { stickZone: 1, attackBtn: 1, jumpBtn: 1, craftBtn: 1, buildBtn: 1, weaponBtn: 1, gearBtn: 1, musicBtn: 1, camL: 1, camR: 1, useBtn: 1, menuPanel: 1, storePanel: 1, craftPanel: 1, setPanel: 1 };
-  function blocked(t) { while (t && t.id === undefined) t = t.parentNode; return t && block[t.id]; }
-  document.addEventListener('touchstart', function (e) {
-    if (e.touches.length !== 1) { drag = null; return; }
-    var t = e.target;
-    if (blocked(t)) { drag = null; return; }
-    var px = e.touches[0].clientX, py = e.touches[0].clientY, pad = 22;
-    if (px < pad || py < pad || px > window.innerWidth - pad || py > window.innerHeight - pad) { drag = null; return; }
-    drag = { x: px, y: py, moved: 0, live: false };
-  }, { passive: true });
-  document.addEventListener('touchmove', function (e) {
-    if (!drag || e.touches.length !== 1) return;
-    var dx = e.touches[0].clientX - drag.x;
-    if (Math.abs(dx) < 0.5) return;
-    drag.moved += Math.abs(dx);
-    drag.x = e.touches[0].clientX;
-    if (!drag.live) {
-      if (drag.moved < 16) return;      /* dead zone: a tap or a twitch must not move the camera */
-      drag.live = true;
-    }
-    G.cam.yaw -= dx * 0.0055;           /* calmer turn */
-    G.camManual = G.time;
-  }, { passive: true });
-  document.addEventListener('touchend', function () { drag = null; }, { passive: true });
-  function holdBtn(id, dir) {
-    var el = document.getElementById(id);
-    if (!el) return;
-    var timer = null;
-    function step() { G.cam.yaw += dir * 0.055; G.camManual = G.time; }
-    function down(e) { e.preventDefault(); step(); if (timer) clearInterval(timer); timer = setInterval(step, 16); }
-    function up() { if (timer) { clearInterval(timer); timer = null; } }
-    el.addEventListener('touchstart', down, { passive: false });
-    el.addEventListener('touchend', up);
-    el.addEventListener('touchcancel', up);
-    el.addEventListener('mousedown', down);
-    el.addEventListener('mouseup', up);
-    el.addEventListener('mouseleave', up);
-  }
-  holdBtn('camL', -1); holdBtn('camR', 1);
-})();
+/* camera is fully automatic now: no drag, no turn buttons */
 /* ================= combat + run control ================= */
 function showBanner(txt, secs) {
   G.banner.el.textContent = txt;
@@ -3101,8 +3110,12 @@ function hitNode(n) {
   }
   if (n.hp <= 0) {
     n.dead = true; n.respawn = 99999;
-    spark(n.x, 1.2, n.z, n.kind === 'tree' ? '#3f8a49' : '#8a949e', 12);
-    buildWorldKeepNodes();
+    /* a depleted node leaves the world: its mesh stops drawing and its collider goes */
+    spark(n.x, 1.2, n.z, n.kind === 'tree' ? '#3f8a49' : '#8a949e', 18);
+    spark(n.x, 0.6, n.z, n.kind === 'tree' ? '#7a5a32' : '#c0c8d0', 10);
+    beep(n.kind === 'tree' ? 130 : 190, 0.16, 'sawtooth', 0.03, 70);
+    if (navigator.vibrate) { try { navigator.vibrate(24); } catch (err) { } }
+    rebuildSolids();
   }
   refreshRecipes(); refreshHUD(true);
 }
@@ -3198,6 +3211,7 @@ function update(dt) {
   var v = stick.active ? { x: input.x, y: input.y, mag: input.mag } : keyVector();
   if (!v) v = { x: 0, y: 0, mag: 0 };
 
+  resolveSolids(p);
   var gy = groundAt(p.x, p.z);
   p.gy = gy;
   if (v.mag > 0.01) {
@@ -3244,7 +3258,7 @@ function update(dt) {
     p.moving = true;
   } else { p.moving = false; p.vx = 0; p.vz = 0; p.walk += dt * 1.2; }
   /* the camera drifts back behind the player a second after the last touch, walking or standing */
-  if (OPT.autocam && (!G.camManual || G.time - G.camManual > 1.0)) G.cam.yaw += angDiff(p.face, G.cam.yaw) * Math.min(1, dt * 2.2);
+  G.cam.yaw += angDiff(p.face, G.cam.yaw) * Math.min(1, dt * 2.6);
   if (!VOXEL_MODE) {
     for (var i3 = 0; i3 < G.nodes.length; i3++) {
       var n3 = G.nodes[i3];
@@ -4095,6 +4109,17 @@ function render() {
     var w = G.world[i];
     drawMesh(w.mesh, IDENTM, w.tex, w.tint, 1);
   }
+  /* resource nodes live in their own meshes, so a depleted one can leave the world */
+  for (i = 0; i < G.nodes.length; i++) {
+    var nd2 = G.nodes[i];
+    if (nd2.dead || !nd2.mesh) continue;
+    var ddx = nd2.x - p.x, ddz = nd2.z - p.z;
+    if (ddx * ddx + ddz * ddz > 1156) continue;
+    for (var mi = 0; mi < nd2.mesh.length; mi++) {
+      var mm = nd2.mesh[mi];
+      drawMesh(mm.mesh, IDENTM, mm.tex, mm.tint, 1);
+    }
+  }
   drawHut();
   drawNote();
   for (i = 0; i < G.pickups.length; i++) drawPickupItem(G.pickups[i]);
@@ -4618,7 +4643,7 @@ function nextZone() {
 /* ================= HUD ================= */
 var ui = {};
 function setHudVisible(on) {
-  var els = ['hud', 'stickZone', 'attackBtn', 'weaponBtn', 'craftBtn', 'buildBtn', 'musicBtn', 'gearBtn', 'bossBar', 'useBtn', 'wpnPill'];
+  var els = ['hud', 'stickZone', 'attackBtn', 'weaponBtn', 'craftBtn', 'buildBtn', 'musicBtn', 'gearBtn', 'bossBar', 'useBtn'];
   var mp = document.getElementById('menuPanel'); if (mp) mp.classList.add('hidden');
   els.forEach(function (id) {
     var e = document.getElementById(id);
@@ -4649,6 +4674,8 @@ function openMenu() {
     body.appendChild(b);
   });
   document.getElementById('menuTitle').textContent = t('menuTitle');
+  var bs = document.getElementById('buildStamp');
+  if (bs) bs.textContent = (LANG === 'en' ? 'build ' : 'نسخة ') + BUILD;
   document.getElementById('menuPanel').classList.remove('hidden');
 }
 
@@ -4718,9 +4745,6 @@ function init() {
   document.getElementById('noteClose').addEventListener('click', closeNote);
   document.getElementById('attackBtn').addEventListener('pointerdown', function (e) { e.preventDefault(); doHeavy(); });
   document.getElementById('gearBtn').addEventListener('click', function (e) { e.preventDefault(); openMenu(); });
-  document.getElementById('wpnPill').addEventListener('click', function (e) {
-    e.preventDefault(); cycleWeapon(); refreshWeaponBtn(); beep(340, 0.05, 'sine', 0.03, 420);
-  });
   /* the play screen keeps one big attack button; everything rare lives in the menu */
   ['jumpBtn', 'craftBtn', 'buildBtn', 'weaponBtn', 'musicBtn', 'camL', 'camR'].forEach(function (id) {
     var el = document.getElementById(id);
@@ -5026,5 +5050,21 @@ window.__dbg = {
 };
 
 init();
+
+/* ---- stale-build guard: a cached copy of the page checks a tiny version file and
+        reloads itself once if the deployed build is newer than what it is running ---- */
+(function () {
+  try {
+    if (typeof BUILD === 'undefined' || !window.fetch) return;
+    fetch('v.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+      return r.ok ? r.text() : '';
+    }).then(function (s) {
+      var v = (s || '').trim();
+      if (!v || v === BUILD) return;
+      if (location.search.indexOf('v=' + encodeURIComponent(v)) >= 0) return;
+      location.replace(location.pathname + '?v=' + encodeURIComponent(v) + '&t=' + Date.now());
+    }).catch(function () { });
+  } catch (e) { }
+})();
 </script>
 </body></html>
