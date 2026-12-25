@@ -685,7 +685,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-25-1322';
+var BUILD = 'nj3-2026-12-25-1324';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -3415,6 +3415,24 @@ function update(dt) {
     cgy = groundAt(tx, tz) + 1.25;
     if (cgy > wantY && cgy < wantY + 1.9) wantY = cgy;
   } else {
+    /* pull the camera in when a trunk, rock or wall sits between it and the player,
+       so the view never ends up inside a canopy */
+    var camR = 0.55, sol = G.solids || [];
+    for (var ci = 0; ci < 12; ci++) {
+      var fx = p.x - Math.cos(G.cam.yaw) * free, fz = p.z - Math.sin(G.cam.yaw) * free, blk = false;
+      for (var si = 0; si < sol.length; si++) {
+        var s4 = sol[si];
+        if (s4.hw !== undefined) {
+          if (Math.abs(fx - s4.x) < s4.hw + camR && Math.abs(fz - s4.z) < s4.hd + camR) { blk = true; break; }
+        } else {
+          var dx4 = fx - s4.x, dz4 = fz - s4.z, r4 = s4.r + camR;
+          if (dx4 * dx4 + dz4 * dz4 < r4 * r4) { blk = true; break; }
+        }
+      }
+      if (!blk) break;
+      free -= 0.6;
+      if (free < 2.4) { free = 2.4; break; }
+    }
     tx = p.x - Math.cos(G.cam.yaw) * free;
     tz = p.z - Math.sin(G.cam.yaw) * free;
   }
