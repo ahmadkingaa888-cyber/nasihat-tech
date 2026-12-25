@@ -700,7 +700,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-25-1416';
+var BUILD = 'nj3-2026-12-25-1420';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -4228,7 +4228,7 @@ function render() {
   gl.uniform3f(U.cam, G.cam.x, G.cam.y, G.cam.z);
   if (U.dirt) {
     var sf0 = regSurf(), dt0 = hex(sf0.tint);
-    gl.uniform3f(U.dirt, dt0[0] * 0.50 + 0.16, dt0[1] * 0.44 + 0.12, dt0[2] * 0.34 + 0.07);
+    gl.uniform3f(U.dirt, dt0[0] * 0.38 + 0.11, dt0[1] * 0.34 + 0.09, dt0[2] * 0.26 + 0.05);
     gl.uniform4f(U.p0, -5.6, 11.9, -2.6, 9.2);
     gl.uniform4f(U.p1, -2.6, 9.2, 0.4, 6.4);
     gl.uniform4f(U.p2, 0.4, 6.4, 2.6, 2.6);
