@@ -541,3 +541,50 @@ body.rail-stuck .railnav{opacity:1;visibility:visible}
 .mock .rv{opacity:1;transform:none}
 
 .pack .clist{position:relative;z-index:1}
+
+/* ---------- hero title: Plex at display size so «باكات» reads clean ---------- */
+h1{font-family:"Plex Arabic","Alexandria",sans-serif;font-weight:600;letter-spacing:-.008em}
+
+/* the dossier face lists real cases from pack 01 instead of grey bars */
+.packobj .flist{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+.packobj .flist li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:baseline;
+  padding-bottom:9px;border-bottom:1px solid rgba(255,255,255,.07)}
+.packobj .flist li:last-child{border-bottom:0;padding-bottom:0}
+.packobj .flist .fn{font-family:"Alexandria";font-size:9.5px;font-weight:600;color:var(--teal);letter-spacing:.04em}
+.packobj .flist b{display:block;font-family:"Alexandria";font-size:10.5px;font-weight:600;line-height:1.45;color:var(--ink)}
+.packobj .flist i{display:block;font-style:normal;font-size:9.5px;line-height:1.55;color:var(--muted);margin-top:2px}
+.packobj .fmeta{margin-top:auto;margin-inline-end:80px;padding-top:10px;font-family:"Alexandria";
+  font-size:9px;letter-spacing:.05em;color:var(--muted)}
+@media(max-width:899px){
+  .packobj .flist{gap:7px;margin-top:10px}
+  .packobj .flist li{padding-bottom:7px}
+  .packobj .flist b{font-size:10px}
+  .packobj .flist i{font-size:9px}
+  .packobj .fmeta{display:none}
+}
+
+/* counters: one row of four at every width, same order as desktop */
+@media(max-width:559px){
+  .hstats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .hstats>div{padding:11px 7px 12px;text-align:center}
+  .hstats dt{font-size:18px}
+  .hstats dd{font-size:10px;line-height:1.4;margin-top:6px}
+}
+
+/* the dossier's case list fills the card on desktop */
+@media(min-width:900px){
+  .packobj .flist{flex:1 1 auto;justify-content:space-between;padding-bottom:6px}
+  .packobj .flist li{padding-bottom:0;border-bottom:0}
+  .packobj .flist li+li{border-top:1px solid rgba(255,255,255,.07);padding-top:9px}
+}
+/* keep the marquee's edge fade narrow on phones so words are not half-hidden */
+@media(max-width:559px){
+  .marq{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+        mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+}
+
+/* more family names visible on a phone strip */
+@media(max-width:559px){
+  .marq i{padding-inline:12px;font-size:12px}
+  .marq i::after{margin-inline-start:12px}
+}
