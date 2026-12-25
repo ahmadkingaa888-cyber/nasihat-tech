@@ -701,7 +701,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'ms-2026-12-25-10';
+var BUILD = 'ms-2026-12-25-11';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -5452,7 +5452,7 @@ function msSpawnZombie() {
   var z = clamp(p.z + Math.sin(a) * r, -CFG.az + 1, CFG.az - 1);
   var kind = Math.random() < 0.45 ? 'skeleton' : (Math.random() < 0.18 ? 'brute' : 'walker');
   var e = spawnEnemy(kind, x, z);
-  if (kind === 'skeleton') { e.hp = e.maxhp = 24; e.speed = 2.1; e.dmg = 6; e.c1 = hex('#d8d2bc'); e.c2 = hex('#9a9482'); }
+  if (kind === 'skeleton') { e.hp = e.maxhp = 24; e.speed = 2.1; e.dmg = 6; e.h = 1.55; e.c1 = hex('#7d7663'); e.c2 = hex('#4a4636'); }
   return e;
 }
 
@@ -5797,10 +5797,16 @@ function msPlayerModel(p) {
 var _drawEnemyModel = drawEnemyModel;
 drawEnemyModel = function (e) {
   _drawEnemyModel(e);
+  var ca = Math.cos(e.face), sa = Math.sin(e.face);
   if (e.isBot) {
-    var ca = Math.cos(e.face), sa = Math.sin(e.face);
     part(SH.box, e.x + ca * 0.42 - sa * 0.24, e.y + 1.06, e.z + sa * 0.42 + ca * 0.24, e.face, 0.09, 0.09, 0.66, 'metal', hex('#2b3038'));
+    return;
   }
+  /* كسر شكل الأسطوانة: حزام عند الوسط وكتفين، عشان الوحش يبان كائن */
+  var big = e.type === 'brute' ? 1.12 : (e.type === 'boss' ? 1.75 : 1);
+  drawMesh(SH.cyl8, m4model(e.x, e.y + 0.90 * big, e.z, e.face, 0.235 * big, 0.09 * big, 0.175 * big), TEX.cloth, shade(e.c2 || '#2b2521', 0.55));
+  drawMesh(SH.cyl8, m4model(e.x, e.y + 1.40 * big, e.z, e.face, 0.315 * big, 0.13 * big, 0.215 * big), TEX.cloth, shade(e.c1 || '#4a4238', 1.05));
+  drawMesh(SH.sphereLo, m4model(e.x + ca * 0.05 * big, e.y + 1.72 * big, e.z + sa * 0.05 * big, e.face, 0.145 * big, 0.155 * big, 0.14 * big), TEX.bark, shade(e.c2 || '#2b2521', 0.9));
 };
 
 /* ---------------- 8) حلقة اللعب ---------------- */
