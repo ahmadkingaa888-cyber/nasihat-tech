@@ -700,7 +700,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-25-1334';
+var BUILD = 'nj3-2026-12-25-1340';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -1418,6 +1418,10 @@ function placeAway(minD, taken) {
     }
     for (var q = 0; q < G.props.length; q++) {
       if (dist2(x, z, G.props[q].x, G.props[q].z) < G.props[q].r + 1.1) { ok = false; break; }
+    }
+    for (var v = 0; v < (G.solids || []).length && ok; v++) {
+      var sd = G.solids[v], sr = (sd.r || Math.max(sd.hw || 0, sd.hd || 0)) + 0.9;
+      if (dist2(x, z, sd.x, sd.z) < sr) ok = false;
     }
     if (ok && groundAt(x, z) >= 1) return { x: x, z: z };
   }
@@ -3489,7 +3493,7 @@ function update(dt) {
   if (G.zone === 0 && !G.metStranger && G.time > 6) meetStranger();
   if (G.stranger) tickStranger(dt);
 
-  if (G.note && !G.note.taken && dist2(p.x, p.z, G.note.x, G.note.z) < 1.5) openNote();
+  if (G.note && !G.note.taken && dist2(p.x, p.z, G.note.x, G.note.z) < 1.9) openNote();
   for (var pk = 0; pk < G.pickups.length; pk++) {
     var pu = G.pickups[pk];
     if (!pu.taken && dist2(p.x, p.z, pu.x, pu.z) < 1.6) { takePickup(pu); break; }
