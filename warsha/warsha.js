@@ -137,6 +137,40 @@
     p.style.setProperty('--i', i % 6);
   });
 
+  /* ---------- every order label stays on one line ---------- */
+  /* لو العنوان طويل على الزرار، الزرار بيقصر نفسه لـ «اطلب باك 01» بدل ما ينزل تلات سطور. */
+  function fitLabel(a, shortText) {
+    var span = a.querySelector('span.bl');
+    if (!span) {
+      var node = null;
+      [].forEach.call(a.childNodes, function (n) { if (n.nodeType === 3 && n.textContent.trim()) node = n; });
+      var text = (node ? node.textContent : a.textContent).trim();
+      a.setAttribute('data-label', text);
+      if (!a.getAttribute('aria-label')) a.setAttribute('aria-label', text);
+      if (!a.getAttribute('title')) a.setAttribute('title', text);
+      span = document.createElement('span');
+      span.className = 'bl';
+      span.textContent = text;
+      if (node) a.replaceChild(span, node); else a.insertBefore(span, a.firstChild);
+    }
+    var full = a.getAttribute('data-label') || span.textContent;
+    span.textContent = full;
+    if (shortText && span.scrollWidth > span.clientWidth + 1) span.textContent = shortText;
+  }
+  function fitOrderLabels() {
+    packs.forEach(function (p) {
+      var a = p.querySelector('.pack-buy a.btn');
+      if (!a) return;
+      var num = p.querySelector('.pk');
+      var m = num ? num.textContent.match(/\d+/) : null;
+      fitLabel(a, m ? 'اطلب باك ' + m[0] : '');
+    });
+  }
+  fitOrderLabels();
+  var fitT;
+  window.addEventListener('resize', function () { clearTimeout(fitT); fitT = setTimeout(fitOrderLabels, 120); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitOrderLabels);
+
   /* ---------- inspector ---------- */
   var insp = document.getElementById('insp');
   var inspBody = insp ? insp.querySelector('.insp-body') : null;
@@ -174,7 +208,7 @@
       '<div class="pm">' + meta + '</div>' +
       '<div class="insp-cases"><h4><span>' + items.length + ' حالة</span><span>دوس على حالة تشوف سطرها</span></h4>' + cases + '</div>' +
       '<div class="insp-buy">' + (amountEl ? '<span class="amount">' + amountEl.innerHTML + '</span>' : '') +
-      (buyLink ? '<a class="btn" href="' + buyLink.getAttribute('href') + '" target="_blank" rel="noopener">' + buyLink.textContent.trim() +
+      (buyLink ? '<a class="btn" href="' + buyLink.getAttribute('href') + '" target="_blank" rel="noopener"><span class="bl">' + esc(buyLink.getAttribute('data-label') || buyLink.textContent.trim()) + '</span>' +
         '<svg class="ar" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>' : '') +
       '</div>';
     [].forEach.call(inspBody.querySelectorAll('.ic'), function (ic) {

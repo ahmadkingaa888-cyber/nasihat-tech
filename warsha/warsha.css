@@ -93,8 +93,8 @@
   .fam{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
   /* a two-pack family fills its row instead of hugging the right edge */
   .fam:has(> .pack:nth-of-type(2)):not(:has(> .pack:nth-of-type(3))){grid-template-columns:repeat(2,minmax(0,1fr))}
-  /* a family with one pack keeps a card-sized card instead of stretching the whole row */
-  .fam:has(> .pack:only-of-type){grid-template-columns:minmax(300px,345px)}
+  /* a lone pack sits in a card the same size as a two-pack row, right-aligned */
+  .fam:has(> .pack:only-of-type){grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
 .pack{display:flex;flex-direction:column;align-items:stretch;position:relative;padding:0;border:1px solid var(--rule-2);background:#fff;
@@ -115,8 +115,10 @@
 .pack-buy{margin-top:auto;margin-inline:-16px;padding:13px 16px 15px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--rule);background:#FCFCFA}
 .pack-buy .amount{font-family:"Alexandria";font-size:22px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
 .pack-buy .amount i{font-style:normal;font-size:11px;font-weight:400;color:var(--muted);margin-inline-start:4px}
-.pack-buy .btn{flex:1;justify-content:center;padding:11px 14px;font-size:13px;border-radius:2px;min-width:0}
+.pack-buy .btn{flex:1 1 auto;justify-content:center;padding:11px 14px;font-size:13px;border-radius:2px;
+  min-width:min(100%,max-content);white-space:nowrap}
 .pack-buy .btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pack-buy .btn .bl,.insp-buy .btn .bl{display:block;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pk-open{flex:none;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 11px;border:1px solid var(--rule-2);
   background:#fff;border-radius:2px;color:var(--teal);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;
   transition:background .2s,border-color .2s,color .2s}
@@ -158,7 +160,7 @@
 .insp-buy{margin-top:20px;padding-top:16px;border-top:1px solid var(--rule-2);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .insp-buy .amount{font-family:"Alexandria";font-size:26px;font-weight:600;line-height:1}
 .insp-buy .amount i{font-style:normal;font-size:11.5px;color:var(--muted);font-weight:400;margin-inline-start:5px}
-.insp-buy .btn{flex:1;justify-content:center;min-width:180px}
+.insp-buy .btn{flex:1 1 auto;justify-content:center;min-width:min(100%,max-content);white-space:nowrap}
 body.lock{overflow:hidden}
 
 /* ---------- what's inside a case ---------- */
@@ -223,6 +225,16 @@ body.lock{overflow:hidden}
   .packobj h3{font-size:17px}
   .packobj .stamp{width:56px;height:56px;bottom:12px;inset-inline-end:12px}
   .packobj .pg{margin-inline-end:64px}
+}
+
+/* narrow card at any viewport: price and order button share a row, the cases button
+   takes a full row of its own instead of squeezing the order label */
+.pack{container-type:inline-size}
+@container (max-width:400px){
+  .pack-buy{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
+  .pack-buy .amount{grid-column:1}
+  .pack-buy .btn{grid-column:2;padding:11px 10px}
+  .pack-buy .pk-open{grid-column:1/-1;justify-content:center;height:34px;font-size:11.5px;background:transparent;border-color:var(--rule-2);color:var(--teal)}
 }
 
 /* phone: keep the order button on one line, cases link drops to its own row */
