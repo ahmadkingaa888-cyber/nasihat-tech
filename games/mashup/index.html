@@ -701,7 +701,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'ms-2026-12-25-03';
+var BUILD = 'ms-2026-12-25-04';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -5464,7 +5464,7 @@ function msBuildGraves() {
   for (i = 0; i < gs.length; i++) {
     var x = gs[i][0], z = gs[i][1], y = groundAt(x, z), ry = (i * 1.7) % 6.28;
     if (Math.abs(x) > CFG.ax - 1 || Math.abs(z) > CFG.az - 1) continue;
-    var st = hex('#5c5e58');
+    var st = hex('#454640');
     B.add(S.md.box, 'stone', m4model(x, y + 0.44, z, ry, 0.48, 0.88, 0.17), shade(st, 0.92 + (i % 3) * 0.07));
     B.add(S.md.box, 'stone', m4model(x, y + 0.90, z, ry, 0.56, 0.13, 0.24), shade(st, 1.06));
     B.add(S.md.cyl8, 'dirt', m4model(x, y + 0.03, z, ry, 0.44, 0.05, 0.52), hex('#26261f'));
@@ -5480,7 +5480,7 @@ startRun = function () {
   _startRun();
   msReset();
   G.state = 'playing'; G.paused = false;
-  G.nightMix = 0.70;
+  G.nightMix = 0.64;
   G.phase = 'day'; G.phaseT = CFG.dayLen;
   G.player.hp = 100; G.player.maxhp = 100; G.player.hunger = 100;
   G.player.x = 0; G.player.z = 9; G.player.face = -Math.PI / 2;
@@ -6196,7 +6196,7 @@ die = function () {
   if (s3) s3.textContent = G.gathered || 0;
   var rb = document.getElementById('retryBtn'), rb2 = document.getElementById('restartBtn');
   if (rb) rb.textContent = 'العب تاني';
-  if (rb2) rb.textContent = 'من الأول خالص';
+  if (rb2) rb2.textContent = 'ابدا من الأول';
   setHudVisible(false);
 };
 
@@ -6212,6 +6212,8 @@ setHudVisible = function (on) {
   });
 };
 hutUse = function () { msInteract(); };
+addHutGeometry = function () { };
+buildHut = function () { G.hut = null; };
 goLandscape = function () { };
 placeBlock = function () { return false; };
 
