@@ -701,7 +701,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'ms-2026-12-25-16';
+var BUILD = 'ms-2026-12-25-17';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1 };
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -5499,6 +5499,23 @@ startRun = function () {
   var i;
   for (i = 0; i < 8; i++) msSpawnBot(i);
   for (i = 0; i < 3; i++) msSpawnZombie();
+  /* أول انطباع: أول وحوش الجولة مايبدأوش جوّه 6.5 متر من نقطة البداية */
+  for (i = 0; i < G.enemies.length; i++) {
+    var e0 = G.enemies[i];
+    if (!e0 || e0.isBot) continue;
+    var dx0 = e0.x - G.player.x, dz0 = e0.z - G.player.z;
+    if (Math.sqrt(dx0 * dx0 + dz0 * dz0) >= 6.5) continue;
+    for (var t0 = 0; t0 < 16; t0++) {
+      var a0 = (t0 === 0 && (dx0 || dz0)) ? Math.atan2(dz0, dx0) : Math.random() * 6.283;
+      var r0 = 9 + Math.random() * 3.5;
+      var nx0 = clamp(G.player.x + Math.cos(a0) * r0, -CFG.ax + 1.2, CFG.ax - 1.2);
+      var nz0 = clamp(G.player.z + Math.sin(a0) * r0, -CFG.az + 1.2, CFG.az - 1.2);
+      if (dist2(nx0, nz0, G.player.x, G.player.z) >= 42.25) {
+        e0.x = nx0; e0.z = nz0; e0.y = groundAt(nx0, nz0); e0.face = Math.atan2(G.player.z - nz0, G.player.x - nx0);
+        break;
+      }
+    }
+  }
   G.alive = 9;
   refreshWeaponBtn(); refreshRecipes(); refreshHUD(true);
   showBanner('الجولة بدأت', 2.2);
