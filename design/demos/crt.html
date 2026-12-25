@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>التلفزيون — تجربة تفاعلية | نصيحة تك</title>
+<meta name="description" content="تلفزيون قديم بيشتغل بخط أبيض وسكون وبثّ وثلاث قنوات. تجربة تفاعلية بملف HTML واحد بدون فريموورك — من أعمال نصيحة تك.">
+<meta name="theme-color" content="#04070b">
+<style>
+@font-face{font-family:"Alexandria";src:url(../fonts/alexandria-arabic-300-700.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Plex Arabic";src:url(../fonts/ibm-plex-sans-arabic-arabic-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Plex Arabic";src:url(../fonts/ibm-plex-sans-arabic-arabic-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFC}
+:root{--cyan:#22d3ee;--cyan2:#38bdf8;--amber:#ffd166;--head:#f2f7fc;--muted:#94a3b8}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#04070b;color:#dfe7ef;font-family:"Plex Arabic","Segoe UI",system-ui,sans-serif;
+  -webkit-tap-highlight-color:transparent;position:fixed;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));
+  background-image:radial-gradient(70% 50% at 50% 0%,#0b1622,#04070b 70%)}
+
+/* the glow the set throws into the dark room */
+body::before{content:"";position:fixed;left:50%;top:44%;width:140vw;height:64vh;transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse at 50% 50%,rgba(34,211,238,.18),rgba(56,189,248,.07) 44%,transparent 72%);
+  filter:blur(28px);pointer-events:none;z-index:0;opacity:0;transition:opacity .6s}
+body.tv-on::before{opacity:1}
+
+/* ---------- the set ---------- */
+.tv{position:relative;z-index:1;width:min(96vw,720px);filter:drop-shadow(0 44px 70px rgba(0,0,0,.8))}
+.tv::after{content:"";position:absolute;left:8%;right:8%;bottom:-14px;height:22px;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.85),transparent 70%);filter:blur(6px);z-index:-1}
+.body{position:relative;border-radius:22px;padding:clamp(10px,3vw,18px) clamp(10px,3vw,18px) 0;
+  background:linear-gradient(180deg,#2b3542 0%,#1d2631 34%,#141b24 100%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.14),inset 0 -3px 10px rgba(0,0,0,.6),
+             0 0 0 1px rgba(255,255,255,.05),0 0 0 6px rgba(8,12,18,.9)}
+.body::before{content:"";position:absolute;inset:6px;border-radius:18px;pointer-events:none;
+  background:linear-gradient(160deg,rgba(255,255,255,.06),transparent 40%)}
+
+/* screen */
+.screen{position:relative;border-radius:16px;overflow:hidden;background:#05090c;
+  aspect-ratio:4/3;box-shadow:inset 0 0 0 3px #0a0f14,inset 0 10px 30px rgba(0,0,0,.9),0 0 0 2px rgba(255,255,255,.04)}
+.glass{position:absolute;inset:0;overflow:hidden;background:#03060a;
+  border-radius:16px/13px;transform:scale(1.006);
+  box-shadow:inset 0 0 60px 18px rgba(0,0,0,.85),inset 0 0 14px rgba(0,0,0,.9)}
+.glass.flick{animation:flick 4.4s steps(1) infinite}
+@keyframes flick{0%,96%,100%{opacity:1}97%{opacity:.94}98%{opacity:.985}99%{opacity:.96}}
+
+/* the beam: a dot, a line, then the picture */
+#beam{position:absolute;left:50%;top:50%;width:100%;height:100%;transform:translate(-50%,-50%) scale(.012,.004);
+  background:radial-gradient(ellipse at 50% 50%,#ffffff,#d8f7ff 60%,#8fe9ff 100%);
+  opacity:0;transition:transform .22s ease-out,opacity .14s;z-index:6;pointer-events:none}
+.glass.booting #beam{opacity:1;transform:translate(-50%,-50%) scale(1,.006)}
+.glass.expanded #beam{transform:translate(-50%,-50%) scale(1,1);transition:transform .26s cubic-bezier(.2,.85,.3,1)}
+.glass.fading #beam{opacity:.12;transition:opacity .34s ease-out}
+.glass.collapsing #beam{opacity:1;transform:translate(-50%,-50%) scale(1,.006);transition:transform .2s ease-in}
+.glass.dark #beam{opacity:0;transform:translate(-50%,-50%) scale(.012,.004)}
+
+#noise{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .12s;z-index:4}
+#noise.on{opacity:.9}
+
+/* channels */
+.ch{position:absolute;inset:0;z-index:2;opacity:0;transition:opacity .18s;padding:clamp(12px,3.4vw,24px);
+  display:flex;flex-direction:column;color:#eafcff}
+.ch.active{opacity:1}
+.ch1{background:radial-gradient(120% 100% at 50% 0%,#0d3a4d,#061620 62%,#03080c 100%);justify-content:center;align-items:center;text-align:center}
+.ch1 .logo{font-family:"Alexandria","Plex Arabic",sans-serif;font-weight:600;font-size:clamp(30px,10vw,64px);
+  color:#eafeff;letter-spacing:-1px;line-height:1.1;
+  text-shadow:2px 0 rgba(255,60,90,.5),-2px 0 rgba(60,180,255,.5),0 0 26px rgba(34,211,238,.7)}
+.ch1 .sub{margin-top:clamp(6px,1.6vw,10px);font-size:clamp(11px,3vw,15px);color:#8fe6ff;letter-spacing:2px;
+  text-shadow:1px 0 rgba(255,60,90,.4),-1px 0 rgba(60,180,255,.4)}
+.ch1 .bars{display:flex;gap:6px;margin-top:clamp(10px,2.6vw,18px)}
+.ch1 .bars i{width:clamp(18px,5.4vw,34px);height:clamp(10px,3vw,16px);border-radius:2px;opacity:.85}
+.badge{position:absolute;top:clamp(10px,2.6vw,16px);inset-inline-start:clamp(10px,2.6vw,16px);
+  display:flex;align-items:center;gap:6px;font-size:clamp(9px,2.4vw,11px);color:#ffe6e6;letter-spacing:1px}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:#ff4d5e;box-shadow:0 0 8px #ff4d5e;animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.ticker{position:absolute;left:0;right:0;bottom:5px;height:clamp(22px,6.4vw,30px);background:rgba(3,10,14,.85);
+  border-top:1px solid rgba(34,211,238,.35);overflow:hidden;display:flex;align-items:center}
+.ticker div{white-space:nowrap;font-size:clamp(10px,2.9vw,13px);color:#bdf3ff;will-change:transform;
+  animation:run 18s linear infinite}
+@keyframes run{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+
+/* teletext channel */
+.ch2{background:#03121b;justify-content:flex-start;padding-top:clamp(14px,4vw,26px)}
+.tt-head{display:flex;align-items:center;justify-content:space-between;font-size:clamp(10px,2.8vw,12px);
+  color:#0a1016;background:#22d3ee;padding:3px 8px;border-radius:2px;letter-spacing:.5px;font-weight:600}
+.tt-body{margin-top:clamp(8px,2.4vw,14px);display:grid;gap:clamp(5px,1.6vw,9px);font-size:clamp(11px,3.2vw,15px)}
+.tt-row{display:flex;align-items:baseline;gap:6px;color:#ffe27a;text-shadow:1px 0 rgba(255,60,90,.35),-1px 0 rgba(60,180,255,.35)}
+.tt-row b{color:#7ff0ff;font-weight:600;white-space:nowrap}
+.tt-row i{flex:1;border-bottom:1px dotted rgba(255,226,122,.35);transform:translateY(-3px)}
+.tt-row span{white-space:nowrap}
+.tt-foot{margin-top:auto;font-size:clamp(9px,2.6vw,11.5px);color:#8fe6ff;letter-spacing:1px}
+
+/* no signal */
+.ch3{align-items:center;justify-content:center;background:transparent;z-index:5;pointer-events:none}
+.ch3 .ns{font-family:"Alexandria";font-size:clamp(16px,4.6vw,24px);color:#eafcff;letter-spacing:3px;
+  text-shadow:2px 0 rgba(255,60,90,.6),-2px 0 rgba(60,180,255,.6);animation:blink 1.8s infinite;background:rgba(3,8,12,.55);
+  padding:6px 14px;border-radius:3px}
+
+/* CRT overlays */
+.scan{position:absolute;inset:0;z-index:7;pointer-events:none;
+  background:repeating-linear-gradient(180deg,rgba(0,0,0,.34) 0 1px,rgba(0,0,0,0) 1px 3px);opacity:.75}
+.roll{position:absolute;left:0;right:0;height:22%;z-index:7;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.055),rgba(255,255,255,0));
+  animation:roll 6.5s linear infinite;opacity:0}
+.glass.live ~ .roll{opacity:1}
+@keyframes roll{0%{top:-24%}100%{top:102%}}
+.vig{position:absolute;inset:0;z-index:8;pointer-events:none;border-radius:16px/13px;
+  box-shadow:inset 0 0 70px 26px rgba(0,0,0,.9),inset 0 0 22px 6px rgba(0,0,0,.75)}
+.glare{position:absolute;inset:0;z-index:9;pointer-events:none;
+  background:radial-gradient(120% 80% at 26% 4%,rgba(255,255,255,.11),rgba(255,255,255,.02) 34%,rgba(255,255,255,0) 56%),
+             linear-gradient(155deg,rgba(255,255,255,.05),transparent 40%)}
+.glass.degauss{animation:degauss .75s ease-out}
+@keyframes degauss{
+  0%{transform:scale(1.006);filter:hue-rotate(0) saturate(1)}
+  18%{transform:scale(1.03) rotate(.5deg);filter:hue-rotate(40deg) saturate(2.2)}
+  42%{transform:scale(.985) rotate(-.4deg);filter:hue-rotate(-30deg) saturate(1.7)}
+  68%{transform:scale(1.012) rotate(.15deg);filter:hue-rotate(12deg) saturate(1.25)}
+  100%{transform:scale(1.006);filter:none}
+}
+
+/* control strip */
+.strip{display:flex;align-items:center;gap:clamp(8px,2.6vw,16px);padding:clamp(8px,2.4vw,14px) 4px clamp(10px,2.6vw,16px)}
+.power{position:relative;width:clamp(38px,10vw,46px);aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;flex:none;
+  background:radial-gradient(circle at 36% 30%,#4a5866,#26313d 52%,#131a22 100%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.1),inset 0 2px 2px rgba(255,255,255,.18),0 4px 10px -4px #000;
+  display:grid;place-items:center;color:#9fb3c4;transition:color .2s,box-shadow .2s}
+.power svg{width:44%;height:44%}
+.power[aria-pressed="true"]{color:#8ef0ff;box-shadow:0 0 0 1px rgba(34,211,238,.4),inset 0 2px 2px rgba(255,255,255,.18),0 0 18px rgba(34,211,238,.35)}
+.power:active{transform:translateY(1px)}
+.led{width:7px;height:7px;border-radius:50%;background:#26313d;flex:none;transition:background .2s,box-shadow .2s}
+.led.on{background:#63ffb0;box-shadow:0 0 10px #35ff9c}
+.dialwrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;touch-action:none;user-select:none}
+.dial{position:relative;width:clamp(44px,12vw,54px);aspect-ratio:1;border-radius:50%;cursor:grab;
+  background:radial-gradient(circle at 34% 28%,#4d5b6a,#28323e 50%,#141b23 100%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.1),inset 0 2px 2px rgba(255,255,255,.16),0 4px 10px -4px #000}
+.dial::after{content:"";position:absolute;left:50%;top:12%;width:3px;height:24%;margin-left:-1.5px;border-radius:2px;
+  background:#22d3ee;box-shadow:0 0 8px rgba(34,211,238,.9);transform-origin:50% 158%;
+  transform:rotate(var(--rot,-120deg));transition:transform .18s cubic-bezier(.3,1.5,.5,1)}
+.dialwrap small{font-size:9.5px;color:#6f8296;letter-spacing:.3px}
+.grille{flex:1;height:clamp(30px,8vw,40px);border-radius:6px;align-self:center;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 2px,rgba(0,0,0,.28) 2px 5px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.plate{font-family:"Alexandria";font-size:clamp(9px,2.6vw,11.5px);color:#7d8ea0;letter-spacing:2px;white-space:nowrap;
+  text-shadow:0 1px 0 rgba(0,0,0,.7)}
+
+/* hud */
+.hud{position:relative;z-index:1;width:min(94vw,700px);display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:clamp(10px,3vw,18px);font-size:12px}
+.chip{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#cfe6f5;
+  background:rgba(8,14,22,.66);border:1px solid rgba(148,163,184,.24);border-radius:999px;padding:8px 13px;backdrop-filter:blur(8px)}
+.chip svg{width:13px;height:13px}
+.chip b{color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+.credit{font-size:11.5px;color:#93a6b9;text-decoration:none;background:rgba(8,14,22,.6);
+  border:1px solid rgba(148,163,184,.2);padding:7px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+.credit b{color:var(--cyan);font-weight:600}
+@media (prefers-reduced-motion:reduce){.glass.flick,.roll,.ticker div,.badge::before,.ch3 .ns{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="tv">
+  <div class="body">
+    <div class="screen">
+      <div class="glass dark" id="glass">
+        <canvas id="noise" width="200" height="150" aria-hidden="true"></canvas>
+
+        <div class="ch ch1" id="ch1">
+          <div class="badge">مباشر</div>
+          <div class="logo">نصيحة تك</div>
+          <div class="sub">قناة الشغل اللي بيبان</div>
+          <div class="bars" aria-hidden="true">
+            <i style="background:#22d3ee"></i><i style="background:#38bdf8"></i><i style="background:#8b5cf6"></i>
+            <i style="background:#fbbf24"></i><i style="background:#f2f7fc"></i>
+          </div>
+          <div class="ticker"><div>تصميم مواقع • تنفيذ من يومين • باقات من 1,000 جنيه • تليجرام @nasiha_tech • مواقع بتفتح على الموبايل وبزرار واتساب •</div></div>
+        </div>
+
+        <div class="ch ch2" id="ch2">
+          <div class="tt-head"><span>صفحة 100</span><span>نصيحة تك — الأسعار</span></div>
+          <div class="tt-body">
+            <div class="tt-row"><b>صفحة واحدة</b><i></i><span>1,000 ج</span></div>
+            <div class="tt-row"><b>موقع المحل — 4 صفحات</b><i></i><span>1,500 ج</span></div>
+            <div class="tt-row"><b>الموقع الكامل — 8 صفحات</b><i></i><span>2,500 ج</span></div>
+            <div class="tt-row"><b>التسليم</b><i></i><span>من يومين لخمسة</span></div>
+            <div class="tt-row"><b>الطلب</b><i></i><span>@nasiha_tech</span></div>
+          </div>
+          <div class="tt-foot">١٠٠ &nbsp; نصيحة تك &nbsp; الصفحة التالية ١٠١ ▶</div>
+        </div>
+
+        <div class="ch ch3" id="ch3"><div class="ns">لا إشارة</div></div>
+
+        <div id="beam" aria-hidden="true"></div>
+      </div>
+      <div class="roll" aria-hidden="true"></div>
+      <div class="scan" aria-hidden="true"></div>
+      <div class="vig" aria-hidden="true"></div>
+      <div class="glare" aria-hidden="true"></div>
+    </div>
+
+    <div class="strip">
+      <button class="power" id="power" type="button" aria-pressed="false" aria-label="زرار التشغيل">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v9"/><path d="M6.4 6.4a8 8 0 1011.2 0"/></svg>
+      </button>
+      <span class="led" id="led" aria-hidden="true"></span>
+      <div class="dialwrap">
+        <div class="dial" id="dial" role="slider" tabindex="0" aria-label="مفتاح القنوات" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"></div>
+        <small>القناة</small>
+      </div>
+      <div class="grille" aria-hidden="true"></div>
+      <span class="plate">نصيحة تك</span>
+    </div>
+  </div>
+</div>
+
+<div class="hud">
+  <a class="chip" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> كل التجارب</a>
+  <span class="chip">قناة <b id="chNum">1</b></span>
+  <a class="credit" href="https://nasihat-tech.pages.dev/design/" target="_blank" rel="noopener">من أعمال <b>نصيحة تك</b></a>
+</div>
+
+<script>
+(function(){
+  var glass = document.getElementById('glass'),
+      power = document.getElementById('power'),
+      led   = document.getElementById('led'),
+      dial  = document.getElementById('dial'),
+      chNum = document.getElementById('chNum'),
+      noise = document.getElementById('noise'),
+      nctx  = noise.getContext('2d'),
+      chans = [document.getElementById('ch1'), document.getElementById('ch2'), document.getElementById('ch3')];
+
+  var on = false, channel = 1, staticOn = false, raf = null, busy = false;
+
+  /* ---------- static ---------- */
+  var tile = document.createElement('canvas'); tile.width = 200; tile.height = 150;
+  (function makeNoise(){
+    var t = tile.getContext('2d'), img = t.createImageData(200, 150), d = img.data;
+    for(var i = 0; i < d.length; i += 4){
+      var v = 40 + Math.random() * 215;
+      d[i] = v; d[i+1] = v; d[i+2] = v; d[i+3] = 255;
+    }
+    t.putImageData(img, 0, 0);
+  })();
+
+  function fitNoise(){
+    var r = noise.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    noise.width = Math.max(1, Math.round(r.width * dpr * 0.5));
+    noise.height = Math.max(1, Math.round(r.height * dpr * 0.5));
+  }
+
+  function drawStatic(){
+    var W = noise.width, H = noise.height;
+    var sx = Math.random() * 60, sy = Math.random() * 60;
+    nctx.globalAlpha = 1;
+    nctx.drawImage(tile, 0, 0, 200, 150, -sx, -sy, W + 60, H + 60);
+    /* a second, coarser layer so it never looks like a still image */
+    nctx.globalAlpha = .5;
+    nctx.drawImage(tile, 0, 0, 100, 75, Math.random() * 30, Math.random() * 30, W, H);
+  }
+
+  function loop(){
+    if(!staticOn){ raf = null; return; }
+    drawStatic();
+    raf = requestAnimationFrame(function(){ setTimeout(function(){ loop(); }, 40); });
+  }
+  function setStatic(v){
+    staticOn = v;
+    noise.classList.toggle('on', v);
+    if(v){ fitNoise(); if(!raf) loop(); }
+    else if(raf){ cancelAnimationFrame(raf); raf = null; }
+  }
+
+  /* ---------- channels ---------- */
+  function showChannel(n){
+    for(var i = 0; i < chans.length; i++) chans[i].classList.toggle('active', (i + 1) === n);
+    chNum.textContent = n;
+    dial.setAttribute('aria-valuenow', n);
+    dial.style.setProperty('--rot', (-120 + (n - 1) * 60) + 'deg');
+  }
+  function tune(n){
+    if(!on) return;
+    if(n === 3){
+      showChannel(3);
+      setStatic(true);
+      glass.classList.remove('live');
+      glass.classList.add('live');
+      return;
+    }
+    setStatic(false);
+    showChannel(n);
+    glass.classList.add('live');
+  }
+
+  /* ---------- power ---------- */
+  function powerOn(){
+    if(busy || on) return;
+    busy = true; on = true;
+    power.setAttribute('aria-pressed', 'true');
+    led.classList.add('on');
+    document.body.classList.add('tv-on');
+    glass.classList.remove('dark', 'collapsing', 'expanded', 'live');
+    glass.classList.add('booting');
+    setStatic(false);
+    chans.forEach(function(c){ c.classList.remove('active'); });
+
+    setTimeout(function(){ glass.classList.add('expanded'); }, 200);
+    setTimeout(function(){ setStatic(true); }, 430);          /* the burst of snow */
+    setTimeout(function(){ glass.classList.add('fading'); }, 610);
+    setTimeout(function(){
+      glass.classList.remove('booting', 'expanded', 'fading');
+      glass.classList.add('live', 'flick');
+      tune(channel);
+      busy = false;
+    }, 980);
+  }
+
+  function powerOff(){
+    if(busy || !on) return;
+    busy = true; on = false;
+    power.setAttribute('aria-pressed', 'false');
+    led.classList.remove('on');
+    document.body.classList.remove('tv-on');
+    chans.forEach(function(c){ c.classList.remove('active'); });
+    setStatic(false);
+    glass.classList.remove('live', 'expanded', 'booting');
+    glass.classList.add('collapsing');
+    setTimeout(function(){ glass.classList.remove('collapsing'); glass.classList.add('dark'); busy = false; }, 260);
+  }
+
+  power.addEventListener('click', function(){ on ? powerOff() : powerOn(); });
+
+  /* ---------- channel dial: drag it, or tap it to step ---------- */
+  var dDown = false, dStartY = 0, dMoved = 0;
+  dial.addEventListener('pointerdown', function(e){
+    e.preventDefault(); dDown = true; dStartY = e.clientY; dMoved = 0;
+    try{ dial.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  dial.addEventListener('pointermove', function(e){
+    if(!dDown) return;
+    var dy = e.clientY - dStartY;
+    if(Math.abs(dy) > 26){
+      dStartY = e.clientY; dMoved++;
+      channel = channel % 3 + 1;
+      tune(channel);
+    }
+  });
+  function dEnd(){ if(!dDown) return; dDown = false; }
+  dial.addEventListener('pointerup', dEnd);
+  dial.addEventListener('pointercancel', dEnd);
+  dial.addEventListener('lostpointercapture', dEnd);
+  dial.addEventListener('click', function(){
+    if(dMoved > 0){ dMoved = 0; return; }
+    if(!on){ powerOn(); return; }
+    channel = channel % 3 + 1;
+    tune(channel);
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); on ? powerOff() : powerOn(); }
+    else if(e.key === 'ArrowLeft' || e.key === 'ArrowRight'){
+      e.preventDefault();
+      if(!on) return;
+      channel = channel % 3 + 1; tune(channel);
+    }
+  });
+
+  /* degauss: double-click the screen, or press D */
+  function degauss(){
+    glass.classList.remove('degauss'); void glass.offsetWidth; glass.classList.add('degauss');
+  }
+  glass.addEventListener('dblclick', degauss);
+  document.addEventListener('keydown', function(e){ if(e.key === 'd' || e.key === 'D') degauss(); });
+
+  window.addEventListener('resize', function(){ if(staticOn) fitNoise(); });
+  showChannel(1);
+})();
+</script>
+</body>
+</html>

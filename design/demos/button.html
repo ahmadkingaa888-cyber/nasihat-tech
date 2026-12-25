@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الزرار — تجربة تفاعلية | نصيحة تك</title>
+<meta name="description" content="زرار حقيقي بينزل 14 بكسل ويرجع بزنبرك، بصوت اختياري واهتزاز. ملف HTML واحد بدون فريموورك — من أعمال نصيحة تك.">
+<meta name="theme-color" content="#060c16">
+<style>
+@font-face{font-family:"Alexandria";src:url(../fonts/alexandria-arabic-300-700.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Alexandria";src:url(../fonts/alexandria-latin-300-700.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Plex Arabic";src:url(../fonts/ibm-plex-sans-arabic-arabic-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Plex Arabic";src:url(../fonts/ibm-plex-sans-arabic-arabic-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Plex Arabic";src:url(../fonts/ibm-plex-sans-arabic-latin-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+
+:root{
+  --bg:#060c16; --card:#0b1526; --card2:#0e1726; --line:rgba(56,189,248,.18); --line2:rgba(148,163,184,.16);
+  --head:#f2f7fc; --text:#e2e8f0; --muted:#94a3b8; --muted2:#7b8aa0;
+  --cyan:#22d3ee; --cyan2:#38bdf8; --blue:#0ea5e9; --gold:#fbbf24;
+  --travel:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--text);
+  font-family:"Plex Arabic","Segoe UI",system-ui,sans-serif;line-height:1.8;
+  display:flex;flex-direction:column;align-items:center;
+  padding:max(18px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));
+  overflow-x:hidden;-webkit-tap-highlight-color:transparent;
+  background-image:radial-gradient(760px 480px at 50% -8%,rgba(34,211,238,.16),transparent 68%),
+                   radial-gradient(620px 420px at 50% 108%,rgba(139,92,246,.10),transparent 70%);
+  background-attachment:fixed}
+h1,h2{font-family:"Alexandria","Plex Arabic",sans-serif;font-weight:600;margin:0;color:var(--head);line-height:1.2;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+
+.top{width:100%;max-width:560px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.back{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);text-decoration:none;
+  border:1px solid var(--line2);border-radius:999px;padding:7px 13px;background:rgba(255,255,255,.02)}
+.back:hover{color:#fff;border-color:var(--cyan)}
+.back svg{width:13px;height:13px}
+.tag{font-size:11.5px;color:var(--cyan);border:1px solid rgba(34,211,238,.3);background:rgba(34,211,238,.08);
+  border-radius:999px;padding:6px 12px;letter-spacing:.2px}
+
+.intro{width:100%;max-width:560px;text-align:center;margin-bottom:18px}
+.intro h1{font-size:clamp(26px,7vw,34px);letter-spacing:-.4px}
+.intro h1 em{font-style:normal;background:linear-gradient(120deg,var(--cyan),var(--cyan2) 60%,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro p{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.85}
+
+.panel{position:relative;width:100%;max-width:560px;border-radius:26px;padding:22px 18px 18px;
+  background:linear-gradient(180deg,#0d1828,#0a1220 62%,#080f1b);
+  border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 34px 70px -40px #000}
+.panel.hit{animation:hit .18s ease-out}
+@keyframes hit{0%{transform:translateY(0)}45%{transform:translateY(1.5px)}100%{transform:translateY(0)}}
+
+.ledrow{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:14px;font-size:11px;color:var(--muted2)}
+.led{width:7px;height:7px;border-radius:50%;background:#1b2a3d;box-shadow:inset 0 0 3px #000;transition:background .12s,box-shadow .12s}
+.led.on{background:var(--cyan);box-shadow:0 0 10px rgba(34,211,238,.9)}
+
+.stage{position:relative;width:min(74vw,272px);aspect-ratio:1;margin:4px auto 6px;touch-action:none}
+.halo{position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.13),transparent 62%);pointer-events:none;transition:opacity .3s;opacity:.75}
+.stage.down .halo{opacity:1}
+.socket{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 50% 26%,#0a1526,#050a12 72%);
+  box-shadow:inset 0 15px 26px rgba(0,0,0,.96),inset 0 -2px 0 rgba(255,255,255,.06),
+             0 0 0 2px rgba(148,163,184,.10),0 26px 50px -26px #000}
+.wall{position:absolute;inset:11px;border-radius:50%;transform:translateY(20px);
+  background:linear-gradient(180deg,#0e5cae 0%,#0a3f8f 45%,#05285e 100%);
+  box-shadow:inset 0 -7px 12px rgba(0,0,0,.55),0 12px 20px -8px rgba(0,0,0,.9)}
+
+.plunger{position:absolute;inset:11px;transform:translateY(0);
+  transition:transform .42s cubic-bezier(.34,1.56,.64,1)}
+.stage.down .plunger{transform:translateY(var(--travel));transition:transform .07s cubic-bezier(.4,0,.6,1)}
+
+.cap{position:absolute;inset:0;border-radius:50%;border:0;padding:0;cursor:pointer;display:grid;place-items:center;
+  font-family:"Alexandria","Plex Arabic",sans-serif;font-weight:600;font-size:clamp(19px,5.2vw,24px);
+  color:rgba(3,38,62,.92);letter-spacing:.5px;text-shadow:0 1px 0 rgba(255,255,255,.35),0 -1px 0 rgba(0,0,0,.10);
+  background:linear-gradient(180deg,#96f0ff 0%,#43d9f3 8%,#25c8e6 30%,#16b0d6 62%,#0d7cc4 93%,#0a6bb0 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.9),
+    inset 0 -7px 12px rgba(2,20,45,.34),
+    inset 0 0 0 1px rgba(255,255,255,.18),
+    0 6px 12px -5px rgba(0,0,0,.75);
+  transition:box-shadow .42s cubic-bezier(.34,1.56,.64,1),filter .1s;
+  touch-action:none;-webkit-user-select:none;user-select:none}
+.stage.down .cap{
+  box-shadow:
+    inset 0 2px 1px rgba(255,255,255,.8),
+    inset 0 -6px 12px rgba(3,32,66,.5),
+    inset 0 0 0 1px rgba(255,255,255,.18),
+    0 2px 6px -4px rgba(0,0,0,.75);
+  transition:box-shadow .07s cubic-bezier(.4,0,.6,1),filter .1s;filter:brightness(.97)}
+.cap:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.cap .lbl{position:relative;z-index:2;pointer-events:none}
+.cap::before{content:"";position:absolute;inset:7%;border-radius:50%;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),inset 0 2px 5px rgba(255,255,255,.16)}
+.cap::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;opacity:0;
+  background:linear-gradient(180deg,rgba(0,8,20,.55),rgba(0,8,20,.12) 16%,rgba(0,0,0,0) 30%);
+  transition:opacity .16s}
+.stage.down .cap::after{opacity:1;transition:opacity .06s}
+.cap .sheen{position:absolute;inset:12% 22% 62% 22%;border-radius:50%;
+  background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0));filter:blur(2px);pointer-events:none}
+.pop{position:absolute;inset:11px;border-radius:50%;border:1px solid rgba(34,211,238,.65);opacity:0;pointer-events:none}
+.stage.down .pop{animation:pop .5s ease-out}
+@keyframes pop{0%{transform:scale(1);opacity:.65}100%{transform:scale(1.22);opacity:0}}
+
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line2);border:1px solid var(--line2);
+  border-radius:14px;overflow:hidden;margin-top:16px}
+.cell{background:#0a1322;padding:11px 8px;text-align:center}
+.cell b{display:block;font-family:"Alexandria";font-size:16px;color:#fff;line-height:1.2;font-variant-numeric:tabular-nums}
+.cell span{display:block;font-size:10.5px;color:var(--muted2);margin-top:3px}
+
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;
+  background:#0a1322;border:1px solid var(--line2);border-radius:14px;padding:12px 14px}
+.row .txt{font-size:13px;color:var(--text)}
+.row .txt small{display:block;font-size:11px;color:var(--muted2);margin-top:2px}
+
+/* rocker switch */
+.rocker{position:relative;width:62px;height:34px;border-radius:10px;border:1px solid var(--line2);cursor:pointer;
+  background:linear-gradient(180deg,#0a1220,#0f1c2e);padding:0;flex:none;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.8);touch-action:manipulation}
+.rocker .nub{position:absolute;top:3px;bottom:3px;width:26px;border-radius:7px;left:3px;
+  background:linear-gradient(180deg,#2c3f57,#16243a);box-shadow:0 1px 0 rgba(255,255,255,.12),0 2px 4px rgba(0,0,0,.6);
+  transition:left .16s cubic-bezier(.3,1.4,.5,1),background .16s}
+.rocker[aria-pressed="true"]{border-color:rgba(34,211,238,.45);box-shadow:inset 0 2px 6px rgba(0,0,0,.8),0 0 16px rgba(34,211,238,.22)}
+.rocker[aria-pressed="true"] .nub{left:33px;background:linear-gradient(180deg,#7de9ff,#22a8d8);box-shadow:0 0 12px rgba(34,211,238,.65)}
+
+.foot{width:100%;max-width:560px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line2);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted2)}
+.foot a{color:var(--cyan);text-decoration:none}
+.foot a:hover{text-decoration:underline}
+@media (prefers-reduced-motion:reduce){
+  .plunger,.stage.down .plunger,.cap,.stage.down .cap{transition-duration:.08s}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="back" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> كل التجارب</a>
+  <span class="tag">ملف HTML واحد</span>
+</div>
+
+<div class="intro">
+  <h1>الزرار <em>اللي بيتنزّل</em></h1>
+  <p>بينزل 14 بكسل جوه علبته، ويرجع بزنبرك. جرّب بإصبعك، أو بـ Space على الكيبورد.</p>
+</div>
+
+<main class="panel" id="panel">
+  <div class="ledrow"><span class="led" id="led" aria-hidden="true"></span><span id="state">مرتاح</span></div>
+
+  <div class="stage" id="stage">
+    <div class="halo" aria-hidden="true"></div>
+    <div class="socket" aria-hidden="true"></div>
+    <div class="wall" aria-hidden="true"></div>
+    <div class="plunger">
+      <button class="cap" id="cap" type="button" aria-label="زرار">
+        <span class="sheen" aria-hidden="true"></span>
+        <span class="lbl">دوس</span>
+      </button>
+    </div>
+    <div class="pop" aria-hidden="true"></div>
+  </div>
+
+  <div class="readout" aria-live="off">
+    <div class="cell"><b>14</b><span>بكسل نزول</span></div>
+    <div class="cell"><b id="cPress">0</b><span>دوسة</span></div>
+    <div class="cell"><b id="cMs">—</b><span>مدة الضغط</span></div>
+  </div>
+
+  <div class="row">
+    <div class="txt">الصوت<small>مقفول من الأول، افتحه لو عايز</small></div>
+    <button class="rocker" id="sound" type="button" aria-pressed="false" aria-label="تشغيل الصوت"><span class="nub"></span></button>
+  </div>
+</main>
+
+<footer class="foot">
+  <span>من أعمال <a href="https://nasihat-tech.pages.dev/design/" target="_blank" rel="noopener">نصيحة تك</a></span>
+  <span>HTML + CSS + JS، بدون فريموورك</span>
+</footer>
+
+<script>
+(function(){
+  var stage = document.getElementById('stage'),
+      cap   = document.getElementById('cap'),
+      panel = document.getElementById('panel'),
+      led   = document.getElementById('led'),
+      state = document.getElementById('state'),
+      cPress= document.getElementById('cPress'),
+      cMs   = document.getElementById('cMs'),
+      soundBtn = document.getElementById('sound');
+
+  var presses = 0, downAt = 0, isDown = false, audioOn = false, ctx = null;
+
+  function haptic(ms){ try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){} }
+
+  function audio(){
+    if(!audioOn) return null;
+    if(!ctx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return null;
+      ctx = new AC();
+    }
+    if(ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+
+  /* one short mechanical click: a filtered noise burst + a low thock */
+  function click(strong){
+    var ac = audio(); if(!ac) return;
+    var t = ac.currentTime;
+
+    var len = Math.floor(ac.sampleRate * 0.05);
+    var buf = ac.createBuffer(1, len, ac.sampleRate);
+    var d = buf.getChannelData(0);
+    for(var i=0;i<len;i++){ d[i] = (Math.random()*2-1) * Math.pow(1 - i/len, 3); }
+    var src = ac.createBufferSource(); src.buffer = buf;
+    var bp = ac.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value = strong?1900:1400; bp.Q.value = 1.1;
+    var g1 = ac.createGain(); g1.gain.value = strong?0.5:0.3;
+    src.connect(bp).connect(g1).connect(ac.destination); src.start(t);
+
+    var osc = ac.createOscillator(); osc.type='sine';
+    osc.frequency.setValueAtTime(strong?150:110, t);
+    osc.frequency.exponentialRampToValueAtTime(58, t+0.09);
+    var g2 = ac.createGain();
+    g2.gain.setValueAtTime(strong?0.42:0.26, t);
+    g2.gain.exponentialRampToValueAtTime(0.001, t+0.11);
+    osc.connect(g2).connect(ac.destination); osc.start(t); osc.stop(t+0.12);
+  }
+
+  function press(){
+    if(isDown) return;
+    isDown = true; downAt = performance.now();
+    stage.classList.add('down');
+    led.classList.add('on'); state.textContent = 'مضغوط';
+    panel.classList.remove('hit'); void panel.offsetWidth; panel.classList.add('hit');
+    presses++; cPress.textContent = presses;
+    haptic(12); click(true);
+  }
+
+  function release(){
+    if(!isDown) return;
+    isDown = false;
+    stage.classList.remove('down');
+    led.classList.remove('on'); state.textContent = 'مرتاح';
+    var ms = Math.round(performance.now() - downAt);
+    cMs.textContent = ms;
+    haptic(6);
+  }
+
+  cap.addEventListener('pointerdown', function(e){
+    e.preventDefault();
+    try{ cap.setPointerCapture(e.pointerId); }catch(err){}
+    press();
+  });
+  cap.addEventListener('pointerup', function(e){ e.preventDefault(); release(); });
+  cap.addEventListener('pointercancel', release);
+  cap.addEventListener('lostpointercapture', release);
+
+  /* keyboard: Space / Enter behave like a real press-and-hold */
+  cap.addEventListener('keydown', function(e){
+    if(e.key === ' ' || e.key === 'Enter' || e.key === 'Spacebar'){ e.preventDefault(); press(); }
+  });
+  cap.addEventListener('keyup', function(e){
+    if(e.key === ' ' || e.key === 'Enter' || e.key === 'Spacebar'){ e.preventDefault(); release(); }
+  });
+  cap.addEventListener('blur', release);
+  window.addEventListener('blur', release);
+
+  /* the switch clicks too */
+  soundBtn.addEventListener('click', function(){
+    audioOn = soundBtn.getAttribute('aria-pressed') !== 'true';
+    soundBtn.setAttribute('aria-pressed', audioOn ? 'true' : 'false');
+    haptic(audioOn ? 10 : 6);
+    click(audioOn);
+  });
+})();
+</script>
+</body>
+</html>

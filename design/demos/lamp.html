@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المفتاح — تجربة تفاعلية | نصيحة تك</title>
+<meta name="description" content="لمبة معلقة ومفتاح إضاءة: اسحب الحبل أو لف المفتاح، والأوضة كلها بتتغير معاك. ملف HTML واحد بدون فريموورك — من أعمال نصيحة تك.">
+<meta name="theme-color" content="#05080d">
+<style>
+@font-face{font-family:"Alexandria";src:url(../fonts/alexandria-arabic-300-700.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Plex Arabic";src:url(../fonts/ibm-plex-sans-arabic-arabic-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Plex Arabic";src:url(../fonts/ibm-plex-sans-arabic-arabic-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFC}
+:root{--l:0;--glow:24px;--bulbColor:#ffb865;--cyan:#22d3ee;--ink:#0b1119}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#05080d;color:#dfe7ef;
+  font-family:"Plex Arabic","Segoe UI",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;position:fixed;inset:0}
+
+.room{position:absolute;inset:0;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 0%,#0b121b,#05080d 62%,#03060a 100%)}
+/* ambient wash of the bulb */
+.room::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 24%,rgba(255,198,132,.20),rgba(255,170,90,.07) 34%,transparent 66%);
+  opacity:calc(var(--l) * 1);transition:opacity .12s linear}
+/* faint always-on fill so you can find the cord in the dark */
+.room::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 18%,rgba(150,180,210,.10),transparent 58%)}
+
+.vignette{position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:radial-gradient(120% 100% at 50% 40%,transparent 40%,rgba(0,0,0,.45) 100%)}
+.wall-line{position:absolute;left:0;right:0;bottom:22%;height:1px;background:rgba(255,255,255,.06)}
+
+/* ---------- lamp ---------- */
+.lamp{position:absolute;left:50%;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;z-index:3}
+.wire{width:2px;height:clamp(64px,13vh,140px);background:linear-gradient(180deg,#141c27,#232f3e)}
+.shade{position:relative;width:clamp(96px,27vw,132px);height:clamp(48px,13vw,64px);
+  background:linear-gradient(180deg,#33465c 0%,#22303f 46%,#131c26 100%);
+  clip-path:polygon(17% 0,83% 0,100% 100%,0 100%);
+  box-shadow:0 10px 20px -12px #000}
+.shade::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.16),transparent 30%,transparent 70%,rgba(0,0,0,.35))}
+.shade::after{content:"";position:absolute;left:6%;right:6%;bottom:0;height:6px;
+  background:var(--bulbColor);opacity:calc(.15 + var(--l) * .85);filter:blur(5px)}
+.bulb{position:relative;width:24px;height:28px;margin-top:-6px;border-radius:50% 50% 44% 44%;
+  background:radial-gradient(circle at 50% 34%,#fffdf6,var(--bulbColor) 62%,rgba(255,180,100,.2) 100%);
+  box-shadow:0 0 var(--glow) var(--bulbColor),0 0 calc(var(--glow) * .5) #fff3d0;
+  opacity:calc(.18 + var(--l) * .82);transition:opacity .1s linear}
+.filament{position:absolute;left:50%;top:38%;width:10px;height:8px;transform:translateX(-50%);
+  border:1px solid rgba(90,50,10,.5);border-radius:0 0 6px 6px;border-top:0;
+  box-shadow:0 0 6px rgba(255,220,160,.9)}
+
+/* ---------- light ---------- */
+.beam{position:absolute;left:50%;top:calc(clamp(64px,13vh,140px) + clamp(48px,13vw,64px) - 4px);
+  width:200vw;height:82vh;transform:translateX(-50%);pointer-events:none;z-index:1;mix-blend-mode:screen;
+  background:conic-gradient(at 50% 0%,
+    rgba(255,190,120,0) 154deg, rgba(255,200,140,.55) 172deg, rgba(255,214,160,.75) 180deg,
+    rgba(255,200,140,.55) 188deg, rgba(255,190,120,0) 206deg);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 24%,rgba(0,0,0,.8) 58%,rgba(0,0,0,.32) 84%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 24%,rgba(0,0,0,.8) 58%,rgba(0,0,0,.32) 84%,transparent 100%);
+  filter:blur(22px);opacity:calc(var(--l) * .55)}
+.beam2{position:absolute;left:50%;top:calc(clamp(64px,13vh,140px) + clamp(48px,13vw,64px) - 4px);
+  width:200vw;height:70vh;transform:translateX(-50%);pointer-events:none;z-index:1;mix-blend-mode:screen;
+  background:conic-gradient(at 50% 0%,
+    rgba(255,220,170,0) 168deg, rgba(255,235,200,.55) 178deg, rgba(255,240,210,.7) 180deg,
+    rgba(255,235,200,.55) 182deg, rgba(255,220,170,0) 192deg);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 18%,rgba(0,0,0,.7) 52%,transparent 96%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 18%,rgba(0,0,0,.7) 52%,transparent 96%);
+  filter:blur(12px);opacity:calc(var(--l) * .34)}
+
+/* dust in the beam */
+.motes{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:calc(var(--l) * .8)}
+.motes i{position:absolute;width:2px;height:2px;border-radius:50%;background:#ffe9c8;
+  box-shadow:0 0 6px rgba(255,225,180,.9);animation:drift linear infinite}
+@keyframes drift{
+  0%{transform:translate3d(0,0,0);opacity:0}
+  15%{opacity:.9}
+  85%{opacity:.7}
+  100%{transform:translate3d(14px,-60px,0);opacity:0}
+}
+
+/* ---------- things the light reveals ---------- */
+.sign{position:absolute;left:50%;top:47%;transform:translateX(-50%);text-align:center;z-index:2;
+  opacity:calc(.07 + var(--l) * .93);transition:opacity .12s linear}
+.sign b{display:block;font-family:"Alexandria","Plex Arabic",sans-serif;font-weight:600;
+  font-size:clamp(26px,8.4vw,44px);color:#f6ead6;letter-spacing:-.5px;
+  text-shadow:0 0 24px rgba(255,200,140,.55),0 2px 0 rgba(0,0,0,.5)}
+.sign span{display:block;margin-top:6px;font-size:clamp(11px,3.2vw,13px);color:#c9b79f;letter-spacing:1px}
+
+.frame{position:absolute;right:7%;top:38%;width:clamp(58px,17vw,86px);aspect-ratio:3/4;z-index:2;
+  border:3px solid #2b3a4c;border-radius:3px;background:linear-gradient(160deg,#1d2a38,#0e161f);
+  box-shadow:0 14px 24px -14px #000;opacity:calc(.16 + var(--l) * .84);transition:opacity .12s linear;overflow:hidden}
+.frame .pic{position:absolute;inset:5px;border-radius:2px;
+  background:radial-gradient(circle at 66% 26%,#ffe6bd 0 3.5px,transparent 4px),
+             linear-gradient(180deg,#2c5a78,#15334c 58%,#0b1d2b 100%)}
+.frame .mtn{position:absolute;left:5px;right:5px;bottom:5px;height:46%;background:#0a1a26;
+  clip-path:polygon(0 100%,24% 30%,44% 66%,64% 14%,100% 100%)}
+
+.table{position:absolute;left:6%;bottom:14%;width:clamp(120px,34vw,190px);z-index:2}
+.table .top{height:11px;border-radius:4px;background:linear-gradient(180deg,#4a3624,#2a1e13);
+  box-shadow:inset 0 1px 0 rgba(255,225,180,.28),0 6px 14px -8px #000}
+.table .legs{display:flex;justify-content:space-between;padding:0 12px}
+.table .legs span{width:6px;height:clamp(34px,9vh,58px);background:linear-gradient(180deg,#2b2016,#17100b);border-radius:0 0 3px 3px}
+.cup{position:absolute;right:18px;bottom:9px;width:26px;height:24px;border-radius:2px 2px 8px 8px;
+  background:linear-gradient(180deg,#cfd8e2,#8fa0b3);opacity:calc(.35 + var(--l) * .65)}
+.cup::after{content:"";position:absolute;right:-9px;top:6px;width:9px;height:10px;border:2px solid #9fb0c2;border-left:0;border-radius:0 6px 6px 0}
+.book{position:absolute;left:14px;bottom:9px;width:46px;height:6px;border-radius:2px;background:#6b5033;
+  box-shadow:0 -6px 0 -0px #8a6a44,0 -12px 0 -0px #4d6a5c;opacity:calc(.45 + var(--l) * .55)}
+
+/* ---------- cord ---------- */
+.cord{position:absolute;left:calc(50% + clamp(46px,13vw,64px));top:calc(clamp(64px,13vh,140px) + 6px);
+  width:22px;margin-left:-11px;z-index:4;touch-action:none;cursor:grab;
+  display:flex;flex-direction:column;align-items:center;padding-bottom:8px}
+.cord .line{width:2px;height:clamp(70px,16vh,120px);background:linear-gradient(180deg,#2a3646,#3c4a5c);border-radius:2px;
+  transform-origin:top center;animation:sway 5.2s ease-in-out infinite}
+.cord .bead{width:14px;height:20px;border-radius:50% 50% 46% 46%;margin-top:-2px;
+  background:linear-gradient(180deg,#d9a45c,#8a5f2c);box-shadow:0 2px 6px rgba(0,0,0,.6)}
+@keyframes sway{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.1deg)}}
+.cord.pulling .line{animation:none}
+.cord:active{cursor:grabbing}
+
+/* ---------- knob ---------- */
+.knobwrap{position:absolute;left:7%;top:30%;z-index:5;text-align:center;touch-action:none;
+  -webkit-user-select:none;user-select:none}
+.knob{position:relative;width:clamp(74px,22vw,92px);aspect-ratio:1;border-radius:50%;cursor:grab;
+  background:
+    radial-gradient(circle at 34% 26%,#4a5a6d,#222d3a 46%,#131a23 100%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.08),0 14px 26px -14px #000,
+             inset 0 2px 2px rgba(255,255,255,.14),inset 0 -6px 12px rgba(0,0,0,.7)}
+.knob::before{content:"";position:absolute;inset:9px;border-radius:50%;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 0 3px 8px rgba(0,0,0,.6)}
+.knob .ptr{position:absolute;left:50%;top:9%;width:2.5px;height:26%;margin-left:-1.25px;border-radius:2px;
+  background:var(--cyan);box-shadow:0 0 8px rgba(34,211,238,.9);transform-origin:50% 160%}
+.knobwrap .lbl{display:block;margin-top:9px;font-size:10.5px;color:#7e8fa2;letter-spacing:.4px}
+.knobwrap .val{display:block;font-family:"Alexandria";font-size:12px;color:#cfe6f5;font-variant-numeric:tabular-nums}
+
+/* ---------- hud ---------- */
+.hud{position:absolute;inset:0;z-index:6;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;
+  padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chip{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;font-size:12px;text-decoration:none;
+  color:#cfe6f5;background:rgba(8,14,22,.66);border:1px solid rgba(148,163,184,.24);border-radius:999px;
+  padding:8px 13px;backdrop-filter:blur(8px)}
+.chip b{color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+.chip svg{width:13px;height:13px}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:#33414f;transition:background .2s,box-shadow .2s}
+.chip.on .dot{background:#ffd08a;box-shadow:0 0 10px #ffb45e}
+.hint{position:absolute;left:0;right:0;bottom:74px;text-align:center;font-size:12.5px;color:#9fb0c2;pointer-events:none}
+.hint span{background:rgba(8,14,22,.7);border:1px solid rgba(148,163,184,.2);padding:8px 15px;border-radius:999px;backdrop-filter:blur(6px)}
+.credit{pointer-events:auto;font-size:11.5px;color:#93a6b9;text-decoration:none;background:rgba(8,14,22,.6);
+  border:1px solid rgba(148,163,184,.2);padding:7px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+.credit b{color:var(--cyan);font-weight:600}
+@media (prefers-reduced-motion:reduce){.cord .line{animation:none}.motes i{animation:none}}
+</style>
+</head>
+<body>
+<div class="room" id="room">
+  <div class="beam" aria-hidden="true"></div>
+  <div class="beam2" aria-hidden="true"></div>
+  <div class="pool" aria-hidden="true"></div>
+  <div class="motes" id="motes" aria-hidden="true"></div>
+
+  <div class="lamp" aria-hidden="true">
+    <div class="wire"></div>
+    <div class="shade"></div>
+    <div class="bulb"><i class="filament"></i></div>
+  </div>
+
+  <div class="cord" id="cord" role="button" tabindex="0" aria-label="حبل اللمبة: اسحب لتحت">
+    <span class="line"></span>
+    <span class="bead"></span>
+  </div>
+
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="wall-line" aria-hidden="true"></div>
+
+  <div class="sign" aria-hidden="true">
+    <b>نصيحة تك</b>
+    <span>الأوضة بقت منوّرة</span>
+  </div>
+
+  <div class="frame" aria-hidden="true"><i class="pic"></i><i class="mtn"></i></div>
+
+  <div class="table" aria-hidden="true">
+    <div class="top"></div>
+    <div class="legs"><span></span><span></span></div>
+    <div class="book"></div>
+    <div class="cup"></div>
+  </div>
+
+  <div class="knobwrap" id="knobwrap">
+    <div class="knob" id="knob" role="slider" tabindex="0" aria-label="شدة الضوء" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+      <i class="ptr" id="ptr"></i>
+    </div>
+    <span class="lbl">شدة الضوء</span>
+    <span class="val" id="val">100%</span>
+  </div>
+
+  <div class="hud">
+    <div class="row">
+      <a class="chip" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> كل التجارب</a>
+      <span class="chip" id="state"><i class="dot"></i> مطفي</span>
+    </div>
+    <div class="hint" id="hint"><span>اسحب الحبل لتحت، أو لف المفتاح</span></div>
+    <div class="row">
+      <a class="credit" href="https://nasihat-tech.pages.dev/design/" target="_blank" rel="noopener">من أعمال <b>نصيحة تك</b></a>
+      <span class="credit">HTML + CSS + JS</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var root = document.documentElement,
+      cord = document.getElementById('cord'),
+      knob = document.getElementById('knob'),
+      ptr  = document.getElementById('ptr'),
+      val  = document.getElementById('val'),
+      stateEl = document.getElementById('state'),
+      hint = document.getElementById('hint'),
+      motes = document.getElementById('motes');
+
+  var on = false, level = 1, flickering = false;
+
+  /* ---- colour of the light, from a deep amber at low output to warm white at full ---- */
+  function lightColor(v){
+    var h = 26 + v * 14;            /* 26deg amber -> 40deg warm */
+    var s = 96 - v * 34;            /* less saturated as it brightens */
+    var l = 52 + v * 26;            /* 52% -> 78% */
+    return 'hsl(' + h.toFixed(0) + ' ' + s.toFixed(0) + '% ' + l.toFixed(0) + '%)';
+  }
+
+  function paint(v){
+    root.style.setProperty('--l', v.toFixed(3));
+    root.style.setProperty('--glow', Math.round(16 + v * 130) + 'px');
+    root.style.setProperty('--bulbColor', lightColor(v));
+  }
+
+  function ui(){
+    var shown = on ? level : 0;
+    val.textContent = Math.round(level * 100) + '%';
+    stateEl.innerHTML = '<i class="dot"></i> ' + (on ? 'شغّال' : 'مطفي');
+    stateEl.classList.toggle('on', on);
+    knob.setAttribute('aria-valuenow', Math.round(level * 100));
+    /* the pointer swings through 270 degrees */
+    ptr.style.transform = 'rotate(' + (-135 + level * 270) + 'deg)';
+    if(shown > 0.02) hint.style.opacity = '0'; else hint.style.opacity = '1';
+  }
+
+  /* ---- turning on: a real bulb stumbles before it settles ---- */
+  var flickerSeq = [0.18, 0.92, 0.06, 0.62, 0.3, 1];
+  function turnOn(){
+    flickering = true;
+    var i = 0;
+    (function step(){
+      if(i >= flickerSeq.length){
+        flickering = false; paint(level); return;
+      }
+      paint(level * flickerSeq[i] * (0.9 + Math.random() * 0.2));
+      i++;
+      setTimeout(step, i === flickerSeq.length ? 90 : 45 + Math.random() * 55);
+    })();
+  }
+
+  function toggle(){
+    on = !on;
+    if(on) turnOn(); else { paint(0); }
+    ui();
+  }
+
+  /* ---- pull cord ---- */
+  var cordDown = false, cordStart = 0, cordDy = 0, cordId = null;
+
+  cord.addEventListener('pointerdown', function(e){
+    e.preventDefault();
+    cordDown = true; cordId = e.pointerId; cordStart = e.clientY; cordDy = 0;
+    cord.classList.add('pulling');
+    try{ cord.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  cord.addEventListener('pointermove', function(e){
+    if(!cordDown) return;
+    cordDy = Math.max(0, Math.min(72, e.clientY - cordStart));
+    /* the cord stretches a little less than the finger, then holds */
+    cord.style.transform = 'translateY(' + (cordDy * 0.78).toFixed(1) + 'px)';
+  });
+  function cordEnd(){
+    if(!cordDown) return;
+    cordDown = false;
+    cord.classList.remove('pulling');
+    cord.style.transition = 'transform .5s cubic-bezier(.34,1.6,.64,1)';
+    cord.style.transform = 'translateY(0)';
+    setTimeout(function(){ cord.style.transition = ''; }, 520);
+    if(cordDy > 22) toggle();
+    cordDy = 0;
+  }
+  cord.addEventListener('pointerup', cordEnd);
+  cord.addEventListener('pointercancel', cordEnd);
+  cord.addEventListener('lostpointercapture', cordEnd);
+  cord.addEventListener('click', function(e){ e.preventDefault(); });
+
+  /* ---- dimmer knob ---- */
+  var kDown = false, kStartY = 0, kStartLevel = 0, kId = null;
+
+  function setLevel(v){
+    level = Math.max(0, Math.min(1, v));
+    if(!on && level > 0.04) { on = true; }
+    if(on) paint(level);
+    ui();
+  }
+
+  knob.addEventListener('pointerdown', function(e){
+    e.preventDefault();
+    kDown = true; kId = e.pointerId; kStartY = e.clientY; kStartLevel = level;
+    try{ knob.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  knob.addEventListener('pointermove', function(e){
+    if(!kDown) return;
+    e.preventDefault();
+    setLevel(kStartLevel - (e.clientY - kStartY) / 150);
+  });
+  function knobEnd(){ if(!kDown) return; kDown = false; }
+  knob.addEventListener('pointerup', knobEnd);
+  knob.addEventListener('pointercancel', knobEnd);
+  knob.addEventListener('lostpointercapture', knobEnd);
+  /* a tap on the knob's ring nudges it up a step */
+  knob.addEventListener('click', function(){ if(!on) toggle(); });
+
+  /* ---- keyboard ---- */
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowUp' || e.key === 'ArrowRight'){ e.preventDefault(); setLevel(level + 0.08); }
+    else if(e.key === 'ArrowDown' || e.key === 'ArrowLeft'){ e.preventDefault(); setLevel(level - 0.08); }
+    else if(e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); toggle(); }
+  });
+
+  /* ---- dust motes ---- */
+  for(var i = 0; i < 16; i++){
+    var d = document.createElement('i');
+    d.style.left = (34 + Math.random() * 32) + '%';
+    d.style.top = (34 + Math.random() * 40) + '%';
+    d.style.animationDuration = (7 + Math.random() * 9) + 's';
+    d.style.animationDelay = (-Math.random() * 10) + 's';
+    motes.appendChild(d);
+  }
+
+  paint(0); ui();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الشباك المضمّب — تجربة تفاعلية | نصيحة تك</title>
+<meta name="description" content="شباك عليه بخار، تمسحه بإصبعك فيتكشف اللي وراه. تجربة تفاعلية بملف HTML واحد بدون فريموورك — من أعمال نصيحة تك.">
+<meta name="theme-color" content="#060c16">
+<style>
+@font-face{font-family:"Alexandria";src:url(../fonts/alexandria-arabic-300-700.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Plex Arabic";src:url(../fonts/ibm-plex-sans-arabic-arabic-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Plex Arabic";src:url(../fonts/ibm-plex-sans-arabic-arabic-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFC}
+:root{--cyan:#22d3ee;--cyan2:#38bdf8;--line:rgba(56,189,248,.18);--line2:rgba(148,163,184,.18);
+  --head:#f2f7fc;--text:#e2e8f0;--muted:#94a3b8;--muted2:#7b8aa0;--bg:#060c16}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Plex Arabic","Segoe UI",system-ui,sans-serif;
+  overflow:hidden;-webkit-tap-highlight-color:transparent;position:fixed;inset:0}
+
+/* ---------- the window ---------- */
+.room{position:absolute;inset:0;display:grid;place-items:center;padding:clamp(8px,2.6vw,26px);
+  background:radial-gradient(120% 80% at 50% 0%,#0b1626,#05090f 70%)}
+.window{position:relative;width:100%;height:100%;max-width:760px;max-height:100%;
+  border-radius:16px;overflow:hidden;
+  border:clamp(8px,2.2vw,14px) solid #101a27;
+  box-shadow:0 0 0 1px rgba(148,163,184,.18),0 0 0 2px rgba(0,0,0,.5) inset,
+             0 40px 90px -40px #000, 0 0 60px -20px rgba(34,211,238,.25)}
+.frame-in{position:absolute;inset:0;border-radius:6px;overflow:hidden;background:#050a12}
+.scene{position:absolute;inset:0}
+.scene svg{width:100%;height:100%;display:block}
+.glare{position:absolute;inset:0;pointer-events:none;border-radius:6px;
+  background:
+    linear-gradient(128deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.02) 26%,rgba(255,255,255,0) 46%),
+    radial-gradient(120% 60% at 22% 8%,rgba(255,255,255,.09),rgba(255,255,255,0) 60%);
+  mix-blend-mode:screen}
+canvas#fog{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+
+/* ---------- hud ---------- */
+.hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;
+  padding:clamp(14px,4vw,26px)}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.chip{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#dff6ff;
+  background:rgba(6,12,22,.72);border:1px solid rgba(34,211,238,.3);backdrop-filter:blur(8px);
+  border-radius:999px;padding:8px 13px;text-decoration:none}
+.chip b{font-family:"Alexandria";font-weight:600;font-size:13px;color:#fff;font-variant-numeric:tabular-nums}
+.chip svg{width:13px;height:13px}
+.chip.back{color:#cfe6f5;border-color:rgba(148,163,184,.32)}
+
+.hint{position:absolute;inset:auto 0 96px 0;text-align:center;pointer-events:none;transition:opacity .5s}
+.hint span{display:inline-block;background:rgba(6,12,22,.8);border:1px solid rgba(34,211,238,.3);
+  color:#e8f8ff;font-size:13.5px;padding:10px 18px;border-radius:999px;backdrop-filter:blur(8px);
+  box-shadow:0 10px 30px -12px #000}
+.hint .finger{display:block;margin:0 auto 10px;width:34px;height:34px;color:var(--cyan);animation:swipe 1.8s ease-in-out infinite}
+@keyframes swipe{0%,100%{transform:translateX(-9px) rotate(-8deg)}50%{transform:translateX(9px) rotate(8deg)}}
+.hint.gone{opacity:0}
+
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.btn{pointer-events:auto;appearance:none;border:1px solid rgba(148,163,184,.3);background:rgba(6,12,22,.78);
+  color:#e6f4ff;font-family:inherit;font-size:13px;padding:10px 16px;border-radius:999px;cursor:pointer;
+  backdrop-filter:blur(8px);display:inline-flex;align-items:center;gap:8px;transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--cyan);background:rgba(34,211,238,.14)}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:14px;height:14px}
+.credit{pointer-events:auto;font-size:11.5px;color:#9fb3c6;text-decoration:none;background:rgba(6,12,22,.6);
+  border:1px solid rgba(148,163,184,.22);padding:7px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+.credit b{color:var(--cyan);font-weight:600}
+@media (prefers-reduced-motion:reduce){.hint .finger{animation:none}}
+</style>
+</head>
+<body>
+<div class="room">
+  <div class="window" id="win">
+    <div class="frame-in">
+      <div class="scene" aria-hidden="true">
+        <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#081a30"/><stop offset="48%" stop-color="#123754"/><stop offset="100%" stop-color="#1e4f70"/>
+            </linearGradient>
+            <radialGradient id="moonGlow"><stop offset="0" stop-color="#e6f4ff" stop-opacity=".6"/><stop offset="100%" stop-color="#e6f4ff" stop-opacity="0"/></radialGradient>
+            <radialGradient id="lampGlow"><stop offset="0" stop-color="#ffe0a8" stop-opacity=".95"/><stop offset="45%" stop-color="#ffb45e" stop-opacity=".35"/><stop offset="100%" stop-color="#ffb45e" stop-opacity="0"/></radialGradient>
+            <radialGradient id="neonGlow"><stop offset="0" stop-color="#22d3ee" stop-opacity=".7"/><stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+            <linearGradient id="shop" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2d587c"/><stop offset="100%" stop-color="#173352"/>
+            </linearGradient>
+            <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#152838"/><stop offset="100%" stop-color="#070d16"/>
+            </linearGradient>
+            <linearGradient id="reflCyan" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#22d3ee" stop-opacity=".55"/><stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="reflWarm" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffc069" stop-opacity=".5"/><stop offset="100%" stop-color="#ffc069" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="doorLight" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffe6b8"/><stop offset="100%" stop-color="#ffbf6b"/>
+            </linearGradient>
+            <filter id="soft"><feGaussianBlur stdDeviation="9"/></filter>
+            <filter id="soft2"><feGaussianBlur stdDeviation="3"/></filter>
+            <filter id="neon"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+
+          <rect width="400" height="800" fill="url(#sky)"/>
+
+          <g fill="#e8f4ff">
+            <circle cx="46" cy="58" r="1.7" opacity=".9"/><circle cx="96" cy="128" r="1.1" opacity=".6"/>
+            <circle cx="150" cy="44" r="1.4" opacity=".8"/><circle cx="212" cy="96" r="1" opacity=".55"/>
+            <circle cx="262" cy="38" r="1.6" opacity=".85"/><circle cx="356" cy="152" r="1.2" opacity=".6"/>
+            <circle cx="24" cy="176" r="1.2" opacity=".55"/><circle cx="330" cy="62" r="1.1" opacity=".7"/>
+            <circle cx="120" cy="196" r="1" opacity=".45"/><circle cx="286" cy="188" r="1.1" opacity=".5"/>
+          </g>
+          <circle cx="312" cy="106" r="104" fill="url(#moonGlow)"/>
+          <circle cx="312" cy="106" r="26" fill="#f2f8ff" opacity=".96"/>
+          <circle cx="303" cy="98" r="5" fill="#d9e8f6" opacity=".5"/>
+          <circle cx="321" cy="114" r="3.4" fill="#d9e8f6" opacity=".42"/>
+
+          <!-- distant skyline, kept low so the sky stays open -->
+          <g fill="#0f2740">
+            <rect x="-4" y="330" width="86" height="150"/><rect x="70" y="360" width="54" height="120"/>
+            <rect x="292" y="352" width="62" height="128"/><rect x="348" y="326" width="60" height="154"/>
+          </g>
+          <g fill="#ffce7a" opacity=".55">
+            <rect x="14" y="352" width="9" height="11"/><rect x="36" y="392" width="9" height="11"/>
+            <rect x="82" y="382" width="9" height="11"/><rect x="104" y="418" width="9" height="11"/>
+            <rect x="304" y="374" width="9" height="11"/><rect x="330" y="404" width="9" height="11"/>
+            <rect x="362" y="348" width="9" height="11"/><rect x="380" y="392" width="9" height="11"/>
+          </g>
+
+          <!-- the shop -->
+          <rect x="24" y="392" width="352" height="210" rx="5" fill="url(#shop)"/>
+          <rect x="24" y="392" width="352" height="13" rx="5" fill="#2a5075"/>
+          <rect x="24" y="404" width="352" height="2" fill="#0a1725" opacity=".8"/>
+          <g fill="#0b1c2c" opacity=".22">
+            <rect x="24" y="432" width="352" height="1.4"/><rect x="24" y="470" width="352" height="1.4"/>
+            <rect x="24" y="508" width="352" height="1.4"/><rect x="24" y="546" width="352" height="1.4"/>
+            <rect x="24" y="584" width="352" height="1.4"/>
+          </g>
+          <!-- poster on the facade -->
+          <g>
+            <rect x="34" y="446" width="60" height="76" rx="3" fill="#0c1f31" stroke="#3f7799" stroke-width="1.4"/>
+            <rect x="42" y="456" width="44" height="26" rx="2" fill="#22d3ee" opacity=".55"/>
+            <rect x="42" y="490" width="34" height="3" rx="1.5" fill="#7dd3fc" opacity=".55"/>
+            <rect x="42" y="499" width="24" height="3" rx="1.5" fill="#7dd3fc" opacity=".35"/>
+            <rect x="42" y="508" width="30" height="3" rx="1.5" fill="#7dd3fc" opacity=".25"/>
+          </g>
+          <!-- small hanging lamp under the awning -->
+          <g>
+            <rect x="330" y="405" width="1.6" height="26" fill="#0b1c2c"/>
+            <circle cx="331" cy="436" r="22" fill="#ffcf8a" opacity=".22" filter="url(#soft2)"/>
+            <circle cx="331" cy="436" r="4.4" fill="#ffe6b8"/>
+          </g>
+          <circle cx="200" cy="486" r="118" fill="url(#neonGlow)"/>
+          <g filter="url(#neon)">
+            <text x="200" y="486" text-anchor="middle" font-family="Alexandria,'Plex Arabic',sans-serif" font-size="40" font-weight="600" fill="#d9fbff">نصيحة تك</text>
+            <rect x="104" y="502" width="192" height="2.4" rx="1.2" fill="#5eeaff" opacity=".9"/>
+            <text x="200" y="530" text-anchor="middle" font-family="'Plex Arabic',sans-serif" font-size="15" fill="#8ee6ff">تصميم وتنفيذ مواقع</text>
+          </g>
+
+          <!-- warm windows + door -->
+          <g>
+            <rect x="58" y="546" width="66" height="42" rx="3" fill="#0a1a29"/>
+            <rect x="61" y="549" width="60" height="36" rx="2" fill="url(#doorLight)" opacity=".42"/>
+            <rect x="90" y="549" width="2" height="36" fill="#0a1a29" opacity=".65"/>
+            <rect x="61" y="565" width="60" height="2" fill="#0a1a29" opacity=".65"/>
+            <rect x="276" y="546" width="66" height="42" rx="3" fill="#0a1a29"/>
+            <rect x="279" y="549" width="60" height="36" rx="2" fill="url(#doorLight)" opacity=".3"/>
+            <rect x="308" y="549" width="2" height="36" fill="#0a1a29" opacity=".65"/>
+            <rect x="279" y="565" width="60" height="2" fill="#0a1a29" opacity=".65"/>
+            <rect x="170" y="528" width="60" height="74" rx="3" fill="#0a1a29"/>
+            <rect x="173" y="531" width="54" height="68" rx="2" fill="url(#doorLight)" opacity=".6"/>
+            <rect x="196" y="531" width="2" height="68" fill="#0a1a29" opacity=".35"/>
+            <circle cx="221" cy="568" r="2.6" fill="#5a3a16" opacity=".85"/>
+            <ellipse cx="200" cy="606" rx="86" ry="16" fill="#ffbf6b" opacity=".22" filter="url(#soft)"/>
+          </g>
+
+          <!-- street lamp -->
+          <rect x="50" y="286" width="4.5" height="320" fill="#10202e"/>
+          <path d="M52 292 q0 -16 22 -16" stroke="#10202e" stroke-width="4.5" fill="none"/>
+          <rect x="66" y="272" width="22" height="8" rx="3" fill="#16293c"/>
+          <circle cx="77" cy="284" r="52" fill="url(#lampGlow)"/>
+          <circle cx="77" cy="284" r="6" fill="#fff3d6"/>
+
+          <!-- street -->
+          <rect x="0" y="602" width="400" height="198" fill="url(#road)"/>
+          <rect x="0" y="602" width="400" height="7" fill="#24405a" opacity=".8"/>
+          <rect x="130" y="609" width="140" height="150" fill="url(#reflCyan)" filter="url(#soft)" opacity=".6"/>
+          <rect x="40" y="609" width="70" height="120" fill="url(#reflWarm)" filter="url(#soft)" opacity=".5"/>
+          <ellipse cx="200" cy="640" rx="150" ry="12" fill="#0c1c2b" opacity=".55"/>
+          <path d="M300 602 l6 -30 h32 l6 30 z" fill="#0b1928"/>
+          <path d="M318 574 q-12 -28 6 -44 q7 20 20 24 q-13 7 -15 20z" fill="#14342a"/>
+        </svg>
+      </div>
+      <canvas id="fog" aria-label="شباك مضمّب، امسحه بإصبعك"></canvas>
+    </div>
+
+    <div class="glare" aria-hidden="true"></div>
+
+    <div class="hud">
+      <div class="top">
+        <a class="chip back" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> كل التجارب</a>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> مسحت <b id="pct">0%</b></span>
+      </div>
+
+      <div class="hint" id="hint">
+        <svg class="finger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 013 0V11m0-1.5a1.5 1.5 0 013 0V12m0-1a1.5 1.5 0 013 0v5a6 6 0 01-6 6h-1.6a6 6 0 01-4.5-2.1L4 15.6a1.7 1.7 0 012.4-2.3L9 15"/></svg>
+        <span>امسح بإصبعك على الشباك</span>
+      </div>
+
+      <div class="bottom">
+        <a class="credit" href="https://nasihat-tech.pages.dev/design/" target="_blank" rel="noopener">من أعمال <b>نصيحة تك</b></a>
+        <button class="btn" id="again" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 0115.5-6.2M21 12a9 9 0 01-15.5 6.2"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>
+          ضبّب تاني
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var cv = document.getElementById('fog'),
+      ctx = cv.getContext('2d', { alpha:true }),
+      pct = document.getElementById('pct'),
+      hint = document.getElementById('hint'),
+      again = document.getElementById('again'),
+      frame = document.querySelector('.frame-in');
+
+  var W = 0, H = 0, dpr = 1, wiped = false, lastWipe = 0, fogging = false;
+  var sample = document.createElement('canvas'); sample.width = 32; sample.height = 64;
+  var sctx = sample.getContext('2d', { willReadFrequently:true });
+
+  function size(){
+    var r = frame.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(1, Math.round(r.width));
+    H = Math.max(1, Math.round(r.height));
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    paintFog(1);
+    measure();
+  }
+
+  /* ---------- the fog itself ---------- */
+  function paintFog(strength){
+    ctx.save();
+    ctx.globalCompositeOperation = 'source-over';
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, 'rgba(212,228,240,' + (0.9 * strength) + ')');
+    g.addColorStop(0.45, 'rgba(194,213,228,' + (0.88 * strength) + ')');
+    g.addColorStop(1, 'rgba(172,193,212,' + (0.86 * strength) + ')');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    if(strength > 0.6){
+      var blooms = [[W * 0.5, H * 0.60, Math.min(W, H) * 0.52, 'rgba(120,240,255,'],
+                    [W * 0.19, H * 0.37, Math.min(W, H) * 0.3, 'rgba(255,206,140,'],
+                    [W * 0.78, H * 0.14, Math.min(W, H) * 0.32, 'rgba(200,225,255,']];
+      for(var b = 0; b < blooms.length; b++){
+        var bl = blooms[b];
+        var bg = ctx.createRadialGradient(bl[0], bl[1], 0, bl[0], bl[1], bl[2]);
+        bg.addColorStop(0, bl[3] + '0.30)');
+        bg.addColorStop(0.55, bl[3] + '0.10)');
+        bg.addColorStop(1, bl[3] + '0)');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      }
+    }
+
+    if(strength > 0.6){
+      /* frosted grain */
+      ctx.globalAlpha = 0.5;
+      for(var i = 0; i < 2600; i++){
+        var x = Math.random() * W, y = Math.random() * H;
+        ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,.28)' : 'rgba(120,145,168,.20)';
+        ctx.fillRect(x, y, 1.4, 1.4);
+      }
+      /* condensation drops */
+      var drops = Math.round((W * H) / 9000);
+      for(var d = 0; d < drops; d++){
+        var dx = Math.random() * W, dy = Math.random() * H, r = 1.6 + Math.random() * 4.6;
+        var rg = ctx.createRadialGradient(dx - r * .3, dy - r * .35, r * .1, dx, dy, r);
+        rg.addColorStop(0, 'rgba(255,255,255,.85)');
+        rg.addColorStop(.6, 'rgba(226,238,247,.45)');
+        rg.addColorStop(1, 'rgba(150,175,196,.10)');
+        ctx.fillStyle = rg;
+        ctx.beginPath(); ctx.arc(dx, dy, r, 0, 6.2832); ctx.fill();
+      }
+      /* a few runs where drops slid down */
+      ctx.globalAlpha = 0.35;
+      for(var s = 0; s < 7; s++){
+        var sx = Math.random() * W, sy = Math.random() * H * .7, len = 40 + Math.random() * 140;
+        var lg = ctx.createLinearGradient(sx, sy, sx, sy + len);
+        lg.addColorStop(0, 'rgba(235,244,251,.75)');
+        lg.addColorStop(1, 'rgba(235,244,251,0)');
+        ctx.strokeStyle = lg; ctx.lineWidth = 1.6 + Math.random() * 2;
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + (Math.random() - .5) * 6, sy + len); ctx.stroke();
+      }
+      /* soft edge shading */
+      var v = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .35, W / 2, H / 2, Math.max(W, H) * .78);
+      v.addColorStop(0, 'rgba(90,115,140,0)');
+      v.addColorStop(1, 'rgba(70,95,120,.28)');
+      ctx.globalAlpha = 1; ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+    }
+    ctx.restore();
+    wiped = false;
+  }
+
+  function measure(){
+    lastMeasure = performance.now();
+    sctx.clearRect(0, 0, 32, 64);
+    sctx.drawImage(cv, 0, 0, 32, 64);
+    var d = sctx.getImageData(0, 0, 32, 64).data, clear = 0;
+    for(var i = 3; i < d.length; i += 4){ if(d[i] < 110) clear++; }
+    var p = Math.round(clear / (32 * 64) * 100);
+    pct.textContent = p + '%';
+    return p;
+  }
+
+  /* ---------- wiping ---------- */
+  var drawing = false, lastX = 0, lastY = 0, lastMeasure = 0;
+
+  function brush(x, y, px, py){
+    var base = Math.max(24, Math.min(W, H) * 0.058);
+    var r = base * (0.86 + Math.random() * 0.3);
+    ctx.save();
+    ctx.globalCompositeOperation = 'destination-out';
+    /* feathered finger print */
+    var g = ctx.createRadialGradient(x, y, r * .18, x, y, r);
+    g.addColorStop(0, 'rgba(0,0,0,1)');
+    g.addColorStop(.62, 'rgba(0,0,0,.94)');
+    g.addColorStop(.86, 'rgba(0,0,0,.42)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    if(px !== undefined){
+      ctx.lineWidth = r * 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.strokeStyle = g;
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke();
+    }
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
+    for(var k = 0; k < 2; k++){
+      var a = Math.random() * 6.2832, d = r * (0.75 + Math.random() * 0.45);
+      ctx.beginPath(); ctx.arc(x + Math.cos(a) * d, y + Math.sin(a) * d, r * (0.25 + Math.random() * 0.3), 0, 6.2832); ctx.fill();
+    }
+    /* a thin wet edge left behind the finger */
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = .07;
+    ctx.strokeStyle = 'rgba(255,255,255,.9)';
+    ctx.lineWidth = 1.2;
+    if(px !== undefined){ ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke(); }
+    ctx.restore();
+    lastWipe = performance.now();
+  }
+
+  function pos(e){
+    var r = cv.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+
+  cv.addEventListener('pointerdown', function(e){
+    e.preventDefault();
+    drawing = true;
+    try{ cv.setPointerCapture(e.pointerId); }catch(err){}
+    var p = pos(e); lastX = p.x; lastY = p.y;
+    brush(p.x, p.y);
+    if(!wiped){ wiped = true; hint.classList.add('gone'); }
+    measure();
+  });
+
+  cv.addEventListener('pointermove', function(e){
+    if(!drawing) return;
+    e.preventDefault();
+    var evs = (e.getCoalescedEvents && e.getCoalescedEvents().length) ? e.getCoalescedEvents() : [e];
+    for(var i = 0; i < evs.length; i++){
+      var p = pos(evs[i]);
+      brush(p.x, p.y, lastX, lastY);
+      lastX = p.x; lastY = p.y;
+    }
+    var now = performance.now();
+    if(now - lastMeasure > 130){ lastMeasure = now; measure(); }
+  });
+
+  function stop(){ if(!drawing) return; drawing = false; measure(); }
+  cv.addEventListener('pointerup', stop);
+  cv.addEventListener('pointercancel', stop);
+  cv.addEventListener('lostpointercapture', stop);
+
+  /* the window fogs back up on its own, slowly, when you stop wiping */
+  setInterval(function(){
+    if(drawing) return;
+    if(performance.now() - lastWipe < 4200) return;
+    var p = measure();
+    if(p <= 1) return;
+    ctx.save();
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = 'rgba(206,222,234,.035)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }, 700);
+
+  again.addEventListener('click', function(){
+    paintFog(1);
+    pct.textContent = '0%';
+    hint.classList.remove('gone');
+    wiped = false;
+  });
+
+  var rt;
+  window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(size, 180); });
+  size();
+})();
+</script>
+</body>
+</html>
