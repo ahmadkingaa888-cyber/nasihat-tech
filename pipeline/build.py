@@ -350,10 +350,11 @@ def sibling_line(slug):
     sib = SIBLINGS.get(slug)
     if not sib:
         return ""
-    other, label = sib
-    label = clean(label)
+    other, _hardcoded = sib
+    label = model_label(other)
     return f'<li><a href="/phone-{other}">{html.escape(label)}</a> — النسخة التانية</li>'
 
+NAMES = {}     # slug -> the model's own page title, cleaned: one name per model site-wide
 CATALOG = {}   # slug -> (display name, current lowest verified price)
 BRANDS = {}    # slug -> brand key, for pages that have no price yet
 
@@ -380,6 +381,34 @@ def r_low(offers):
     """The lowest figure we still show, even unverified, for the fallback case."""
     vals = [o["price"] for o in (offers or []) if o.get("price")]
     return min(vals) if vals else None
+
+
+BRAND_AR = {"xiaomi": "شاومي", "redmi": "شاومي", "samsung": "سامسونج", "infinix": "إنفينيكس",
+            "honor": "هونر", "realme": "ريلمي", "tecno": "تكنو", "vivo": "فيفو",
+            "apple": "أبل أيفون", "iphone": "أبل أيفون"}
+
+
+def model_label(slug):
+    """Arabic brand + Latin model, the same shape the page title uses.
+
+    One model, one spelling: the alternatives list, the sibling line and the
+    page title all read «شاومي Redmi 15 4G», never three versions of the name.
+    """
+    brand = BRANDS.get(slug)
+    ar = BRAND_AR.get(brand)
+    if not ar:
+        return NAMES.get(slug) or latin_name(slug)
+    parts = [p for p in (slug or "").split("-") if p]
+    if parts and parts[0] == brand:
+        parts = parts[1:]
+    if parts and parts[0].lower() in ("iphone", "galaxy", "redmi", brand):
+        latin = " ".join([parts[0]] + parts[1:])
+    else:
+        latin = " ".join(parts)
+    latin = latin_name(latin.replace(" ", "-")) if latin else ""
+    if brand in ("apple", "iphone") and latin.lower().startswith("iphone"):
+        latin = latin[6:].strip()
+    return (ar + " " + latin).strip()
 
 
 def latin_name(slug):
@@ -428,7 +457,7 @@ def quick_read(slug, offers, ver, low, name, unlisted=None):
         if near:
             items = "".join(
                 '<li><a href="phone-%s.html"><span dir="ltr">%s</span></a> — يبدأ من %s جنيه</li>'
-                % (html.escape(o), html.escape(latin_name(o)), money(pr)) for _, o, nm, pr in near)
+                % (html.escape(o), html.escape(model_label(o)), money(pr)) for _, o, nm, pr in near)
             return ('<section class="page"><h2>قراءة سريعة في سعر %s</h2>'
                     '<p>%sولو بتقارن، أقرب جهازين في نفس الفئة السعرية عندنا:</p>'
                     '<ul>%s</ul></section>' % (html.escape(display_name(name)), head, items))
@@ -439,7 +468,7 @@ def quick_read(slug, offers, ver, low, name, unlisted=None):
         if not sibs:
             return ""
         items = "".join('<li><a href="phone-%s.html"><span dir="ltr">%s</span></a> — يبدأ من %s جنيه</li>'
-                        % (html.escape(o), html.escape(latin_name(o)), money(pr)) for pr, o, nm in sibs)
+                        % (html.escape(o), html.escape(model_label(o)), money(pr)) for pr, o, nm in sibs)
         return ('<section class="page"><h2>قراءة سريعة في سعر %s</h2>'
                 '<p>%sأجهزة تانية من نفس الماركة عندنا بأسعار مقروءة:</p>'
                 '<ul>%s</ul></section>' % (html.escape(display_name(name)), head, items))
@@ -470,7 +499,7 @@ def quick_read(slug, offers, ver, low, name, unlisted=None):
     if near:
         items = "".join(
             '<li><a href="phone-%s.html"><span dir="ltr">%s</span></a> — يبدأ من %s جنيه</li>'
-            % (html.escape(o), html.escape(latin_name(o)), money(pr)) for _, o, nm, pr in near)
+            % (html.escape(o), html.escape(model_label(o)), money(pr)) for _, o, nm, pr in near)
         links = ("<p>ولو بتقارن، أقرب جهازين للسعر ده عندنا:</p><ul>%s</ul>" % items)
     return ('<section class="page"><h2>قراءة سريعة في سعر %s</h2><p>%s</p>%s'
             '<p style="font-size:13px;color:var(--muted)">الأرقام دي قراءاتنا من صفحات المتاجر، '
@@ -898,6 +927,8 @@ if __name__ == "__main__":
     data = json.load(open(os.path.join(ROOT, "data", "phones.json"), encoding="utf-8"))
     priced = [(s, r) for s, r in data.items() if r.get("offers")]
     priced.sort(key=lambda x: (x[1]["retailer_price"] is None, x[1]["retailer_price"] or 0))
+    for _s, _r in data.items():
+        NAMES[_s] = clean(_r.get("name"))
     for _s, _r in priced:
         CATALOG[_s] = (display_name(_r.get("name")), _r.get("retailer_price"))
         BRANDS[_s] = _r.get("brand")
