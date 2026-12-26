@@ -723,7 +723,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-26-0039';
+var BUILD = 'nj3-2026-12-26-0506';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -3621,11 +3621,21 @@ function update(dt) {
         var s2 = e.speed * (e.knock > 0 ? 0.35 : 1);
         e.x += (p.x - e.x) / de * s2 * dt; e.z += (p.z - e.z) / de * s2 * dt;
       } else {
+        /* a melee hit now has a visible wind-up first, so a hit the player
+           never saw coming is not possible: the red ring is the warning */
         e.cd -= dt;
-        if (e.cd <= 0) {
+        if (e.cd <= 0 && !(e.windT > 0)) {
           e.cd = e.type === 'brute' ? 1.7 : (e.type === 'boss' ? 1.4 : 1.15);
-          e.atkT = 0.26;
-          hurtPlayer(Math.round(e.dmg));
+          e.windT = e.type === 'brute' ? 0.36 : (e.type === 'boss' ? 0.32 : 0.26);
+        }
+      }
+      if (e.windT > 0) {
+        e.windT -= dt;
+        if (e.windT <= 0) {
+          if (dist2(e.x, e.z, p.x, p.z) <= e.r + CFG.playerR + 0.55) {
+            hurtPlayer(Math.round(e.dmg));
+            e.atkT = 0.26;
+          }
         }
       }
       for (var pp2 = 0; pp2 < G.props.length; pp2++) {
@@ -4006,6 +4016,7 @@ function drawEnemyModel(e) {
   var f = e.face, y = e.y;
   var ca = Math.cos(f), sa = Math.sin(f);
   var hit = e.hitT > 0;
+  var tellK = e.windT > 0 ? 1.0 + 0.9 * (1 - Math.min(1, e.windT / 0.36)) : 1;
   var nmv = G.nightMix || 0;
   /* day stays as before; at night the halo carries visibility, so the body does not have to be bleached */
   var lit = 1.62 - 0.30 * nmv;
@@ -4089,10 +4100,10 @@ function drawEnemyModel(e) {
     drawMesh(SH.sphereLo, m4model(hb.x, hb.y, hb.z, f, 0.30 * big, 0.24 * big, 0.26 * big), TEX.cloth, body);
   }
   ball(P(0, headY, 0.06 * big), 0.19 * big, dark, 0.20 * big);
-  ball(P(0.085 * big, headY + 0.03 * big, 0.19 * big), 0.062 * big, glow);
-  ball(P(-0.085 * big, headY + 0.03 * big, 0.19 * big), 0.062 * big, glow);
-  ball(P(0.085 * big, headY + 0.03 * big, 0.21 * big), 0.032 * big, hot);
-  ball(P(-0.085 * big, headY + 0.03 * big, 0.21 * big), 0.032 * big, hot);
+  ball(P(0.085 * big, headY + 0.03 * big, 0.19 * big), 0.062 * big * tellK, glow);
+  ball(P(-0.085 * big, headY + 0.03 * big, 0.19 * big), 0.062 * big * tellK, glow);
+  ball(P(0.085 * big, headY + 0.03 * big, 0.21 * big), 0.032 * big * tellK, hot);
+  ball(P(-0.085 * big, headY + 0.03 * big, 0.21 * big), 0.032 * big * tellK, hot);
   if (e.type === 'boss' || e.type === 'brute') {
     for (i = 0; i < (e.type === 'boss' ? 3 : 2); i++) {
       var hn = P((i - 1) * 0.11 * big, headY + 0.16 * big, -0.02);
@@ -4434,6 +4445,18 @@ function render() {
     var cdx = ee.x - G.cam.x, cdy = ee.y + 0.8 - G.cam.y, cdz = ee.z - G.cam.z;
     var cd = Math.sqrt(cdx * cdx + cdy * cdy + cdz * cdz);
     var ea = cd < 3.6 ? Math.max(0.18, (cd - 0.7) / 2.9) : 1;
+    /* wind-up tell: a red ring under the enemy before a melee hit lands */
+    if (ee.windT > 0) {
+      var wk = 1 - Math.min(1, ee.windT / 0.36);
+      /* the tell is the enemy's eyes flaring: a glow at head height, nudged
+         toward the camera so the body cannot hide it */
+      var gdx = G.cam.x - ee.x, gdz = G.cam.z - ee.z, gdl = Math.sqrt(gdx * gdx + gdz * gdz) || 1;
+      drawGlowAdd(ee.x + gdx / gdl * 0.45, ee.y + (ee.h || 1.4) * 0.96, ee.z + gdz / gdl * 0.45, 1.5, [1, 0.22, 0.12], 0.45 + 0.35 * wk, true);
+    }
+    /* flyers charge up before they fire, so the bolt is not a surprise */
+    if (ee.type === 'flyer' && ee.fireCd < 0.35 && ee.fireCd > 0) {
+      drawGlowAdd(ee.x, ee.y + 0.5, ee.z, 1.3, [1, 0.38, 0.22], 0.10 + 0.28 * (1 - ee.fireCd / 0.35), true);
+    }
     if (ea < 0.99) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); MESH_A = ea; }
     drawEnemyRim(ee); drawEnemyModel(ee);
     if (ea < 0.99) { MESH_A = null; gl.depthMask(true); gl.disable(gl.BLEND); }
