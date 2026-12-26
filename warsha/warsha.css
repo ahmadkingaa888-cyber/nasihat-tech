@@ -623,3 +623,9 @@ h1{font-family:"Plex Arabic","Alexandria",sans-serif;font-weight:600;letter-spac
 .pack.is-hidden{display:none}
 .more{display:flex;justify-content:center;margin:26px 0 8px}
 .more .btn[hidden]{display:none}
+
+/* على الموبايل الخطوات بتبقى تحت بعضها، أنضف من السهم اللي بيتقطع */
+@media (max-width:640px){
+  .steps3{flex-direction:column;align-items:flex-start;gap:7px}
+  .steps3 li:not(:last-child)::after{content:none}
+}
