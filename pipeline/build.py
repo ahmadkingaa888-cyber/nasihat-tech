@@ -350,6 +350,101 @@ def sibling_line(slug):
     other, label = sib
     return f'<li><a href="/phone-{other}">{html.escape(label)}</a> — النسخة التانية</li>'
 
+CATALOG = {}   # slug -> (display name, current lowest verified price)
+BRANDS = {}    # slug -> brand key, for pages that have no price yet
+
+
+def display_name(name):
+    n = (name or "").strip()
+    prefixes = r"^(سعر ومواصفات|وعيوب ومميزات|عيوب ومميزات|وعيوب|عيوب|مميزات)\s+"
+    while re.match(prefixes, n):          # a title can stack two of them
+        n = re.sub(prefixes, "", n)
+    n = re.sub(r"\s+في مصر$", "", n)
+    return n.strip() or (name or "")
+
+
+def r_low(offers):
+    """The lowest figure we still show, even unverified, for the fallback case."""
+    vals = [o["price"] for o in (offers or []) if o.get("price")]
+    return min(vals) if vals else None
+
+
+def nearby(slug, low, limit=2, band=0.20):
+    """The closest models by current price, for internal links that mean something."""
+    if not low:
+        return []
+    out = []
+    for other, (nm, pr) in CATALOG.items():
+        if other == slug or not pr:
+            continue
+        gap = abs(pr - low) / low
+        if gap <= band:
+            out.append((gap, other, nm, pr))
+    out.sort()
+    return out[:limit]
+
+
+def quick_read(slug, offers, ver, low, name):
+    """A paragraph that exists only on this page: this model's own numbers.
+
+    Built from our own verified readings only. No computed discount, no estimate:
+    the cheapest and dearest store we have a figure for, the gap between them,
+    and the nearest models by price as links.
+    """
+    rows = [o for o in ver if o.get("price") and not o.get("unavailable")]
+    if not rows:
+        # no verified figure: still give the reader something only this page has
+        near = nearby(slug, low or r_low(offers))
+        if near:
+            items = "".join(
+                '<li><a href="phone-%s.html">%s</a> — يبدأ من %s جنيه</li>'
+                % (html.escape(o), html.escape(nm), money(pr)) for _, o, nm, pr in near)
+            return ('<section class="page"><h2>قراءة سريعة في سعر %s</h2>'
+                    '<p>لسه مفيش سعر موثّق من صفحة منتج للجهاز ده. ولو بتقارن، أقرب جهازين في نفس الفئة السعرية عندنا:</p>'
+                    '<ul>%s</ul></section>' % (html.escape(display_name(name)), items))
+        # nothing to price it against: point at the same brand instead of nothing
+        brand = BRANDS.get(slug)
+        sibs = sorted(((pr, o, nm) for o, (nm, pr) in CATALOG.items()
+                       if o != slug and pr and BRANDS.get(o) == brand))[:3]
+        if not sibs:
+            return ""
+        items = "".join('<li><a href="phone-%s.html">%s</a> — يبدأ من %s جنيه</li>'
+                        % (html.escape(o), html.escape(nm), money(pr)) for pr, o, nm in sibs)
+        return ('<section class="page"><h2>قراءة سريعة في سعر %s</h2>'
+                '<p>لسه مفيش سعر موثّق من صفحة منتج للجهاز ده. أجهزة تانية من نفس الماركة عندنا بأسعار مقروءة:</p>'
+                '<ul>%s</ul></section>' % (html.escape(display_name(name)), items))
+    rows.sort(key=lambda o: o["price"])
+    cheap, dear = rows[0], rows[-1]
+    date = html.escape(str(cheap.get("date", "")))
+    parts = []
+    if len(rows) > 1 and dear["price"] > cheap["price"]:
+        who = (" عند «%s»" % html.escape(str(cheap["seller"]))) if cheap.get("seller") else ""
+        who2 = (" عند «%s»" % html.escape(str(dear["seller"]))) if dear.get("seller") else ""
+        parts.append(
+            "الجهاز ده عندنا في %d متاجر بأسعار مقروءة من صفحاتها: أرخصهم %s جنيه%s على %s، "
+            "وأغلىهم %s جنيه%s على %s، والفرق بينهم %s جنيه."
+            % (len(rows), money(cheap["price"]), who, html.escape(str(cheap["retailer"])),
+               money(dear["price"]), who2, html.escape(str(dear["retailer"])),
+               money(dear["price"] - cheap["price"])))
+    else:
+        parts.append(
+            "عندنا سعر واحد موثّق للجهاز ده: %s جنيه عند %s%s، اتقرأ من صفحة المنتج يوم %s."
+            % (money(cheap["price"]), html.escape(str(cheap["retailer"])),
+               (" (البائع: «%s»)" % html.escape(str(cheap["seller"]))) if cheap.get("seller") else "",
+               date))
+    near = nearby(slug, low)
+    links = ""
+    if near:
+        items = "".join(
+            '<li><a href="phone-%s.html">%s</a> — يبدأ من %s جنيه</li>'
+            % (html.escape(o), html.escape(nm), money(pr)) for _, o, nm, pr in near)
+        links = ("<p>ولو بتقارن، أقرب جهازين للسعر ده عندنا:</p><ul>%s</ul>" % items)
+    return ('<section class="page"><h2>قراءة سريعة في سعر %s</h2><p>%s</p>%s'
+            '<p style="font-size:13px;color:var(--muted)">الأرقام دي قراءاتنا من صفحات المتاجر، '
+            'والسعر النهائي هو اللي على صفحة المتجر وقت الشراء.</p></section>'
+            % (html.escape(display_name(name)), " ".join(parts), links))
+
+
 def page(slug, r):
     name = clean(r["name"]); brand = BRANDS.get(r["brand"], r["brand"])
     s = r.get("specs") or {}; offers = r.get("offers") or []
@@ -549,6 +644,9 @@ def page(slug, r):
     _hb = history_block.block(slug, offers, name)
     if _hb:
         o.append(_hb)
+    _qr = quick_read(slug, offers, ver, low, name)
+    if _qr:
+        o.append(_qr)
     o.append(AD.format(slot="phone-top"))
     if s:
         o.append('<section class="page"><h2>المواصفات الكاملة</h2><table>')
@@ -762,7 +860,12 @@ if __name__ == "__main__":
     data = json.load(open(os.path.join(ROOT, "data", "phones.json"), encoding="utf-8"))
     priced = [(s, r) for s, r in data.items() if r.get("offers")]
     priced.sort(key=lambda x: (x[1]["retailer_price"] is None, x[1]["retailer_price"] or 0))
+    for _s, _r in priced:
+        CATALOG[_s] = (display_name(_r.get("name")), _r.get("retailer_price"))
+        BRANDS[_s] = _r.get("brand")
     unlisted = [(s, r) for s, r in data.items() if not r.get("offers") and r.get("unlisted")]
+    for _s, _r in unlisted:
+        BRANDS[_s] = _r.get("brand")
     made = [page(s, r) for s, r in priced] + [page(s, r) for s, r in unlisted]
     index(priced, unlisted)
     n = sitemap()
