@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://nasihat-tech.pages.dev/sitemap.xml
+Sitemap: https://nasihat-tech.pages.dev/sitemap-2.xml

@@ -163,3 +163,6 @@ img{max-width:100%; height:auto}
 .shelf-offer .so-seller{color:var(--muted)}
 .shelf-offer .so-price{font-weight:700}
 .store-card .sc-seller{line-height:1.8}
+
+/* the date the price was read: its own line under the number */
+.price-date{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 14px}

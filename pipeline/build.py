@@ -610,9 +610,10 @@ def page(slug, r):
         who = bo.get("seller") or cheapest["retailer"]
         on = bo.get("retailer") or cheapest["retailer"]
         if bo.get("seller") and bo.get("seller") != on:
-            o.append(f'<p style="font-size:13.5px;color:var(--muted);margin-bottom:14px">أرخص عرض من «{html.escape(who)}» على {html.escape(on)}{offer_flags(who, bo.get("returnable"))} — {html.escape(fresh_line(ver))}</p>')
+            o.append(f'<p style="font-size:13.5px;color:var(--muted);margin-bottom:6px">أرخص عرض من «{html.escape(who)}» على {html.escape(on)}{offer_flags(who, bo.get("returnable"))}</p>')
         else:
-            o.append(f'<p style="font-size:13.5px;color:var(--muted);margin-bottom:14px">أرخص سعر من {html.escape(who)} — {html.escape(fresh_line(ver))}</p>')
+            o.append(f'<p style="font-size:13.5px;color:var(--muted);margin-bottom:6px">أرخص سعر من {html.escape(who)}</p>')
+        o.append(f'<p class="price-date">{html.escape(fresh_line(ver))}</p>')
         vol_offer = next((x for x in ver if x.get("volatile") and abs(float(x["price"]) - float(low)) < 0.01), None)
         if vol_offer:
             win = html.escape(str(vol_offer.get("volatile_window") or ""))
@@ -935,10 +936,16 @@ def sitemap(pages=None):
         seen.add(u)
         o.append(f"  <url><loc>{u}</loc><lastmod>{date.today().isoformat()}</lastmod><changefreq>daily</changefreq><priority>{pri}</priority></url>")
     o.append("</urlset>")
-    open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(o) + "\n")
-    # robots.txt names the sitemap; the base URL stays in one place (SITE)
+    xml = "\n".join(o) + "\n"
+    open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(xml)
+    # The same list at a second path. Google has never once read /sitemap.xml
+    # (Search Console: Couldn't fetch, empty Last read, 0 discovered), so a
+    # fresh address is submitted alongside it rather than replacing it.
+    open(os.path.join(ROOT, "sitemap-2.xml"), "w", encoding="utf-8").write(xml)
+    # robots.txt names both sitemaps; the base URL stays in one place (SITE)
     open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8").write(
-        "User-agent: *\nAllow: /\nSitemap: " + SITE + "sitemap.xml\n")
+        "User-agent: *\nAllow: /\nSitemap: " + SITE + "sitemap.xml\n"
+        "Sitemap: " + SITE + "sitemap-2.xml\n")
     # A second address for the same list, as an index that points at the urlset.
     # Google has never read /sitemap.xml (Search Console: Couldn't fetch, 0
     # discovered), so a different path is worth having in the same submission.
