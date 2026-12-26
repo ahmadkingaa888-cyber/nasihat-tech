@@ -742,7 +742,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-26-1038';
+var BUILD = 'nj3-2026-12-26-1046';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -3541,9 +3541,29 @@ function update(dt) {
     p.walk += dt * (6.2 + 5.4 * v.mag) * Math.max(0.25, v.mag);
     p.moving = true;
   } else { p.moving = false; p.vx = 0; p.vz = 0; p.walk += dt * 1.2; }
-  /* the camera drifts back behind the player a second after the last touch, walking or standing */
-  var _dy = angDiff(p.face, G.cam.yaw);
-  if (Math.abs(_dy) > 0.22) G.cam.yaw += (_dy - (0.22 * Math.sign(_dy))) * Math.min(1, dt * 2.6);
+  /* the camera drifts back behind the player a second after the last touch, walking or standing.
+     In a fight it also eases toward the nearest threat, but only while the stick is idle: the hand wins at once. */
+  if (p.moving) G.camAssistHold = 0.35;
+  else if (G.camAssistHold > 0) G.camAssistHold -= dt;
+  var assisted = false;
+  if (!p.moving && !(G.camAssistHold > 0) && G.enemies.length) {
+    var ne = null, nd = 1e9;
+    for (var ei = 0; ei < G.enemies.length; ei++) {
+      var ee = G.enemies[ei];
+      if (ee.dead) continue;
+      var dd = dist2(ee.x, ee.z, p.x, p.z);
+      if (dd < 7 && dd < nd) { nd = dd; ne = ee; }
+    }
+    if (ne) {
+      var ta = Math.atan2(ne.z - p.z, ne.x - p.x);
+      var da = angDiff(ta, G.cam.yaw);
+      if (Math.abs(da) > 0.20) { G.cam.yaw += (da - 0.20 * Math.sign(da)) * Math.min(1, dt * 1.0); assisted = true; }
+    }
+  }
+  if (!assisted) {
+    var _dy = angDiff(p.face, G.cam.yaw);
+    if (Math.abs(_dy) > 0.22) G.cam.yaw += (_dy - (0.22 * Math.sign(_dy))) * Math.min(1, dt * 2.6);
+  }
   if (!VOXEL_MODE) {
     for (var i3 = 0; i3 < G.nodes.length; i3++) {
       var n3 = G.nodes[i3];
