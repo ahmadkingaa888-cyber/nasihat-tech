@@ -255,7 +255,10 @@ def clean(n):
     n = n or ""
     for _ in range(4):
         n = re.sub(r"^(سعر ومواصفات|وعيوب ومميزات|وعيوب|مميزات)\s*", "", n).strip()
-    return re.sub(r"\s*في مصر.*$", "", n).strip()
+    n = re.sub(r"\s*في مصر.*$", "", n).strip()
+    # one spelling of the Samsung brand across the site
+    n = n.replace("جلاكسي", "جالاكسي").replace("جالكسي", "جالاكسي")
+    return n
 
 
 def webp_size(path):
@@ -348,6 +351,7 @@ def sibling_line(slug):
     if not sib:
         return ""
     other, label = sib
+    label = clean(label)
     return f'<li><a href="/phone-{other}">{html.escape(label)}</a> — النسخة التانية</li>'
 
 CATALOG = {}   # slug -> (display name, current lowest verified price)
