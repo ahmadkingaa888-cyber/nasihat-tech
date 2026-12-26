@@ -385,7 +385,7 @@ def r_low(offers):
 
 BRAND_AR = {"xiaomi": "شاومي", "redmi": "شاومي", "samsung": "سامسونج", "infinix": "إنفينيكس",
             "honor": "هونر", "realme": "ريلمي", "tecno": "تكنو", "vivo": "فيفو",
-            "apple": "أبل أيفون", "iphone": "أبل أيفون"}
+            "apple": "أبل", "iphone": "أبل"}
 
 
 def model_label(slug, brand=None):
@@ -406,9 +406,42 @@ def model_label(slug, brand=None):
     else:
         latin = " ".join(parts)
     latin = latin_name(latin.replace(" ", "-")) if latin else ""
-    if brand in ("apple", "iphone") and latin.lower().startswith("iphone"):
-        latin = latin[6:].strip()
+    latin = latin.replace("Iphone", "iPhone")
     return (ar + " " + latin).strip()
+
+
+AR_TOKENS = {"redmi": "ريدمي", "note": "نوت", "pro": "برو", "plus": "بلس", "max": "ماكس",
+             "ultra": "ألترا", "galaxy": "جالاكسي", "poco": "بوكو", "spark": "سبارك",
+             "camon": "كامون", "slim": "سليم", "hot": "هوت", "iphone": "أيفون",
+             "pova": "بوفا", "prime": "برايم", "neo": "نيو"}
+
+
+def _cap(t):
+    if t.isdigit():
+        return t
+    m = re.fullmatch(r"(\d+)([a-z]+)", t)
+    if m:
+        return m.group(1) + m.group(2).upper()
+    if len(t) == 2 and t.isalpha():
+        return t.upper()
+    return t[0].upper() + t[1:]
+
+
+def model_label_ar(slug, brand=None):
+    """The Arabic spelling of the same model, for the description and the lead.
+
+    The title keeps the Latin model; this form catches the Arabic search
+    («ريديمي 15»), and both spellings live on the same page.
+    """
+    brand = brand or BRANDS.get(slug)
+    ar = BRAND_AR.get(brand)
+    if not ar:
+        return NAMES.get(slug) or latin_name(slug)
+    parts = [p for p in (slug or "").split("-") if p]
+    if parts and parts[0] == brand and brand != "redmi":
+        parts = parts[1:]
+    words = [AR_TOKENS.get(p.lower()) or _cap(p) for p in parts]
+    return (ar + " " + " ".join(words)).strip()
 
 
 def latin_name(slug):
@@ -508,7 +541,8 @@ def quick_read(slug, offers, ver, low, name, unlisted=None):
 
 
 def page(slug, r):
-    name = clean(r["name"]); brand = BRANDS.get(r["brand"], r["brand"])
+    name = clean(r["name"]); name_ar = r.get("name_ar") or name
+    brand = BRANDS.get(r["brand"], r["brand"])
     s = r.get("specs") or {}; offers = r.get("offers") or []
     unlisted = r.get("unlisted")
     sib = sibling_line(slug)
@@ -525,15 +559,16 @@ def page(slug, r):
         oldest = min(offers, key=lambda o: o["price"])
     title = f"سعر ومواصفات {name} في مصر | نصيحة تك"
     if low:
-        desc = f"سعر {name} في مصر يبدأ من {money(low)} جنيه حسب {ver[0]['retailer']}، مع المتجر وتاريخ السعر والمواصفات الكاملة."
+        desc = f"سعر {name_ar} في مصر يبدأ من {money(low)} جنيه حسب {ver[0]['retailer']}، مع المتجر وتاريخ السعر والمواصفات الكاملة."
     elif oldest:
-        desc = f"آخر سعر شوفناه لـ{name} في مصر {money(oldest['price'])} جنيه بتاريخ {oldest['date']}، ومحتاج تأكيد من صفحة المتجر."
+        desc = f"آخر سعر شوفناه لـ{name_ar} في مصر {money(oldest['price'])} جنيه بتاريخ {oldest['date']}، ومحتاج تأكيد من صفحة المتجر."
     else:
-        desc = f"مواصفات {name} في مصر. المتجر مش عارض الموبايل دلوقتي، فمفيش سعر حالي على الصفحة."
+        desc = f"مواصفات {name_ar} في مصر. المتجر مش عارض الموبايل دلوقتي، فمفيش سعر حالي على الصفحة."
     o = [HEAD.format(title=html.escape(title), desc=html.escape(desc[:160]),
                       canon=public_url(f"phone-{slug}.html"))]
     o.append(f'<div class="crumbs"><a href="index.html">الرئيسية</a><span>›</span>{html.escape(brand)}<span>›</span>{html.escape(name)}</div>')
     o.append(f'<section class="hero"><h1>سعر ومواصفات {html.escape(name)} في مصر</h1>{phone_img(slug, name)}<p>'
+             f'<strong>{html.escape(name_ar)}</strong>، '
              f'{html.escape(s.get("حجم الشاشة",""))}{"، " if s.get("حجم الشاشة") else ""}'
              f'{html.escape(s.get("المعالج",""))}{"، بطارية " if s.get("قدرة البطارية") else ""}'
              f'{html.escape(s.get("قدرة البطارية",""))}.</p></section>')
@@ -927,6 +962,7 @@ if __name__ == "__main__":
     data = json.load(open(os.path.join(ROOT, "data", "phones.json"), encoding="utf-8"))
     for _s, _r in data.items():
         _r["name"] = model_label(_s, _r.get("brand"))
+        _r["name_ar"] = model_label_ar(_s, _r.get("brand"))
     priced = [(s, r) for s, r in data.items() if r.get("offers")]
     priced.sort(key=lambda x: (x[1]["retailer_price"] is None, x[1]["retailer_price"] or 0))
     for _s, _r in data.items():
