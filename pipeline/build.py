@@ -388,18 +388,18 @@ BRAND_AR = {"xiaomi": "شاومي", "redmi": "شاومي", "samsung": "سامس�
             "apple": "أبل أيفون", "iphone": "أبل أيفون"}
 
 
-def model_label(slug):
+def model_label(slug, brand=None):
     """Arabic brand + Latin model, the same shape the page title uses.
 
     One model, one spelling: the alternatives list, the sibling line and the
     page title all read «شاومي Redmi 15 4G», never three versions of the name.
     """
-    brand = BRANDS.get(slug)
+    brand = brand or BRANDS.get(slug)
     ar = BRAND_AR.get(brand)
     if not ar:
         return NAMES.get(slug) or latin_name(slug)
     parts = [p for p in (slug or "").split("-") if p]
-    if parts and parts[0] == brand:
+    if parts and parts[0] == brand and brand != "redmi":
         parts = parts[1:]
     if parts and parts[0].lower() in ("iphone", "galaxy", "redmi", brand):
         latin = " ".join([parts[0]] + parts[1:])
@@ -925,6 +925,8 @@ def write_sitemap():
 
 if __name__ == "__main__":
     data = json.load(open(os.path.join(ROOT, "data", "phones.json"), encoding="utf-8"))
+    for _s, _r in data.items():
+        _r["name"] = model_label(_s, _r.get("brand"))
     priced = [(s, r) for s, r in data.items() if r.get("offers")]
     priced.sort(key=lambda x: (x[1]["retailer_price"] is None, x[1]["retailer_price"] or 0))
     for _s, _r in data.items():
