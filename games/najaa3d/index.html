@@ -660,15 +660,20 @@ function initGL() {
 var skyProg = null, skyA = null, skyU = {}, skyBuf = null;
 function initSky() {
   var vs = 'attribute vec2 aP;varying vec2 vP;void main(){vP=aP*0.5+0.5;gl_Position=vec4(aP,0.999,1.0);}';
-  var fs = 'precision mediump float;uniform vec3 uTop;uniform vec3 uBot;uniform vec2 uSun;varying vec2 vP;'
+  var fs = 'precision mediump float;uniform vec3 uTop;uniform vec3 uBot;uniform vec2 uSun;uniform float uNight;varying vec2 vP;'
     + 'void main(){float t=pow(clamp(vP.y,0.0,1.0),0.85);vec3 c=mix(uBot,uTop,t);'
     + 'float hb=exp(-pow((vP.y-0.42)*3.2,2.0));'
     + 'c=mix(c,uBot*1.03+vec3(0.02,0.015,0.005),hb*0.28);'
     + 'float low=smoothstep(0.66,0.30,vP.y);'
     + 'c=mix(c,uBot*0.97,low*0.88);'
     + 'float d=length((vP-uSun)*vec2(1.0,1.45));'
-    + 'c+=vec3(0.46,0.34,0.18)*pow(max(0.0,1.0-d*1.55),4.0)*0.55;'
-    + 'c+=vec3(1.0,0.96,0.82)*smoothstep(0.031,0.021,d)*0.95;'
+    + 'float df=1.0-uNight;'
+    /* one body, two looks: a warm wide sun by day, a small pale moon by night */
+    + 'c+=mix(vec3(0.24,0.30,0.42),vec3(0.78,0.46,0.14),df)*pow(max(0.0,1.0-d*1.05),3.0)*mix(0.30,1.00,df);'
+    + 'float rad=mix(0.020,0.030,df);'
+    + 'float soft=mix(0.004,0.010,df);'
+    + 'float disc=smoothstep(rad+soft,rad-soft*0.5,d);'
+    + 'c+=mix(vec3(0.86,0.90,1.0),vec3(1.0,0.83,0.46),df)*disc*mix(0.80,1.20,df);'
     + 'gl_FragColor=vec4(c,1.0);}';
   function sh2(t, src) { var o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error('sky: ' + gl.getShaderInfoLog(o)); return o; }
   skyProg = gl.createProgram();
@@ -680,11 +685,12 @@ function initSky() {
   skyU.top = gl.getUniformLocation(skyProg, 'uTop');
   skyU.bot = gl.getUniformLocation(skyProg, 'uBot');
   skyU.sun = gl.getUniformLocation(skyProg, 'uSun');
+  skyU.night = gl.getUniformLocation(skyProg, 'uNight');
   skyBuf = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, skyBuf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
 }
-function drawSky(top, bot, sunX, sunY) {
+function drawSky(top, bot, sunX, sunY, night) {
   gl.useProgram(skyProg);
   gl.disable(gl.DEPTH_TEST);
   gl.depthMask(false);
@@ -694,6 +700,7 @@ function drawSky(top, bot, sunX, sunY) {
   gl.uniform3f(skyU.top, top[0], top[1], top[2]);
   gl.uniform3f(skyU.bot, bot[0], bot[1], bot[2]);
   gl.uniform2f(skyU.sun, sunX, sunY);
+  gl.uniform1f(skyU.night, night || 0);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
   gl.depthMask(true);
   gl.enable(gl.DEPTH_TEST);
@@ -726,7 +733,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-26-0953';
+var BUILD = 'nj3-2026-12-26-0955';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -1540,6 +1547,8 @@ function showBossBar() {
   if (!el) return;
   document.getElementById('bossName').textContent = t('bossName');
   el.classList.add('show');
+  var zln = document.getElementById('zoneLine');
+  if (zln) el.style.top = Math.round(zln.getBoundingClientRect().bottom + 7) + 'px';
   var zl = document.getElementById('zoneLabel');
   if (zl) zl.style.visibility = 'hidden';
   updateBossBar();
@@ -2965,12 +2974,27 @@ function applyLang(save) {
   if (G.boss) showBossBar();
 }
 
+/* the HUD grows and wraps, so a fixed top offset ends up stacked on the zone bar: anchor under it instead */
+var cmpTick = 0, cmpAnchor = 0;
+function hudAnchorY() {
+  var y = 0, zl = document.getElementById('zoneLine');
+  if (zl) y = Math.max(y, zl.getBoundingClientRect().bottom);
+  var bb = document.getElementById('bossBar');
+  if (bb && bb.classList.contains('show')) y = Math.max(y, bb.getBoundingClientRect().bottom);
+  return y;
+}
 function tickCompass() {
   var ar = document.getElementById('cmpArrow'), tx = document.getElementById('cmpTxt');
   var host = document.getElementById('compass');
   if (!ar || !tx) return;
   var show = (G.state === 'playing');
-  if (host) host.style.display = show ? '' : 'none';
+  if (host) {
+    host.style.display = show ? '' : 'none';
+    if (show && ((cmpTick++ % 15) === 0 || !cmpAnchor)) {
+      var a = hudAnchorY();
+      if (a > 0) { cmpAnchor = Math.round(a + 7); host.style.top = cmpAnchor + 'px'; }
+    }
+  }
   if (!show || !G.player) return;
   var p = G.player, t = null, lbl = '';
   if (G.note && !G.note.taken) { t = G.note; lbl = 'ملاحظة'; }
@@ -4351,7 +4375,9 @@ function render() {
   /* sky darkens with height and meets the haze exactly at the horizon, so there is no seam line */
   var skyTop = [sky[0] * 0.84, sky[1] * 0.88, sky[2] * 0.96];
   var skyBot = [fogCol[0] * 1.05, fogCol[1] * 1.04, fogCol[2] * 1.02];
-  drawSky(skyTop, skyBot, 0.5 + sdir[0] * 0.42, 0.50 + sdir[1] * 0.44);
+  /* lifted off the treeline so the body reads as a sky object, not a sliver between pines */
+  /* the body sits in the open sky right of the HUD stack, so trees and chips never cut it into a crescent */
+  drawSky(skyTop, skyBot, 0.74 + sdir[0] * 0.10, 0.70 + sdir[1] * 0.22, nm);
   gl.useProgram(prog);
   var proj = m4perspective(1.02, W / H, 0.12, 90);
   var lk = camLook();
