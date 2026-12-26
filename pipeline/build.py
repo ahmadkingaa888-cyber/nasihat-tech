@@ -441,10 +441,13 @@ def quick_read(slug, offers, ver, low, name):
     if len(rows) > 1 and dear["price"] > cheap["price"]:
         who = (" عند «%s»" % html.escape(str(cheap["seller"]))) if cheap.get("seller") else ""
         who2 = (" عند «%s»" % html.escape(str(dear["seller"]))) if dear.get("seller") else ""
+        stores = len({str(o.get("retailer")) for o in rows})
         parts.append(
-            "الجهاز ده عندنا في %d متاجر بأسعار مقروءة من صفحاتها: أرخصهم %s جنيه%s على %s، "
+            "عندنا %d %s من %d %s: أرخصهم %s جنيه%s على %s، "
             "وأغلىهم %s جنيه%s على %s، والفرق بينهم %s جنيه."
-            % (len(rows), money(cheap["price"]), who, html.escape(str(cheap["retailer"])),
+            % (len(rows), "عرض" if len(rows) == 1 else "عروض",
+               stores, "متجر" if stores == 1 else "متاجر",
+               money(cheap["price"]), who, html.escape(str(cheap["retailer"])),
                money(dear["price"]), who2, html.escape(str(dear["retailer"])),
                money(dear["price"] - cheap["price"])))
     else:
@@ -615,11 +618,14 @@ def page(slug, r):
                 _shelf.append((_m["price"], _m.get("seller"), _of.get("retailer"), _m.get("returnable")))
     if _shelf:
         _shelf.sort()
-        _txt = "، ".join(f'«{html.escape(sl)}» {money(pr)}{offer_flags(sl, rt)}' for pr, sl, _, rt in _shelf[:6])
         _mk = _shelf[0][2]
-        o.append(f'<p style="font-size:13px;color:var(--muted);margin-top:8px">العروض اللي فوق من بايعين مختلفين على نفس صفحة المتجر، والسعر بيفرق من بايع لبايع. '
-                 f'«يبدأ من» هو أرخص عرض متاح وقت التحديث، وزر الشراء بيفتح صفحة المتجر اللي عليها العرض المختار. '
-                 f'عروض تانية على نفس الصفحة على {html.escape(_mk)}: {_txt}.</p>')
+        _rows = "".join(
+            f'<div class="shelf-offer"><span class="so-seller">«{html.escape(sl)}»</span>'
+            f'<span class="so-price">{money(pr)} ج.م</span>{offer_flags(sl, rt)}</div>'
+            for pr, sl, _, rt in _shelf[:6])
+        o.append('<p style="font-size:13px;color:var(--muted);margin-top:8px">العروض اللي فوق من بايعين مختلفين على نفس صفحة المتجر، والسعر بيفرق من بايع لبايع. '
+                 '«يبدأ من» هو أرخص عرض متاح وقت التحديث، وزر الشراء بيفتح صفحة المتجر اللي عليها العرض المختار.</p>'
+                 f'<div class="shelf-list"><div class="shelf-head">عروض تانية على نفس الصفحة على {html.escape(_mk)}</div>{_rows}</div>')
     _cards = []          # (price, html) so the shelf cards sort with the rest
     for of in sorted(offers, key=lambda o: o["price"]):
         if of.get("old_price"):
@@ -701,9 +707,7 @@ def offer_flags(seller, returnable):
         flags.append("غير قابل للإرجاع")
     if seller and "جملة" in seller:
         flags.append("بايع جملة")
-    return "".join(
-        f'<span style="font-size:11px;color:var(--warn);border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-inline-start:5px;white-space:nowrap">{html.escape(f)}</span>'
-        for f in flags)
+    return "".join(f'<span class="flag">{html.escape(f)}</span>' for f in flags)
 
 def index(recs, extra=None):
     cards = []
