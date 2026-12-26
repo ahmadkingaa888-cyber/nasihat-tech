@@ -405,7 +405,7 @@ def nearby(slug, low, limit=2, band=0.20):
     return out[:limit]
 
 
-def quick_read(slug, offers, ver, low, name):
+def quick_read(slug, offers, ver, low, name, unlisted=None):
     """A paragraph that exists only on this page: this model's own numbers.
 
     Built from our own verified readings only. No computed discount, no estimate:
@@ -415,14 +415,19 @@ def quick_read(slug, offers, ver, low, name):
     rows = [o for o in ver if o.get("price") and not o.get("unavailable")]
     if not rows:
         # no verified figure: still give the reader something only this page has
+        head = ""
+        if unlisted and unlisted.get("last_price"):
+            head = ("آخر رقم شوفناه للجهاز ده كان %s جنيه بتاريخ %s، وده مش سعر حالي "
+                    "لحد ما نلاقيه على صفحة منتج. "
+                    % (money(unlisted["last_price"]), html.escape(str(unlisted.get("date", "")))))
         near = nearby(slug, low or r_low(offers))
         if near:
             items = "".join(
                 '<li><a href="phone-%s.html"><span dir="ltr">%s</span></a> — يبدأ من %s جنيه</li>'
                 % (html.escape(o), html.escape(latin_name(o)), money(pr)) for _, o, nm, pr in near)
             return ('<section class="page"><h2>قراءة سريعة في سعر %s</h2>'
-                    '<p>لسه مفيش سعر موثّق من صفحة منتج للجهاز ده. ولو بتقارن، أقرب جهازين في نفس الفئة السعرية عندنا:</p>'
-                    '<ul>%s</ul></section>' % (html.escape(display_name(name)), items))
+                    '<p>%sولو بتقارن، أقرب جهازين في نفس الفئة السعرية عندنا:</p>'
+                    '<ul>%s</ul></section>' % (html.escape(display_name(name)), head, items))
         # nothing to price it against: point at the same brand instead of nothing
         brand = BRANDS.get(slug)
         sibs = sorted(((pr, o, nm) for o, (nm, pr) in CATALOG.items()
@@ -432,8 +437,8 @@ def quick_read(slug, offers, ver, low, name):
         items = "".join('<li><a href="phone-%s.html"><span dir="ltr">%s</span></a> — يبدأ من %s جنيه</li>'
                         % (html.escape(o), html.escape(latin_name(o)), money(pr)) for pr, o, nm in sibs)
         return ('<section class="page"><h2>قراءة سريعة في سعر %s</h2>'
-                '<p>لسه مفيش سعر موثّق من صفحة منتج للجهاز ده. أجهزة تانية من نفس الماركة عندنا بأسعار مقروءة:</p>'
-                '<ul>%s</ul></section>' % (html.escape(display_name(name)), items))
+                '<p>%sأجهزة تانية من نفس الماركة عندنا بأسعار مقروءة:</p>'
+                '<ul>%s</ul></section>' % (html.escape(display_name(name)), head, items))
     rows.sort(key=lambda o: o["price"])
     cheap, dear = rows[0], rows[-1]
     date = html.escape(str(cheap.get("date", "")))
@@ -514,6 +519,9 @@ def page(slug, r):
             for k, v in s.items():
                 o.append(f'<tr><th>{html.escape(k)}</th><td>{html.escape(v)}</td></tr>')
             o.append('</table></section>')
+        _qr = quick_read(slug, offers, ver, low, name, r.get("unlisted"))
+        if _qr:
+            o.append(_qr)
         o.append('<section class="page"><h2>شوف كمان</h2><ul><li><a href="compare-best-under-15000.html">أفضل موبايل تحت 15 ألف جنيه في مصر</a></li>'
                  f'<li><a href="index.html#phones">كل الموبايلات بأسعارها</a></li>{sib}</ul></section>')
         o.append('<section class="page" id="comments"><h2>التعليقات</h2>'
