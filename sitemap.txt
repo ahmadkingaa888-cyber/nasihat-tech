@@ -71,6 +71,7 @@ https://nasihat-tech.pages.dev/components/antenna
 https://nasihat-tech.pages.dev/components/audio-amplifier
 https://nasihat-tech.pages.dev/components/audio-jack
 https://nasihat-tech.pages.dev/components/back-cover
+https://nasihat-tech.pages.dev/components/backlight-diffuser
 https://nasihat-tech.pages.dev/components/backlight-ic
 https://nasihat-tech.pages.dev/components/balun
 https://nasihat-tech.pages.dev/components/barometer
@@ -97,6 +98,7 @@ https://nasihat-tech.pages.dev/components/codec
 https://nasihat-tech.pages.dev/components/color-sensor
 https://nasihat-tech.pages.dev/components/comparator
 https://nasihat-tech.pages.dev/components/connector
+https://nasihat-tech.pages.dev/components/copper-tape
 https://nasihat-tech.pages.dev/components/crystal
 https://nasihat-tech.pages.dev/components/dac
 https://nasihat-tech.pages.dev/components/diode-schottky
@@ -107,6 +109,7 @@ https://nasihat-tech.pages.dev/components/display-connector
 https://nasihat-tech.pages.dev/components/display-flex
 https://nasihat-tech.pages.dev/components/display-ic
 https://nasihat-tech.pages.dev/components/display
+https://nasihat-tech.pages.dev/components/earpiece-mesh
 https://nasihat-tech.pages.dev/components/earpiece
 https://nasihat-tech.pages.dev/components/eeprom
 https://nasihat-tech.pages.dev/components/emi-shield
@@ -118,6 +121,7 @@ https://nasihat-tech.pages.dev/components/ferrite-bead
 https://nasihat-tech.pages.dev/components/filter-glass
 https://nasihat-tech.pages.dev/components/fingerprint
 https://nasihat-tech.pages.dev/components/flash-led
+https://nasihat-tech.pages.dev/components/flex-jumper
 https://nasihat-tech.pages.dev/components/flicker-sensor
 https://nasihat-tech.pages.dev/components/frame-adhesive
 https://nasihat-tech.pages.dev/components/front-camera
@@ -165,10 +169,12 @@ https://nasihat-tech.pages.dev/components/potentiometer
 https://nasihat-tech.pages.dev/components/power-amplifier
 https://nasihat-tech.pages.dev/components/proximity-sensor
 https://nasihat-tech.pages.dev/components/pwm-controller
+https://nasihat-tech.pages.dev/components/reed-switch
 https://nasihat-tech.pages.dev/components/resistor-smd
 https://nasihat-tech.pages.dev/components/resistor
 https://nasihat-tech.pages.dev/components/rf-filter
 https://nasihat-tech.pages.dev/components/rtc
+https://nasihat-tech.pages.dev/components/shield-finger
 https://nasihat-tech.pages.dev/components/shift-register
 https://nasihat-tech.pages.dev/components/shunt-resistor
 https://nasihat-tech.pages.dev/components/sim-reader
@@ -179,6 +185,7 @@ https://nasihat-tech.pages.dev/components/speaker-box
 https://nasihat-tech.pages.dev/components/speaker-contact
 https://nasihat-tech.pages.dev/components/speaker-mesh
 https://nasihat-tech.pages.dev/components/speaker
+https://nasihat-tech.pages.dev/components/sub-antenna
 https://nasihat-tech.pages.dev/components/sub-board
 https://nasihat-tech.pages.dev/components/supercapacitor
 https://nasihat-tech.pages.dev/components/tactile-switch
@@ -197,6 +204,7 @@ https://nasihat-tech.pages.dev/components/usb-protection
 https://nasihat-tech.pages.dev/components/usb-switch
 https://nasihat-tech.pages.dev/components/uwb-chip
 https://nasihat-tech.pages.dev/components/varistor
+https://nasihat-tech.pages.dev/components/vibration-damper
 https://nasihat-tech.pages.dev/components/vibrator
 https://nasihat-tech.pages.dev/components/voltage-detector
 https://nasihat-tech.pages.dev/components/wifi-chip
@@ -205,3 +213,4 @@ https://nasihat-tech.pages.dev/components/wireless-coil
 https://nasihat-tech.pages.dev/design/
 https://nasihat-tech.pages.dev/privacy-guide/
 https://nasihat-tech.pages.dev/warsha/
+https://nasihat-tech.pages.dev/warsha/sample-case-01
