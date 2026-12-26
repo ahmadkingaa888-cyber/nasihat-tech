@@ -554,6 +554,7 @@ var FS = [
   'uniform float uShadowOn;uniform float uAlpha;uniform float uSoft;uniform float uLeaf;',
   'uniform vec3 uSunDir;uniform vec3 uSunCol;uniform vec3 uSkyCol;uniform vec3 uCam;uniform float uSpec;uniform float uShine;uniform float uBump;',
   'uniform float uGnd;uniform vec3 uDirt;uniform vec4 uP0;uniform vec4 uP1;uniform vec4 uP2;uniform float uPathW;',
+  'uniform vec4 uCut;',
   'varying vec3 vNor;varying vec2 vUV;varying vec3 vLit;varying float vFog;varying vec4 vSC;varying vec3 vWP;',
   'float unpack(vec4 c){return dot(c,vec4(1.0,1.0/255.0,1.0/65025.0,1.0/16581375.0));}',
   'float h21(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5453);}',
@@ -621,7 +622,11 @@ var FS = [
   'c+=(base*0.55+vec3(0.14,0.12,0.10))*uLightCol*att*(0.30+0.70*ndl);',
   'vec3 fc=uFogCol*(0.76+0.30*clamp((vWP.y-uCam.y+3.5)*0.13,0.0,1.0));',
   'c=mix(c,fc,vFog);',
-  'gl_FragColor=vec4(c,uAlpha*mix(1.0,texture2D(uTex,vUV).a,uSoft));}'
+  'float ca=1.0;',
+  'if(uCut.w>0.0&&uGnd<0.5){vec3 ab=uCut.xyz-uCam;float L=length(ab);vec3 ud=ab/max(L,0.001);',
+  'float tt=clamp(dot(vWP-uCam,ud),0.0,L);float dr=length(vWP-(uCam+ud*tt));',
+  'if(tt<L-0.15&&vWP.y>uCut.y+0.25){ca=mix(0.10,1.0,smoothstep(uCut.w*0.45,uCut.w,dr));}}',
+  'gl_FragColor=vec4(c,uAlpha*mix(1.0,texture2D(uTex,vUV).a,uSoft)*ca);}'
 ].join('\n');
 
 var BUMP_FN = 'float bh(vec2 uv){return dot(texture2D(uTex,uv).rgb,vec3(0.3333));}\n' +
@@ -634,6 +639,7 @@ var BUMP_FN = 'float bh(vec2 uv){return dot(texture2D(uTex,uv).rgb,vec3(0.3333))
   '  vec3 grad=sign(det)*(hx*r1+hy*r2);\n' +
   '  return normalize(abs(det)*N-grad*0.22); }\n';
 var prog = null, A = {}, U = {}, HAS_DERIV = false;
+var CUT = null; /* [x,y,z,r] view corridor faded out of the world so the player is never hidden */
 var dprog = null, dA = {}, dU = {};
 function initGL() {
   function sh(type, src) {
@@ -665,7 +671,7 @@ function initGL() {
   A.pos = gl.getAttribLocation(prog, 'aPos');
   A.nor = gl.getAttribLocation(prog, 'aNor');
   A.uv = gl.getAttribLocation(prog, 'aUV');
-  var UMAP = { uMVP: 'mvp', uModel: 'model', uLightVP: 'lightVP', uSunDir: 'sunDir', uSunCol: 'sunCol', uSkyCol: 'skyCol', uGroundCol: 'groundCol', uFogCol: 'fogCol', uFogD: 'fogD', uCam: 'cam', uShadowOn: 'shadowOn', uTex: 'tex', uShadow: 'shadow', uTint: 'tint', uAlpha: 'alpha', uSoft: 'soft', uLeaf: 'leafm', uLightPos: 'lightPos', uLightCol: 'lightCol', uLightR: 'lightR', uSpec: 'spec', uShine: 'shine', uBump: 'bump', uGnd: 'gnd', uDirt: 'dirt', uP0: 'p0', uP1: 'p1', uP2: 'p2', uPathW: 'pathW' };
+  var UMAP = { uMVP: 'mvp', uModel: 'model', uLightVP: 'lightVP', uSunDir: 'sunDir', uSunCol: 'sunCol', uSkyCol: 'skyCol', uGroundCol: 'groundCol', uFogCol: 'fogCol', uFogD: 'fogD', uCam: 'cam', uShadowOn: 'shadowOn', uTex: 'tex', uShadow: 'shadow', uTint: 'tint', uAlpha: 'alpha', uSoft: 'soft', uLeaf: 'leafm', uLightPos: 'lightPos', uLightCol: 'lightCol', uLightR: 'lightR', uSpec: 'spec', uShine: 'shine', uBump: 'bump', uGnd: 'gnd', uDirt: 'dirt', uP0: 'p0', uP1: 'p1', uP2: 'p2', uPathW: 'pathW', uCut: 'cut' };
   Object.keys(UMAP).forEach(function (n) { U[UMAP[n]] = gl.getUniformLocation(prog, n); });
   [A.pos, A.nor, A.uv].forEach(function (a) { if (a >= 0) gl.enableVertexAttribArray(a); });
 
@@ -762,7 +768,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-26-1232';
+var BUILD = 'nj3-2026-12-26-1231';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -1028,6 +1034,7 @@ function drawMesh(mesh, model, tex, tint, alpha, soft, spec, shine, bump, gnd, l
   if (U.alpha) gl.uniform1f(U.alpha, _a);
   if (U.soft) gl.uniform1f(U.soft, soft ? 1 : 0);
   if (U.leafm) gl.uniform1f(U.leafm, leaf ? 1 : 0);
+  if (U.cut) gl.uniform4f(U.cut, CUT ? CUT[0] : 0, CUT ? CUT[1] : 0, CUT ? CUT[2] : 0, CUT ? CUT[3] : 0);
   gl.activeTexture(gl.TEXTURE0);
   gl.bindTexture(gl.TEXTURE_2D, tex);
   bindMesh(mesh);
@@ -2463,8 +2470,11 @@ function buildRegionWorld() {
     addTree(B, S, R, ex, ez, ey, n * 7 + 3, 1.90 + wrnd() * 0.45);
     G.edge.push([ex, ez]);
   }
-  addHutGeometry(B);
+  var BR = new Builder();
+  addHutGeometry(B, BR);
   if (G.world) { for (i = 0; i < G.world.length; i++) { try { gl.deleteBuffer(G.world[i].mesh.vbo); gl.deleteBuffer(G.world[i].mesh.ibo); } catch (e) { } } }
+  if (G.hutRoof) { for (i = 0; i < G.hutRoof.length; i++) { try { gl.deleteBuffer(G.hutRoof[i].mesh.vbo); gl.deleteBuffer(G.hutRoof[i].mesh.ibo); } catch (e) { } } }
+  G.hutRoof = BR.upload();
   G.world = B.upload();
   rebuildSolids();
 }
@@ -2478,8 +2488,13 @@ function rebuildSolids() {
     out.push({ x: n.x, z: n.z, r: (n.kind === 'tree' ? 0.40 : 0.80), node: n });
   }
   for (i = 0; i < (G.edge || []).length; i++) out.push({ x: G.edge[i][0], z: G.edge[i][1], r: 0.46 });
-  if (typeof hutExists === 'function' && hutExists()) {
-    var h = HUT, w = 0.22;
+  /* the 3D build draws the hut from addHutGeometry but never calls buildHut(),
+     so G.hut stayed null and the walls were never solid: the player walked
+     straight through them and the camera had nothing to pull in against. */
+  var hutOn = (typeof hutExists === 'function' && hutExists()) ||
+              (VOXEL_MODE && typeof HUT !== 'undefined');
+  if (hutOn) {
+    var h = (typeof G.hut !== 'undefined' && G.hut) ? G.hut : HUT, w = 0.22;
     out.push({ x: h.x, z: h.z - h.hd, hw: h.hw + w, hd: w });
     /* the back wall was missing: the camera (and the player) went straight through it */
     out.push({ x: h.x, z: h.z + h.hd, hw: h.hw + w, hd: w });
@@ -2490,6 +2505,15 @@ function rebuildSolids() {
     out.push({ x: h.x + (h.hw + dw) / 2 + dw * 0.1, z: h.z + h.hd, hw: (h.hw - dw) / 2, hd: w });
   }
   G.solids = out;
+  /* the camera also has to respect the roof: without it the lens sits above the
+     thatch and looks down at the outside of the roof while the player is inside.
+     it is camera-only, because the player's 2D collider would block the doorway. */
+  var cam = out.slice();
+  if (hutOn) {
+    var hr = HUT.roof;
+    cam.push({ x: HUT.x, z: HUT.z, hw: hr.hw, hd: hr.hd });
+  }
+  G.camSolids = cam;
 }
 
 /* push the player out of anything solid: circles for nodes, boxes for walls */
@@ -3558,6 +3582,65 @@ function tickPhase(dt) {
   }
 }
 
+function solidHit(p, dcx, dcz, camR) {
+  var sol = G.camSolids || G.solids || [], best = 1e9, hitS = null;
+  for (var si = 0; si < sol.length; si++) {
+    var s4 = sol[si], t4 = -1;
+    if (s4.hw !== undefined) {
+      var mnx = s4.x - s4.hw - camR, mxx = s4.x + s4.hw + camR;
+      var mnz = s4.z - s4.hd - camR, mxz = s4.z + s4.hd + camR;
+      var tx1, tx2, tz1, tz2, sw;
+      if (Math.abs(dcx) < 1e-6) { if (p.x < mnx || p.x > mxx) continue; tx1 = -1e9; tx2 = 1e9; }
+      else { tx1 = (mnx - p.x) / dcx; tx2 = (mxx - p.x) / dcx; if (tx1 > tx2) { sw = tx1; tx1 = tx2; tx2 = sw; } }
+      if (Math.abs(dcz) < 1e-6) { if (p.z < mnz || p.z > mxz) continue; tz1 = -1e9; tz2 = 1e9; }
+      else { tz1 = (mnz - p.z) / dcz; tz2 = (mxz - p.z) / dcz; if (tz1 > tz2) { sw = tz1; tz1 = tz2; tz2 = sw; } }
+      var tmin = Math.max(tx1, tz1), tmax = Math.min(tx2, tz2);
+      if (tmax >= tmin && tmax > 0) t4 = Math.max(tmin, 0);
+    } else {
+      var ox = p.x - s4.x, oz = p.z - s4.z, rr = s4.r + camR;
+      var cc = ox * ox + oz * oz - rr * rr;
+      if (cc < 0) continue;
+      var bq = ox * dcx + oz * dcz, dq = bq * bq - cc;
+      if (dq >= 0) { var sq = Math.sqrt(dq), t2 = -bq + sq; if (t2 > 0) t4 = Math.max(-bq - sq, 0); }
+    }
+    if (t4 >= 0 && t4 < best) { best = t4; hitS = s4; }
+  }
+  G.camHitSolid = (hitS && best < 1e8) ? hitS : null;
+  return best;
+}
+
+function camBlocked(x, y, z) {
+  /* is this point inside a solid body? used as the final lock on the camera: it must
+     never be drawn from inside a trunk, a rock, a hut wall or the roof slab. */
+  if (typeof groundAt === 'function' && y < groundAt(x, z) + 0.35) return true;
+  var sol = G.camSolids || G.solids || [], i, s4, dx, dz;
+  for (i = 0; i < sol.length; i++) {
+    s4 = sol[i];
+    if (s4.hw !== undefined) {
+      if (y > 3.1) continue;
+      if (Math.abs(x - s4.x) < s4.hw + 0.30 && Math.abs(z - s4.z) < s4.hd + 0.30) return true;
+    } else {
+      if (y > 5.2) continue;
+      dx = x - s4.x; dz = z - s4.z;
+      if (dx * dx + dz * dz < (s4.r + 0.32) * (s4.r + 0.32)) return true;
+    }
+  }
+  /* tree crowns are baked into the world mesh, so they are not colliders - but a lens
+     inside one sees solid dark green. treat the crown volume as blocked. */
+  var nds = G.nodes || [];
+  for (i = 0; i < nds.length; i++) {
+    if (nds[i].dead || nds[i].kind !== 'tree') continue;
+    if (y < 2.4 || y > 7.6) continue;
+    dx = x - nds[i].x; dz = z - nds[i].z;
+    if (dx * dx + dz * dz < 2.3 * 2.3) return true;
+  }
+  if (typeof HUT !== 'undefined' && HUT.roof) {
+    if (Math.abs(x - HUT.x) < HUT.roof.hw + 0.2 && Math.abs(z - HUT.z) < HUT.roof.hd + 0.2 &&
+        y > HUT.roof.y0 - 0.2 && y < HUT.roof.y1 + 0.2) return true;
+  }
+  return false;
+}
+
 function update(dt) {
   var p = G.player;
   if (G.hitStop > 0) { G.hitStop -= dt; dt *= 0.16; }
@@ -3668,10 +3751,63 @@ function update(dt) {
       if (g2 <= p.y + 3.0) { free = cd2; break; }
       if (cd2 <= 3.4) { free = cd2; wantY = Math.max(wantY, g2 + 1.2); }
     }
-    tx = p.x - Math.cos(G.cam.yaw) * free;
-    tz = p.z - Math.sin(G.cam.yaw) * free;
+    /* the 3D build ran no camera collision at all (the ray cast lived only in the
+       non-voxel branch). cast with the measured hut numbers: walls + roof. */
+    var inHutP = (typeof HUT !== 'undefined' && HUT.roof) ?
+      (Math.abs(p.x - HUT.x) < HUT.roof.hw && Math.abs(p.z - HUT.z) < HUT.roof.hd) : false;
+    var hs = inHutP ? 1e9 : solidHit(p, -Math.cos(G.cam.yaw), -Math.sin(G.cam.yaw), 0.55);
+    var dxu = -Math.cos(G.cam.yaw), dzu = -Math.sin(G.cam.yaw), slid = false;
+    if (hs < free) {
+      var blkS = G.camHitSolid;
+      /* a lone trunk between lens and player: step the lens sideways past it and keep
+         the distance, instead of pulling in until the player fades out of his own shot */
+      if (false && blkS && blkS.r !== undefined && hs > 1.5) {
+        var qx = -dzu, qz = dxu, cand = [1.0, -1.0, 1.8, -1.8];
+        for (var ci = 0; ci < cand.length; ci++) {
+          var sx = p.x + dxu * free + qx * cand[ci], sz = p.z + dzu * free + qz * cand[ci];
+          var vx = sx - p.x, vz = sz - p.z, vl = Math.sqrt(vx * vx + vz * vz) || 1;
+          if (solidHit(p, vx / vl, vz / vl, 0.55) > vl - 0.35) { tx = sx; tz = sz; slid = true; break; }
+        }
+      }
+      if (!slid && hs < 2.6) {
+        /* the corridor fade already clears trunks, walls and roof out of the sight line,
+           so the boom only shortens when something is right on the lens - and then it
+           shortens along its own angle, never straight down onto the player's head. */
+        var d0 = free;
+        free = Math.max(2.2, hs - 0.18);
+        wantY = p.y + Math.max(2.1, (wantY - p.y) * free / Math.max(0.001, d0));
+      }
+    }
+    if (!slid) {
+      tx = p.x - Math.cos(G.cam.yaw) * free;
+      tz = p.z - Math.sin(G.cam.yaw) * free;
+    }
+    if (inHutP) {
+      /* a 4.1 x 3.5 log room cannot hold a third-person rig: stand in a corner and the
+         lens ends up inside the wall behind you. go first-person indoors instead -
+         eye height, just behind the head. the body fades out under 1.2m by design, so
+         nothing of the player blocks the room. */
+      tx = Math.max(HUT.x - HUT.hw + 0.55, Math.min(HUT.x + HUT.hw - 0.55, p.x - Math.cos(G.cam.yaw) * 1.15));
+      tz = Math.max(HUT.z - HUT.hd + 0.55, Math.min(HUT.z + HUT.hd - 0.55, p.z - Math.sin(G.cam.yaw) * 1.15));
+      wantY = p.y + 1.55;
+      G.inHutCam = true;
+    } else { G.inHutCam = false; }
     cgy = groundAt(tx, tz) + 1.25;
     if (cgy > wantY && cgy < wantY + 1.9) wantY = cgy;
+    /* final lock: walk the boom back to the first point that is not inside any body, so
+       the lens can never end up buried in a trunk, a rock or the hut shell */
+    var fx = tx, fz = tz, fy = wantY, bt, cx3, cy3, cz3, okc = false;
+    for (bt = 1.0; bt >= 0.16; bt -= 0.07) {
+      cx3 = p.x + (tx - p.x) * bt; cz3 = p.z + (tz - p.z) * bt; cy3 = p.y + (wantY - p.y) * bt;
+      if (!camBlocked(cx3, cy3, cz3)) { fx = cx3; fz = cz3; fy = cy3; okc = true; break; }
+    }
+    if (!okc) {
+      /* the whole boom sits inside bodies (a rock cluster, a tree ring): fall back to a
+         point right on the player and lift it clear of the ground, never draw blind */
+      fx = p.x - Math.cos(G.cam.yaw) * 0.9; fz = p.z - Math.sin(G.cam.yaw) * 0.9;
+      fy = Math.max(groundAt(fx, fz) + 0.9, p.y + 1.6);
+    }
+    tx = fx; tz = fz; wantY = fy;
   } else {
     /* pull the camera in when a trunk, rock or wall sits between it and the player,
        so the view never ends up inside a canopy */
@@ -3704,7 +3840,11 @@ function update(dt) {
     }
     free = hitT - 0.18;
     if (free > dist) free = dist;
-    if (free < 2.2) free = 2.2;
+    /* a wall that forced the pull-in may sit closer than the usual 2.2m floor:
+       inside the hut that floor pushed the camera back out through the wall, so the
+       view was planks and the player was invisible. only clamp low when a wall forced it. */
+    var minFree = (hitT < dist - 0.01) ? 1.35 : 2.2;
+    if (free < minFree) free = minFree;
     tx = p.x - Math.cos(G.cam.yaw) * free;
     tz = p.z - Math.sin(G.cam.yaw) * free;
   }
@@ -4475,8 +4615,10 @@ var vigEl = null, vigLast = -1;
 function camLook() {
   var p = G.player;
   if (G.cut && G.cut.look) return { x: G.cut.look[0], y: G.cut.look[1], z: G.cut.look[2] };
-  var lx = p.x + Math.cos(G.cam.yaw) * 2.4 + (p.vx || 0) * 0.22, lz = p.z + Math.sin(G.cam.yaw) * 2.4 + (p.vz || 0) * 0.22;
-  return { x: lx, y: p.y + 1.6, z: lz };
+  /* aim just past the player, not 2.4m past him: the old aim point pushed him to the bottom
+     edge and, with the hut faded out of the corridor, left frames with no player in them */
+  var lx = p.x + Math.cos(G.cam.yaw) * 0.9 + (p.vx || 0) * 0.22, lz = p.z + Math.sin(G.cam.yaw) * 0.9 + (p.vz || 0) * 0.22;
+  return { x: lx, y: p.y + 1.15, z: lz };
 }
 
 function render() {
@@ -4485,6 +4627,7 @@ function render() {
   var p = G.player;
   if (!p) return;
   var R = region();
+  CUT = [p.x, p.y, p.z, 1.25];
   var nm = G.nightMix || 0;
   var fd = hex(R.fogDay || R.fog), fn = hex(R.fog);
   var fRaw = [fd[0] + (fn[0] - fd[0]) * nm, fd[1] + (fn[1] - fd[1]) * nm, fd[2] + (fn[2] - fd[2]) * nm];
@@ -4581,6 +4724,17 @@ function render() {
     var ml = MAT_LIGHT[w.mat] || null;
     drawMesh(w.mesh, IDENTM, w.tex, w.tint, 1, 0, ml ? ml.spec : 0.14, ml ? ml.shine : 22, ml ? ml.bump : 0.5, w.tint[3] || 0, w.mat === 'leaf');
   }
+  /* the roof is its own mesh: drop it while the player is inside the hut or the lens is
+     under it, so a top-down camera can see the room instead of the top of the thatch */
+  if (G.hutRoof && typeof HUT !== 'undefined' && HUT.roof) {
+    var rIn = G.player && Math.abs(G.player.x - HUT.x) < HUT.roof.hw && Math.abs(G.player.z - HUT.z) < HUT.roof.hd;
+    var rLow = G.cam && G.cam.y < HUT.roof.y0 + 0.15;
+    if (!rIn && !rLow) for (i = 0; i < G.hutRoof.length; i++) {
+      var wr = G.hutRoof[i];
+      var mlr = MAT_LIGHT[wr.mat] || null;
+      drawMesh(wr.mesh, IDENTM, wr.tex, wr.tint, 1, 0, mlr ? mlr.spec : 0.14, mlr ? mlr.shine : 22, mlr ? mlr.bump : 0.5, wr.tint[3] || 0, wr.mat === 'leaf');
+    }
+  }
   /* resource nodes live in their own meshes, so a depleted one can leave the world */
   for (i = 0; i < G.nodes.length; i++) {
     var nd2 = G.nodes[i];
@@ -4656,7 +4810,20 @@ function render() {
     gl.depthMask(true); gl.disable(gl.BLEND);
     if (OPT.q) drawGlowAdd(tg.x, tg.y + 0.10, tg.z, tg.r * 4.2, [1, 0.30, 0.20], 0.13 + 0.05 * Math.sin(G.time * 7.0), false);
   }
-  if (G.state !== 'title') { drawPlayerRim(p); drawPlayerModel(p); }
+  CUT = null; /* the player himself must never be cut away by the corridor */
+  if (G.state !== 'title') {
+    /* a close camera must not turn into a screenful of green shirt: fade the body out
+       between 2.5m and 1.2m from the lens */
+    var pdx = p.x - G.cam.x, pdy = p.y + 0.9 - G.cam.y, pdz = p.z - G.cam.z;
+    var pd = Math.sqrt(pdx * pdx + pdy * pdy + pdz * pdz);
+    var pa = pd < 2.5 ? Math.max(0, (pd - 1.2) / 1.3) : 1;
+    drawPlayerRim(p);
+    if (pa > 0.02) {
+      if (pa < 0.99) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); MESH_A = pa; }
+      drawPlayerModel(p);
+      if (pa < 0.99) { MESH_A = null; gl.depthMask(true); gl.disable(gl.BLEND); }
+    }
+  }
   if (G.cut) drawCut(G.cut);
   for (i = 0; i < G.shots.length; i++) {
     var sh = G.shots[i];
@@ -4728,7 +4895,11 @@ function drawSoftQuad(x, y, z, size, col, alpha, flat, yaw) {
   gl.depthMask(true); gl.disable(gl.BLEND);
 }
 
-var HUT = { x: -5.6, z: 10.2, hw: 2.0, hd: 1.7, doorW: 0.55, wallH: 2.0 };
+/* measured from the baked mesh (buildWorld + window.__HM): the drawn walls span
+   x -7.66..-3.54 and z 8.42..11.95 around (-5.6,10.2) -> half extents 2.06 x 1.77,
+   not the old 2.0 x 1.7; the thatch roof is a separate 4.8 x 4.58 slab at y 3.02..4.3 */
+var HUT = { x: -5.6, z: 10.2, hw: 2.06, hd: 1.77, doorW: 0.55, wallH: 2.0,
+            roof: { hw: 2.4, hd: 2.29, y0: 3.02, y1: 4.30 } };
 
 function hutExists() { return G.zone === 0 && !!G.hut; }
 
@@ -4772,7 +4943,8 @@ function buildHut() {
 
 /* the hut's static shell is baked into the world mesh once per level:
    one draw call per material instead of one per log */
-function addHutGeometry(B) {
+function addHutGeometry(B, BR) {
+  var roofMode = false;
   if (G.zone !== 0) return;
   var S = shapes();
   var h = { x: HUT.x, z: HUT.z, hw: HUT.hw, hd: HUT.hd };
@@ -4781,8 +4953,10 @@ function addHutGeometry(B) {
   var KB = 1.75;
   function bc(h) { var c = hex(h); return [c[0] * KB, c[1] * KB, c[2] * KB]; }
   var C = { log: bc('#6f5233'), logL: bc('#836140'), logD: bc('#573d26'), thatch: bc('#a08a52'), thatchD: bc('#84703c'), plank: bc('#7d5636'), stone: bc('#7b776d'), metal: hex('#b3bcc6'), cloth: bc('#6d6a58') };
-  function box(x, y, z, w, hh, d, col, tex) { B.add(S.md.box, tex || 'bark', m4model(x, y, z, 0, w, hh, d), col); }
-  function log(x1, z1, x2, z2, yy, col) { B.add(S.md.cyl8, 'bark', m4seg(x1, y0 + yy, z1, x2, y0 + yy, z2, 0.135), col); }
+  function box(x, y, z, w, hh, d, col, tex) { ((roofMode && BR) ? BR : B).add(S.md.box, tex || 'bark', m4model(x, y, z, 0, w, hh, d), col);
+    if (window.__HM) window.__HM.push({t:'box',x:x,y:y,z:z,w:w,h:hh,d:d}); }
+  function log(x1, z1, x2, z2, yy, col) { B.add(S.md.cyl8, 'bark', m4seg(x1, y0 + yy, z1, x2, y0 + yy, z2, 0.135), col);
+    if (window.__HM) window.__HM.push({t:'log',x1:x1,z1:z1,x2:x2,z2:z2,y:y0+yy,r:0.135}); }
   var i;
   /* earthen plinth, coloured from the ground family so it never reads as a lit stone strip */
   var gt = hex(regSurf().tint);
@@ -4801,6 +4975,17 @@ function addHutGeometry(B) {
       log(h.x - h.hw, h.z - h.hd, h.x + h.hw, h.z - h.hd, yy, C.logL);
     }
   }
+  /* the log courses leave daylight between them, so from inside the hut the walls read as
+     an open lattice and the camera sees the forest through them. back each wall with a
+     solid plank panel (the doorway stays open). */
+  var pnW = h.hw * 2 - 0.05, pnD = h.hd * 2 - 0.05, pnH = 2.02, pnT = 0.07;
+  box(h.x, y0 + 1.02, h.z + h.hd - 0.05, pnW, pnH, pnT, C.logD, 'plank');
+  box(h.x - h.hw + 0.05, y0 + 1.02, h.z, pnT, pnH, pnD, C.logD, 'plank');
+  box(h.x + h.hw - 0.05, y0 + 1.02, h.z, pnT, pnH, pnD, C.logD, 'plank');
+  var dw = HUT.doorW + 0.08, seg = (h.hw - dw) / 2;
+  box(h.x - dw - seg, y0 + 1.02, h.z - h.hd + 0.05, seg * 2, pnH, pnT, C.logD, 'plank');
+  box(h.x + dw + seg, y0 + 1.02, h.z - h.hd + 0.05, seg * 2, pnH, pnT, C.logD, 'plank');
+  box(h.x, y0 + 2.06, h.z - h.hd + 0.05, dw * 2 + 0.1, 0.14, pnT, C.logD, 'plank');
   var c4 = [[-1, -1], [1, -1], [-1, 1], [1, 1]];
   for (i = 0; i < 4; i++) B.add(S.md.cyl8, 'bark', m4model(h.x + c4[i][0] * h.hw, y0 + 1.0, h.z + c4[i][1] * h.hd, 0, 0.13, 2.0, 0.13), C.logD);
   box(h.x - HUT.doorW - 0.06, y0 + 1.05, h.z - h.hd, 0.14, 2.1, 0.16, C.logD);
@@ -4809,6 +4994,7 @@ function addHutGeometry(B) {
   box(h.x + h.hw - 0.02, y0 + 1.32, h.z + 0.05, 0.10, 0.60, 1.0, bc('#241a12'));
   box(h.x + h.hw + 0.02, y0 + 1.62, h.z + 0.05, 0.08, 0.08, 1.12, C.logL);
   box(h.x + h.hw + 0.02, y0 + 0.98, h.z + 0.05, 0.08, 0.08, 1.12, C.logL);
+  roofMode = true; /* the roof goes into its own mesh so it can be dropped from the view */
   for (i = 0; i < 4; i++) {
     var ry = y0 + 2.22 + i * 0.22, rz = 0.45 * i;
     box(h.x, ry, h.z - h.hd - 0.28 + rz, h.hw * 2.35, 0.16, 0.62, i % 2 ? C.thatchD : C.thatch);
@@ -4816,6 +5002,7 @@ function addHutGeometry(B) {
   }
   box(h.x, y0 + 3.12, h.z, h.hw * 2.4, 0.16, 0.42, C.thatchD);
   box(h.x + 1.1, y0 + 2.9, h.z + 0.9, 0.34, 0.9, 0.34, C.stone, 'stone');
+  roofMode = false;
   var ch = { x: h.x + 1.15, z: h.z + 0.8 }, bd = { x: h.x - 1.15, z: h.z + 0.75 }, bn = { x: h.x + 1.2, z: h.z - 0.95 };
   box(ch.x, y0 + 0.26, ch.z, 0.78, 0.44, 0.52, C.plank);
   box(ch.x, y0 + 0.50, ch.z, 0.80, 0.10, 0.54, C.logL);
