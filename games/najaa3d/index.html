@@ -47,6 +47,9 @@ body.starving #hungerTxt{color:#ffd08a}
 .dot.wood{background:var(--wood)} .dot.stone{background:var(--stone)} .dot.kill{background:#d0574f}
 #zoneLabel{font-size:11.5px;color:#c9a06a;letter-spacing:.4px;opacity:.9;text-shadow:0 1px 2px #000a;background:#0d140faa;border-radius:7px;padding:1px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0}
 #chipPhase.night{background:#241436ee;border-color:#8b6cff55;color:#d8c8ff}
+#chipPhase{position:relative;overflow:hidden}
+#chipPhase::after{content:'';position:absolute;left:0;bottom:0;height:3px;width:var(--pp,100%);background:#ffd48a;opacity:.95;border-radius:0 2px 2px 0;transition:width .3s linear}
+#chipPhase.night::after{background:#a98bff}
 
 /* boss bar */
 body.lh #stickZone{left:auto;right:0}
@@ -723,7 +726,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-26-0506';
+var BUILD = 'nj3-2026-12-26-0953';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -3125,6 +3128,12 @@ function hudState() {
   }
   if (combat !== _hudCombat) { _hudCombat = combat; document.body.classList.toggle('combat', combat); }
   if (starve !== _hudStarve) { _hudStarve = starve; document.body.classList.toggle('starving', starve); }
+  var phEl = document.getElementById('chipPhase');
+  if (phEl && G.state === 'playing') {
+    var len = (G.phase === 'night') ? CFG.nightLen : CFG.dayLen;
+    var f = Math.max(0, Math.min(1, G.phaseT / len));
+    phEl.style.setProperty('--pp', (f * 100).toFixed(0) + '%');
+  }
 }
 /* ================= combat + run control ================= */
 function showBanner(txt, secs, cls) {
@@ -4419,10 +4428,17 @@ function render() {
     if (nd2.dead || !nd2.mesh) continue;
     var ddx = nd2.x - p.x, ddz = nd2.z - p.z;
     if (ddx * ddx + ddz * ddz > ((OPT.qv | 0) >= 2 ? 1156 : 484)) continue;
+    /* a hit knocks the node about for a moment, so chopping reads as progress */
+    var shk = 0;
+    if (nd2.shake > 0) {
+      var sk = Math.min(1, nd2.shake / 0.18);
+      shk = Math.sin(G.time * 62) * 0.055 * sk;
+    }
+    var nm2 = shk ? m4model(shk, 0, shk * 0.6, 0, 1, 1, 1) : IDENTM;
     for (var mi = 0; mi < nd2.mesh.length; mi++) {
       var mm = nd2.mesh[mi];
       var ml2 = MAT_LIGHT[mm.mat] || null;
-      drawMesh(mm.mesh, IDENTM, mm.tex, mm.tint, 1, 0, ml2 ? ml2.spec : 0.14, ml2 ? ml2.shine : 22, ml2 ? ml2.bump : 0.5);
+      drawMesh(mm.mesh, nm2, mm.tex, mm.tint, 1, 0, ml2 ? ml2.spec : 0.14, ml2 ? ml2.shine : 22, ml2 ? ml2.bump : 0.5);
     }
   }
   drawHut();
