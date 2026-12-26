@@ -748,7 +748,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-26-1100';
+var BUILD = 'nj3-2026-12-26-1148';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -2380,10 +2380,14 @@ function buildRegionWorld() {
   var torchSpots = [[-8.6, -2.2], [8.4, -4.4], [-7.4, 5.4]];
   for (i = 0; i < torchSpots.length; i++) {
     var tsx = torchSpots[i][0], tsz = torchSpots[i][1], tsy = groundAt(tsx, tsz);
-    B.add(S.md.cyl8, 'bark', m4model(tsx, tsy + 1.0, tsz, 0, 0.075, 2.0, 0.075), hex('#3a2c20'));
-    B.add(S.md.cyl8, 'metal', m4model(tsx, tsy + 1.9, tsz, 0, 0.13, 0.16, 0.13), hex('#4a4a50'));
-    B.add(S.md.cone, 'lava', m4model(tsx, tsy + 2.16, tsz, 0, 0.14, 0.46, 0.14), [1.45, 1.0, 0.55]);
-    B.add(S.md.cone, 'lava', m4model(tsx, tsy + 2.34, tsz, 0, 0.075, 0.26, 0.075), [1.9, 1.5, 0.95]);
+    /* a torch has to read as a torch: thicker post, a metal basket on top, and the
+       flame sitting inside the basket instead of balancing on a bare stake */
+    B.add(S.md.cyl8, 'bark', m4model(tsx, tsy + 0.82, tsz, 0, 0.095, 1.64, 0.095), hex('#3a2c20'));
+    B.add(S.md.cyl8, 'bark', m4model(tsx, tsy + 0.10, tsz, 0, 0.20, 0.20, 0.20), hex('#332619'));
+    B.add(S.md.cyl8, 'metal', m4model(tsx, tsy + 1.70, tsz, 0, 0.21, 0.11, 0.21), hex('#3e3e44'));
+    B.add(S.md.cyl8, 'metal', m4model(tsx, tsy + 1.82, tsz, 0, 0.23, 0.13, 0.23), hex('#4e4e56'));
+    B.add(S.md.cone, 'lava', m4model(tsx, tsy + 2.02, tsz, 0, 0.17, 0.50, 0.17), [1.45, 1.0, 0.55]);
+    B.add(S.md.cone, 'lava', m4model(tsx, tsy + 2.16, tsz, 0, 0.085, 0.28, 0.085), [1.9, 1.5, 0.95]);
     G.torches.push({ x: tsx, z: tsz, y: tsy + 1.5 });
   }
   var deb = [[-5.4, -7.6, 0.3], [4.6, -8.4, -0.2], [-8.2, 2.2, 1.1], [7.4, 3.6, -0.7]];
@@ -2393,9 +2397,14 @@ function buildRegionWorld() {
     B.add(S.md.box, 'bark', m4model(dx, dy + 1.3, dz, dr, 0.86, 0.14, 0.14), hex('#463526'));
   }
   var cy2 = groundAt(-3.4, 5.4);
-  B.add(S.md.box, 'bark', m4model(-3.4, cy2 + 0.55, 5.4, 0.7, 1.5, 0.14, 0.9), hex('#4a3a2a'));
-  B.add(S.md.sphereLo, 'bark', m4model(-4.1, cy2 + 0.42, 5.1, 0, 0.44, 0.44, 0.07), hex('#3a2c20'));
-  B.add(S.md.sphereLo, 'bark', m4model(-2.7, cy2 + 0.30, 5.7, 0, 0.40, 0.40, 0.07), hex('#3a2c20'));
+  /* a fallen trunk, round with visible cut ends: a flat box read as a black plank */
+  var lgA = [-4.25, cy2 + 0.26, 5.90], lgB = [-2.75, cy2 + 0.30, 5.15];
+  B.add(S.md.cyl8, 'bark', m4seg(lgA[0], lgA[1], lgA[2], lgB[0], lgB[1], lgB[2], 0.21), hex('#5c4630'));
+  B.add(S.md.sphereLo, 'bark', m4model(lgA[0], lgA[1], lgA[2], 0, 0.225, 0.225, 0.225), hex('#8a6b45'));
+  B.add(S.md.sphereLo, 'bark', m4model(lgB[0], lgB[1], lgB[2], 0, 0.215, 0.215, 0.215), hex('#8a6b45'));
+  B.add(S.md.cyl6, 'bark', m4seg(lgA[0] * 0.45 + lgB[0] * 0.55, cy2 + 0.42, lgA[2] * 0.45 + lgB[2] * 0.55,
+    lgA[0] * 0.3 + lgB[0] * 0.7, cy2 + 0.78, lgA[2] * 0.3 + lgB[2] * 0.7, 0.07), hex('#54402c'));
+  B.add(S.md.sphereLo, 'bark', m4model(-4.9, cy2 + 0.26, 4.6, 0, 0.42, 0.40, 0.30), hex('#3a2c20'));
   var brl = [[5.2, -1.8], [5.9, -1.2], [-6.6, -6.4]];
   if (!dressOn) brl = [];
   for (i = 0; i < brl.length; i++) {
@@ -2457,6 +2466,8 @@ function rebuildSolids() {
   if (typeof hutExists === 'function' && hutExists()) {
     var h = HUT, w = 0.22;
     out.push({ x: h.x, z: h.z - h.hd, hw: h.hw + w, hd: w });
+    /* the back wall was missing: the camera (and the player) went straight through it */
+    out.push({ x: h.x, z: h.z + h.hd, hw: h.hw + w, hd: w });
     out.push({ x: h.x - h.hw, z: h.z, hw: w, hd: h.hd });
     out.push({ x: h.x + h.hw, z: h.z, hw: w, hd: h.hd });
     var dw = h.doorW;
@@ -3204,6 +3215,17 @@ function showBanner(txt, secs, cls) {
   G.banner.el.textContent = txt;
   G.banner.el.style.opacity = '';
   G.banner.el.className = (cls ? cls + ' ' : '') + 'show';
+  if (cls === 'pickup') {
+    /* the tip is a chip as well: drop it under the compass chip instead of on top of it */
+    var cy = hudAnchorY(), cp = document.getElementById('compass');
+    if (cp && cp.style.display !== 'none') cy = Math.max(cy, cp.getBoundingClientRect().bottom);
+    /* the gear button sits on the left of that row: the tip must clear it too */
+    var gb = document.getElementById('gearBtn');
+    if (gb) cy = Math.max(cy, gb.getBoundingClientRect().bottom);
+    G.banner.el.style.top = Math.round(cy + 8) + 'px';
+  } else {
+    G.banner.el.style.top = '';
+  }
   G.banner.t = secs || 2;
 }
 
@@ -3405,13 +3427,13 @@ function hitNode(n) {
   if (n.kind === 'tree') {
     var g = woodPerHit();
     G.wood += g; G.gathered += g;
-    floatText(n.x, n.z, t('floatWood', g), '#d8ab6a', (n.y || 0) + 2.2);
+    floatText(n.x, n.z, t('floatWood', g), '#d8ab6a', (n.y || 0) + 1.05);
     spark(n.x, 1.4, n.z, '#8a6a3a', 5);
     beep(300, 0.06, 'square', 0.03, 180);
   } else {
     var s = stonePerHit();
     G.stone += s; G.gathered += s;
-    floatText(n.x, n.z, t('floatStone', s), '#b8c4d2', (n.y || 0) + 1.6);
+    floatText(n.x, n.z, t('floatStone', s), '#b8c4d2', (n.y || 0) + 0.75);
     spark(n.x, 0.8, n.z, '#aab4c0', 5);
     beep(420, 0.05, 'square', 0.03, 260);
   }
@@ -3629,22 +3651,36 @@ function update(dt) {
   } else {
     /* pull the camera in when a trunk, rock or wall sits between it and the player,
        so the view never ends up inside a canopy */
+    /* cast from the player out to the wanted camera spot and stop at the first wall,
+       trunk or rock: checking only the end point let the camera sit behind a wall and
+       look straight through the hut */
     var camR = 0.55, sol = G.solids || [];
-    for (var ci = 0; ci < 12; ci++) {
-      var fx = p.x - Math.cos(G.cam.yaw) * free, fz = p.z - Math.sin(G.cam.yaw) * free, blk = false;
-      for (var si = 0; si < sol.length; si++) {
-        var s4 = sol[si];
-        if (s4.hw !== undefined) {
-          if (Math.abs(fx - s4.x) < s4.hw + camR && Math.abs(fz - s4.z) < s4.hd + camR) { blk = true; break; }
-        } else {
-          var dx4 = fx - s4.x, dz4 = fz - s4.z, r4 = s4.r + camR;
-          if (dx4 * dx4 + dz4 * dz4 < r4 * r4) { blk = true; break; }
-        }
+    var dcx = -Math.cos(G.cam.yaw), dcz = -Math.sin(G.cam.yaw);
+    var hitT = free;
+    for (var si = 0; si < sol.length; si++) {
+      var s4 = sol[si], t4 = -1;
+      if (s4.hw !== undefined) {
+        var mnx = s4.x - s4.hw - camR, mxx = s4.x + s4.hw + camR;
+        var mnz = s4.z - s4.hd - camR, mxz = s4.z + s4.hd + camR;
+        var tx1, tx2, tz1, tz2, sw;
+        if (Math.abs(dcx) < 1e-6) { if (p.x < mnx || p.x > mxx) continue; tx1 = -1e9; tx2 = 1e9; }
+        else { tx1 = (mnx - p.x) / dcx; tx2 = (mxx - p.x) / dcx; if (tx1 > tx2) { sw = tx1; tx1 = tx2; tx2 = sw; } }
+        if (Math.abs(dcz) < 1e-6) { if (p.z < mnz || p.z > mxz) continue; tz1 = -1e9; tz2 = 1e9; }
+        else { tz1 = (mnz - p.z) / dcz; tz2 = (mxz - p.z) / dcz; if (tz1 > tz2) { sw = tz1; tz1 = tz2; tz2 = sw; } }
+        var tmin = Math.max(tx1, tz1), tmax = Math.min(tx2, tz2);
+        if (tmax >= tmin && tmax > 0) t4 = Math.max(tmin, 0);
+      } else {
+        var ox = p.x - s4.x, oz = p.z - s4.z, rr = s4.r + camR;
+        var cc = ox * ox + oz * oz - rr * rr;
+        if (cc < 0) continue;
+        var bq = ox * dcx + oz * dcz, dq = bq * bq - cc;
+        if (dq >= 0) { var sq = Math.sqrt(dq), t2 = -bq + sq; if (t2 > 0) t4 = Math.max(-bq - sq, 0); }
       }
-      if (!blk) break;
-      free -= 0.6;
-      if (free < 2.4) { free = 2.4; break; }
+      if (t4 >= 0 && t4 < hitT) hitT = t4;
     }
+    free = hitT - 0.18;
+    if (free > dist) free = dist;
+    if (free < 2.2) free = 2.2;
     tx = p.x - Math.cos(G.cam.yaw) * free;
     tz = p.z - Math.sin(G.cam.yaw) * free;
   }
@@ -4533,7 +4569,20 @@ function render() {
       var sk = Math.min(1, nd2.shake / 0.18);
       shk = Math.sin(G.time * 62) * 0.055 * sk;
     }
-    var nm2 = shk ? m4model(shk, 0, shk * 0.6, 0, 1, 1, 1) : IDENTM;
+    /* a node wears down in front of the player: every landed hit shrinks it, so it reads as being cut, not vanishing */
+    var hpK = nd2.maxHp ? Math.max(0, nd2.hp / nd2.maxHp) : 1;
+    var wear = 1 - hpK;
+    var sxz = 1 - 0.18 * wear, syy = 1 - 0.34 * wear;
+    /* node meshes are baked in world space, so the shrink has to happen around the
+       node's own base: a plain scale about the origin slid the tree toward the map
+       centre while it was being chopped */
+    var nm2 = IDENTM;
+    if (shk || wear > 0.001) {
+      var nToO = m4model(-nd2.x, -nd2.y, -nd2.z, 0, 1, 1, 1);
+      var nSc = m4model(shk, -0.03 * wear, shk * 0.6, 0, sxz, syy, sxz);
+      var nBk = m4model(nd2.x, nd2.y, nd2.z, 0, 1, 1, 1);
+      nm2 = m4mul(m4mul(nBk, nSc), nToO);
+    }
     for (var mi = 0; mi < nd2.mesh.length; mi++) {
       var mm = nd2.mesh[mi];
       var ml2 = MAT_LIGHT[mm.mat] || null;
