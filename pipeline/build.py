@@ -354,6 +354,15 @@ CATALOG = {}   # slug -> (display name, current lowest verified price)
 BRANDS = {}    # slug -> brand key, for pages that have no price yet
 
 
+def offer_link(of):
+    """The link that opens this exact offer, never a page that shows another price."""
+    link = of.get("product_url") or of.get("url")
+    code = of.get("offer_code")
+    if link and code and "noon.com" in link:
+        link = link.rstrip("/") + f"/?o={code}"
+    return link
+
+
 def display_name(name):
     n = (name or "").strip()
     prefixes = r"^(سعر ومواصفات|وعيوب ومميزات|عيوب ومميزات|وعيوب|عيوب|مميزات)\s+"
@@ -367,6 +376,18 @@ def r_low(offers):
     """The lowest figure we still show, even unverified, for the fallback case."""
     vals = [o["price"] for o in (offers or []) if o.get("price")]
     return min(vals) if vals else None
+
+
+def latin_name(slug):
+    """"xiaomi-redmi-note-15-4g" -> "Xiaomi Redmi Note 15 4G", for LTR-safe labels."""
+    parts = [p for p in (slug or "").split("-") if p]
+    out = []
+    for p in parts:
+        if re.fullmatch(r"\d{1,2}[a-z]", p) or p.isdigit():
+            out.append(p.upper())
+        else:
+            out.append(p.capitalize())
+    return " ".join(out)
 
 
 def nearby(slug, low, limit=2, band=0.20):
@@ -397,8 +418,8 @@ def quick_read(slug, offers, ver, low, name):
         near = nearby(slug, low or r_low(offers))
         if near:
             items = "".join(
-                '<li><a href="phone-%s.html">%s</a> — يبدأ من %s جنيه</li>'
-                % (html.escape(o), html.escape(nm), money(pr)) for _, o, nm, pr in near)
+                '<li><a href="phone-%s.html"><span dir="ltr">%s</span></a> — يبدأ من %s جنيه</li>'
+                % (html.escape(o), html.escape(latin_name(o)), money(pr)) for _, o, nm, pr in near)
             return ('<section class="page"><h2>قراءة سريعة في سعر %s</h2>'
                     '<p>لسه مفيش سعر موثّق من صفحة منتج للجهاز ده. ولو بتقارن، أقرب جهازين في نفس الفئة السعرية عندنا:</p>'
                     '<ul>%s</ul></section>' % (html.escape(display_name(name)), items))
@@ -408,8 +429,8 @@ def quick_read(slug, offers, ver, low, name):
                        if o != slug and pr and BRANDS.get(o) == brand))[:3]
         if not sibs:
             return ""
-        items = "".join('<li><a href="phone-%s.html">%s</a> — يبدأ من %s جنيه</li>'
-                        % (html.escape(o), html.escape(nm), money(pr)) for pr, o, nm in sibs)
+        items = "".join('<li><a href="phone-%s.html"><span dir="ltr">%s</span></a> — يبدأ من %s جنيه</li>'
+                        % (html.escape(o), html.escape(latin_name(o)), money(pr)) for pr, o, nm in sibs)
         return ('<section class="page"><h2>قراءة سريعة في سعر %s</h2>'
                 '<p>لسه مفيش سعر موثّق من صفحة منتج للجهاز ده. أجهزة تانية من نفس الماركة عندنا بأسعار مقروءة:</p>'
                 '<ul>%s</ul></section>' % (html.escape(display_name(name)), items))
@@ -436,8 +457,8 @@ def quick_read(slug, offers, ver, low, name):
     links = ""
     if near:
         items = "".join(
-            '<li><a href="phone-%s.html">%s</a> — يبدأ من %s جنيه</li>'
-            % (html.escape(o), html.escape(nm), money(pr)) for _, o, nm, pr in near)
+            '<li><a href="phone-%s.html"><span dir="ltr">%s</span></a> — يبدأ من %s جنيه</li>'
+            % (html.escape(o), html.escape(latin_name(o)), money(pr)) for _, o, nm, pr in near)
         links = ("<p>ولو بتقارن، أقرب جهازين للسعر ده عندنا:</p><ul>%s</ul>" % items)
     return ('<section class="page"><h2>قراءة سريعة في سعر %s</h2><p>%s</p>%s'
             '<p style="font-size:13px;color:var(--muted)">الأرقام دي قراءاتنا من صفحات المتاجر، '
@@ -559,7 +580,7 @@ def page(slug, r):
             disc = f'<s>{money(of["old_price"])}</s> {html.escape(str(of.get("discount","")))}'
         else:
             disc = '<span class="muted">—</span>'
-        link = of.get("product_url") or of["url"]
+        link = offer_link(of)
         label = ("شوف على " + store_short(of["retailer"])) if of.get("product_url") else ("صفحة " + store_short(of["retailer"]))
         # The row is the offer the store's page shows by default. When another
         # seller on the same page is cheaper, that offer gets its own line with
@@ -599,24 +620,24 @@ def page(slug, r):
         o.append(f'<p style="font-size:13px;color:var(--muted);margin-top:8px">العروض اللي فوق من بايعين مختلفين على نفس صفحة المتجر، والسعر بيفرق من بايع لبايع. '
                  f'«يبدأ من» هو أرخص عرض متاح وقت التحديث، وزر الشراء بيفتح صفحة المتجر اللي عليها العرض المختار. '
                  f'عروض تانية على نفس الصفحة على {html.escape(_mk)}: {_txt}.</p>')
-    o.append('<div class="store-cards">')
+    _cards = []          # (price, html) so the shelf cards sort with the rest
     for of in sorted(offers, key=lambda o: o["price"]):
         if of.get("old_price"):
             disc = f'<s>{money(of["old_price"])}</s> <span class="pc">{html.escape(str(of.get("discount","")))}</span>'
         else:
             disc = ''
-        link = of.get("product_url") or of["url"]
+        link = offer_link(of)
         label = ("شوف على " + store_short(of["retailer"])) if of.get("product_url") else ("صفحة " + store_short(of["retailer"]))
         _cwho = of.get("seller")
         _ctag = ('البائع: %s — العرض المختار على الصفحة' % html.escape(_cwho)) if _cwho else 'العرض المختار على الصفحة'
-        o.append('<div class="store-card">'
+        _cards.append((of["price"], '<div class="store-card">'
                  f'<div class="sc-name">{html.escape(of["retailer"])}</div>'
                  f'<div class="sc-var">{html.escape(of["variant"])}</div>'
                  f'<div class="sc-seller" style="font-size:11.5px;color:var(--muted);margin:2px 0 4px">{_ctag}</div>'
                  f'<div class="sc-price"><span class="amt">{money(of["price"])} ج.م</span>{disc}</div>'
                  f'{asof_badge(of, newest_str)}'
                  f'<a class="btn sc-btn" href="{html.escape(link)}" rel="nofollow noopener" target="_blank">{label}</a>'
-                 '</div>')
+                 '</div>'))
         # same rule as the table: a cheaper seller on the same page gets its own
         # card with its own link, so the figure a visitor taps matches the price
         _cshelf = [m for m in (of.get("offers_shelf") or []) if m.get("price") and m.get("available", True)]
@@ -626,15 +647,16 @@ def page(slug, r):
                 _cl = of.get("product_url") or of["url"]
                 if _cbest.get("code") and "noon.com" in (_cl or ""):
                     _cl = _cl.rstrip("/") + "/?o=" + _cbest["code"]
-                o.append('<div class="store-card">'
+                _cards.append((_cbest["price"], '<div class="store-card">'
                          f'<div class="sc-name">{html.escape(of["retailer"])}</div>'
                          f'<div class="sc-var">{html.escape(of["variant"])}</div>'
                          '<div class="sc-seller" style="font-size:11.5px;color:var(--muted);margin:2px 0 4px">البائع: '
                          + html.escape(_cbest["seller"]) + ' — أرخص عرض على نفس الصفحة</div>'
                          f'<div class="sc-price"><span class="amt">{money(_cbest["price"])} ج.م</span></div>'
                          f'<a class="btn sc-btn" href="{html.escape(_cl)}" rel="nofollow noopener" target="_blank">{label}</a>'
-                         '</div>')
-    o.append('</div>')
+                         '</div>'))
+    _cards.sort(key=lambda c: c[0])
+    o.append('<div class="store-cards">' + "".join(c[1] for c in _cards) + '</div>')
     if cta:
         o.append(cta)
     o.append(f'<p style="font-size:13px;color:var(--muted);margin-top:6px">{html.escape(seen_line(offers))}</p>')

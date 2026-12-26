@@ -200,6 +200,24 @@ if __name__ == "__main__":
                     break
             else:
                 print("  override not matched:", slug, spec["variant"])
+        # the offer we show for a row must be the cheapest one a buyer can take
+        # from that page: when another seller on the same product code is cheaper
+        # than the offer the page selects, the row follows the cheaper one, and
+        # the link carries that offer's own code.
+        for o in rec["offers"]:
+            shelf = [m for m in (o.get("offers_shelf") or [])
+                     if m.get("price") and m.get("available", True)]
+            if not shelf:
+                continue
+            best = min(shelf, key=lambda x: x["price"])
+            if best.get("price") and best["price"] < o["price"] - 0.005:
+                o["price"] = best["price"]
+                if best.get("seller"):
+                    o["seller"] = best["seller"]
+                if best.get("returnable") is not None:
+                    o["returnable"] = best["returnable"]
+                if best.get("code"):
+                    o["offer_code"] = best["code"]
         # the headline figure never comes from a row the store stopped listing
         live = [o for o in rec["offers"] if not o.get("unavailable")]
         # A store page can be a shelf: one product code with several sellers on

@@ -85,7 +85,7 @@ def stable_window(slug, row, stable, first_jump_iso):
         return ar(dates[0])
     d0, d1 = datetime.date.fromisoformat(dates[0]), datetime.date.fromisoformat(dates[-1])
     if d0.month == d1.month:
-        return "%d-%d %s" % (d0.day, d1.day, _AR[d1.month - 1])
+        return "من %d إلى %d %s" % (d0.day, d1.day, _AR[d1.month - 1])
     return "%s-%s" % (ar(dates[0]), ar(dates[-1]))
 
 
