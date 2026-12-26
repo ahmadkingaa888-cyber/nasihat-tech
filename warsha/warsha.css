@@ -604,3 +604,22 @@ h1{font-family:"Plex Arabic","Alexandria",sans-serif;font-weight:600;letter-spac
   mask-image:linear-gradient(to right,#000 calc(100% - 46px),transparent)}
 .fams.fade-l.fade-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 46px,#000 calc(100% - 46px),transparent);
   mask-image:linear-gradient(to right,transparent,#000 46px,#000 calc(100% - 46px),transparent)}
+
+
+/* ---------- السعر سطر لوحده، وخطوات الشراء تحته على طول ---------- */
+.hprice{font-family:"Alexandria",sans-serif;font-size:19px;margin:16px 0 10px;color:var(--ink)}
+.hprice b{color:var(--acc);font-size:27px;font-weight:700}
+.steps3{display:flex;flex-wrap:wrap;gap:8px 16px;list-style:none;margin:0 0 18px;padding:0;counter-reset:st}
+.steps3 li{counter-increment:st;display:flex;align-items:center;gap:7px;font-size:13px;color:var(--mut)}
+.steps3 li::before{content:counter(st);display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:#10251f;color:var(--acc);font-size:11px;font-weight:700;flex:none}
+.steps3 li:not(:last-child)::after{content:"←";color:#2a4a42;margin-inline-start:6px}
+
+/* ---------- سطر العينة المجانية على كل كارت ---------- */
+.pack-buy{flex-wrap:wrap;row-gap:8px}
+.pack-buy .sample{font-size:12.5px;color:var(--acc);text-decoration:none;border-bottom:1px dashed #24584a;padding-bottom:1px}
+.pack-buy .sample:hover{color:#7cf3cd}
+
+/* ---------- الرف بيفتح بـ8 باكات ---------- */
+.pack.is-hidden{display:none}
+.more{display:flex;justify-content:center;margin:26px 0 8px}
+.more .btn[hidden]{display:none}

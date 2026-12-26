@@ -333,4 +333,19 @@
     }, { passive: true });
   });
 
+
+  /* ---------- الرف بيفتح بـ8 باكات، وزرار واحد بيفتح الباقي ---------- */
+  var LIMIT = 8, showBtn = document.getElementById('showall'), limited = true;
+  function applyLimit() {
+    packs.forEach(function (p, i) { p.classList.toggle('is-hidden', limited && i >= LIMIT); });
+    if (showBtn) showBtn.hidden = !limited;
+  }
+  if (showBtn) showBtn.addEventListener('click', function () { limited = false; applyLimit(); });
+  /* اختيار عائلة بيلغي التحديد، عشان الفلتر ما يطلعش فاضي */
+  if (chipsBox) chipsBox.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('.fam-chip')) { limited = false; applyLimit(); }
+  });
+  if (select) select.addEventListener('change', function () { limited = false; applyLimit(); });
+  applyLimit();
+
 })();
