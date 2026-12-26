@@ -38,7 +38,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
 .chip .lbl{font-size:11.5px;font-weight:700;opacity:.85}
 /* context-adaptive HUD: low-urgency chrome steps back while a fight is on */
 #chips .chip,#buildBtn,#craftBtn{transition:opacity .3s ease}
-body.combat #chips .chip:not(#chipPhase){opacity:.3}
+body.combat #chips .chip:not(#chipPhase){opacity:.58}
 body.combat #buildBtn,body.combat #craftBtn{opacity:.38}
 /* starvation is rare but urgent, so it earns a loud cue instead of a permanent one */
 body.starving #hungerFill{animation:starvePulse .9s ease-in-out infinite}
@@ -733,7 +733,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-26-0955';
+var BUILD = 'nj3-2026-12-26-1024';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -1340,7 +1340,7 @@ var G = {
   equipped: 'axe',
   campfire: null,
   nodes: [], props: [], built: [], voxZone: -1, enemies: [], texts: [], sparks: [], shots: [],
-  player: null, boss: null, stranger: null, cut: null, hitStop: 0,
+  player: null, boss: null, stranger: null, cut: null, hitStop: 0, punch: null,
   banner: { t: 0, el: document.getElementById('banner') },
   cam: { yaw: -Math.PI / 2, x: 0, y: 4.4, z: 12 }
 };
@@ -3398,6 +3398,12 @@ function stonePerHit() { return G.crafted.pickaxe ? 2 : 1; }
 
 function hitEnemy(e, amount) {
   e.hp -= amount; e.hitT = 0.18; e.knock = 1;
+  /* a landed blow shoves the target and punches the camera, so the hit has weight */
+  var p2 = G.player;
+  var dx2 = e.x - p2.x, dz2 = e.z - p2.z, dl = Math.sqrt(dx2 * dx2 + dz2 * dz2) || 1;
+  var nx2 = dx2 / dl, nz2 = dz2 / dl;
+  e.x += nx2 * 0.22; e.z += nz2 * 0.22;
+  G.punch = { t: 0.18, x: nx2, y: 0.5, z: nz2 };
   if (navigator.vibrate) { try { navigator.vibrate(18); } catch (err) { } }
   spark(e.x, e.y + 0.9, e.z, '#c8503f', 7);
   beep(180, 0.06, 'sawtooth', 0.035, 90);
@@ -3613,6 +3619,7 @@ function update(dt) {
     }
   }
   if (p.hitT > 0) p.hitT -= dt;
+  if (G.punch && G.punch.t > 0) G.punch.t -= dt;
   tickHut(dt);
   if (G.hintAt && G.time > G.hintAt) { G.hintAt = 0; }
   if (!G._cmpT || G.time - G._cmpT > 0.12) { G._cmpT = G.time; tickCompass(); }
@@ -4381,7 +4388,10 @@ function render() {
   gl.useProgram(prog);
   var proj = m4perspective(1.02, W / H, 0.12, 90);
   var lk = camLook();
-  var view = m4lookAt(G.cam.x, G.cam.y, G.cam.z, lk.x, lk.y, lk.z, 0, 1, 0);
+  var pk = (G.punch && G.punch.t > 0) ? Math.min(1, G.punch.t / 0.18) : 0;
+  pk = pk * pk * 0.20;
+  var view = m4lookAt(G.cam.x + (G.punch ? G.punch.x : 0) * pk, G.cam.y + (G.punch ? G.punch.y : 0) * pk,
+    G.cam.z + (G.punch ? G.punch.z : 0) * pk, lk.x, lk.y, lk.z, 0, 1, 0);
   VP = m4mul(proj, view);
   if (vigEl && Math.abs(nmix - vigLast) > 0.05) { vigLast = nmix; vigEl.style.opacity = (0.82 - 0.42 * nmix).toFixed(2); }
   var grEl = document.getElementById('grade');
@@ -4527,7 +4537,10 @@ function project(x, y, z) {
   var p = G.player;
   var proj = m4perspective(1.02, W / H, 0.12, 90);
   var lk = camLook();
-  var view = m4lookAt(G.cam.x, G.cam.y, G.cam.z, lk.x, lk.y, lk.z, 0, 1, 0);
+  var pk = (G.punch && G.punch.t > 0) ? Math.min(1, G.punch.t / 0.18) : 0;
+  pk = pk * pk * 0.20;
+  var view = m4lookAt(G.cam.x + (G.punch ? G.punch.x : 0) * pk, G.cam.y + (G.punch ? G.punch.y : 0) * pk,
+    G.cam.z + (G.punch ? G.punch.z : 0) * pk, lk.x, lk.y, lk.z, 0, 1, 0);
   var m = m4mul(proj, view);
   var cx = m[0]*x + m[4]*y + m[8]*z + m[12];
   var cy = m[1]*x + m[5]*y + m[9]*z + m[13];
