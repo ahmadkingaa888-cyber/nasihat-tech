@@ -189,7 +189,8 @@ if __name__ == "__main__":
             for o in rec["offers"]:
                 if o["retailer"] == spec["retailer"] and o["variant"] == spec["variant"]:
                     for k in ("price", "old_price", "discount", "product_url", "date", "unavailable",
-                              "seller", "offers_shelf", "volatile", "volatile_date", "volatile_price", "volatile_window"):
+                              "seller", "offers_shelf", "seller_history", "volatile", "volatile_date",
+                              "volatile_price", "volatile_window"):
                         if k in spec:
                             # an explicit null clears the field: a discount that no
                             # longer agrees with the price must not stay on the page
@@ -205,8 +206,12 @@ if __name__ == "__main__":
         # than the offer the page selects, the row follows the cheaper one, and
         # the link carries that offer's own code.
         for o in rec["offers"]:
+            # an offer read on an earlier run is a reference, not a price: it
+            # never replaces the figure we read today, it only stays on the page
+            # with the date it was read (REFRESH.md, the shelf fallback)
             shelf = [m for m in (o.get("offers_shelf") or [])
-                     if m.get("price") and m.get("available", True)]
+                     if m.get("price") and m.get("available", True)
+                     and ((not m.get("read")) or m.get("read") == o.get("date"))]
             if not shelf:
                 continue
             best = min(shelf, key=lambda x: x["price"])
@@ -228,7 +233,7 @@ if __name__ == "__main__":
         for o in live:
             cands.append((o["price"], o.get("retailer"), o.get("seller"), o.get("product_url"), o.get("returnable"), None))
             for m in (o.get("offers_shelf") or []):
-                if m.get("price") and m.get("available", True):
+                if m.get("price") and m.get("available", True) and ((not m.get("read")) or m.get("read") == o.get("date")):
                     cands.append((m["price"], o.get("retailer"), m.get("seller"), o.get("product_url"), m.get("returnable"), m.get("code")))
         rec["best_offer"] = None
         if cands:

@@ -614,6 +614,13 @@ def page(slug, r):
         else:
             o.append(f'<p style="font-size:13.5px;color:var(--muted);margin-bottom:6px">أرخص سعر من {html.escape(who)}</p>')
         o.append(f'<p class="price-date">{html.escape(fresh_line(ver))}</p>')
+        for _o in ver:
+            _h = (_o.get("seller_history") or [])
+            if _h and _h[-1].get("date") == _o.get("date") and _h[-1].get("from") != _h[-1].get("to"):
+                o.append('<p class="price-note">العرض ده من متجر مختلف عن آخر قراءة: '
+                         f'كان «{html.escape(str(_h[-1].get("from")))}» و بقى «{html.escape(str(_h[-1].get("to")))}». '
+                         'الفرق في السعر هنا سببه المتجر، مش غلا في الموبايل.</p>')
+                break
         vol_offer = next((x for x in ver if x.get("volatile") and abs(float(x["price"]) - float(low)) < 0.01), None)
         if vol_offer:
             win = html.escape(str(vol_offer.get("volatile_window") or ""))
@@ -692,14 +699,18 @@ def page(slug, r):
     for _of in offers:
         for _m in (_of.get("offers_shelf") or []):
             if _m.get("price") and _m.get("available", True) and _m.get("seller") != _of.get("seller"):
-                _shelf.append((_m["price"], _m.get("seller"), _of.get("retailer"), _m.get("returnable")))
+                _stale = bool(_m.get("read")) and _m.get("read") != _of.get("date")
+                _shelf.append((_m["price"], _m.get("seller"), _of.get("retailer"), _m.get("returnable"),
+                               _m.get("read") if _stale else None))
     if _shelf:
         _shelf.sort()
         _mk = _shelf[0][2]
         _rows = "".join(
             f'<div class="shelf-offer"><span class="so-seller">«{html.escape(sl)}»</span>'
-            f'<span class="so-price">{money(pr)} ج.م</span>{offer_flags(sl, rt)}</div>'
-            for pr, sl, _, rt in _shelf[:6])
+            f'<span class="so-price">{money(pr)} ج.م</span>{offer_flags(sl, rt)}'
+            + (f'<span class="so-read">آخر قراءة: {html.escape(str(rd))}</span>' if rd else '')
+            + '</div>'
+            for pr, sl, _, rt, rd in _shelf[:6])
         o.append('<p style="font-size:13px;color:var(--muted);margin-top:8px">العروض اللي فوق من بايعين مختلفين على نفس صفحة المتجر، والسعر بيفرق من بايع لبايع. '
                  '«يبدأ من» هو أرخص عرض متاح وقت التحديث، وزر الشراء بيفتح صفحة المتجر اللي عليها العرض المختار.</p>'
                  f'<div class="shelf-list"><div class="shelf-head">عروض تانية على نفس الصفحة على {html.escape(_mk)}</div>{_rows}</div>')

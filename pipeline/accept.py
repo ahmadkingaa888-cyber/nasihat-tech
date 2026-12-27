@@ -240,7 +240,7 @@ def main():
             e.pop("discount", None)
         shelf = sorted(
             [{"seller": o["seller"], "price": o["eff"], "available": bool(o.get("stock")),
-              "returnable": o.get("ret"), "code": o.get("code")} for o in offers],
+              "returnable": o.get("ret"), "code": o.get("code"), "read": today} for o in offers],
             key=lambda x: x["price"])
         if len(shelf) > 1:
             e["offers_shelf"] = shelf

@@ -166,3 +166,8 @@ img{max-width:100%; height:auto}
 
 /* the date the price was read: its own line under the number */
 .price-date{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 14px}
+
+/* shelf offer read on an earlier run: keep it, and say when */
+.shelf-offer .so-read{font-size:11px;color:var(--muted);margin-inline-start:6px}
+/* a seller change, not a price move */
+.price-note{font-size:12.5px;color:var(--warn);margin:-8px 0 14px}
