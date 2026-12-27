@@ -136,6 +136,28 @@ The rule, enforced in `pipeline/accept.py`:
 `data/price_history.json` holds observed readings only. A reference figure that was not
 observed on that date never goes in there.
 
+## A shelf read on an earlier run is a reference, not a price (standing rule)
+
+The shelf is what makes the site a comparison, so it never disappears. Every shelf entry carries
+`read`, the date it was actually read (`accept.py` stamps it with the run date).
+
+- The headline («يبدأ من»), the row price and the buy link come only from today's reading and from
+  shelf entries whose `read` equals the row's own date. A stale entry never lowers the published
+  number (`prices.py` filters them out of both the row override and the headline candidates).
+- A stale entry stays on the page next to the others, labelled «آخر قراءة: <date>», so the visitor
+  still compares stores and sees the figure may have moved. Deleting it is the one thing not allowed:
+  a page with a single store is not a comparison, and a comparison with an honest date is worth more
+  than an empty list.
+- A seller change is not a price move. When the row's `seller_history` shows a switch on the row's
+  own date, the page says so under the price («العرض ده من متجر مختلف عن آخر قراءة…»). A visitor who
+  sees +19% with no reason concludes the site is broken.
+
+## Run order when a previous run skipped the shelves
+
+1. Read the shelves for every row that lost one, and restore the comparison.
+2. Then chase anything the parse missed (the store's printed struck price for the discount badge).
+3. Name the rows whose shelf cannot be read at all, by model, in the morning report.
+
 ## What must never happen
 
 - A page going live without at least one retailer price fetched and parsed in that run.
