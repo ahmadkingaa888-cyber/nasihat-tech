@@ -69,6 +69,7 @@ https://nasihat-tech.pages.dev/components/antenna-switch
 https://nasihat-tech.pages.dev/components/antenna-tuner
 https://nasihat-tech.pages.dev/components/antenna
 https://nasihat-tech.pages.dev/components/audio-amplifier
+https://nasihat-tech.pages.dev/components/audio-jack-flex
 https://nasihat-tech.pages.dev/components/audio-jack
 https://nasihat-tech.pages.dev/components/back-cover
 https://nasihat-tech.pages.dev/components/backlight-diffuser
@@ -78,6 +79,7 @@ https://nasihat-tech.pages.dev/components/barometer
 https://nasihat-tech.pages.dev/components/battery-adhesive
 https://nasihat-tech.pages.dev/components/battery-connector
 https://nasihat-tech.pages.dev/components/battery-flex
+https://nasihat-tech.pages.dev/components/battery-tab
 https://nasihat-tech.pages.dev/components/battery
 https://nasihat-tech.pages.dev/components/boost-converter
 https://nasihat-tech.pages.dev/components/buck-boost-converter
@@ -86,6 +88,7 @@ https://nasihat-tech.pages.dev/components/buttons-flex
 https://nasihat-tech.pages.dev/components/buzzer
 https://nasihat-tech.pages.dev/components/camera-glass
 https://nasihat-tech.pages.dev/components/camera-lens
+https://nasihat-tech.pages.dev/components/camera-module
 https://nasihat-tech.pages.dev/components/camera
 https://nasihat-tech.pages.dev/components/capacitor-ceramic
 https://nasihat-tech.pages.dev/components/capacitor-electrolytic
@@ -128,6 +131,7 @@ https://nasihat-tech.pages.dev/components/front-camera
 https://nasihat-tech.pages.dev/components/front-glass
 https://nasihat-tech.pages.dev/components/fuse
 https://nasihat-tech.pages.dev/components/gauge-ic
+https://nasihat-tech.pages.dev/components/gnss-antenna
 https://nasihat-tech.pages.dev/components/gps-chip
 https://nasihat-tech.pages.dev/components/graphite-sheet
 https://nasihat-tech.pages.dev/components/hall-sensor
@@ -137,6 +141,7 @@ https://nasihat-tech.pages.dev/components/ic
 https://nasihat-tech.pages.dev/components/imu
 https://nasihat-tech.pages.dev/components/inductor
 https://nasihat-tech.pages.dev/components/ir-blaster
+https://nasihat-tech.pages.dev/components/ir-receiver
 https://nasihat-tech.pages.dev/components/ldo-regulator
 https://nasihat-tech.pages.dev/components/led-driver
 https://nasihat-tech.pages.dev/components/led
@@ -159,6 +164,7 @@ https://nasihat-tech.pages.dev/components/nfc-chip
 https://nasihat-tech.pages.dev/components/notification-led
 https://nasihat-tech.pages.dev/components/oca-adhesive
 https://nasihat-tech.pages.dev/components/ois-module
+https://nasihat-tech.pages.dev/components/oled-panel
 https://nasihat-tech.pages.dev/components/op-amp
 https://nasihat-tech.pages.dev/components/oscillator
 https://nasihat-tech.pages.dev/components/periscope-lens
@@ -174,6 +180,7 @@ https://nasihat-tech.pages.dev/components/resistor-smd
 https://nasihat-tech.pages.dev/components/resistor
 https://nasihat-tech.pages.dev/components/rf-filter
 https://nasihat-tech.pages.dev/components/rtc
+https://nasihat-tech.pages.dev/components/sensor-hub
 https://nasihat-tech.pages.dev/components/shield-finger
 https://nasihat-tech.pages.dev/components/shift-register
 https://nasihat-tech.pages.dev/components/shunt-resistor
@@ -192,6 +199,7 @@ https://nasihat-tech.pages.dev/components/tactile-switch
 https://nasihat-tech.pages.dev/components/temperature-fuse
 https://nasihat-tech.pages.dev/components/thermal-pad
 https://nasihat-tech.pages.dev/components/thermal-paste
+https://nasihat-tech.pages.dev/components/thermal-via
 https://nasihat-tech.pages.dev/components/thermistor
 https://nasihat-tech.pages.dev/components/tof-sensor
 https://nasihat-tech.pages.dev/components/touch-controller
