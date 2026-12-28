@@ -11,6 +11,8 @@ a run becomes a blob, all the blobs go into one tree on top of the branch tip,
 one commit is created, and the branch ref is moved once.
 
 Usage: GH_TOKEN_FILE=<path> python3 pipeline/push.py <path> [<path> ...]
+
+A path written as !<path> deletes that file in the same commit.
 """
 import base64, json, os, sys, urllib.request
 
@@ -65,6 +67,13 @@ def push(tok, paths):
         rel = p.replace(os.sep, "/")
         while rel.startswith("./"):
             rel = rel[2:]
+        if rel.startswith("!"):
+            # "!path" removes that file in the same commit (GitHub deletes a
+            # tree entry whose sha is null).
+            rel = rel[1:]
+            entries.append({"path": rel, "mode": "100644", "type": "blob", "sha": None})
+            lines.append(f"{rel}: removed")
+            continue
         full = os.path.join(ROOT, rel)
         if not os.path.exists(full):
             lines.append(f"{p}: missing locally")

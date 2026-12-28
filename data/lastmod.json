@@ -1,0 +1,898 @@
+{
+"https://nasihat-tech.pages.dev/": {
+"d": "2026-12-28",
+"h": "aa109fcd4f2efd05a30937c55d4a144ec310cab5"
+},
+"https://nasihat-tech.pages.dev/compare-best-under-15000": {
+"d": "2026-12-28",
+"h": "b099f2a58cc3997109841d4a87d7e483e6f2ea81"
+},
+"https://nasihat-tech.pages.dev/components/": {
+"d": "2026-12-28",
+"h": "4a11d791281c75e5606890afc6ab03a0a7cd8048"
+},
+"https://nasihat-tech.pages.dev/components/adc": {
+"d": "2026-12-27",
+"h": "e9aae21e1e5df81e660d7f5f205eeab6fbb262a1"
+},
+"https://nasihat-tech.pages.dev/components/antenna": {
+"d": "2026-12-27",
+"h": "7a5ff66a570e89e7d1e457725819c9c0959dd3de"
+},
+"https://nasihat-tech.pages.dev/components/antenna-cable": {
+"d": "2026-12-27",
+"h": "a6c2000645ff77856132ebcacc21c8faf108824f"
+},
+"https://nasihat-tech.pages.dev/components/antenna-spring-contact": {
+"d": "2026-12-27",
+"h": "6d5dfc62fe65cb98dd1e34d305b1916c908c8564"
+},
+"https://nasihat-tech.pages.dev/components/antenna-switch": {
+"d": "2026-12-27",
+"h": "4f33393333ca66643ec576b74c698b772a33815e"
+},
+"https://nasihat-tech.pages.dev/components/antenna-tuner": {
+"d": "2026-12-27",
+"h": "dae2d0a1175b52d89691b46e96591a77d2400641"
+},
+"https://nasihat-tech.pages.dev/components/audio-amplifier": {
+"d": "2026-12-27",
+"h": "54f1412c96db4269191f619114cef036f526e774"
+},
+"https://nasihat-tech.pages.dev/components/audio-jack": {
+"d": "2026-12-27",
+"h": "1617f94cec31a41a5ae549cfe3d6ffa67048bbe3"
+},
+"https://nasihat-tech.pages.dev/components/audio-jack-flex": {
+"d": "2026-12-27",
+"h": "8b41fe2f616f6143a5b97317406e728fbe447bca"
+},
+"https://nasihat-tech.pages.dev/components/back-cover": {
+"d": "2026-12-27",
+"h": "0f359ccf2eaf48ec7e3ffaed48c8ecf00a33292b"
+},
+"https://nasihat-tech.pages.dev/components/backlight-diffuser": {
+"d": "2026-12-27",
+"h": "047ad9de281391c99441b81ca24aad749c9ba29a"
+},
+"https://nasihat-tech.pages.dev/components/backlight-ic": {
+"d": "2026-12-27",
+"h": "1c20a515a296659d89792ee10727f29d1b4ca862"
+},
+"https://nasihat-tech.pages.dev/components/balun": {
+"d": "2026-12-27",
+"h": "708b681029aa59abb86bf15dae521e3ca3243602"
+},
+"https://nasihat-tech.pages.dev/components/barometer": {
+"d": "2026-12-27",
+"h": "4d2f2275181be74c4d97a2710cc6f4ddb7a71d9e"
+},
+"https://nasihat-tech.pages.dev/components/battery": {
+"d": "2026-12-27",
+"h": "5e8792cf48cae81af0ce76ce9d06e88c7d333c82"
+},
+"https://nasihat-tech.pages.dev/components/battery-adhesive": {
+"d": "2026-12-27",
+"h": "8c37359eb0fb3acc46fb6023c1bb070abe671fa4"
+},
+"https://nasihat-tech.pages.dev/components/battery-connector": {
+"d": "2026-12-27",
+"h": "66ea18f962282ff9d12ece2592f638245ed036a0"
+},
+"https://nasihat-tech.pages.dev/components/battery-flex": {
+"d": "2026-12-27",
+"h": "1576f0ba9421e5b50d4e5e8c992581473f0342fd"
+},
+"https://nasihat-tech.pages.dev/components/battery-tab": {
+"d": "2026-12-27",
+"h": "3ec782b6c15e9eabb80473182b33ac329d7f3d1e"
+},
+"https://nasihat-tech.pages.dev/components/boost-converter": {
+"d": "2026-12-27",
+"h": "4e261d502b5b3d6cb15f7f1be1521bdb7bbcb829"
+},
+"https://nasihat-tech.pages.dev/components/buck-boost-converter": {
+"d": "2026-12-27",
+"h": "b4e1058754a99dae417d810ece573d9914a5ae1b"
+},
+"https://nasihat-tech.pages.dev/components/buck-converter": {
+"d": "2026-12-27",
+"h": "6d6405238e06d68dcf11e3789fad672dd69d3ee1"
+},
+"https://nasihat-tech.pages.dev/components/buttons-flex": {
+"d": "2026-12-27",
+"h": "1d65b5c2b1301cc5ee4c54794d8b022c49363e31"
+},
+"https://nasihat-tech.pages.dev/components/buzzer": {
+"d": "2026-12-27",
+"h": "5877571e9397f03746ec0f131968b1d51d3cd95e"
+},
+"https://nasihat-tech.pages.dev/components/camera": {
+"d": "2026-12-27",
+"h": "ed072d4a74c487e4e571474c61d0d28a1abb1665"
+},
+"https://nasihat-tech.pages.dev/components/camera-glass": {
+"d": "2026-12-27",
+"h": "bda2cd2d8bc78f4fc58b5142ed663c17909c3e1f"
+},
+"https://nasihat-tech.pages.dev/components/camera-lens": {
+"d": "2026-12-27",
+"h": "a87b8b1af6be2de14c393f426d95676c3964fa9c"
+},
+"https://nasihat-tech.pages.dev/components/camera-module": {
+"d": "2026-12-27",
+"h": "cc1ef0c51d58822d86b2983ce3815ce232f71cab"
+},
+"https://nasihat-tech.pages.dev/components/capacitor-ceramic": {
+"d": "2026-12-27",
+"h": "8a46bc665d850f9ef89e555b9c0451915a7be34f"
+},
+"https://nasihat-tech.pages.dev/components/capacitor-electrolytic": {
+"d": "2026-12-27",
+"h": "6f038d3c50caa422de11d76125e4f59e11159a53"
+},
+"https://nasihat-tech.pages.dev/components/capacitor-tantalum": {
+"d": "2026-12-27",
+"h": "88455bafb2556868394138c10351c70d512ace79"
+},
+"https://nasihat-tech.pages.dev/components/charge-pump": {
+"d": "2026-12-27",
+"h": "4b2a91782c16d7f217ec75a51b5c3ed3bc2ae64c"
+},
+"https://nasihat-tech.pages.dev/components/charging-flex": {
+"d": "2026-12-27",
+"h": "4e097fa0dd6d0b4943cc457175fcf26a6991057d"
+},
+"https://nasihat-tech.pages.dev/components/charging-ic": {
+"d": "2026-12-27",
+"h": "babe116637b2036ae6873ba22c7cfdc243c18a68"
+},
+"https://nasihat-tech.pages.dev/components/charging-port": {
+"d": "2026-12-27",
+"h": "eafcfa30039f92abe0c7f6bf88c9f0aeac85b405"
+},
+"https://nasihat-tech.pages.dev/components/codec": {
+"d": "2026-12-27",
+"h": "f1f210af628d98d72ed0e4c11db9177c25d857e7"
+},
+"https://nasihat-tech.pages.dev/components/color-sensor": {
+"d": "2026-12-27",
+"h": "105a7d8d927e40b944e53dc1cde826a8a7b83734"
+},
+"https://nasihat-tech.pages.dev/components/comparator": {
+"d": "2026-12-27",
+"h": "d8c05372b253a8080c50a2435be1f8193687a2cc"
+},
+"https://nasihat-tech.pages.dev/components/connector": {
+"d": "2026-12-27",
+"h": "3783b6b3f2f509c0ccacdf148e4d3e23a79d2086"
+},
+"https://nasihat-tech.pages.dev/components/copper-tape": {
+"d": "2026-12-27",
+"h": "a19590178396d12ee25df3518fab53d905e3362f"
+},
+"https://nasihat-tech.pages.dev/components/crystal": {
+"d": "2026-12-27",
+"h": "0b72819cfcf4186e90c42b960db5ef392bd11018"
+},
+"https://nasihat-tech.pages.dev/components/dac": {
+"d": "2026-12-27",
+"h": "1cc401aff9a0e2c4c125c3dbf8aaf22dcfd1aa2f"
+},
+"https://nasihat-tech.pages.dev/components/diode": {
+"d": "2026-12-27",
+"h": "f7f79aac3f451cdffc546a58067e2c5300d635e6"
+},
+"https://nasihat-tech.pages.dev/components/diode-schottky": {
+"d": "2026-12-27",
+"h": "0ee7f3f6dd4f128957b203c8977471aec0bf5e5a"
+},
+"https://nasihat-tech.pages.dev/components/diode-zener": {
+"d": "2026-12-27",
+"h": "dd2ecdcb6b4df3ae5acbcd39e6124f46e492b96c"
+},
+"https://nasihat-tech.pages.dev/components/diplexer": {
+"d": "2026-12-27",
+"h": "d3fbd9b78f6e9657b0584be45c166bcbd6a2000c"
+},
+"https://nasihat-tech.pages.dev/components/display": {
+"d": "2026-12-27",
+"h": "a099e493ca8e3cad9c5884f7813c4c4e9ff460a4"
+},
+"https://nasihat-tech.pages.dev/components/display-connector": {
+"d": "2026-12-27",
+"h": "08b5cd9deeca193cb1097056395cf2504b0f636f"
+},
+"https://nasihat-tech.pages.dev/components/display-flex": {
+"d": "2026-12-27",
+"h": "1d9d35e1dc18ed14d8d6ca227b532a0a8ab28a62"
+},
+"https://nasihat-tech.pages.dev/components/display-ic": {
+"d": "2026-12-27",
+"h": "0043cc6529c1428752e57f8b057601e1313a113d"
+},
+"https://nasihat-tech.pages.dev/components/earpiece": {
+"d": "2026-12-27",
+"h": "24ab4bbc0b602f97faf331610bae13aa319c6318"
+},
+"https://nasihat-tech.pages.dev/components/earpiece-mesh": {
+"d": "2026-12-27",
+"h": "48f7260ef91635538ff6bd5b1381f9028bd951f8"
+},
+"https://nasihat-tech.pages.dev/components/eeprom": {
+"d": "2026-12-27",
+"h": "6828a07b65422ef0b88e0fb9d8dc0d901cd6392f"
+},
+"https://nasihat-tech.pages.dev/components/emi-shield": {
+"d": "2026-12-27",
+"h": "33b91c2e7064da61e61ee862a486b59339d3b36b"
+},
+"https://nasihat-tech.pages.dev/components/emmc": {
+"d": "2026-12-27",
+"h": "ebc2fbe82f4f5d5bf66c7db1835d6ad80106a281"
+},
+"https://nasihat-tech.pages.dev/components/esd-array": {
+"d": "2026-12-27",
+"h": "19f8a75fb93574a822c9b91133acdb3f1e6c3755"
+},
+"https://nasihat-tech.pages.dev/components/esim-chip": {
+"d": "2026-12-27",
+"h": "dfad2435040e94d2092f774326b59d48cb4038ca"
+},
+"https://nasihat-tech.pages.dev/components/fan": {
+"d": "2026-12-27",
+"h": "3e27f6e6c5703f799cddd78a6cf74d91221ca0a2"
+},
+"https://nasihat-tech.pages.dev/components/ferrite-bead": {
+"d": "2026-12-27",
+"h": "2053aaf47643d783de59ad7f6141641799e5b424"
+},
+"https://nasihat-tech.pages.dev/components/filter-glass": {
+"d": "2026-12-27",
+"h": "7c04425e6df531eef81e797ad3c4df8a40d93685"
+},
+"https://nasihat-tech.pages.dev/components/fingerprint": {
+"d": "2026-12-27",
+"h": "3e80fda3f2967947a094bcf652bab45afa108eea"
+},
+"https://nasihat-tech.pages.dev/components/flash-led": {
+"d": "2026-12-27",
+"h": "5fd23d9915c8f9ddcfea9eb7ca55da2355737adb"
+},
+"https://nasihat-tech.pages.dev/components/flex-jumper": {
+"d": "2026-12-27",
+"h": "4074cb8815525f9aa492813a3fafe1b89ab4db94"
+},
+"https://nasihat-tech.pages.dev/components/flicker-sensor": {
+"d": "2026-12-27",
+"h": "730b8f65a0814def16eae69120d082bc5f0b866a"
+},
+"https://nasihat-tech.pages.dev/components/frame-adhesive": {
+"d": "2026-12-27",
+"h": "3a8ef7d00e8048707c30d47eac939a5c2895ee86"
+},
+"https://nasihat-tech.pages.dev/components/front-camera": {
+"d": "2026-12-27",
+"h": "f4d70dd10a1f89bb5d4c3cbab173eaa32ffbdf88"
+},
+"https://nasihat-tech.pages.dev/components/front-glass": {
+"d": "2026-12-27",
+"h": "1152a0c2bbd157e467130c29b10f0b5494aca040"
+},
+"https://nasihat-tech.pages.dev/components/fuse": {
+"d": "2026-12-27",
+"h": "326cf1cdf4837e6f715663495ab236f22a64a4d6"
+},
+"https://nasihat-tech.pages.dev/components/gauge-ic": {
+"d": "2026-12-27",
+"h": "2c10de5431d0144af93d842a8aa895e8083cdb50"
+},
+"https://nasihat-tech.pages.dev/components/gnss-antenna": {
+"d": "2026-12-27",
+"h": "3d3b0503e6c8898c02d68d39e7b0a77a2412c94d"
+},
+"https://nasihat-tech.pages.dev/components/gps-chip": {
+"d": "2026-12-27",
+"h": "f224236fd0cf28b993216da61267c2966e7e92d7"
+},
+"https://nasihat-tech.pages.dev/components/graphite-sheet": {
+"d": "2026-12-27",
+"h": "b4fed77929d695bc295ad59e067f0b6735d1b272"
+},
+"https://nasihat-tech.pages.dev/components/hall-sensor": {
+"d": "2026-12-27",
+"h": "d023f575c5bd7545d0dd6969101f1aebdf083943"
+},
+"https://nasihat-tech.pages.dev/components/heart-rate-sensor": {
+"d": "2026-12-27",
+"h": "b9abb4954d5e638dea492199f64faec8ce53f96b"
+},
+"https://nasihat-tech.pages.dev/components/heatsink": {
+"d": "2026-12-27",
+"h": "2c34a374c3b860721ef1edf9e5c9cf07bfde8571"
+},
+"https://nasihat-tech.pages.dev/components/ic": {
+"d": "2026-12-27",
+"h": "f79931234a23348ffd129111b7843d3b04d027a1"
+},
+"https://nasihat-tech.pages.dev/components/imu": {
+"d": "2026-12-27",
+"h": "fa7b7b6a25729cd23291313f7db99a5111dda29e"
+},
+"https://nasihat-tech.pages.dev/components/inductor": {
+"d": "2026-12-27",
+"h": "461dc8af408533ef42e392f2006b360022965ed3"
+},
+"https://nasihat-tech.pages.dev/components/ir-blaster": {
+"d": "2026-12-27",
+"h": "55d3bf3ccfa84587066095672afa791fbae165d9"
+},
+"https://nasihat-tech.pages.dev/components/ir-receiver": {
+"d": "2026-12-27",
+"h": "9c632c74fecb5833363b5910ff982d770abe817f"
+},
+"https://nasihat-tech.pages.dev/components/ldo-regulator": {
+"d": "2026-12-27",
+"h": "86096c199c96cc88bb6374820dba7c5c00ebbef3"
+},
+"https://nasihat-tech.pages.dev/components/led": {
+"d": "2026-12-27",
+"h": "987bc08b571132b14c487f0d05b545edaab2be91"
+},
+"https://nasihat-tech.pages.dev/components/led-driver": {
+"d": "2026-12-27",
+"h": "77f4a6fe99115f4bc3dec9dd36796599075bcaaa"
+},
+"https://nasihat-tech.pages.dev/components/level-shifter": {
+"d": "2026-12-27",
+"h": "834eec4b13db14ad5cf0269fd49cc088a5b0d9c7"
+},
+"https://nasihat-tech.pages.dev/components/light-guide": {
+"d": "2026-12-27",
+"h": "7a87e54f0c272a2379394180b50f71a01d8fd155"
+},
+"https://nasihat-tech.pages.dev/components/light-sensor": {
+"d": "2026-12-27",
+"h": "0250439be5da83d5c93cc2aadb590b65adec1479"
+},
+"https://nasihat-tech.pages.dev/components/liquid-damage-indicator": {
+"d": "2026-12-27",
+"h": "6916bbd54a15d78a099641677777489acc4eb13f"
+},
+"https://nasihat-tech.pages.dev/components/magnetometer": {
+"d": "2026-12-27",
+"h": "055ca4a6ff2936031f458448ad01f72ac7796b24"
+},
+"https://nasihat-tech.pages.dev/components/main-flex": {
+"d": "2026-12-27",
+"h": "9c13221916cc965c3657c42f5261ac349677de9c"
+},
+"https://nasihat-tech.pages.dev/components/memory-card-reader": {
+"d": "2026-12-27",
+"h": "160a4f757ae9c5bb923173edb87a0c4b6a87d453"
+},
+"https://nasihat-tech.pages.dev/components/microphone": {
+"d": "2026-12-27",
+"h": "ddf484db592441e5ec9e4a4ff87400cbf1476caf"
+},
+"https://nasihat-tech.pages.dev/components/microphone-port": {
+"d": "2026-12-27",
+"h": "548cee3c7a9d8b365fd45a15b84bfbbde70dd672"
+},
+"https://nasihat-tech.pages.dev/components/mid-frame": {
+"d": "2026-12-27",
+"h": "a5ad34a0082b6ed7cdaf4b3367df41b829c95295"
+},
+"https://nasihat-tech.pages.dev/components/mmwave-antenna": {
+"d": "2026-12-27",
+"h": "30c55cc44a6c3315e8268b5e41532751df92a3ce"
+},
+"https://nasihat-tech.pages.dev/components/mosfet": {
+"d": "2026-12-27",
+"h": "08b4b4926b462db66910b07dc6b209bd0c02d384"
+},
+"https://nasihat-tech.pages.dev/components/motor-driver": {
+"d": "2026-12-27",
+"h": "eee77ea7bb9a426dcbc32fbdbae77e78dcb25405"
+},
+"https://nasihat-tech.pages.dev/components/multiplexer": {
+"d": "2026-12-27",
+"h": "72f2e1bb9fa398310ea87062bf53e8ec32cf8e66"
+},
+"https://nasihat-tech.pages.dev/components/nfc-antenna": {
+"d": "2026-12-27",
+"h": "650b3c2bd9a71d9b63559d1e1d9433e738ea7d74"
+},
+"https://nasihat-tech.pages.dev/components/nfc-chip": {
+"d": "2026-12-27",
+"h": "6ccd705af6eafe26bcdbcdff77381710fc523382"
+},
+"https://nasihat-tech.pages.dev/components/notification-led": {
+"d": "2026-12-27",
+"h": "f1ecc5d68e3c3587b610f257fa7b327ef8c72e71"
+},
+"https://nasihat-tech.pages.dev/components/oca-adhesive": {
+"d": "2026-12-27",
+"h": "493e1b88e83392438ef6c24ec0984e2fdbe0d342"
+},
+"https://nasihat-tech.pages.dev/components/ois-module": {
+"d": "2026-12-27",
+"h": "b13a1085df06ae886cbd8e746abf993009ead3cb"
+},
+"https://nasihat-tech.pages.dev/components/oled-panel": {
+"d": "2026-12-27",
+"h": "b2241369c3791c28ce6f6bd1366c0102f90aa4a8"
+},
+"https://nasihat-tech.pages.dev/components/op-amp": {
+"d": "2026-12-27",
+"h": "d2a818d2fc9bbbc2ccc1f4388d289961736487cc"
+},
+"https://nasihat-tech.pages.dev/components/oscillator": {
+"d": "2026-12-27",
+"h": "bca4b3e1ed8cfb177dbc13d55698fab4c5f43cf6"
+},
+"https://nasihat-tech.pages.dev/components/periscope-lens": {
+"d": "2026-12-27",
+"h": "fac9553b202f28698ce5dcf86049c7f0267f8452"
+},
+"https://nasihat-tech.pages.dev/components/pmic": {
+"d": "2026-12-27",
+"h": "470d8d880cdf7ed7a4a2dd166c1df65fa5c1fd39"
+},
+"https://nasihat-tech.pages.dev/components/pogo-pin": {
+"d": "2026-12-27",
+"h": "c51a1bfb3c989486a9ab4dd038a3e2e1ab805a47"
+},
+"https://nasihat-tech.pages.dev/components/polyfuse": {
+"d": "2026-12-27",
+"h": "1f68f41c8c5700ba8ed85fddad659bd9165ced41"
+},
+"https://nasihat-tech.pages.dev/components/potentiometer": {
+"d": "2026-12-27",
+"h": "89920b22aed3b73af20eab2a047e7ff855441057"
+},
+"https://nasihat-tech.pages.dev/components/power-amplifier": {
+"d": "2026-12-27",
+"h": "bd7b0af70abdbf49d80e80a3c19f584af5384cfc"
+},
+"https://nasihat-tech.pages.dev/components/proximity-sensor": {
+"d": "2026-12-27",
+"h": "21c11ec0394a675346965bb75d75bee23023c593"
+},
+"https://nasihat-tech.pages.dev/components/pwm-controller": {
+"d": "2026-12-27",
+"h": "f512c38271d9960ead27f8eda77d1273bd157492"
+},
+"https://nasihat-tech.pages.dev/components/reed-switch": {
+"d": "2026-12-27",
+"h": "f02b4e8d552efd68aa37c0a9c95db1dfb9cb8be7"
+},
+"https://nasihat-tech.pages.dev/components/resistor": {
+"d": "2026-12-27",
+"h": "db392032d785c15209b818f7c55654924c1c54d2"
+},
+"https://nasihat-tech.pages.dev/components/resistor-smd": {
+"d": "2026-12-27",
+"h": "df31c55b7e769202d2e1566fdb5589d1452686b8"
+},
+"https://nasihat-tech.pages.dev/components/rf-filter": {
+"d": "2026-12-27",
+"h": "fdf9daf2cd5effb5fca87f4fcb4593b9f46794c0"
+},
+"https://nasihat-tech.pages.dev/components/rtc": {
+"d": "2026-12-27",
+"h": "d57693994a0b243a9deef80fc64cd8cee16fafe6"
+},
+"https://nasihat-tech.pages.dev/components/sensor-hub": {
+"d": "2026-12-27",
+"h": "93a8fce5c50d3958433412656ef5abc1e62ab010"
+},
+"https://nasihat-tech.pages.dev/components/shield-finger": {
+"d": "2026-12-27",
+"h": "563eba012765e7a43a87614ee62faffcc9dbfd81"
+},
+"https://nasihat-tech.pages.dev/components/shift-register": {
+"d": "2026-12-27",
+"h": "22996f41cd89b8934237d1a488d3185b702e4a3c"
+},
+"https://nasihat-tech.pages.dev/components/shunt-resistor": {
+"d": "2026-12-27",
+"h": "c101a7521b9dcabfe01b5e369cefeecb89d14a13"
+},
+"https://nasihat-tech.pages.dev/components/sim-reader": {
+"d": "2026-12-27",
+"h": "de2f0b71fb3080f6ad6880c501a587dab95773d8"
+},
+"https://nasihat-tech.pages.dev/components/sim-switch": {
+"d": "2026-12-27",
+"h": "6366aeda0cbea2d9c445f23b7d8f3394e45258a6"
+},
+"https://nasihat-tech.pages.dev/components/sim-tray": {
+"d": "2026-12-27",
+"h": "719b2977a77948bd2024815134ed2c5d7d120afe"
+},
+"https://nasihat-tech.pages.dev/components/soc": {
+"d": "2026-12-27",
+"h": "5ef1a2912e66f7c239ff27e89007656fc270aa75"
+},
+"https://nasihat-tech.pages.dev/components/speaker": {
+"d": "2026-12-27",
+"h": "7627528bf4b9dd9c297fec098cf3d65760ec1923"
+},
+"https://nasihat-tech.pages.dev/components/speaker-box": {
+"d": "2026-12-27",
+"h": "a569185799388de25642f76225e1471bcc93c036"
+},
+"https://nasihat-tech.pages.dev/components/speaker-contact": {
+"d": "2026-12-27",
+"h": "8b60f7061dbbed5387b102de0a3cedd2a266adb0"
+},
+"https://nasihat-tech.pages.dev/components/speaker-mesh": {
+"d": "2026-12-27",
+"h": "ea36cf97d1fbaa8806336e82651778dabd1e39f9"
+},
+"https://nasihat-tech.pages.dev/components/sub-antenna": {
+"d": "2026-12-27",
+"h": "0ba2be85c00d6d83300223aa92d8de85de7af4cc"
+},
+"https://nasihat-tech.pages.dev/components/sub-board": {
+"d": "2026-12-27",
+"h": "ebdf667eaa432c5235e8b9c8618f20392ab1acac"
+},
+"https://nasihat-tech.pages.dev/components/supercapacitor": {
+"d": "2026-12-27",
+"h": "237d56dff517810424d1b25d19c95c6bdbd5a9a4"
+},
+"https://nasihat-tech.pages.dev/components/tactile-switch": {
+"d": "2026-12-27",
+"h": "81421e972867bf2def6cb7b6d3350804798cb734"
+},
+"https://nasihat-tech.pages.dev/components/temperature-fuse": {
+"d": "2026-12-27",
+"h": "9bd1e0d3fd072c8141779878e89dc814ac234c29"
+},
+"https://nasihat-tech.pages.dev/components/thermal-pad": {
+"d": "2026-12-27",
+"h": "afba081d51a90efe9cb25d53972c6954e327bd19"
+},
+"https://nasihat-tech.pages.dev/components/thermal-paste": {
+"d": "2026-12-27",
+"h": "4135bcea80106eac32516fae0b1f884e97ce3669"
+},
+"https://nasihat-tech.pages.dev/components/thermal-via": {
+"d": "2026-12-27",
+"h": "a87638d2ea0451b47e4447ade57f0bb7fc931287"
+},
+"https://nasihat-tech.pages.dev/components/thermistor": {
+"d": "2026-12-27",
+"h": "097b286d70be05c29769d3c70ab894d3a547439c"
+},
+"https://nasihat-tech.pages.dev/components/tof-sensor": {
+"d": "2026-12-27",
+"h": "81e5e985e3ba69619b237caa9c11053a14dd8e18"
+},
+"https://nasihat-tech.pages.dev/components/touch": {
+"d": "2026-12-27",
+"h": "cef685bf2be04eec7e3eb91c4adb5a665676e880"
+},
+"https://nasihat-tech.pages.dev/components/touch-controller": {
+"d": "2026-12-27",
+"h": "45f11bf68e4fa8bcc682e1ec3450f29f627e1128"
+},
+"https://nasihat-tech.pages.dev/components/transformer": {
+"d": "2026-12-27",
+"h": "37ed0213efc2a054a3876f2f929859597c9336ea"
+},
+"https://nasihat-tech.pages.dev/components/transistor-bjt": {
+"d": "2026-12-27",
+"h": "ac973e3f47f28f5a0435682037fb97390894281e"
+},
+"https://nasihat-tech.pages.dev/components/tvs-diode": {
+"d": "2026-12-27",
+"h": "836670a091e6684efb7e277047aa0d800883b124"
+},
+"https://nasihat-tech.pages.dev/components/ultrasonic-fingerprint": {
+"d": "2026-12-27",
+"h": "741e5c08ffcad58873d19c298cd912fa2e74f80a"
+},
+"https://nasihat-tech.pages.dev/components/usb-protection": {
+"d": "2026-12-27",
+"h": "63ec80b37eb4b14b462929c8be05fb19249a23a9"
+},
+"https://nasihat-tech.pages.dev/components/usb-switch": {
+"d": "2026-12-27",
+"h": "464e30014ea687f5499dde80da341812323bae1a"
+},
+"https://nasihat-tech.pages.dev/components/uwb-chip": {
+"d": "2026-12-27",
+"h": "17a7267aeada926f5dbd956de14c7bb0915b5724"
+},
+"https://nasihat-tech.pages.dev/components/varistor": {
+"d": "2026-12-27",
+"h": "c701007fece8af0c9434e4881c33c268c947947b"
+},
+"https://nasihat-tech.pages.dev/components/vibration-damper": {
+"d": "2026-12-27",
+"h": "df962c3c87ec7d820c3e79816d3136b07a601a88"
+},
+"https://nasihat-tech.pages.dev/components/vibrator": {
+"d": "2026-12-27",
+"h": "dfd7ac4c9bae2fd55a920c379c5906d5511d4a84"
+},
+"https://nasihat-tech.pages.dev/components/voltage-detector": {
+"d": "2026-12-27",
+"h": "02857a1f1a6b79d04de542fd2a4171decb9d3ce4"
+},
+"https://nasihat-tech.pages.dev/components/wifi-chip": {
+"d": "2026-12-27",
+"h": "049533d6a35fefaad757a74b2cc041ff7821f987"
+},
+"https://nasihat-tech.pages.dev/components/wireless-charging-ic": {
+"d": "2026-12-27",
+"h": "42b3276c51258fd97616352c9a92385da180cdbc"
+},
+"https://nasihat-tech.pages.dev/components/wireless-coil": {
+"d": "2026-12-27",
+"h": "911a5b68c434fd1c0f016b9140715077b46ef73c"
+},
+"https://nasihat-tech.pages.dev/design/": {
+"d": "2026-12-28",
+"h": "92c3841271cb9464c92752afad1d58ed464eb16c"
+},
+"https://nasihat-tech.pages.dev/offers": {
+"d": "2026-12-28",
+"h": "b3cec3a07c2738ad6ec2569d57067f88e4b10468"
+},
+"https://nasihat-tech.pages.dev/phone-apple-iphone-17": {
+"d": "2026-12-28",
+"h": "cbdfc5f355df182723eb94c62840de59dec8efdb"
+},
+"https://nasihat-tech.pages.dev/phone-apple-iphone-17-pro": {
+"d": "2026-12-28",
+"h": "eee14fde889ddc6d00102f13572cec592b141d9d"
+},
+"https://nasihat-tech.pages.dev/phone-apple-iphone-17-pro-max": {
+"d": "2026-12-09",
+"h": "a565cfe81e78cbb756ee9270af68bb01613c132d"
+},
+"https://nasihat-tech.pages.dev/phone-apple-iphone-18-pro": {
+"d": "2026-12-28",
+"h": "c71051b6f13b2a32dc74f6a8adf11b85d973f3d7"
+},
+"https://nasihat-tech.pages.dev/phone-honor-x6c": {
+"d": "2026-12-10",
+"h": "168944f28db37dad035f5f44ce14554e8861cccb"
+},
+"https://nasihat-tech.pages.dev/phone-honor-x7d-4g": {
+"d": "2026-12-28",
+"h": "2ebdece3608cb109eae66893bd77a68794d49517"
+},
+"https://nasihat-tech.pages.dev/phone-honor-x7d-5g": {
+"d": "2026-12-28",
+"h": "018f2dbaeab1d7e16212a36c49be664c4a351423"
+},
+"https://nasihat-tech.pages.dev/phone-honor-x7e-4g": {
+"d": "2026-12-28",
+"h": "ac6bb34a651d650fa65ada3be5d30ad8d2d4fcde"
+},
+"https://nasihat-tech.pages.dev/phone-infinix-hot-60": {
+"d": "2026-12-28",
+"h": "d69c0f1ab64943ed1d3095212907cc9015d82996"
+},
+"https://nasihat-tech.pages.dev/phone-infinix-hot-60-pro-4g": {
+"d": "2026-12-28",
+"h": "5cf2567492fb4087e90b867ebbdb6940b4bc2f1a"
+},
+"https://nasihat-tech.pages.dev/phone-infinix-hot-60-pro-plus": {
+"d": "2026-12-28",
+"h": "c77b54740c49413363aea4d73fdaa6b7e19bdba5"
+},
+"https://nasihat-tech.pages.dev/phone-infinix-hot-60i": {
+"d": "2026-12-28",
+"h": "a40a178c79c7fdc313d99050e154059c532d7dd7"
+},
+"https://nasihat-tech.pages.dev/phone-infinix-hot-70": {
+"d": "2026-12-28",
+"h": "1eed348e88a40c66561dea12799cae5d91de8c6d"
+},
+"https://nasihat-tech.pages.dev/phone-infinix-note-50s": {
+"d": "2026-12-28",
+"h": "4424d52f58ca8b660300b800e37f34e6e86fabf3"
+},
+"https://nasihat-tech.pages.dev/phone-infinix-note-60": {
+"d": "2026-12-28",
+"h": "8ec65cf3268bbc45cac43675e44b1072c7200454"
+},
+"https://nasihat-tech.pages.dev/phone-infinix-note-60-pro": {
+"d": "2026-12-28",
+"h": "748f37cb7183fad771d0bbfbd4be18cd3e52f327"
+},
+"https://nasihat-tech.pages.dev/phone-iphone-15": {
+"d": "2026-12-21",
+"h": "def6c7e1d16797dd02c46dd93ec6ea9aa5afda5d"
+},
+"https://nasihat-tech.pages.dev/phone-realme-15-pro": {
+"d": "2026-12-06",
+"h": "44b6bcfd460ba08d2aae6fbb19bdb9b1a158b831"
+},
+"https://nasihat-tech.pages.dev/phone-realme-c100": {
+"d": "2026-12-28",
+"h": "992da341e4baf9fbe0acaaf74fb6dd399bdba211"
+},
+"https://nasihat-tech.pages.dev/phone-realme-c100i": {
+"d": "2026-12-28",
+"h": "f171f628935736ab1fa81f22e7ef9ca4e9aa839b"
+},
+"https://nasihat-tech.pages.dev/phone-realme-c75x-4g": {
+"d": "2026-12-28",
+"h": "69917bccb69f60c31a3ba760953fa29ab0492389"
+},
+"https://nasihat-tech.pages.dev/phone-realme-c85": {
+"d": "2026-12-28",
+"h": "b8c0092cd7ca8f653916b6dd0e0bdc29e40dd3a3"
+},
+"https://nasihat-tech.pages.dev/phone-realme-c85-pro": {
+"d": "2026-12-28",
+"h": "fbe879513297eb614b8dadfd9c52053da98f1d86"
+},
+"https://nasihat-tech.pages.dev/phone-realme-note-70": {
+"d": "2026-12-28",
+"h": "d61b73fe5681a6a4c9da8f0b8f561a413906dbe5"
+},
+"https://nasihat-tech.pages.dev/phone-redmi-note-15-pro-5g": {
+"d": "2026-12-28",
+"h": "f8b7dc5b406221314c85282dafbdc45c31fdde8a"
+},
+"https://nasihat-tech.pages.dev/phone-samsung-galaxy-a07": {
+"d": "2026-12-28",
+"h": "1d5be6470a17d33585d50ecf7a084cec549ca6e6"
+},
+"https://nasihat-tech.pages.dev/phone-samsung-galaxy-a08-4g": {
+"d": "2026-12-28",
+"h": "65529a4556abd7de041beaee07a62e505255c3f3"
+},
+"https://nasihat-tech.pages.dev/phone-samsung-galaxy-a16-4g": {
+"d": "2026-12-28",
+"h": "a408e275e9b12dafca2613f33cd3d07877d46974"
+},
+"https://nasihat-tech.pages.dev/phone-samsung-galaxy-a17-4g": {
+"d": "2026-12-28",
+"h": "265909a6f908f3387eab1c2438b819bf9c63d8e3"
+},
+"https://nasihat-tech.pages.dev/phone-samsung-galaxy-a17-5g": {
+"d": "2026-12-28",
+"h": "3565b1c996ff23afab2630bccf7cf0eb174ed982"
+},
+"https://nasihat-tech.pages.dev/phone-samsung-galaxy-a18": {
+"d": "2026-12-28",
+"h": "b7644b97e5885534522c828fc14a1f8b447c9071"
+},
+"https://nasihat-tech.pages.dev/phone-samsung-galaxy-a26-5g": {
+"d": "2026-12-28",
+"h": "9371e061129eace297c4bb9f17b85c8a82c4bb91"
+},
+"https://nasihat-tech.pages.dev/phone-samsung-galaxy-a27-5g": {
+"d": "2026-12-28",
+"h": "a77d19ab4e9fffbd68f6ad23642fc4e5a2fb90d8"
+},
+"https://nasihat-tech.pages.dev/phone-samsung-galaxy-a36-5g": {
+"d": "2026-12-28",
+"h": "8272013c2b3831aac15bebb2983356016bad89bf"
+},
+"https://nasihat-tech.pages.dev/phone-samsung-galaxy-a37": {
+"d": "2026-12-28",
+"h": "0305bb476744dbac6939696d3a74235f3fa7fd8f"
+},
+"https://nasihat-tech.pages.dev/phone-samsung-galaxy-a56-5g": {
+"d": "2026-12-06",
+"h": "bfcbc21a1b07e9a6a7bdaff0e85923ddb65e48d1"
+},
+"https://nasihat-tech.pages.dev/phone-samsung-galaxy-s25-fe-5g": {
+"d": "2026-12-27",
+"h": "06d17535ab17a398925917525c7e5346dd6a4418"
+},
+"https://nasihat-tech.pages.dev/phone-samsung-galaxy-s25-ultra": {
+"d": "2026-12-28",
+"h": "1f861f75d4c8f8d84312805dee0df7d1eca6062d"
+},
+"https://nasihat-tech.pages.dev/phone-samsung-galaxy-s26": {
+"d": "2026-12-28",
+"h": "667a892775464b8fe1eadde35b3d3fce29154357"
+},
+"https://nasihat-tech.pages.dev/phone-samsung-galaxy-s26-fe": {
+"d": "2026-12-28",
+"h": "c1c141c979fdc7e8e023279692b898916e191bd3"
+},
+"https://nasihat-tech.pages.dev/phone-samsung-galaxy-s26-plus": {
+"d": "2026-12-28",
+"h": "da6a34de3f3cf9dd3323f30711dac0fd375439c6"
+},
+"https://nasihat-tech.pages.dev/phone-samsung-galaxy-s26-ultra": {
+"d": "2026-12-28",
+"h": "734d8590f1f2290a2527d656f8ab7f9fe8c9d9eb"
+},
+"https://nasihat-tech.pages.dev/phone-samsung-galaxy-z-fold-8-ultra": {
+"d": "2026-12-17",
+"h": "743e7f7559c5e7462ebcae85df0f86a9f9b95bb4"
+},
+"https://nasihat-tech.pages.dev/phone-tecno-camon-40": {
+"d": "2026-12-28",
+"h": "3480078ba8c70ab10eb495abc8d237eeb39b0851"
+},
+"https://nasihat-tech.pages.dev/phone-tecno-spark-40-pro": {
+"d": "2026-12-28",
+"h": "25aaa10d430bf83a3eefa53629c315b49d42b51d"
+},
+"https://nasihat-tech.pages.dev/phone-tecno-spark-50": {
+"d": "2026-12-28",
+"h": "92b2c82d91da1d41b6e64d80bb7365877d320057"
+},
+"https://nasihat-tech.pages.dev/phone-tecno-spark-slim": {
+"d": "2026-12-28",
+"h": "20088b5bac5eb54338753d840ce7b1cddcbc9fdd"
+},
+"https://nasihat-tech.pages.dev/phone-vivo-y11d": {
+"d": "2026-12-28",
+"h": "be04f8dbec62154a94fedc6d6b0bc1a402cc49a3"
+},
+"https://nasihat-tech.pages.dev/phone-vivo-y31d": {
+"d": "2026-12-28",
+"h": "831f7bc6b79b4de6f105190e2fd463753481a770"
+},
+"https://nasihat-tech.pages.dev/phone-xiaomi-poco-x7-pro": {
+"d": "2026-12-28",
+"h": "b06d0a76daf7eae4baa2f97e358ac9abe5d65c56"
+},
+"https://nasihat-tech.pages.dev/phone-xiaomi-poco-x8-pro": {
+"d": "2026-12-28",
+"h": "4e10059890e0834f5c9900034e5d645f08d2e373"
+},
+"https://nasihat-tech.pages.dev/phone-xiaomi-redmi-15-4g": {
+"d": "2026-12-28",
+"h": "2469ecdac3c6282547e22b3561281b38a374a0a8"
+},
+"https://nasihat-tech.pages.dev/phone-xiaomi-redmi-15-5g": {
+"d": "2026-12-27",
+"h": "4d1e97defa488f43d3d98a5a9027be702867e953"
+},
+"https://nasihat-tech.pages.dev/phone-xiaomi-redmi-15c-4g": {
+"d": "2026-12-28",
+"h": "35e6250feb6bb8d662f5411afc6ca53b3bab5752"
+},
+"https://nasihat-tech.pages.dev/phone-xiaomi-redmi-17-4g": {
+"d": "2026-12-28",
+"h": "84fa1a0fba70298c0a84cd75db27a8262ae8304d"
+},
+"https://nasihat-tech.pages.dev/phone-xiaomi-redmi-17-5g": {
+"d": "2026-12-27",
+"h": "0788a965832586aae6cd7f8307ae3937ec1d3110"
+},
+"https://nasihat-tech.pages.dev/phone-xiaomi-redmi-note-15-4g": {
+"d": "2026-12-27",
+"h": "1c4e44e0228ed5d57581a1588bfe43cf42ccbfcb"
+},
+"https://nasihat-tech.pages.dev/phone-xiaomi-redmi-note-15-pro-plus": {
+"d": "2026-12-06",
+"h": "d992a354211b8a1cd72bf1768e9d21ad7a3f3905"
+},
+"https://nasihat-tech.pages.dev/phone-xiaomi-redmi-note-17-4g": {
+"d": "2026-12-28",
+"h": "02d74c47035917de5bb2b9e561ebb6d87b45bddb"
+},
+"https://nasihat-tech.pages.dev/phone-xiaomi-redmi-note-17-5g": {
+"d": "2026-12-28",
+"h": "40602955c72cebdc98b8cad8873721145a74a87b"
+},
+"https://nasihat-tech.pages.dev/privacy-guide/": {
+"d": "2026-12-28",
+"h": "f64187a496fe70e2ab9fda3aa4d613c440a9b8ac"
+},
+"https://nasihat-tech.pages.dev/warsha/": {
+"d": "2026-12-28",
+"h": "b6c0ab25209bffbdf11c63ff87271de00e7402a8"
+},
+"https://nasihat-tech.pages.dev/warsha/sample-case-01": {
+"d": "2026-12-26",
+"h": "d40f38c28e75a54fd8951f00fe899972fd047510"
+}
+}

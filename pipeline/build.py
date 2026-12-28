@@ -4,7 +4,7 @@
 Only models with at least one retailer offer are published; anything else is
 skipped entirely, so no page ever shows a guessed or missing price.
 """
-import json, os, re, html
+import hashlib, json, os, re, html, subprocess
 from datetime import date
 import history_block
 
@@ -965,40 +965,137 @@ def discover_pages():
                 pages.append((sub + "/" + name, pri_child))
     return pages
 
+LASTMOD_FILE = os.path.join(ROOT, "data", "lastmod.json")
+
+_ISO_DATE = re.compile(r"\b20\d\d-\d\d-\d\d\b")
+_AR_DATE = re.compile(r"\d{1,2}\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)(?:\s+\d{4})?")
+_READ_STAMP = re.compile(r"آخر قراءة[^<]{0,40}")
+
+
+def page_stamp(path):
+    """Hash of a page with its daily read stamps stripped out.
+
+    Every page carries the date it was read, so a plain hash would say the page
+    changed every night. Google learns to ignore a lastmod that is always
+    today, which is exactly what the site was telling it. What is left after
+    the stamps is the part a reader came for: the price, the shelf, the specs.
+    """
+    try:
+        s = open(path, encoding="utf-8", errors="ignore").read()
+    except OSError:
+        return ""
+    return hashlib.sha1(_norm(s).encode("utf-8")).hexdigest()
+
+
+_WINDOW = re.compile(r"آخر\s+\d+\s+يوم")
+_NEIGHBOUR = re.compile(r'<li><a href="/phone-[^"]*">.*?</li>')
+
+
+def _norm(s):
+    """A page with everything that moves on its own stripped out, ready to hash.
+
+    That is: the read dates, the rolling "last N days" count, and the two
+    neighbouring phones the page recommends, whose prices move for reasons that
+    have nothing to do with this phone.
+    """
+    s = _READ_STAMP.sub("", s)
+    s = _ISO_DATE.sub("", s)
+    s = _AR_DATE.sub("", s)
+    s = _WINDOW.sub("آخر N يوم", s)
+    return _NEIGHBOUR.sub("", s)
+
+
+def _head_stamp(rel):
+    """The same hash for the version in the last commit, so a page that really
+    changed since then is told apart from one that only got a new stamp."""
+    try:
+        out = subprocess.run(["git", "-C", ROOT, "show", "HEAD:" + rel],
+                             capture_output=True, text=True, timeout=20)
+        if out.returncode != 0 or not out.stdout:
+            return ""
+        return hashlib.sha1(_norm(out.stdout).encode("utf-8")).hexdigest()
+    except Exception:
+        return ""
+
+
+def _git_date(rel):
+    """The commit date of the last change to a file, used once to seed lastmod."""
+    try:
+        out = subprocess.run(["git", "-C", ROOT, "log", "-1", "--format=%ad",
+                              "--date=short", "--", rel],
+                             capture_output=True, text=True, timeout=20).stdout.strip()
+        return out if re.fullmatch(r"20\d\d-\d\d-\d\d", out) else ""
+    except Exception:
+        return ""
+
+
+def _price_change_date(slug, hist):
+    """The last day this phone's own price actually moved, per retailer and
+    variant, so a page that only got a fresh read stamp keeps its old date."""
+    rows = hist.get(slug) or []
+    last, changed, first = {}, "", ""
+    for r in sorted(rows, key=lambda x: x.get("date") or ""):
+        d = r.get("date") or ""
+        if not d:
+            continue
+        first = first or d
+        key = (r.get("retailer"), r.get("variant"))
+        price = r.get("price")
+        if key in last and price != last[key] and d > changed:
+            changed = d
+        last[key] = price
+    return changed or first
+
+
 def sitemap(pages=None):
     pages = discover_pages() if pages is None else pages
+    today = date.today().isoformat()
+    state = {}
+    if os.path.exists(LASTMOD_FILE):
+        try:
+            state = json.load(open(LASTMOD_FILE, encoding="utf-8"))
+        except Exception:
+            state = {}
+    hist = {}
+    try:
+        hist = json.load(open(os.path.join(ROOT, "data", "price_history.json"), encoding="utf-8"))
+    except Exception:
+        pass
     o = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    seen = set()
-    for p, pri in pages:
+    seen, fresh = set(), {}
+    for p, _pri in pages:
         u = public_url(p)
         if u in seen:
             continue
         seen.add(u)
-        o.append(f"  <url><loc>{u}</loc><lastmod>{date.today().isoformat()}</lastmod><changefreq>daily</changefreq><priority>{pri}</priority></url>")
+        f = os.path.join(ROOT, p, "index.html") if p.endswith("/") else os.path.join(ROOT, p)
+        h = page_stamp(f)
+        prev = state.get(u)
+        if prev and h and prev.get("h") == h:
+            d = prev.get("d") or today          # nothing changed: keep the old date
+        elif prev:
+            d = today                           # the page itself changed
+        elif _head_stamp(p) and _head_stamp(p) != h:
+            d = today                           # first run: it did change since HEAD
+        elif p.startswith("phone-"):
+            d = _price_change_date(p[6:-5], hist) or _git_date(p) or today
+        else:
+            d = _git_date(p) or today           # first run: the real commit date
+        fresh[u] = {"d": d, "h": h}
+        o.append(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>")
     o.append("</urlset>")
-    xml = "\n".join(o) + "\n"
-    open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(xml)
-    # The same list at a second path. Google has never once read /sitemap.xml
-    # (Search Console: Couldn't fetch, empty Last read, 0 discovered), so a
-    # fresh address is submitted alongside it rather than replacing it.
-    open(os.path.join(ROOT, "sitemap-2.xml"), "w", encoding="utf-8").write(xml)
-    # robots.txt names both sitemaps; the base URL stays in one place (SITE)
+    open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(o) + "\n")
+    json.dump(fresh, open(LASTMOD_FILE, "w", encoding="utf-8"),
+              ensure_ascii=False, indent=0, sort_keys=True)
+    # One sitemap only. Four addresses for the same list gave Google four
+    # chances to fail and it read none of them, so the extras are gone.
+    for gone in ("sitemap-2.xml", "sitemap.txt", "sitemap_index.xml"):
+        try:
+            os.remove(os.path.join(ROOT, gone))
+        except OSError:
+            pass
     open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8").write(
-        "User-agent: *\nAllow: /\nSitemap: " + SITE + "sitemap.xml\n"
-        "Sitemap: " + SITE + "sitemap-2.xml\n")
-    # A second address for the same list, as an index that points at the urlset.
-    # Google has never read /sitemap.xml (Search Console: Couldn't fetch, 0
-    # discovered), so a different path is worth having in the same submission.
-    # A plain-text list of the same URLs, one per line. Different parser, same
-    # pages: Google has never read the XML here (Search Console: Couldn't fetch
-    # since 14 Dec), so a second format is worth submitting while that is stuck.
-    open(os.path.join(ROOT, "sitemap.txt"), "w", encoding="utf-8").write(
-        "\n".join(public_url(p) for p, _pri in pages) + "\n")
-    open(os.path.join(ROOT, "sitemap_index.xml"), "w", encoding="utf-8").write(
-        '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        f"  <sitemap><loc>{SITE}sitemap.xml</loc><lastmod>{date.today().isoformat()}</lastmod></sitemap>\n"
-        "</sitemapindex>\n")
+        "User-agent: *\nAllow: /\nSitemap: " + SITE + "sitemap.xml\n")
     return len(seen)
 
 def write_sitemap():

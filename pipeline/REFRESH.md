@@ -74,6 +74,11 @@ cloud browser is available.
 6. Rebuild in this order:
    `prices.py` then `build.py` then `offers.py` then `compare.py`, then `history.py` to append today's row.
 7. Publish the built files, then check one page by a content marker (a price string), not by file length.
+   Push `data/lastmod.json` with `sitemap.xml` and `robots.txt` every run: it is the per-page lastmod
+   state, and an unchanged page keeps its old date only because that file remembers it. There is one
+   sitemap now (`sitemap.xml`). `sitemap-2.xml`, `sitemap.txt` and `sitemap_index.xml` were four
+   addresses for the same list, Google read none of them, and they are gone: build.py deletes them if
+   they reappear.
    `push.py` pings IndexNow on its own after a successful push (Bing, Yandex, Seznam, Naver),
    so every publish is also a re-crawl request; the line `indexnow: N url(s) -> HTTP 200`
    confirms it. To submit by hand: `python3 pipeline/indexnow.py` (all sitemap URLs) or
