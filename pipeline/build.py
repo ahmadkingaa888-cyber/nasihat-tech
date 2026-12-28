@@ -700,25 +700,49 @@ def page(slug, r):
                          + '<td><a class="btn" href="' + html.escape(_l2) + '" rel="nofollow noopener" target="_blank">'
                          + label + '</a></td></tr>')
     o.append('</tbody></table>')
-    _shelf = []
+    # One comparison per storage/RAM variant. A page can carry several variants of
+    # the same phone, each with its own shelf, and merging them would show one
+    # seller at two prices with nothing to explain it. The offer the row publishes
+    # is part of its own list, marked, so «يبدأ من» always has a visible source.
+    _groups = []
     for _of in offers:
+        _ents, _seen = [], set()
         for _m in (_of.get("offers_shelf") or []):
-            if _m.get("price") and _m.get("available", True) and _m.get("seller") != _of.get("seller"):
-                _stale = bool(_m.get("read")) and _m.get("read") != _of.get("date")
-                _shelf.append((_m["price"], _m.get("seller"), _of.get("retailer"), _m.get("returnable"),
-                               _m.get("read") if _stale else None))
-    if _shelf:
-        _shelf.sort()
-        _mk = _shelf[0][2]
-        _rows = "".join(
-            f'<div class="shelf-offer"><span class="so-seller">«{html.escape(sl)}»</span>'
-            f'<span class="so-price">{money(pr)} ج.م</span>{offer_flags(sl, rt)}'
-            + (f'<span class="so-read">آخر قراءة: {html.escape(str(rd))}</span>' if rd else '')
-            + '</div>'
-            for pr, sl, _, rt, rd in _shelf[:6])
+            if not _m.get("price") or not _m.get("available", True):
+                continue
+            _stale = bool(_m.get("read")) and _m.get("read") != _of.get("date")
+            _key = (_m.get("seller"), round(float(_m["price"]), 2))
+            if _key in _seen:
+                continue
+            _seen.add(_key)
+            _ents.append((_m["price"], _m.get("seller"), _m.get("returnable"),
+                          _m.get("read") if _stale else None, False))
+        if not _ents:
+            continue
+        _own = (_of["price"], _of.get("seller"), _of.get("returnable"), None, True)
+        if (_of.get("seller"), round(float(_of["price"]), 2)) not in _seen:
+            _ents.append(_own)
+        else:
+            _ents = [(_p, _s, _r, _rd, (_s == _of.get("seller") and abs(float(_p) - float(_of["price"])) < 0.01))
+                     for _p, _s, _r, _rd, _x in _ents]
+        _ents.sort()
+        _groups.append((_of.get("variant"), _of.get("retailer"), _ents))
+    if _groups:
+        _multi = len(_groups) > 1
+        _html = []
+        for _variant, _ret, _ents in _groups:
+            _head = (f'{html.escape(str(_variant))} — ' if _multi else '') + html.escape(str(_ret))
+            _rows = "".join(
+                f'<div class="shelf-offer{" chosen" if ch else ""}"><span class="so-seller">«{html.escape(str(sl))}»</span>'
+                f'<span class="so-price">{money(pr)} ج.م</span>{offer_flags(sl, rt)}'
+                + ('<span class="so-pick">العرض المختار</span>' if ch else '')
+                + (f'<span class="so-read">آخر قراءة: {html.escape(str(rd))}</span>' if rd else '')
+                + '</div>'
+                for pr, sl, rt, rd, ch in _ents[:8])
+            _html.append(f'<div class="shelf-head">عروض على {_head}</div>{_rows}')
         o.append('<p style="font-size:13px;color:var(--muted);margin-top:8px">العروض اللي فوق من بايعين مختلفين على نفس صفحة المتجر، والسعر بيفرق من بايع لبايع. '
-                 '«يبدأ من» هو أرخص عرض متاح وقت التحديث، وزر الشراء بيفتح صفحة المتجر اللي عليها العرض المختار.</p>'
-                 f'<div class="shelf-list"><div class="shelf-head">عروض تانية على نفس الصفحة على {html.escape(_mk)}</div>{_rows}</div>')
+                 '«يبدأ من» هو أرخص عرض متاح وقت التحديث، والعرض اللي عليه الرقم معلَّم تحت.</p>'
+                 + '<div class="shelf-list">' + "".join(_html) + '</div>')
     _cards = []          # (price, html) so the shelf cards sort with the rest
     for of in sorted(offers, key=lambda o: o["price"]):
         if of.get("old_price"):
