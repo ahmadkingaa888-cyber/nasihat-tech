@@ -617,9 +617,14 @@ def page(slug, r):
         for _o in ver:
             _h = (_o.get("seller_history") or [])
             if _h and _h[-1].get("date") == _o.get("date") and _h[-1].get("from") != _h[-1].get("to"):
-                o.append('<p class="price-note">العرض ده من متجر مختلف عن آخر قراءة: '
-                         f'كان «{html.escape(str(_h[-1].get("from")))}» و بقى «{html.escape(str(_h[-1].get("to")))}». '
-                         'الفرق في السعر هنا سببه المتجر، مش غلا في الموبايل.</p>')
+                if abs(float(_o.get("price") or 0) - float(_o.get("last_price_same") or 0)) > 0.005:
+                    o.append('<p class="price-note">العرض ده من متجر مختلف عن آخر قراءة: '
+                             f'كان «{html.escape(str(_h[-1].get("from")))}» و بقى «{html.escape(str(_h[-1].get("to")))}». '
+                             'الفرق في السعر هنا سببه المتجر، مش غلا في الموبايل.</p>')
+                else:
+                    o.append('<p class="price-note">العرض ده من متجر مختلف عن آخر قراءة: '
+                             f'كان «{html.escape(str(_h[-1].get("from")))}» و بقى «{html.escape(str(_h[-1].get("to")))}»، '
+                             'والسعر زي ما هو.</p>')
                 break
         vol_offer = next((x for x in ver if x.get("volatile") and abs(float(x["price"]) - float(low)) < 0.01), None)
         if vol_offer:

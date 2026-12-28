@@ -185,11 +185,13 @@ def main():
         if len(jumps) >= 2:
             # the published figure stays the real reading; the last stable price
             # is a labelled reference, never written into the history
-            stable = jumps[0]["from"]
+            # the reference is the figure that held quietly until today, not the
+            # origin of an older jump that was itself a spike
+            stable = old if old else jumps[0]["from"]
             e["volatile"] = True
             e["volatile_date"] = today
             e["volatile_price"] = stable
-            e["volatile_window"] = stable_window(slug, e, stable, jumps[0]["d"])
+            e["volatile_window"] = stable_window(slug, e, stable, today_iso)
             rep.setdefault("volatile", []).append((slug, variant, price, stable, seller))
         elif e.get("volatile") and not jumps:
             # the mark lifts only after five quiet days near the stable figure
