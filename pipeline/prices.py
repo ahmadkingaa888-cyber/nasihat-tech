@@ -223,6 +223,15 @@ if __name__ == "__main__":
                     o["returnable"] = best["returnable"]
                 if best.get("code"):
                     o["offer_code"] = best["code"]
+            elif not o.get("offer_code"):
+                # our own offer is the cheapest on the shelf: the button still has
+                # to open THAT offer, not whatever the page picks for the next
+                # visitor, so carry the code of the entry we publish
+                for m in shelf:
+                    if abs(float(m["price"]) - float(o["price"])) < 0.005 and (not o.get("seller") or m.get("seller") == o.get("seller")):
+                        if m.get("code"):
+                            o["offer_code"] = m["code"]
+                        break
         # the headline figure never comes from a row the store stopped listing
         live = [o for o in rec["offers"] if not o.get("unavailable")]
         # A store page can be a shelf: one product code with several sellers on
