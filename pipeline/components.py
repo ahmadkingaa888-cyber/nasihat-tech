@@ -33,6 +33,7 @@ FAMILIES = [
     ('rf', 'الشبكة والهوائيات', 'بتوصّل الإشارة من البوردة للهوا: شبكة، واي فاي، NFC، وGPS.'),
     ('sensors', 'الحساسات', 'بتقرا حاجة من العالم: مسافة، ضوء، حركة، أو بصمة. أعطالها أغلبها فتحات مسدودة أو حشوات ناقصة.'),
     ('laptop', 'اللابتوب والكمبيوتر', 'قطع الكمبيوتر المحمول: الشحن والكيبورد والمفصلات والتخزين والتبريد.'),
+    ('wear', 'الساعات والأقلام', 'ملحقات بتتفك وتتفصل وليها بطارياتها: الساعة الذكية والقلم الرقمي.'),
 ]
 FAM_TITLE = {f[0]: f[1] for f in FAMILIES}
 FAM_LEAD = {f[0]: f[2] for f in FAMILIES}
@@ -395,6 +396,12 @@ META = {
    blurb='قرص مش بيتعرف أو بيختفي.'),
  'heat-pipe': dict(en='HEAT PIPE', code='HP', names='الأنبوب الحراري heat pipe',
    blurb='سخونة مع مروحة شغالة.'),
+ 'smartwatch-battery': dict(en='WATCH BAT', code='BAT · W', names='بطارية الساعة الذكية smartwatch battery',
+   blurb='بتقعد نص يوم والفليكس المقطوع.'),
+ 'stylus': dict(en='STYLUS', code='PEN', names='القلم الرقمي stylus قلم',
+   blurb='القلم اللي مش بيكتب أو مش بيتشحن.'),
+ 'charger-adapter': dict(en='ADAPTER', code='ADAPTER', names='محول الطاقة الشاحن charger adapter',
+   blurb='مكثف منتفخ وكابل مقطوع، والشاحن بيسخن.'),
 }
 
 RELATED = {
@@ -993,6 +1000,18 @@ RELATED = {
                ('thermal-paste', 'ناشف = حرارة مهما كان الأنبوب سليم.'),
                ('heatsink', 'الزعانف اللي بتتبدد الحرارة.'),
                ('soc', 'مصدر الحرارة.')],
+ 'smartwatch-battery': [('battery', 'بطارية الموبايل، نفس الكيمياء وحجم مختلف.'),
+                        ('wireless-coil', 'كويل الشحن اللاسلكي في الساعة.'),
+                        ('battery-protection-ic', 'حماية الخلية الصغيرة.'),
+                        ('charging-ic', 'دايرة الشحن في الساعة.')],
+ 'stylus': [('touch', 'طبقة اللمس اللي القلم بيشتغل عليها.'),
+            ('wireless-coil', 'نفس فكرة الشحن اللاسلكي.'),
+            ('smartwatch-battery', 'نفس فكرة الخلية الصغيرة.'),
+            ('battery', 'خلية ليثيوم بوليمر.')],
+ 'charger-adapter': [('charging-port', 'المنفذ في الجهاز، وبيتفحص معاه.'),
+                     ('charging-ic', 'لو الشاحن بيغذي جهاز تاني طبيعي.'),
+                     ('capacitor-electrolytic', 'المكثفات هي أشهر عطل في الشاحن.'),
+                     ('fuse', 'أول حاجة تتشيك في الشاحن.')],
 }
 
 
@@ -1022,7 +1041,7 @@ PACK_FAMILY = {
     'power': 'p16', 'display': 'p06', 'res': 'p18', 'caps': 'p18', 'mag': 'p18',
     'diodes': 'p18', 'trans': 'p18', 'ics': 'p18', 'protect': 'p18', 'conn': 'p13',
     'timing': 'p18', 'audio': 'p07', 'mech': 'p14', 'rf': 'p20', 'sensors': 'p15',
-    'laptop': 'p18',
+    'laptop': 'p18', 'wear': 'p24',
 }
 
 PACK_SLUG = {
@@ -1062,6 +1081,8 @@ PACK_SLUG = {
     'emmc': 'p02', 'eeprom': 'p02', 'ssd': 'p02',
     'hinge': 'p14', 'keyboard-membrane': 'p09', 'touchpad': 'p15',
     'cmos-battery': 'p16', 'ram-slot': 'p18',
+    'smartwatch-battery': 'p24', 'stylus': 'p30', 'charger-adapter': 'p03',
+    'liquid-damage-indicator': 'p17',
 }
 
 
