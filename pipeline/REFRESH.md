@@ -171,6 +171,15 @@ The shelf is what makes the site a comparison, so it never disappears. Every she
 - A discount taken from a search card.
 - A percentage calculated by us from two stores' prices.
 - A refresh that reports "no changes" without a second, independent read to back it up.
+- An offer link whose page has become a different product. If the page title no longer carries the
+  same model, the offer is removed from the row in the same run, not noted and left for later. A row
+  with one correct offer is worth more than a row with two offers where one of them buys a different
+  device. On 29 December the A17 4G Jumia link (133913323) began serving «Android Mobile» at 8,850
+  instead of the A17 at 14,026; it was replaced with the same variant's own page, and the old link
+  would have been removed if no correct page existed.
+- A row left open every run because it has no product link. If no page carries the variant, write the
+  decision into the row («مفيش لينك منتج») and stop chasing it nightly; revisit only when the store
+  changes its listing.
 - A row whose variant names the other generation than the page it sits on. A 5G row belongs on the 5G
   model's page, never on the 4G page, whatever its storage and RAM say: `pipeline/generation.py` holds
   the rule, `prices.py` drops such a row and prints "dropped other-generation row", and the price
