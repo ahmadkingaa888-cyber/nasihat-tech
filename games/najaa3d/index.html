@@ -768,7 +768,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-26-1305';
+var BUILD = 'nj3-2026-12-29-1646';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -2582,7 +2582,7 @@ TX.ar.notesShort = 'ملاحظات'; TX.en.notesShort = 'notes';
 TX.ar.noBlocks = 'معندكش بلوك تحطه'; TX.en.noBlocks = 'No blocks to place';
 TX.ar.titleP = 'أخوك دخل الغابة ومخرجش.<br>عشر مناطق، كل واحدة عالم تاني.<br>اقطع خشب، احفر حجر، ابني، اصنع سلاحك، وعدّي الليل... واقرا اللي تلاقيه.';
 TX.en.titleP = 'Your brother walked into the forest and never came out.<br>Ten regions, each one its own world.<br>Cut wood, dig stone, build, make your weapon, survive the night... and read what you find.';
-TX.ar.titleSmall = 'اسحب على شمال الشاشة عشان تمشي<br>دوس الأحمر عشان تضرب أو تحفر، و«ابني» عشان تحط بلوك';
+TX.ar.titleSmall = 'اسحب على شمال الشاشة عشان تمشي<br>دوس الأحمر عشان تضرب أو تحفر، وافتح ⚙ عشان تبني بلوك أو تصنع أو تقفز';
 TX.en.titleSmall = 'Drag on the left of the screen to walk<br>Tap the red button to strike or dig, and Build to place a block';
 TX.ar.digHint = 'دوس الأحمر وانت باصص على شجرة أو حجر عشان تحفر';
 TX.en.digHint = 'Face a tree or a rock and tap the red button to dig';
@@ -3319,7 +3319,7 @@ function setPlayControlsDim(dim) {
 
 function doJump() {
   var p = G.player;
-  if (G.state !== 'playing' || G.paused || !p) return;
+  if (G.state !== 'playing' || G.paused || uiModalOpen() || !p) return;
   if (p.jumpV > 0 || p.jumpY > 0) return;
   if (p.atkT > 0) return;
   p.jumpV = 6.4; p.jumpY = 0.02; p.jumpHold = 1;
@@ -3328,7 +3328,7 @@ function doJump() {
 
 function doAttack(heavy) {
   var p = G.player;
-  if (G.state !== 'playing' || G.paused || !p) return;
+  if (G.state !== 'playing' || G.paused || uiModalOpen() || !p) return;
   if (p.atkCd > 0 || p.atk) return;
   var st = wStats(), tm = st.tm;
   p.atkCd = st.cd;
@@ -3371,7 +3371,7 @@ function nearestNodeInReach(range) {
 /* the one big button: a heavy blow, twice the damage, slower to come back */
 function doHeavy() {
   var p = G.player;
-  if (G.state !== 'playing' || G.paused || !p) return;
+  if (G.state !== 'playing' || G.paused || uiModalOpen() || !p) return;
   if (p.atkCd > 0 || p.atk) return;
   var st = wStats();
   var target = st.ranged ? null : nearestEnemyInReach(st.range);
@@ -3645,7 +3645,7 @@ function update(dt) {
   var p = G.player;
   if (G.hitStop > 0) { G.hitStop -= dt; dt *= 0.16; }
   G.time += dt;
-  if (G.paused) {
+  if (G.paused || uiModalOpen()) {
     if (G.cut) tickCut(dt);
     tickBanner();
     return;
@@ -5363,6 +5363,17 @@ function nextZone() {
 
 /* ================= HUD ================= */
 var ui = {};
+/* a panel the player is reading (menu, craft, settings, hut store) freezes the world:
+   before this, enemies kept hitting you and auto-attack kept swinging while the menu was open */
+function uiModalOpen() {
+  var ids = ['menuPanel', 'craftPanel', 'setPanel', 'storePanel'];
+  for (var i = 0; i < ids.length; i++) {
+    var e = document.getElementById(ids[i]);
+    if (e && !e.classList.contains('hidden')) return true;
+  }
+  return false;
+}
+
 function setHudVisible(on) {
   var els = ['hud', 'stickZone', 'attackBtn', 'weaponBtn', 'craftBtn', 'buildBtn', 'musicBtn', 'gearBtn', 'bossBar', 'useBtn'];
   var mp = document.getElementById('menuPanel'); if (mp) mp.classList.add('hidden');
@@ -5379,6 +5390,7 @@ function setHudVisible(on) {
 function openMenu() {
   var body = document.getElementById('menuBody');
   if (!body) return;
+  resetStick();
   var rows = [
     ['menuCraft', function () { document.getElementById('menuPanel').classList.add('hidden'); refreshRecipes(); renderWeaponList(); document.getElementById('craftPanel').classList.remove('hidden'); }],
     ['menuWeapon', function () { cycleWeapon(); refreshWeaponBtn(); }],
@@ -5488,7 +5500,7 @@ function init() {
     var panel = document.getElementById('craftPanel');
     var open = panel.classList.contains('hidden');
     panel.classList.toggle('hidden', !open);
-    if (open) { refreshRecipes(); renderWeaponList(); }
+    if (open) { resetStick(); refreshRecipes(); renderWeaponList(); }
   });
   document.getElementById('closeCraft').addEventListener('click', function () {
     document.getElementById('craftPanel').classList.add('hidden');
