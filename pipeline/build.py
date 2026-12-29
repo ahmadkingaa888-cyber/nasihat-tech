@@ -228,7 +228,7 @@ HEAD = """<!DOCTYPE html>
   <a class="logo" href="index.html"><span class="mark">ن</span> نصيحة تك</a>
   <nav class="nav"><a href="index.html">الرئيسية</a><a href="index.html#phones">الموبايلات</a>
   <a href="offers.html">عروض</a><a href="compare-best-under-15000.html">مقارنات</a>
-  <a href="components/index.html">القطع</a></nav>
+  <a href="components/index.html">القطع</a><a href="/warsha/">الورشة</a></nav>
 </div></header>
 <main class="wrap">
 """
@@ -861,6 +861,12 @@ def index(recs, extra=None):
     o.append('<section class="hero"><h1>أسعار الموبايلات في مصر، ومعاها مصدر السعر</h1>'
              '<p>كل سعر على الموقع مأخوذ من متجر مصري، ومكتوب جنبه المتجر والنسخة وتاريخ آخر تحديث. '
              'الموبايلات اللي مفيش لها سعر متأكد مش بننشرها.</p></section>')
+    # The workshop packs (repair cases with measurements, as PDFs) had no route
+    # from the site at all: not one link on the home page reached /warsha/.
+    o.append('<section class="page" id="warsha-teaser">'
+             '<h2 style="font-size:19px;margin-bottom:6px">باكات أعطال الموبايل</h2>'
+             '<p style="margin:0 0 6px;font-size:14px;color:var(--muted)">ملفات PDF فيها الحالات والقياسات</p>'
+             '<p style="margin:0"><a href="/warsha/">شوف باكات الورشة ←</a></p></section>')
     o.append(AD.format(slot="home-top"))
     o.append(f'''<section id="phones"><div class="filters">
 <div class="row2"><input type="search" id="q" placeholder="ابحث باسم الموبايل، مثال: A17" aria-label="بحث">
