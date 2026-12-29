@@ -47,6 +47,7 @@ body.starving #hungerTxt{color:#ffd08a}
 .dot.wood{background:var(--wood)} .dot.stone{background:var(--stone)} .dot.kill{background:#d0574f}
 #zoneLabel{font-size:11.5px;color:#c9a06a;letter-spacing:.4px;opacity:.9;text-shadow:0 1px 2px #000a;background:#0d140faa;border-radius:7px;padding:1px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0}
 #chipPhase.night{background:#241436ee;border-color:#8b6cff55;color:#d8c8ff}
+#chipNotes.done{background:#0f1d12ee;border-color:#5fa06a66;color:#bfe6c6}
 #chipPhase{position:relative;overflow:hidden}
 #chipPhase::after{content:'';position:absolute;left:0;bottom:0;height:3px;width:var(--pp,100%);background:#ffd48a;opacity:.95;border-radius:0 2px 2px 0;transition:width .3s linear}
 #chipPhase.night::after{background:#a98bff}
@@ -768,7 +769,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-29-1646';
+var BUILD = 'nj3-2026-12-29-1915';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -1059,6 +1060,7 @@ var TX = {
     titleSmall: 'اسحب على شمال الشاشة عشان تمشي<br>دوس على الزرار الأحمر عشان تضرب',
     day: 'اليوم %1', phaseDay: 'نهار', phaseNight: 'ليل',
     notesChip: 'ملاحظات %1/%2', levelLbl: 'المرحلة %1/%2 · %3',
+    goalBoth: 'فاضل ورقة وليلة', goalNote: 'فاضل ورقة', goalNight: 'فاضل ليلة', goalDone: 'خلصت ✓',
     attack: 'اضرب', craft: 'صناعة',
     deadTitle: 'متت',
     deadLine: 'المرحلة هتبدأ من الأول، وكل اللي جمعته معاك.',
@@ -1131,6 +1133,7 @@ var TX = {
     titleSmall: 'Drag on the left of the screen to walk<br>Tap the red button to strike',
     day: 'Day %1', phaseDay: 'Daytime', phaseNight: 'Night',
     notesChip: 'Notes %1/%2', levelLbl: 'Level %1/%2 · %3',
+    goalBoth: 'note + night left', goalNote: 'note left', goalNight: 'night left', goalDone: 'cleared ✓',
     attack: 'Strike', craft: 'Craft',
     deadTitle: 'You died',
     deadLine: 'The level starts over, and everything you gathered stays with you.',
@@ -5422,6 +5425,16 @@ function cacheUI() {
   ui.regionTag = null;
 
 }
+/* the zone only opens when its note is read and one night is survived, so the chip says
+   what is still missing instead of a story-wide counter the player cannot act on */
+function goalChipText() {
+  var note = !!(G.note && G.note.taken), night = G.zoneNights >= 1;
+  if (note && night) return t('goalDone');
+  if (note) return t('goalNight');
+  if (night) return t('goalNote');
+  return t('goalBoth');
+}
+
 function refreshHUD(force) {
   var p = G.player;
   if (!p || !ui.hpFill) return;
@@ -5431,7 +5444,8 @@ function refreshHUD(force) {
   ui.hungerTxt.textContent = Math.round(p.hunger);
   ui.chipDay.textContent = t('day', G.day);
   ui.wood.textContent = G.wood; ui.stone.textContent = G.stone; ui.kill.textContent = G.kills;
-  ui.chipNotes.textContent = t('notesChip', G.notesRead.length, ZONES.length);
+  ui.chipNotes.textContent = goalChipText();
+  ui.chipNotes.classList.toggle('done', !!(G.note && G.note.taken) && G.zoneNights >= 1);
   if (ui.zoneLabel) ui.zoneLabel.textContent = t('levelLbl', levelNo(), ZONES.length, zName());
   if (ui.regionTag) { ui.regionTag.textContent = regionTag(); ui.regionTag.style.color = region().tagCol; }
   var bm = document.getElementById('buildMat');
