@@ -997,6 +997,91 @@ RELATED = {
 
 
 
+# ---- pack links: every component page points at the warsha pack that covers it
+PACKS = {
+    'p02': 'باك التخزين والكروت',
+    'p06': 'باك الشاشة واللمس',
+    'p07': 'باك الصوت والسماعة',
+    'p08': 'باك الكاميرا والفالش',
+    'p09': 'باك الأزرار والاهتزاز',
+    'p12': 'باك عيوب الشاشة الداخلية',
+    'p13': 'باك الفتحات والمنافذ',
+    'p14': 'باك الميكانيكا والهيكل',
+    'p15': 'باك الحساسات والبصمة',
+    'p16': 'باك الشحن والبطارية',
+    'p18': 'باك البوردة والتغذية',
+    'p19': 'باك الحرارة والسخونة',
+    'p20': 'باك الشبكة والشريحة',
+    'p21': 'باك الواي فاي والبلوتوث',
+    'p22': 'باك NFC والدفع اللاتلامسي',
+    'p23': 'باك GPS والملاحة',
+    'p30': 'باك التابلت والأجهزة اللوحية',
+}
+
+PACK_FAMILY = {
+    'power': 'p16', 'display': 'p06', 'res': 'p18', 'caps': 'p18', 'mag': 'p18',
+    'diodes': 'p18', 'trans': 'p18', 'ics': 'p18', 'protect': 'p18', 'conn': 'p13',
+    'timing': 'p18', 'audio': 'p07', 'mech': 'p14', 'rf': 'p20', 'sensors': 'p15',
+    'laptop': 'p18',
+}
+
+PACK_SLUG = {
+    'display': 'p06', 'touch': 'p06', 'front-glass': 'p06', 'oca-adhesive': 'p06',
+    'display-ic': 'p06', 'display-flex': 'p06', 'display-connector': 'p06',
+    'touch-controller': 'p06', 'oled-panel': 'p12', 'backlight-ic': 'p12',
+    'backlight-diffuser': 'p12', 'led-backlight': 'p12',
+    'camera': 'p08', 'front-camera': 'p08', 'camera-lens': 'p08', 'camera-glass': 'p08',
+    'camera-module': 'p08', 'ois-module': 'p08', 'periscope-lens': 'p08',
+    'filter-glass': 'p08', 'flash-led': 'p08', 'led-driver': 'p08', 'tof-sensor': 'p08',
+    'speaker': 'p07', 'earpiece': 'p07', 'microphone': 'p07', 'audio-jack': 'p07',
+    'audio-jack-flex': 'p07', 'codec': 'p07', 'audio-amplifier': 'p07',
+    'speaker-box': 'p07', 'speaker-mesh': 'p07', 'earpiece-mesh': 'p07',
+    'speaker-contact': 'p07', 'buzzer': 'p07', 'microphone-port': 'p07', 'dac': 'p07',
+    'vibrator': 'p09', 'motor-driver': 'p09', 'tactile-switch': 'p09', 'buttons-flex': 'p09',
+    'mid-frame': 'p14', 'frame-adhesive': 'p14', 'back-cover': 'p14', 'emi-shield': 'p14',
+    'thermal-pad': 'p19', 'graphite-sheet': 'p19', 'thermal-paste': 'p19',
+    'heatsink': 'p19', 'thermal-via': 'p19', 'heat-pipe': 'p19', 'fan': 'p19',
+    'wifi-chip': 'p21', 'antenna': 'p21', 'sub-antenna': 'p21', 'antenna-tuner': 'p21',
+    'antenna-switch': 'p21', 'antenna-cable': 'p21', 'antenna-spring-contact': 'p21',
+    'shield-finger': 'p21', 'ferrite-sheet': 'p21', 'balun': 'p21', 'diplexer': 'p21',
+    'rf-filter': 'p20', 'power-amplifier': 'p20', 'sim-reader': 'p20', 'sim-tray': 'p20',
+    'sim-switch': 'p20', 'esim-chip': 'p20', 'mmwave-antenna': 'p20',
+    'nfc-chip': 'p22', 'nfc-antenna': 'p22', 'uwb-chip': 'p22',
+    'gps-chip': 'p23', 'gnss-antenna': 'p23',
+    'fingerprint': 'p15', 'ultrasonic-fingerprint': 'p15', 'proximity-sensor': 'p15',
+    'light-sensor': 'p15', 'imu': 'p15', 'magnetometer': 'p15', 'hall-sensor': 'p15',
+    'barometer': 'p15', 'heart-rate-sensor': 'p15', 'color-sensor': 'p15',
+    'flicker-sensor': 'p15', 'thermistor': 'p15', 'ir-receiver': 'p15',
+    'ir-blaster': 'p15', 'reed-switch': 'p15',
+    'battery': 'p16', 'battery-connector': 'p16', 'battery-flex': 'p16',
+    'battery-tab': 'p16', 'battery-adhesive': 'p16', 'battery-protection-ic': 'p16',
+    'charging-ic': 'p16', 'gauge-ic': 'p16', 'wireless-charging-ic': 'p16',
+    'wireless-coil': 'p16', 'charging-port': 'p13', 'charging-flex': 'p13',
+    'usb-protection': 'p13', 'usb-switch': 'p13', 'pogo-pin': 'p13', 'sub-board': 'p13',
+    'connector': 'p13', 'memory-card-reader': 'p13', 'dc-jack': 'p13',
+    'emmc': 'p02', 'eeprom': 'p02', 'ssd': 'p02',
+    'hinge': 'p14', 'keyboard-membrane': 'p09', 'touchpad': 'p15',
+    'cmos-battery': 'p16', 'ram-slot': 'p18',
+}
+
+
+def pack_for(slug, family):
+    pid = PACK_SLUG.get(slug) or PACK_FAMILY.get(family) or 'p04'
+    return pid, PACKS.get(pid, 'باك أعطال الموبايل')
+
+
+def cta_for(slug, family):
+    pid, title = pack_for(slug, family)
+    return (
+        '<div class="packcta">\n'
+        '  <div><p class="t">محتاج باك صيانة كامل؟</p>\n'
+        '  <p class="d">الباك اللي بيغطي القطعة دي: ' + esc(title) +
+        ' — 34 صفحة و10 حالات ونسخة متختّمة باسمك.</p></div>\n'
+        '  <a class="btn" href="/warsha/#' + pid + '">شوف ' + esc(title) + ' ←</a>\n'
+        '</div>\n'
+    )
+
+
 CTA = ("""<div class="packcta">
   <div><p class="t">محتاج باك صيانة كامل؟</p>
   <p class="d">باكات أعطال الموبايل: كل باك 34 صفحة و10 حالات ونسخة متختّمة باسمك، وموقع كامل لورشتك.</p></div>
@@ -1137,7 +1222,7 @@ def render_part(p):
             '\n<article class="doc">\n  <h1>%s</h1>\n  <p class="lead">%s</p>\n  <div class="doc-grid">\n' % (esc(title), p['lead']) +
             '    <aside class="infobox"><h2>بطاقة القطعة</h2>%s</aside>\n' % ib +
             '    <div class="art">%s<nav class="toc"><h2>المحتويات</h2><ol>%s</ol></nav>%s%s</div>\n' % (figs, toc, secs, rel) +
-            '  </div>\n</article>\n' + CTA + '</div>\n</main>\n' + FOOTER)
+            '  </div>\n</article>\n' + cta_for(p['slug'], p['family']) + '</div>\n</main>\n' + FOOTER)
 
 
 def render_index():
@@ -1262,8 +1347,10 @@ for p in EXISTING:
     ACTIVE_SLUG = p['slug']
     s2, n = re.subn(r'<aside class="side" id="side">.*?</aside>', sidebar(p['family'], p['family']), s, flags=re.S)
     if n == 1:
-        if 'packcta' not in s2:
-            s2 = s2.replace('</main>', CTA + '</main>', 1)
+        new_cta = cta_for(p['slug'], p['family'])
+        s2, ncta = re.subn(r'<div class="packcta">.*?</div>\s*</div>', new_cta, s2, count=1, flags=re.S)
+        if ncta == 0:
+            s2 = s2.replace('</main>', new_cta + '</main>', 1)
         s2 = fix_hrefs(s2)
         open(path, 'w', encoding='utf-8').write(s2)
     else:
