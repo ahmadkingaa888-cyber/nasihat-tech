@@ -806,7 +806,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1710';
+var BUILD = 'nj3-2026-12-30-1720';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -1339,7 +1339,7 @@ var ZONES = [
   { name: 'الفناء', name_en: 'The Courtyard', pal: 3,
     note: 'ورقة في الفناء', note_en: 'A note in the courtyard',
     text: [
-      'في الفناء لقيت الفأس بتاعي مرمية، وأنا لسه ماسكها في إيدي.',
+      'في الفناء لقيت الفأس بتاعتي مرمية، وأنا لسه ماسكها في إيدي.',
       'مش عارف إزاي. ومش عارف من إمتى.',
       'أنا مش أول واحد دخل هنا. أنا بس آخر واحد فاكر إنه طالع.'],
     text_en: [
@@ -5732,6 +5732,9 @@ function goThroughPortal() {
 }
 
 function nextZone() {
+  /* there is nothing after the last level: stepping past it threw in zName every frame,
+     and the record kept climbing (best level 19 on a ten-level game) */
+  if (G.zone >= ZONES.length - 1) return;
   G.zone++; G.zoneNights = 0; G.zoneCleared = false;
   REC.best = Math.max(REC.best, G.zone + 1); recSave(); refreshRec();
   G.enemies = []; G.shots = []; G.paused = false;
