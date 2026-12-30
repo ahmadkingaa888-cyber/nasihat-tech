@@ -771,7 +771,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1115';
+var BUILD = 'nj3-2026-12-30-1130';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -2627,7 +2627,7 @@ function digBlock() { return false; }
 /* a wall piece is meant to stand through the first night, be in danger on the second and
    fall on the third if nobody repairs it, so a mob hits it for 40% of what it hits the
    player for (measured over two nights behind a three-piece wall) */
-var WALL_HP = 140;
+var WALL_HP = 90;
 function wallHp(w) { return (w.hp === undefined) ? WALL_HP : w.hp; }
 function wallMax(w) { return w.maxhp || WALL_HP; }
 /* the piece a mob is pressed against, looking towards the player: a mob that cannot get past
