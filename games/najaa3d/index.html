@@ -806,7 +806,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1730';
+var BUILD = 'nj3-2026-12-30-1740';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -6231,6 +6231,43 @@ window.__dbg = {
 };
 
 init();
+
+/* ---- ta-marbuta legibility ----
+   Bold Arabic at small sizes merges the two dots of a final ة into the letter's stroke, so readers
+   see ه (the note title «ورقة» was read as «ورقه»). Any label whose own text contains ة and renders
+   bold gets weight 600 instead: same size, same place, dots visible. Nothing else changes. ---- */
+(function () {
+  var WANT = 'ة';
+  function ownText(el) {
+    var t = '';
+    for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3) t += n.nodeValue;
+    return t;
+  }
+  function fix(el) {
+    if (!el || el.nodeType !== 1) return;
+    if (el.dataset && el.dataset.tm === '1') return;
+    if (ownText(el).indexOf(WANT) < 0) return;
+    if ((parseInt(getComputedStyle(el).fontWeight, 10) || 400) < 700) return;
+    el.style.fontWeight = '600';
+    if (el.dataset) el.dataset.tm = '1';
+  }
+  function scan(root) {
+    if (!root || root.nodeType !== 1) return;
+    fix(root);
+    var list = root.querySelectorAll('*');
+    for (var i = 0; i < list.length; i++) fix(list[i]);
+  }
+  scan(document.body);
+  if (!window.MutationObserver) return;
+  new MutationObserver(function (muts) {
+    for (var i = 0; i < muts.length; i++) {
+      var m = muts[i];
+      if (m.type === 'characterData') { fix(m.target.parentElement); continue; }
+      fix(m.target);
+      for (var j = 0; j < m.addedNodes.length; j++) scan(m.addedNodes[j]);
+    }
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+})();
 
 /* ---- stale-build guard: a cached copy of the page checks a tiny version file and
         reloads itself once if the deployed build is newer than what it is running ---- */
