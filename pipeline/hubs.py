@@ -95,7 +95,7 @@ def page(slug, title, desc, h1, intro, rows, cross_title, cross):
         bo = r.get("best_offer") or {}
         store = bo.get("retailer") or ""
         seller = bo.get("seller") or ""
-        who = store + (f" · {seller}" if seller and seller != store else "")
+        who = store + (f" · {seller}" if seller and seller not in store else "")
         meta = who + (f" · {dated(r)}" if dated(r) else "")
         tr.append(f'<tr><td class="m"><a href="phone-{s}.html">{html.escape(clean(r["name"]))}</a>'
                   f'<span class="mm">{html.escape(meta)}</span></td>'
