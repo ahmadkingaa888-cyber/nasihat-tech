@@ -806,7 +806,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1690';
+var BUILD = 'nj3-2026-12-30-1700';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -3525,7 +3525,7 @@ function hutHasSave() {
 function startRun(resume) {
   /* a saved run comes back where it was: zone, day, wood, stone, store, walls, crafting.
      without this the only start button wiped the save, so nothing ever came back */
-  var resuming = !!resume && hutHasSave();
+  var resuming = (resume === true) && hutHasSave();
   G.state = 'playing'; G.paused = false; G.time = 0;
   G.runT = resuming ? 0 : 0.001;   /* fresh runs start the teaching clock */
   if (resuming) {
@@ -5878,7 +5878,10 @@ function init() {
   var mb = document.getElementById('musicBtn');
   try { if (localStorage.getItem('najaa_music') === '0') { MUSIC_ON = false; mb.classList.add('off'); } } catch (e) { }
   mb.addEventListener('click', function (e) { e.preventDefault(); toggleMusic(); buildSettings(); });
-  document.getElementById('endRestart').addEventListener('click', startRun);
+  /* a bare startRun here was handed the click Event as `resume`, and an Event is
+     truthy: the ending screen's "from the start" resumed the saved run at the last
+     zone instead of starting the game over. */
+  document.getElementById('endRestart').addEventListener('click', function () { startRun(false); });
   document.getElementById('nextZoneBtn').addEventListener('click', nextZone);
   document.getElementById('noteClose').addEventListener('click', closeNote);
   document.getElementById('attackBtn').addEventListener('pointerdown', function (e) { e.preventDefault(); doHeavy(); });
