@@ -340,6 +340,12 @@ body.lowhp #hpFill{animation:hpLowPulse .8s ease-in-out infinite}
 #fade{position:fixed;inset:0;z-index:40;background:#05070a;opacity:0;pointer-events:none;
   transition:opacity .42s ease}
 #fade.on{opacity:1}
+/* the zone change used to be a black screen with the HUD still on top of it, which read as
+   a frozen game: the HUD now goes away for the change and one short line explains it */
+#transLine{position:fixed;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;
+  color:#dbe4d6;font-size:17px;font-weight:800;letter-spacing:.4px;opacity:0;
+  transition:opacity .22s ease;pointer-events:none;text-shadow:0 2px 10px #000}
+#transLine.on{opacity:1}
 #portalMark{position:fixed;z-index:8;transform:translate(-50%,-50%);display:none;
   width:34px;height:34px;border-radius:50%;background:#0f1512e0;border:2px solid #7fd6a8;
   color:#c8f0d6;font-size:16px;font-weight:800;align-items:center;justify-content:center;
@@ -433,6 +439,7 @@ body.lowhp #hpFill{animation:hpLowPulse .8s ease-in-out infinite}
 
 <div id="portalMark">▲</div>
 <div id="fade"></div>
+<div id="transLine"></div>
 <div id="rotateHint">لف الموبايل بالعرض</div>
 <div id="grade"></div>
 <div id="vignette"></div>
@@ -789,7 +796,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1445';
+var BUILD = 'nj3-2026-12-30-1505';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -1125,6 +1132,7 @@ var TX = {
     reach: 'مدى %1', speedL: 'سرعة %1', dmgL: 'ضرر %1',
     bannerNight: 'الليل جه... الوحوش جاية',
     bannerDawn: 'الفجر طلع',
+    transNext: 'المرحلة الجاية…',
     bannerLevel: 'المرحلة %1: %2',
     bannerLevelRestart: 'المرحلة %1 من الأول',
     bannerNoteHint: 'دور على ورقة في المنطقة',
@@ -1198,6 +1206,7 @@ var TX = {
     reach: 'reach %1', speedL: 'speed %1', dmgL: 'damage %1',
     bannerNight: 'Night falls... they are coming',
     bannerDawn: 'Dawn breaks',
+    transNext: 'Next level…',
     bannerLevel: 'Level %1: %2',
     bannerLevelRestart: 'Level %1, again',
     bannerNoteHint: 'Find the note in this area',
@@ -5622,12 +5631,22 @@ function tickPortal(dt) {
 
 function goThroughPortal() {
   var f = document.getElementById('fade');
+  var tl = document.getElementById('transLine');
+  G.transition = true;
+  setHudVisible(false);
+  if (tl) { tl.textContent = t('transNext'); tl.classList.add('on'); }
   if (f) { f.classList.add('on'); }
   beep(320, 0.35, 'sine', 0.05, 900);
   setTimeout(function () {
     G.portal = null;
     nextZone();
-    if (f) setTimeout(function () { f.classList.remove('on'); }, 120);
+    /* hold the black just long enough to read the line, then hand the screen back */
+    setTimeout(function () {
+      if (f) f.classList.remove('on');
+      if (tl) tl.classList.remove('on');
+      G.transition = false;
+      setHudVisible(true);
+    }, 620);
   }, 480);
 }
 
@@ -5649,7 +5668,7 @@ function nextZone() {
   showBanner(t('bannerLevel', levelNo(), zName()), 2.6);
   G.hintAt = G.time + 3.0;
   hideBossBar();
-  setHudVisible(true);
+  setHudVisible(!G.transition);
   refreshHUD(true);
   /* reaching a new zone saves the run, so closing the game there does not lose it */
   hutSave();
