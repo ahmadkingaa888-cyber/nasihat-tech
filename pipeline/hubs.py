@@ -54,7 +54,7 @@ BRANDS = {
 BANDS = [
     (10000, "mobiles-under-10000",
      "أرخص فئة في السوق المصري. عدد الأجهزة اللي بنقدر نأكد سعرها تحت 10 آلاف قليل، "
-     "وعشان كده الصفحة قصيرة: كل جهاز هنا سعره متأكد من صفحة متجر، ومفيش جهاز بنحطه بالتخمين.",
+     "وعشان كده الصفحة قصيرة: كل جهاز هنا سعره متأكد من صفحة متجر، ومفيش جهاز بينحط بالتخمين.",
      "أرخص موبايلات مصر تحت 10,000 جنيه، كل جهاز بسعر متأكد من صفحة متجر وتاريخ قراءة."),
     (20000, "mobiles-under-20000",
      "الفئة اللي فيها أغلب المشترين: من 10 لـ20 ألف جنيه. هنا هتلاقي أجهزة 5G وبطاريات كبيرة "
@@ -81,6 +81,7 @@ CSS = """<style>
  .hub-tbl td.m{flex:0 0 100%;font-size:15.5px;line-height:1.45;white-space:normal;overflow:visible;word-break:break-word}
  .hub-tbl td.amt{flex:0 0 100%;font-size:19px;margin-top:4px}
  .hub-tbl td.st{flex:0 0 auto;font-size:11.5px;font-weight:400;color:var(--muted);margin-top:6px}
+ .hub-tbl .sel{display:none}
  .hub-tbl td.dt{flex:0 0 auto;font-size:11.5px;font-weight:400;color:var(--muted);margin-top:6px;margin-inline-start:5px}
  .hub-tbl td.dt::before{content:"· آخر قراءة "}
 }
@@ -110,9 +111,10 @@ def page(slug, title, desc, h1, intro, rows, cross_title, cross):
         store = bo.get("retailer") or ""
         seller = bo.get("seller") or ""
         who = store + (f" · {seller}" if seller and seller not in store else "")
+        tail = f" · {seller}" if seller and seller not in store else ""
         tr.append(f'<tr><td class="m"><a href="phone-{s}.html">{html.escape(clean(r["name"]))}</a></td>'
                   f'<td class="amt">{money(price)} ج.م</td>'
-                  f'<td class="st">{html.escape(who)}</td>'
+                  f'<td class="st">{html.escape(store)}<span class="sel">{html.escape(tail)}</span></td>'
                   f'<td class="dt">{html.escape(dated_short(r))}</td></tr>')
     body = (f'<section class="hero"><h1>{html.escape(h1)}</h1><p>{html.escape(intro)}</p></section>'
             f'<section class="page"><h2>الأجهزة والأسعار</h2>'
