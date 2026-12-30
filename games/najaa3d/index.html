@@ -240,6 +240,12 @@ body.lh #attackBtn{right:auto;left:30px}
   text-decoration:underline;padding:6px 10px}
 .screen small{font-size:13px;color:#9d978a;max-width:320px;line-height:1.7}
 .recline{font-size:13px;color:#b9b2a0;font-weight:700;line-height:1.6;letter-spacing:.2px}
+.recpart{display:inline-block;white-space:nowrap;margin-inline-end:.42em}
+@media (max-width:400px){
+  .screen{padding:20px 14px}
+  .score{gap:8px}
+  .score div{min-width:88px;padding:9px 8px}
+}
 .score{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:4px 0}
 .score div{background:#ffffff10;border:1px solid #ffffff1a;border-radius:14px;
   padding:10px 16px;min-width:96px}
@@ -775,7 +781,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1315';
+var BUILD = 'nj3-2026-12-30-1335';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -2708,8 +2714,9 @@ var LANG = 'ar';
 try { if (localStorage.getItem('najaa_lang') !== 'ar') localStorage.setItem('najaa_lang', 'ar'); } catch (e) { }
 TX.ar.build = 'ابني'; TX.en.build = 'Build';
 TX.ar.cont = 'كمّل'; TX.en.cont = 'Continue';
-TX.ar.recLine = 'أحسن مرحلة %1 · %2 %3 · متت %4 %5'; TX.en.recLine = 'Best level %1 · %2 %3 · %4 %5';
-TX.ar.recPerk = ' · معاك معول'; TX.en.recPerk = ' · pickaxe kept';
+TX.ar.recBest = 'أحسن مرحلة %1'; TX.en.recBest = 'Best level %1';
+TX.ar.recDeaths = 'متت %1 %2'; TX.en.recDeaths = '%1 %2';
+TX.ar.recPerk = 'معاك معول'; TX.en.recPerk = 'pickaxe kept';
 TX.ar.startFresh = 'ابدأ من الأول'; TX.en.startFresh = 'Start over';
 TX.ar.menuRepair = 'صلّح السور'; TX.en.menuRepair = 'Repair walls';
 TX.ar.wallBroken = 'السور اتكسر'; TX.en.wallBroken = 'A wall piece broke';
@@ -3440,20 +3447,32 @@ function pluralWord(n, few, one) {
   var m = n % 100;
   return (m >= 3 && m <= 10) ? few : one;
 }
-function recLine() {
-  if (!REC.best && !REC.nights && !REC.deaths) return '';
+function recParts() {
+  if (!REC.best && !REC.nights && !REC.deaths) return [];
   var nl = (LANG === 'en') ? (REC.nights === 1 ? 'night' : 'nights') : pluralWord(REC.nights, 'ليالي', 'ليلة');
   var dl = (LANG === 'en') ? (REC.deaths === 1 ? 'death' : 'deaths') : pluralWord(REC.deaths, 'مرات', 'مرة');
-  var line = t('recLine', REC.best, REC.nights, nl, REC.deaths, dl);
+  var out = [t('recBest', REC.best), REC.nights + ' ' + nl, t('recDeaths', REC.deaths, dl)];
   /* the one unlock is part of the record: the player can see it is his for good */
-  if (REC.best >= 3) line += t('recPerk');
-  return line;
+  if (REC.best >= 3) out.push(t('recPerk'));
+  return out;
 }
+function recLine() { return recParts().join(' · '); }
+/* each part is its own inline-block, so a narrow screen wraps between parts instead of
+   leaving one word hanging on a line of its own */
 function refreshRec() {
-  var line = recLine();
+  var parts = recParts();
   ['titleRec', 'deadRec'].forEach(function (id) {
     var el = document.getElementById(id);
-    if (el) { el.textContent = line; el.style.display = line ? '' : 'none'; }
+    if (!el) return;
+    el.innerHTML = '';
+    if (!parts.length) { el.style.display = 'none'; return; }
+    el.style.display = '';
+    for (var i = 0; i < parts.length; i++) {
+      var sp = document.createElement('span');
+      sp.className = 'recpart';
+      sp.textContent = parts[i] + (i < parts.length - 1 ? ' ·' : '');
+      el.appendChild(sp);
+    }
   });
 }
 function hutHasSave() {
