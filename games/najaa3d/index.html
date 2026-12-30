@@ -771,7 +771,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1130';
+var BUILD = 'nj3-2026-12-30-1140';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -5539,7 +5539,8 @@ function nextZone() {
   G.player.x = 0; G.player.z = 7;
   buildWorld();
   buildHut();
-  hutLoad();
+  /* a new zone must not reload the old save: it rolled the player's gathered wood and stone
+     back to whatever they had the last time they slept */
   G.player.y = groundAt(0, 7); G.player.gy = G.player.y;
   G.cam = { yaw: -Math.PI / 2, x: 0, y: G.player.y + 3.15, z: 13 };
   spawnNote(); spawnPickup();
@@ -5550,6 +5551,8 @@ function nextZone() {
   hideBossBar();
   setHudVisible(true);
   refreshHUD(true);
+  /* reaching a new zone saves the run, so closing the game there does not lose it */
+  hutSave();
 }
 
 /* ================= HUD ================= */
