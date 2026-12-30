@@ -455,6 +455,7 @@ body.lowhp #hpFill{animation:hpLowPulse .8s ease-in-out infinite}
   <h1 id="titleH1">نجاة</h1>
   <p id="titleP">أخوك دخل الغابة ومخرجش.<br>عشر مراحل، كل مرحلة أصعب من اللي قبلها.<br>اقطع خشب، اصنع سلاحك، وعدّي الليل... واقرا اللي تلاقيه.</p>
   <button class="big" id="startBtn">ابدأ</button>
+  <button class="linkbtn" id="startFresh" style="display:none">ابدأ من الأول</button>
   <small id="titleSmall">اسحب على شمال الشاشة عشان تمشي<br>دوس على الزرار الأحمر عشان تضرب</small>
 </div>
 
@@ -771,7 +772,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1140';
+var BUILD = 'nj3-2026-12-30-1205';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -2703,6 +2704,8 @@ function repairWalls() {
 var LANG = 'ar';
 try { if (localStorage.getItem('najaa_lang') !== 'ar') localStorage.setItem('najaa_lang', 'ar'); } catch (e) { }
 TX.ar.build = 'ابني'; TX.en.build = 'Build';
+TX.ar.cont = 'كمّل'; TX.en.cont = 'Continue';
+TX.ar.startFresh = 'ابدأ من الأول'; TX.en.startFresh = 'Start over';
 TX.ar.menuRepair = 'صلّح السور'; TX.en.menuRepair = 'Repair walls';
 TX.ar.wallBroken = 'السور اتكسر'; TX.en.wallBroken = 'A wall piece broke';
 TX.ar.wallFixed = 'السور اتصلّح'; TX.en.wallFixed = 'Walls repaired';
@@ -3122,7 +3125,10 @@ function applyLang(save) {
   document.title = t('gameTitle');
   document.getElementById('titleH1').textContent = t('gameTitle');
   document.getElementById('titleP').innerHTML = t('titleP');
-  document.getElementById('startBtn').textContent = t('start');
+  var hasSave = hutHasSave();
+  document.getElementById('startBtn').textContent = hasSave ? t('cont') : t('start');
+  var sfr = document.getElementById('startFresh');
+  if (sfr) { sfr.textContent = t('startFresh'); sfr.style.display = hasSave ? '' : 'none'; }
   document.getElementById('titleSmall').innerHTML = t('titleSmall');
   document.getElementById('deadTitle').textContent = t('deadTitle');
   document.getElementById('deadLine').textContent = t('deadLine');
@@ -3410,8 +3416,19 @@ function showBanner(txt, secs, cls) {
   G.banner.until = performance.now() + G.banner.t * 1000;
 }
 
-function startRun() {
+function hutHasSave() {
+  try { return !!localStorage.getItem('najaa_hut'); } catch (e) { return false; }
+}
+function startRun(resume) {
+  /* a saved run comes back where it was: zone, day, wood, stone, store, walls, crafting.
+     without this the only start button wiped the save, so nothing ever came back */
+  var resuming = !!resume && hutHasSave();
   G.state = 'playing'; G.paused = false; G.time = 0;
+  if (resuming) {
+    hutLoad();
+    G.voxZone = -1;
+    G.zoneNights = 0; G.zoneCleared = false;
+  } else {
   G.day = 1; G.zone = 0; G.zoneNights = 0; G.zoneCleared = false; G.notesRead = [];
   G.wood = 0; G.stone = 0; G.kills = 0; G.gathered = 0; G.meat = 0;
   G.crafted = { pickaxe: false, sword: false, campfire: false };
@@ -3421,6 +3438,7 @@ function startRun() {
   try { localStorage.removeItem('najaa_hut'); } catch (e) { }
   G.equipped = 'axe';
   G.campfire = null;
+  }
   G.enemies = []; G.texts = []; G.sparks = []; G.shots = []; G.pickups = []; G.portal = null;
   G.boss = null; G.bossSpawned = false;
   G.stranger = null; G.metStranger = false; hideVoice(); cancelEndVoice();
@@ -5673,8 +5691,10 @@ function init() {
   window.addEventListener('resize', function () { resize(); });
   window.addEventListener('orientationchange', function () { setTimeout(resize, 200); });
 
-  document.getElementById('startBtn').addEventListener('click', function () { startMusic(); startRun(); });
-  document.getElementById('restartBtn').addEventListener('click', startRun);
+  document.getElementById('startBtn').addEventListener('click', function () { startMusic(); startRun(true); });
+  var sfb = document.getElementById('startFresh');
+  if (sfb) sfb.addEventListener('click', function () { startMusic(); startRun(false); });
+  document.getElementById('restartBtn').addEventListener('click', function () { startRun(false); });
   document.getElementById('retryBtn').addEventListener('click', restartLevel);
   var mb = document.getElementById('musicBtn');
   try { if (localStorage.getItem('najaa_music') === '0') { MUSIC_ON = false; mb.classList.add('off'); } } catch (e) { }
