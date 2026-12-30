@@ -806,7 +806,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1680';
+var BUILD = 'nj3-2026-12-30-1690';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -5970,10 +5970,19 @@ function loop(ts) {
       }
     }
   }
-  if (G.state === 'playing') update(dt);
-  hudState();
-  render();
+  /* one bad frame must never end the game: a single thrown error used to kill the whole
+     loop (that is how the ending froze), so each stage runs guarded and the next frame is
+     always requested. errors are kept for us to read, capped so a broken frame cannot
+     grow the log forever */
+  if (G.state === 'playing') { try { update(dt); } catch (e) { logErr('update', e); } }
+  try { hudState(); } catch (e) { logErr('hud', e); }
+  try { render(); } catch (e) { logErr('render', e); }
   requestAnimationFrame(loop);
+}
+
+function logErr(where, e) {
+  window.__errs = window.__errs || [];
+  if (window.__errs.length < 20) window.__errs.push(where + ': ' + ((e && e.message) || e));
 }
 
 /* ================= debug hooks ================= */
