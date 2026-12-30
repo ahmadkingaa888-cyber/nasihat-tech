@@ -334,8 +334,8 @@
   });
 
 
-  /* ---------- الرف بيفتح بـ8 باكات، وزرار واحد بيفتح الباقي ---------- */
-  var LIMIT = 8, showBtn = document.getElementById('showall'), limited = true;
+  /* ---------- كل الباكات ظاهرة افتراضيًا (قرار 30 ديسمبر): مفيش حد للعرض ---------- */
+  var LIMIT = Infinity, showBtn = document.getElementById('showall'), limited = false;
   function applyLimit() {
     packs.forEach(function (p, i) { p.classList.toggle('is-hidden', limited && i >= LIMIT); });
     if (showBtn) showBtn.hidden = !limited;
