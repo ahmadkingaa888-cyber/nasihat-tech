@@ -41,8 +41,8 @@ BRANDS = {
         "كل موديل هنا له صفحة فيها المواصفات كاملة والنسخة اللي السعر عليها.",
         "أسعار موبايلات تكنو في مصر، سبارك وكامون، بأقل سعر على متجر مصري وتاريخ كل قراءة."),
     "honor": ("هونر", ["honor"],
-        "هونر رجعت للسوق المصري بأجهزة X و 400 و 600. اللي عندنا دلوقتي هي الموديلات اللي لقينا لها سعر متأكد، "
-        "وبنضيف الباقي أول ما يظهر على متجر بسعر مقروء.",
+        "هونر رجعت للسوق المصري، واللي عندنا بسعر متأكد دلوقتي هو اللي في الجدول تحت. "
+        "بنضيف أي موديل أول ما يظهر على متجر بسعر نقدر نقراه.",
         "أسعار موبايلات هونر في مصر، بأقل سعر على متجر مصري وتاريخ كل قراءة."),
     "oppo": ("أوبو", ["oppo"],
         "أوبو من أكتر الماركات اللي بتتدور في مصر، وبنغطيها هنا بنفس الطريقة: سعر من صفحة منتج على متجر مصري، "
@@ -72,12 +72,17 @@ CSS = """<style>
 .hub-tbl th{font-size:12.5px;color:var(--muted);font-weight:600;background:rgba(255,255,255,.03)}
 .hub-tbl .amt{font-weight:700;color:#7fd6a4;white-space:nowrap}
 .hub-tbl .m{font-weight:600}
-.hub-tbl .mm{display:none}
+.hub-tbl .dt{white-space:nowrap;color:var(--muted)}
 @media (max-width:640px){
- .hub-tbl th,.hub-tbl td{padding:7px 6px;font-size:12.5px}
- .hub-tbl th{font-size:11px}
- .hub-tbl .st,.hub-tbl .dt{display:none}
- .hub-tbl .mm{display:block;font-size:11.5px;color:var(--muted);font-weight:400;margin-top:2px;white-space:normal}
+ .hub-tbl,.hub-tbl tbody,.hub-tbl tr,.hub-tbl td{display:block;width:auto}
+ .hub-tbl thead{display:none}
+ .hub-tbl tr{display:flex;flex-wrap:wrap;align-items:baseline;border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:0 0 9px;background:rgba(255,255,255,.025)}
+ .hub-tbl td{border:none;padding:0;text-align:right}
+ .hub-tbl td.m{flex:0 0 100%;font-size:15.5px;line-height:1.45;white-space:normal;overflow:visible;word-break:break-word}
+ .hub-tbl td.amt{flex:0 0 100%;font-size:19px;margin-top:4px}
+ .hub-tbl td.st{flex:0 0 auto;font-size:11.5px;font-weight:400;color:var(--muted);margin-top:6px}
+ .hub-tbl td.dt{flex:0 0 auto;font-size:11.5px;font-weight:400;color:var(--muted);margin-top:6px;margin-inline-start:5px}
+ .hub-tbl td.dt::before{content:"· آخر قراءة "}
 }
 .hub-links{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
 .hub-links a{display:inline-block;padding:7px 11px;border:1px solid var(--line);border-radius:9px;font-size:13px;color:var(--text)}
@@ -89,6 +94,15 @@ def dated(r):
     return max(ds) if ds else ""
 
 
+def dated_short(r):
+    """Same date without the year when it is the current year: the column is narrow."""
+    d = dated(r)
+    parts = d.split()
+    if len(parts) == 3 and parts[2] == TODAY_AR.split()[2]:
+        return " ".join(parts[:2])
+    return d
+
+
 def page(slug, title, desc, h1, intro, rows, cross_title, cross):
     tr = []
     for price, s, r in rows:
@@ -96,12 +110,10 @@ def page(slug, title, desc, h1, intro, rows, cross_title, cross):
         store = bo.get("retailer") or ""
         seller = bo.get("seller") or ""
         who = store + (f" · {seller}" if seller and seller not in store else "")
-        meta = who + (f" · {dated(r)}" if dated(r) else "")
-        tr.append(f'<tr><td class="m"><a href="phone-{s}.html">{html.escape(clean(r["name"]))}</a>'
-                  f'<span class="mm">{html.escape(meta)}</span></td>'
+        tr.append(f'<tr><td class="m"><a href="phone-{s}.html">{html.escape(clean(r["name"]))}</a></td>'
                   f'<td class="amt">{money(price)} ج.م</td>'
                   f'<td class="st">{html.escape(who)}</td>'
-                  f'<td class="dt">{html.escape(dated(r))}</td></tr>')
+                  f'<td class="dt">{html.escape(dated_short(r))}</td></tr>')
     body = (f'<section class="hero"><h1>{html.escape(h1)}</h1><p>{html.escape(intro)}</p></section>'
             f'<section class="page"><h2>الأجهزة والأسعار</h2>'
             f'<p style="font-size:13.5px;color:var(--muted)">مرتب من الأرخص للأغلى. السعر أقل سعر لقيناه على متجر مصري يوم {html.escape(TODAY_AR)}.</p>'
@@ -131,11 +143,18 @@ def build():
         if not rows:
             print(f"skip {slug}: no priced model")
             continue
+        intro_use = intro
+        if slug == "honor":
+            # say the 400/600 lines have no price yet only while that is true
+            has_hi = any(("400" in (x[2].get("name") or "")) or ("600" in (x[2].get("name") or ""))
+                         for x in rows)
+            if not has_hi:
+                intro_use = intro + " سلسلة 400 و600 لسه مفيش عليها سعر عندنا."
         page(f"brand-{slug}",
              f"أسعار موبايلات {ar} في مصر ({MONTH}) | نصيحة تك",
              desc,
              f"أسعار موبايلات {ar} في مصر",
-             intro, rows,
+             intro_use, rows,
              "فئات سعرية",
              [band_links] and [f'<li><a href="/{s}">تحت {money(l)} جنيه</a></li>' for l, s, _i, _dd in BANDS]
              + ['<li><a href="/compare-best-under-15000">تحت 15,000 جنيه (مقارنة كاملة)</a></li>',
