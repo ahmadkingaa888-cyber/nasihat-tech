@@ -771,7 +771,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-0925';
+var BUILD = 'nj3-2026-12-30-0935';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -2269,9 +2269,10 @@ function addGrassTuft(B, S, R, x, z, y, seed) {
   var tint = shade(hex(surf.leaf), 1.0 + (seed % 4) * 0.06);
   B.add(S.md.tuft, 'leaf', m4model(x, y, z, seed, 1.35, h, 1.35), tint);
 }
-function addWallSeg(B, S, R, x, z, y, ry, len, hgt, mat) {
+function addWallSeg(B, S, R, x, z, y, ry, len, hgt, mat, dmg) {
   var surf = regSurf();
   var col = mat === 'wood' ? hex(surf.bark) : hex(surf.rock);
+  if (dmg > 0) col = shade(col, 1 - 0.4 * Math.min(1, dmg));
   var tex = mat === 'wood' ? 'bark' : 'stone';
   B.add(S.md.box, tex, m4model(x, y + hgt / 2, z, ry, len, hgt, 0.28), col);
   B.add(S.md.box, tex, m4model(x, y + hgt + 0.05, z, ry, len * 1.02, 0.1, 0.36), shade(col, 1.12));
@@ -2462,7 +2463,8 @@ function buildRegionWorld() {
   for (i = 0; i < G.built.length; i++) {
     var bp = G.built[i];
     if (bp.zone !== G.zone) continue;
-    addWallSeg(B, S, R, bp.x, bp.z, bp.y, bp.ry, 1.5, 1.1, bp.mat);
+    var fr = Math.max(0.25, wallHp(bp) / wallMax(bp));
+    addWallSeg(B, S, R, bp.x, bp.z, bp.y, bp.ry, 1.5, 1.1 * (0.42 + 0.58 * fr), bp.mat, 1 - fr);
   }
   /* edge treeline: a taller ring at the rim of the play area, so the horizon haze sits
      behind dark trunks instead of reading as a bright band or a lake */
@@ -2612,7 +2614,7 @@ function placeBlock() {
   var m = buildMat();
   if (!m) { showBanner(t('noBlocks'), 1.4); return false; }
   if (m.mat === 'stone') G.stone--; else G.wood--;
-  G.built.push({ x: bx2, z: bz2, y: groundAt(bx2, bz2), ry: p.face + Math.PI / 2, mat: m.mat, zone: G.zone });
+  G.built.push({ x: bx2, z: bz2, y: groundAt(bx2, bz2), ry: p.face + Math.PI / 2, mat: m.mat, zone: G.zone, hp: WALL_HP, maxhp: WALL_HP });
   buildWorld();
   spark(bx2, groundAt(bx2, bz2) + 0.6, bz2, '#c8b48a', 6);
   beep(340, 0.07, 'triangle', 0.04, 460);
@@ -2620,11 +2622,74 @@ function placeBlock() {
   return true;
 }
 function digBlock() { return false; }
+
+/* ---------- what the player built takes damage ---------- */
+var WALL_HP = 100;
+function wallHp(w) { return (w.hp === undefined) ? WALL_HP : w.hp; }
+function wallMax(w) { return w.maxhp || WALL_HP; }
+function wallInReach(e) {
+  var b = G.built || [], best = null, bd = 1e9;
+  for (var i = 0; i < b.length; i++) {
+    if (b[i].zone !== G.zone) continue;
+    var d = dist2(e.x, e.z, b[i].x, b[i].z);
+    if (d < 1.75 && d < bd) { bd = d; best = b[i]; }
+  }
+  return best;
+}
+function hitWall(w, dmg) {
+  w.maxhp = wallMax(w);
+  w.hp = Math.max(0, wallHp(w) - dmg);
+  spark(w.x, groundAt(w.x, w.z) + 0.75, w.z, w.mat === 'wood' ? '#a97b45' : '#b9bec4', 7);
+  beep(w.mat === 'wood' ? 150 : 200, 0.05, 'square', 0.028, 110);
+  if (w.hp <= 0) {
+    var i = G.built.indexOf(w);
+    if (i >= 0) G.built.splice(i, 1);
+    floatText(w.x, w.z, t('wallBroken'), '#e0b070', 1.6);
+    spark(w.x, groundAt(w.x, w.z) + 0.5, w.z, '#8a6a44', 18);
+    beep(95, 0.26, 'sawtooth', 0.05, 58);
+    buildWorld();
+    refreshRecipes();
+    return;
+  }
+  /* the mesh is only rebuilt when the piece visibly drops a step, not on every hit */
+  var step = Math.ceil(w.hp / wallMax(w) * 4);
+  if (step !== w.vstep) { w.vstep = step; buildWorld(); }
+}
+function damagedWalls() {
+  var b = G.built || [], out = [];
+  for (var i = 0; i < b.length; i++) {
+    if (b[i].zone !== G.zone) continue;
+    if (wallHp(b[i]) < wallMax(b[i])) out.push(b[i]);
+  }
+  return out;
+}
+function repairWalls() {
+  var d = damagedWalls();
+  if (!d.length) { showBanner(t('wallNoDmg'), 1.4); return false; }
+  var need = d.length;
+  var st = G.store || { wood: 0, stone: 0 };
+  if (G.wood + st.wood < need || G.stone + st.stone < need) { showBanner(t('wallNoMat'), 1.7); return false; }
+  var wc = Math.min(G.wood, need), sc = Math.min(G.stone, need);
+  G.wood -= wc; G.stone -= sc;
+  st.wood -= (need - wc); st.stone -= (need - sc);
+  for (var i = 0; i < d.length; i++) { d[i].hp = wallMax(d[i]); d[i].vstep = 0; }
+  buildWorld();
+  renderStore();
+  showBanner(t('wallFixed'), 1.7);
+  beep(540, 0.14, 'triangle', 0.05, 720);
+  refreshHUD(true); refreshRecipes();
+  return true;
+}
 /* ================= i18n + weapons + crafting + audio + settings + input ================= */
 /* the game is Arabic-only for players: no stored setting and no device locale can switch it */
 var LANG = 'ar';
 try { if (localStorage.getItem('najaa_lang') !== 'ar') localStorage.setItem('najaa_lang', 'ar'); } catch (e) { }
 TX.ar.build = 'ابني'; TX.en.build = 'Build';
+TX.ar.menuRepair = 'صلّح السور'; TX.en.menuRepair = 'Repair walls';
+TX.ar.wallBroken = 'السور اتكسر'; TX.en.wallBroken = 'A wall piece broke';
+TX.ar.wallFixed = 'السور اتصلّح'; TX.en.wallFixed = 'Walls repaired';
+TX.ar.wallNoDmg = 'السور سليم'; TX.en.wallNoDmg = 'Walls are fine';
+TX.ar.wallNoMat = 'مش معاك خشب وحجر كفاية'; TX.en.wallNoMat = 'Not enough wood and stone';
 TX.ar.stoneWord = 'حجر'; TX.en.stoneWord = 'Stone';
 TX.ar.woodWord = 'خشب'; TX.en.woodWord = 'Wood';
 TX.ar.killWord = 'قتل'; TX.en.killWord = 'kills';
@@ -4005,6 +4070,10 @@ function update(dt) {
           if (dist2(e.x, e.z, p.x, p.z) <= e.r + CFG.playerR + 0.55) {
             hurtPlayer(Math.round(e.dmg));
             e.atkT = 0.26;
+          } else {
+            /* the player is out of reach, so the thing standing in the way takes the hit */
+            var wl = wallInReach(e);
+            if (wl) { hitWall(wl, Math.round(e.dmg)); e.atkT = 0.26; }
           }
         }
       }
@@ -5466,6 +5535,7 @@ function openMenu() {
     ['menuCraft', function () { document.getElementById('menuPanel').classList.add('hidden'); refreshRecipes(); renderWeaponList(); document.getElementById('craftPanel').classList.remove('hidden'); }],
     ['menuWeapon', function () { cycleWeapon(); refreshWeaponBtn(); }],
     ['menuBuild', function () { if (placeBlock()) document.getElementById('menuPanel').classList.add('hidden'); }],
+    ['menuRepair', function () { repairWalls(); }],
     ['menuJump', function () { doJump(); document.getElementById('menuPanel').classList.add('hidden'); }],
     ['menuSound', function () { toggleMusic(); buildSettings(); }],
     ['menuSettings', function () { document.getElementById('menuPanel').classList.add('hidden'); buildSettings(); document.getElementById('setPanel').classList.remove('hidden'); }]
@@ -5473,7 +5543,14 @@ function openMenu() {
   body.innerHTML = '';
   rows.forEach(function (r) {
     var b = document.createElement('button');
-    b.className = 'menuRow'; b.textContent = t(r[0]);
+    b.className = 'menuRow';
+    var lbl = t(r[0]);
+    if (r[0] === 'menuRepair') {
+      var nd = damagedWalls().length;
+      lbl = nd ? lbl + ' · ' + nd + ' ' + t('woodWord') + ' + ' + nd + ' ' + t('stoneWord') : lbl;
+      if (!nd) b.style.opacity = '.55';
+    }
+    b.textContent = lbl;
     b.addEventListener('click', function (e) { e.preventDefault(); r[1](); });
     body.appendChild(b);
   });
