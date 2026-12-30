@@ -771,7 +771,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-0016';
+var BUILD = 'nj3-2026-12-30-0524';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -3361,6 +3361,21 @@ function nearestEnemyInReach(range) {
   }
   return front || best;
 }
+/* true while the player is deliberately working a node: he just hit one (a fresh swing), or he is
+   standing right against one. The auto-attack still swings at a nearby enemy, it just keeps his
+   facing, and this lapses on its own the moment he stops — no protection, the enemy still hits back */
+function nodeWorkActive() {
+  var p = G.player;
+  if (!p) return false;
+  if (G.nodeIntent && G.time - G.nodeIntent < 1.2) return true;
+  for (var i = 0; i < G.nodes.length; i++) {
+    var n = G.nodes[i];
+    if (n.dead) continue;
+    if (dist2(n.x, n.z, p.x, p.z) < n.r + 1.0) return true;
+  }
+  return false;
+}
+
 function nearestNodeInReach(range) {
   var p = G.player, best = null, bd = 1e9;
   for (var i = 0; i < G.nodes.length; i++) {
@@ -3380,7 +3395,7 @@ function doHeavy() {
   if (p.atkCd > 0 || p.atk) return;
   var st = wStats();
   var target = st.ranged ? null : nearestEnemyInReach(st.range);
-  if (target) p.face = Math.atan2(target.z - p.z, target.x - p.x);
+  if (target && !nodeWorkActive()) p.face = Math.atan2(target.z - p.z, target.x - p.x);
   doAttack(true);
   if (p.atk) { p.atk.mult = 2; p.atkCd = st.cd * 1.6; }
   beep(300, 0.08, 'sawtooth', 0.03, 180);
@@ -3427,7 +3442,7 @@ function resolveAttack(a) {
     var d = dist2(n.x, n.z, p.x, p.z);
     if (d > st.range + n.r) continue;
     if (Math.abs(angDiff(Math.atan2(n.z - p.z, n.x - p.x), p.face)) > st.arc / 2) continue;
-    hitNode(n); hits++;
+    hitNode(n); hits++; G.nodeIntent = G.time;
   }
   for (var j = 0; j < G.enemies.length; j++) {
     var e = G.enemies[j];
@@ -3879,7 +3894,9 @@ function update(dt) {
     var inReach = nearestEnemyInReach(p.atkRange || wStats().range);
     if (inReach) G.targetEnemy = inReach;
     if (inReach && !p.atk && p.atkCd <= 0) {
-      p.face = Math.atan2(inReach.z - p.z, inReach.x - p.x);
+      /* the swing still lands — only the spin towards the enemy is skipped while the player is
+         working a tree or rock, so the axe does not feel broken next to a mob */
+      if (!nodeWorkActive()) p.face = Math.atan2(inReach.z - p.z, inReach.x - p.x);
       doAttack();
     }
   }
