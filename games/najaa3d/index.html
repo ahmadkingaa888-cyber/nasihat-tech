@@ -771,7 +771,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-0905';
+var BUILD = 'nj3-2026-12-30-0915';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -2546,17 +2546,23 @@ function resolveSolids(p) {
 }
 
 function buildWorld() {
+  /* every rebuild used to stack a second copy of every collider on the last one */
+  G.props = [];
   buildRegionWorld();
   if (typeof buildHut === 'function') buildHut();
   builtProps();
 }
 /* what the player built is a real wall: the player cannot walk through it and neither can a
-   mob, otherwise the whole build button is decoration */
+   mob, otherwise the whole build button is decoration. one wall piece is 1.5 wide, so it is
+   three small circles along its length - one fat circle left a gap a player walked through */
 function builtProps() {
-  var b = G.built || [];
-  for (var i = 0; i < b.length; i++) {
+  var b = G.built || [], i, k;
+  for (i = 0; i < b.length; i++) {
     if (b[i].zone !== G.zone) continue;
-    G.props.push({ x: b[i].x, z: b[i].z, r: 0.72, built: 1 });
+    var cs = Math.cos(b[i].ry), sn = Math.sin(b[i].ry);
+    for (k = -1; k <= 1; k++) {
+      G.props.push({ x: b[i].x + cs * 0.5 * k, z: b[i].z + sn * 0.5 * k, r: 0.52, built: 1 });
+    }
   }
 }
 
