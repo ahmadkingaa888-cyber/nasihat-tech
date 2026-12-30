@@ -346,6 +346,15 @@ body.lowhp #hpFill{animation:hpLowPulse .8s ease-in-out infinite}
   color:#dbe4d6;font-size:17px;font-weight:800;letter-spacing:.4px;opacity:0;
   transition:opacity .22s ease;pointer-events:none;text-shadow:0 2px 10px #000}
 #transLine.on{opacity:1}
+/* one teaching line, top of the screen: kept clear of the ⚙ button on the start side and
+   of the compass band, so it never sits on a control */
+#hintLine{position:fixed;z-index:9;top:calc(150px + env(safe-area-inset-top));
+  inset-inline-start:78px;inset-inline-end:12px;display:flex;justify-content:center;
+  pointer-events:none;opacity:0;transition:opacity .3s ease}
+#hintLine.on{opacity:1}
+#hintLine span{max-width:100%;background:#0d140fee;border:1px solid #ffffff24;border-radius:11px;
+  padding:7px 11px;color:#e9efe2;font-size:12.5px;font-weight:800;line-height:1.45;
+  text-align:center;box-shadow:0 4px 14px #0009}
 #portalMark{position:fixed;z-index:8;transform:translate(-50%,-50%);display:none;
   width:34px;height:34px;border-radius:50%;background:#0f1512e0;border:2px solid #7fd6a8;
   color:#c8f0d6;font-size:16px;font-weight:800;align-items:center;justify-content:center;
@@ -440,6 +449,7 @@ body.lowhp #hpFill{animation:hpLowPulse .8s ease-in-out infinite}
 <div id="portalMark">▲</div>
 <div id="fade"></div>
 <div id="transLine"></div>
+<div id="hintLine"><span></span></div>
 <div id="rotateHint">لف الموبايل بالعرض</div>
 <div id="grade"></div>
 <div id="vignette"></div>
@@ -796,7 +806,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1545';
+var BUILD = 'nj3-2026-12-30-1600';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -1087,7 +1097,7 @@ var TX = {
     titleSmall: 'اسحب على شمال الشاشة عشان تمشي<br>دوس على الزرار الأحمر عشان تضرب',
     day: 'اليوم %1', phaseDay: 'نهار', phaseNight: 'ليل',
     notesChip: 'ملاحظات %1/%2', levelLbl: 'المرحلة %1/%2 · %3',
-    goalBoth: 'فاضل ورقة وليلة', goalNote: 'فاضل ورقة', goalNight: 'فاضل ليلة', goalDone: 'خلصت ✓',
+    goalBoth: 'فاضل: الورقة', goalNote: 'فاضل: الورقة', goalNight: 'فاضل: الليلة', goalDone: 'خلصت ✓',
     attack: 'اضرب', craft: 'صناعة',
     deadTitle: 'متت',
     deadLine: 'المرحلة هتبدأ من الأول، وكل اللي جمعته معاك.',
@@ -1133,6 +1143,8 @@ var TX = {
     bannerNight: 'الليل جه... الوحوش جاية',
     bannerDawn: 'الفجر طلع',
     transNext: 'المرحلة الجاية…',
+    hintArrow: 'امشي ورا السهم — الورقة هناك.',
+    hintNight: 'الليل جه. استحمل لحد الفجر — الوحوش بتطلع دلوقتي.',
     autoQuality: 'قللت الجودة عشان اللعبة تبقى أسرع — تقدر تغيّرها من ⚙',
     bannerLevel: 'المرحلة %1: %2',
     bannerLevelRestart: 'المرحلة %1 من الأول',
@@ -1162,7 +1174,7 @@ var TX = {
     titleSmall: 'Drag on the left of the screen to walk<br>Tap the red button to strike',
     day: 'Day %1', phaseDay: 'Daytime', phaseNight: 'Night',
     notesChip: 'Notes %1/%2', levelLbl: 'Level %1/%2 · %3',
-    goalBoth: 'note + night left', goalNote: 'note left', goalNight: 'night left', goalDone: 'cleared ✓',
+    goalBoth: 'next: the note', goalNote: 'next: the note', goalNight: 'next: the night', goalDone: 'cleared ✓',
     attack: 'Strike', craft: 'Craft',
     deadTitle: 'You died',
     deadLine: 'The level starts over, and everything you gathered stays with you.',
@@ -1208,6 +1220,8 @@ var TX = {
     bannerNight: 'Night falls... they are coming',
     bannerDawn: 'Dawn breaks',
     transNext: 'Next level…',
+    hintArrow: 'Follow the arrow - the note is there.',
+    hintNight: 'Night is here. Hold out until dawn - the beasts come out now.',
     autoQuality: 'Quality lowered so the game runs faster - change it in ⚙',
     bannerLevel: 'Level %1: %2',
     bannerLevelRestart: 'Level %1, again',
@@ -3502,6 +3516,7 @@ function startRun(resume) {
      without this the only start button wiped the save, so nothing ever came back */
   var resuming = !!resume && hutHasSave();
   G.state = 'playing'; G.paused = false; G.time = 0;
+  G.runT = resuming ? 0 : 0.001;   /* fresh runs start the teaching clock */
   if (resuming) {
     hutLoad();
     G.voxZone = -1;
@@ -4135,6 +4150,7 @@ function update(dt) {
   if (G.punch && G.punch.t > 0) G.punch.t -= dt;
   for (var wf = 0; wf < G.built.length; wf++) if (G.built[wf].flash > 0) G.built[wf].flash -= dt;
   tickHut(dt);
+  tickHints();
   if (G.hintAt && G.time > G.hintAt) { G.hintAt = 0; }
   if (!G._cmpT || G.time - G._cmpT > 0.12) { G._cmpT = G.time; tickCompass(); }
 
@@ -5201,6 +5217,31 @@ var HUT = { x: -5.6, z: 10.2, hw: 2.06, hd: 1.77, doorW: 0.55, wallH: 2.0,
    nights are spent in every zone, not just the first one */
 function hutExists() { return !!G.hut; }
 
+/* teaching lines: each one shows once in the player's life and is remembered on the device */
+var TAUGHT = {};
+try { TAUGHT = JSON.parse(localStorage.getItem('najaa_taught') || '{}') || {}; } catch (e) { TAUGHT = {}; }
+function taughtSave() { try { localStorage.setItem('najaa_taught', JSON.stringify(TAUGHT)); } catch (e) { } }
+var hintLineT = 0;
+function showHintLine(txt, secs) {
+  var host = document.getElementById('hintLine');
+  if (!host) return;
+  host.firstChild.textContent = txt;
+  host.classList.add('on');
+  hintLineT = G.time + (secs || 4);
+}
+function tickHints() {
+  var host = document.getElementById('hintLine');
+  if (host && hintLineT && G.time > hintLineT) { hintLineT = 0; host.classList.remove('on'); }
+  if (G.state !== 'playing' || G.zone !== 0) return;
+  if (!TAUGHT.arrow && G.runT && G.time - G.runT > 6 && G.note && !G.note.taken) {
+    TAUGHT.arrow = 1; taughtSave(); showHintLine(t('hintArrow'), 4);
+    return;
+  }
+  if (!TAUGHT.night && G.phase === 'night') {
+    TAUGHT.night = 1; taughtSave(); showHintLine(t('hintNight'), 4);
+  }
+}
+
 function buildHut() {
   G.hut = null;
   var h = { x: HUT.x, z: HUT.z, hw: HUT.hw, hd: HUT.hd };
@@ -5695,7 +5736,7 @@ function uiModalOpen() {
 function setHudVisible(on) {
   /* the chips row, the level line and the compass sit outside #hud, so they stayed drawn
      behind the death screen and read as a broken screen */
-  var els = ['hud', 'chips', 'zoneLine', 'zoneLabel', 'compass', 'banner', 'lastHit', 'hint', 'voiceBox', 'stickZone', 'attackBtn', 'weaponBtn', 'craftBtn', 'buildBtn', 'musicBtn', 'gearBtn', 'bossBar', 'useBtn'];
+  var els = ['hud', 'chips', 'zoneLine', 'zoneLabel', 'compass', 'banner', 'lastHit', 'hint', 'voiceBox', 'stickZone', 'attackBtn', 'weaponBtn', 'craftBtn', 'buildBtn', 'musicBtn', 'gearBtn', 'bossBar', 'useBtn', 'hintLine'];
   var mp = document.getElementById('menuPanel'); if (mp) mp.classList.add('hidden');
   els.forEach(function (id) {
     var e = document.getElementById(id);
