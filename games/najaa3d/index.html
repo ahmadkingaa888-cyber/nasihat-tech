@@ -789,7 +789,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1430';
+var BUILD = 'nj3-2026-12-30-1445';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -5372,6 +5372,9 @@ function storeDeposit() {
   var s = G.store;
   s.wood += G.wood; s.stone += G.stone; s.meat += G.meat;
   G.wood = 0; G.stone = 0; G.meat = 0;
+  /* the store only saved on sleep or on a new zone, so a deposit followed by closing
+     the tab wiped both the chest and the carry: save the moment it changes */
+  hutSave();
   refreshHUD(true); renderStore();
   beep(300, 0.10, 'triangle', 0.04, 420);
 }
@@ -5379,6 +5382,7 @@ function storeTake() {
   var s = G.store;
   G.wood += s.wood; G.stone += s.stone; G.meat += s.meat;
   s.wood = 0; s.stone = 0; s.meat = 0;
+  hutSave();
   refreshHUD(true); renderStore();
   beep(360, 0.10, 'triangle', 0.04, 300);
 }
