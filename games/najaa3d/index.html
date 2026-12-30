@@ -806,7 +806,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1650';
+var BUILD = 'nj3-2026-12-30-1660';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -4353,6 +4353,17 @@ function restartLevel() {
   G.cam = { yaw: G.player.face, x: 0, y: 4.2, z: 14 };
   G.phase = 'day'; G.phaseT = CFG.dayLen;
   buildWorld();
+  /* the lens parks about 2.4m behind him, and a trunk that lands on that spot pulls the
+     camera onto his own back: you restart a level staring at a green shirt. keep the
+     spot behind the spawn clear, the same way the hut clears the ground it stands on */
+  var cxs = G.player.x - Math.cos(G.player.face) * 2.4;
+  var czs = G.player.z - Math.sin(G.player.face) * 2.4;
+  for (var kc = G.nodes.length - 1; kc >= 0; kc--) {
+    if (dist2(G.nodes[kc].x, G.nodes[kc].z, cxs, czs) < 6.2) G.nodes.splice(kc, 1);
+  }
+  for (var kp = G.props.length - 1; kp >= 0; kp--) {
+    if (!G.props[kp].hut && dist2(G.props[kp].x, G.props[kp].z, cxs, czs) < 6.2) G.props.splice(kp, 1);
+  }
   if (G.notesRead.indexOf(G.zone) < 0) spawnNote();
   else G.note = { x: 999, z: 999, taken: true, bob: 0 };
   if (!G.pickups.length && PICKUP_BY_ZONE[G.zone]) spawnPickup();
