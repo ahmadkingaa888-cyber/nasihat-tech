@@ -211,7 +211,7 @@ def seen_line(offers):
     return f'آخر مرة شوفنا الموبايل ده معروض للبيع على {newest["retailer"]}: {newest["date"]}'
 LEGACY = ["compare-best-under-15000.html", "offers.html"]
 
-BRANDS = {"samsung": "سامسونج", "xiaomi": "شاومي", "infinix": "إنفينيكس", "tecno": "تكنو",
+BRANDS = {"samsung": "سامسونج", "xiaomi": "شاومي", "infinix": "إنفينكس", "tecno": "تكنو",
           "realme": "ريلمي", "oppo": "أوبو", "vivo": "فيفو", "honor": "هونر",
           "nokia": "نوكيا", "iphone": "آيفون", "apple": "آيفون", "redmi": "شاومي"}
 BANDS = [("0-9999", "أقل من 10,000"), ("10000-12999", "10,000 – 12,999"),
@@ -390,7 +390,7 @@ def r_low(offers):
     return min(vals) if vals else None
 
 
-BRAND_AR = {"xiaomi": "شاومي", "redmi": "شاومي", "samsung": "سامسونج", "infinix": "إنفينيكس",
+BRAND_AR = {"xiaomi": "شاومي", "redmi": "شاومي", "samsung": "سامسونج", "infinix": "إنفينكس",
             "honor": "هونر", "realme": "ريلمي", "tecno": "تكنو", "vivo": "فيفو",
             "apple": "أبل", "iphone": "أبل"}
 
@@ -549,7 +549,7 @@ def quick_read(slug, offers, ver, low, name, unlisted=None):
 
 def page(slug, r):
     name = clean(r["name"]); name_ar = r.get("name_ar") or name
-    brand = BRANDS.get(r["brand"], r["brand"])
+    brand = BRAND_AR.get((r.get("brand") or "").lower(), r.get("brand") or "")
     s = r.get("specs") or {}; offers = r.get("offers") or []
     unlisted = r.get("unlisted")
     sib = sibling_line(slug)
