@@ -352,6 +352,9 @@ body.lowhp #hpFill{animation:hpLowPulse .8s ease-in-out infinite}
   inset-inline-start:12px;inset-inline-end:78px;display:flex;justify-content:center;
   pointer-events:none;opacity:0;transition:opacity .3s ease}
 #hintLine.on{opacity:1}
+/* a panel covers the lower half of the screen, so any bubble or hint drawn under it showed up
+   as a chopped line above the panel edge: hide speech, hints and banners while a panel is open */
+body.panelUp #voiceBox,body.panelUp #hintLine,body.panelUp #banner{opacity:0!important;pointer-events:none!important;transition:opacity .12s}
 #hintLine span{max-width:100%;background:#0d140fee;border:1px solid #ffffff24;border-radius:11px;
   padding:7px 11px;color:#e9efe2;font-size:12.5px;font-weight:800;line-height:1.45;
   text-align:center;box-shadow:0 4px 14px #0009}
@@ -806,7 +809,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1740';
+var BUILD = 'nj3-2026-12-30-1750';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -6231,6 +6234,26 @@ window.__dbg = {
 };
 
 init();
+
+/* ---- keep text off panels: a bubble, hint or banner is hidden while any in-game panel is open
+        and comes back when the last one closes ---- */
+(function () {
+  var ids = ['menuPanel', 'storePanel', 'craftPanel', 'setPanel', 'notePanel'];
+  function up() {
+    for (var i = 0; i < ids.length; i++) {
+      var e = document.getElementById(ids[i]);
+      if (e && !e.classList.contains('hidden')) return true;
+    }
+    return false;
+  }
+  function sync() { document.body.classList.toggle('panelUp', up()); }
+  ids.forEach(function (id) {
+    var e = document.getElementById(id);
+    if (e && window.MutationObserver) new MutationObserver(sync).observe(e, { attributes: true, attributeFilter: ['class'] });
+  });
+  sync();
+  window.__syncPanelOverlays = sync;
+})();
 
 /* ---- ta-marbuta legibility ----
    Bold Arabic at small sizes merges the two dots of a final ة into the letter's stroke, so readers
