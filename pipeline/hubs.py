@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""Build the brand hub pages and the price-band pages.
+
+The homepage is the only place these models are listed today, so a search for
+«اسعار موبايلات سامسونج» or «موبايل تحت 10000» has no page of ours to land on.
+Each hub is a real page: a hand-written intro and description (not a template
+sentence with the brand swapped in), the models we can actually price, and a
+link to every one of their pages. The model pages link back, so the hub is not
+a dead end either way.
+
+A brand with no priced model is skipped: an empty page is worse than no page.
+That is why OPPO appears only once its models are priced in the nightly run.
+"""
+import json, os, html, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from build import clean, money, HEAD, FOOT, TODAY_AR, public_url, fix_links
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MONTH = TODAY_AR.split()[1] + " " + TODAY_AR.split()[2]
+
+# slug: (arabic name, brands in data, intro, meta description)
+BRANDS = {
+    "samsung": ("سامسونج", ["samsung"],
+        "سامسونج أكتر ماركة ليها صفحات عندنا، من أرخص جهاز في السوق المصري لحد الـ S Ultra. "
+        "الأسعار هنا أقل سعر لقيناه على متجر مصري لكل موديل، ومكتوب جنب كل واحد المتجر وتاريخ آخر قراءة.",
+        "أسعار موبايلات سامسونج في مصر، من A07 لحد S26 Ultra، بأقل سعر على متجر مصري وتاريخ كل قراءة."),
+    "xiaomi": ("شاومي وريدمي", ["xiaomi", "redmi"],
+        "شاومي وريدمي بيتحسبوا ماركة واحدة عند الناس، فجمعناهم في صفحة واحدة. "
+        "الريدمي عادة أرخص بنفس المواصفات، والشاومي بتبدأ من الفئة المتوسطة وانت طالع.",
+        "أسعار موبايلات شاومي وريدمي في مصر، كل موديل بأقل سعر على متجر مصري وتاريخ آخر قراءة."),
+    "infinix": ("إنفينكس", ["infinix"],
+        "إنفينكس هي الماركة اللي بتحط أكبر بطارية بأقل سعر، وده اللي بيخليها مطلوبة في مصر. "
+        "كل سعر هنا من صفحة منتج على متجر مصري، مش من كارت بحث.",
+        "أسعار موبايلات إنفينكس في مصر، هوت ونوت، بأقل سعر على متجر مصري وتاريخ كل قراءة."),
+    "realme": ("ريلمي", ["realme"],
+        "ريلمي بتغطي الفئة اللي تحت 15 ألف بأجهزة C و Note، وبتنافس إنفينكس على نفس المشترين. "
+        "الأرقام دي أقل سعر لكل موديل على متجر مصري، بتاريخ القراءة.",
+        "أسعار موبايلات ريلمي في مصر، C و Note، بأقل سعر على متجر مصري وتاريخ كل قراءة."),
+    "tecno": ("تكنو", ["tecno"],
+        "تكنو بتبيع أكتر في سبارك وكامون، وأسعارها بتتحرك أقل من الماركات الكبيرة. "
+        "كل موديل هنا له صفحة فيها المواصفات كاملة والنسخة اللي السعر عليها.",
+        "أسعار موبايلات تكنو في مصر، سبارك وكامون، بأقل سعر على متجر مصري وتاريخ كل قراءة."),
+    "honor": ("هونر", ["honor"],
+        "هونر رجعت للسوق المصري بأجهزة X و 400 و 600. اللي عندنا دلوقتي هو الموديلات اللي لقينا لها سعر متأكد، "
+        "وبنضيف الباقي أول ما يظهر على متجر بسعر مقروء.",
+        "أسعار موبايلات هونر في مصر، بأقل سعر على متجر مصري وتاريخ كل قراءة."),
+    "oppo": ("أوبو", ["oppo"],
+        "أوبو من أكتر الماركات اللي بتتدور في مصر، وبنغطيها هنا بنفس الطريقة: سعر من صفحة منتج على متجر مصري، "
+        "والمتجر والتاريخ جنب كل رقم.",
+        "أسعار موبايلات أوبو في مصر، A ورينو، بأقل سعر على متجر مصري وتاريخ كل قراءة."),
+}
+
+# (limit, slug, intro, description)
+BANDS = [
+    (10000, "mobiles-under-10000",
+     "أرخص فئة في السوق المصري. عدد الأجهزة اللي بنقدر نأكد سعرها تحت 10 آلاف قليل، "
+     "وعشان كده الصفحة قصيرة: كل جهاز هنا سعره متأكد من صفحة متجر، ومفيش جهاز بنحطه بالتخمين.",
+     "أرخص موبايلات مصر تحت 10,000 جنيه، كل جهاز بسعر متأكد من صفحة متجر وتاريخ قراءة."),
+    (20000, "mobiles-under-20000",
+     "الفئة اللي فيها أغلب المشترين: من 10 لـ20 ألف جنيه. هنا هتلاقي أجهزة 5G وبطاريات كبيرة "
+     "وكاميرات أحسن، وكل سعر من صفحة منتج على متجر مصري.",
+     "موبايلات مصر تحت 20,000 جنيه، بأقل سعر على متجر مصري وتاريخ كل قراءة."),
+    (30000, "mobiles-under-30000",
+     "من 20 لـ30 ألف بيبدأ الفلاجشيب الرخيص: معالجات أقوى وشاشات AMOLED أحسن. "
+     "الأسعار هنا أقل سعر لكل جهاز على متجر مصري، مش متوسط ولا تقدير.",
+     "موبايلات مصر تحت 30,000 جنيه، بأقل سعر على متجر مصري وتاريخ كل قراءة."),
+]
+
+CSS = """<style>
+.hub-tbl{width:100%;border-collapse:collapse}
+.hub-tbl th,.hub-tbl td{padding:9px 10px;text-align:right;border-bottom:1px solid rgba(255,255,255,.07);font-size:14px}
+.hub-tbl th{font-size:12.5px;color:var(--muted);font-weight:600;background:rgba(255,255,255,.03)}
+.hub-tbl .amt{font-weight:700;color:#7fd6a4;white-space:nowrap}
+.hub-tbl .m{font-weight:600}
+@media (max-width:640px){
+ .hub-tbl th,.hub-tbl td{padding:7px 6px;font-size:12.5px}
+ .hub-tbl th{font-size:11px}
+ .hub-tbl .st,.hub-tbl .dt{display:none}
+}
+.hub-links{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.hub-links a{display:inline-block;padding:7px 11px;border:1px solid var(--line);border-radius:9px;font-size:13px;color:var(--text)}
+</style>"""
+
+
+def dated(r):
+    ds = [o.get("date") for o in (r.get("offers") or []) if o.get("date")]
+    return max(ds) if ds else ""
+
+
+def page(slug, title, desc, h1, intro, rows, cross_title, cross):
+    tr = []
+    for price, s, r in rows:
+        bo = r.get("best_offer") or {}
+        store = bo.get("retailer") or ""
+        seller = bo.get("seller") or ""
+        who = store + (f" · {seller}" if seller and seller != store else "")
+        tr.append(f'<tr><td class="m"><a href="phone-{s}.html">{html.escape(clean(r["name"]))}</a></td>'
+                  f'<td class="amt">{money(price)} ج.م</td>'
+                  f'<td class="st">{html.escape(who)}</td>'
+                  f'<td class="dt">{html.escape(dated(r))}</td></tr>')
+    body = (f'<section class="hero"><h1>{html.escape(h1)}</h1><p>{html.escape(intro)}</p></section>'
+            f'<section class="page"><h2>الأجهزة والأسعار</h2>'
+            f'<p style="font-size:13.5px;color:var(--muted)">مرتب من الأرخص للأغلى. السعر أقل سعر لقيناه على متجر مصري يوم {html.escape(TODAY_AR)}.</p>'
+            f'<table class="hub-tbl"><thead><tr><th>الموبايل</th><th>أقل سعر</th>'
+            f'<th class="st">المتجر</th><th class="dt">آخر قراءة</th></tr></thead>'
+            f'<tbody>{"".join(tr)}</tbody></table>'
+            f'<p style="font-size:13px;color:var(--muted);margin-top:10px">السعر المعتمد هو اللي على صفحة المتجر وقت الشراء. '
+            f'كل جهاز في الجدول له صفحة فيها النسخة والتاريخ والمواصفات كاملة.</p></section>'
+            f'<section class="page"><h2>{html.escape(cross_title)}</h2>'
+            f'<ul class="hub-links">{"".join(cross)}</ul></section>')
+    head = HEAD.format(title=title, desc=desc, canon=public_url(slug + ".html"))
+    head = head.replace("</head>", CSS + "\n</head>", 1)
+    open(os.path.join(ROOT, slug + ".html"), "w", encoding="utf-8").write(fix_links(head + body + FOOT))
+
+
+def build():
+    d = json.load(open(os.path.join(ROOT, "data", "phones.json"), encoding="utf-8"))
+    priced = [(r["retailer_price"], s, r) for s, r in d.items() if r.get("retailer_price")]
+    made = []
+
+    band_links = "".join(
+        f'<li><a href="{slug}.html">تحت {money(lim)} جنيه</a></li>' for lim, slug, _i, _d in BANDS
+    ) + '<li><a href="compare-best-under-15000.html">تحت 15,000 جنيه (مقارنة كاملة)</a></li>'
+
+    for slug, (ar, brands, intro, desc) in BRANDS.items():
+        rows = sorted([x for x in priced if (x[2].get("brand") or "").lower() in brands])
+        if not rows:
+            print(f"skip {slug}: no priced model")
+            continue
+        page(f"brand-{slug}",
+             f"أسعار موبايلات {ar} في مصر ({MONTH}) | نصيحة تك",
+             desc,
+             f"أسعار موبايلات {ar} في مصر",
+             intro, rows,
+             "فئات سعرية",
+             [band_links] and [f'<li><a href="{s}.html">تحت {money(l)} جنيه</a></li>' for l, s, _i, _dd in BANDS]
+             + ['<li><a href="compare-best-under-15000.html">تحت 15,000 جنيه (مقارنة كاملة)</a></li>',
+                '<li><a href="index.html#phones">كل الموبايلات بأسعارها</a></li>'])
+        made.append(f"brand-{slug}")
+
+    brand_links = "".join(f'<li><a href="brand-{b}.html">{BRANDS[b][0]}</a></li>' for b in BRANDS
+                          if any((x[2].get("brand") or "").lower() in BRANDS[b][1] for x in priced))
+    for lim, slug, intro, desc in BANDS:
+        rows = sorted([x for x in priced if x[0] < lim])
+        if not rows:
+            print(f"skip {slug}: nothing under {lim}")
+            continue
+        page(slug,
+             f"موبايلات تحت {money(lim)} جنيه في مصر ({MONTH}) | نصيحة تك",
+             desc,
+             f"موبايلات تحت {money(lim)} جنيه في مصر",
+             intro, rows,
+             "شوف كمان",
+             [brand_links, '<li><a href="compare-best-under-15000.html">مقارنة تحت 15,000 جنيه</a></li>',
+              '<li><a href="offers.html">عروض المتاجر</a></li>'])
+        made.append(slug)
+    print("hubs built:", len(made), made)
+
+
+if __name__ == "__main__":
+    build()

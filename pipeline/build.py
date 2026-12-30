@@ -592,7 +592,7 @@ def page(slug, r):
         if _qr:
             o.append(_qr)
         o.append('<section class="page"><h2>شوف كمان</h2><ul><li><a href="compare-best-under-15000.html">أفضل موبايل تحت 15 ألف جنيه في مصر</a></li>'
-                 f'<li><a href="index.html#phones">كل الموبايلات بأسعارها</a></li>{sib}</ul></section>')
+                 f'<li><a href="index.html#phones">كل الموبايلات بأسعارها</a></li>{brand_link(r)}{sib}</ul></section>')
         o.append('<section class="page" id="comments"><h2>التعليقات</h2>'
                  '<div class="comments-section" dir="rtl"><div id="hakanai-connect"></div></div></section>')
         o.append('<script async src="https://connect.hakanai.io/embed.js" '
@@ -804,7 +804,7 @@ def page(slug, r):
              'فأي حكم على الأداء أو الكاميرا يبقى «على الورق».</p></section>')
     o.append(AD.format(slot="phone-mid"))
     o.append('<section class="page"><h2>شوف كمان</h2><ul><li><a href="compare-best-under-15000.html">أفضل موبايل تحت 15 ألف جنيه في مصر</a></li>'
-             f'<li><a href="index.html#phones">كل الموبايلات بأسعارها</a></li>{sib}</ul></section>')
+             f'<li><a href="index.html#phones">كل الموبايلات بأسعارها</a></li>{brand_link(r)}{sib}</ul></section>')
     o.append('<section class="page" id="comments"><h2>التعليقات</h2>'
              '<div class="comments-section" dir="rtl"><div id="hakanai-connect"></div></div></section>')
     o.append('<script async src="https://connect.hakanai.io/embed.js" '
@@ -881,6 +881,23 @@ def index(recs, extra=None):
     by_brand = {}
     for sl, r in all_rows:
         by_brand.setdefault(BRANDS.get(r.get("brand"), r.get("brand") or ""), []).append((sl, r))
+    hub_brands = "".join(
+        f'<li><a href="brand-{b}.html">{ar}</a></li>'
+        for b, (ar, brands, _i, _d) in {"samsung": ("سامسونج", ["samsung"], 0, 0),
+                                        "xiaomi": ("شاومي وريدمي", ["xiaomi", "redmi"], 0, 0),
+                                        "infinix": ("إنفينكس", ["infinix"], 0, 0),
+                                        "realme": ("ريلمي", ["realme"], 0, 0),
+                                        "tecno": ("تكنو", ["tecno"], 0, 0),
+                                        "honor": ("هونر", ["honor"], 0, 0),
+                                        "oppo": ("أوبو", ["oppo"], 0, 0)}.items()
+        if any((r.get("brand") or "").lower() in brands for _s, r in all_rows))
+    o.append('<section class="page" id="brands"><h2>أسعار الموبايلات حسب الماركة</h2>'
+             '<p style="font-size:13.5px;color:var(--muted)">صفحة لكل ماركة، فيها كل موديل بنقدر نأكد سعره.</p>'
+             f'<ul class="hub-links">{hub_brands}'
+             '<li><a href="mobiles-under-10000.html">تحت 10,000 جنيه</a></li>'
+             '<li><a href="compare-best-under-15000.html">تحت 15,000 جنيه</a></li>'
+             '<li><a href="mobiles-under-20000.html">تحت 20,000 جنيه</a></li>'
+             '<li><a href="mobiles-under-30000.html">تحت 30,000 جنيه</a></li></ul></section>')
     o.append('<section class="page" id="all-phones"><h2>كل الموبايلات</h2>'
              '<p style="font-size:13.5px;color:var(--muted)">كل صفحة موبايل على الموقع، بالاسم والمتجر. '
              'الموبايلات اللي المتاجر شالتها من عندها لسه موجودة هنا بآخر سعر شوفناه.</p>')
@@ -916,6 +933,23 @@ def fix_links(s):
     s = s.replace('href="components/index.html"', 'href="/components/"')
     s = re.sub(r'href="phone-([A-Za-z0-9\-]+)\.html"', r'href="/phone-\1"', s)
     return s
+
+BRAND_HUB = {"samsung": "brand-samsung", "xiaomi": "brand-xiaomi", "redmi": "brand-xiaomi",
+             "infinix": "brand-infinix", "realme": "brand-realme", "tecno": "brand-tecno",
+             "honor": "brand-honor", "oppo": "brand-oppo"}
+
+def brand_link(r):
+    """The hub page for this phone's brand, when one exists."""
+    hub = BRAND_HUB.get((r.get("brand") or "").lower())
+    if not hub:
+        return ""
+    import os as _os
+    if not _os.path.exists(_os.path.join(ROOT, hub + ".html")):
+        return ""
+    ar = {"samsung": "سامسونج", "xiaomi": "شاومي", "redmi": "ريدمي", "infinix": "إنفينكس",
+          "realme": "ريلمي", "tecno": "تكنو", "honor": "هونر", "oppo": "أوبو"}.get((r.get("brand") or "").lower(), "")
+    label = f"كل موبايلات {ar} بأسعارها" if ar else "كل موبايلات الماركة دي"
+    return f'<li><a href="{hub}.html">{html.escape(label)}</a></li>'
 
 def public_url(p):
     """The address the host actually serves. Cloudflare Pages redirects
