@@ -119,8 +119,8 @@ def build():
     made = []
 
     band_links = "".join(
-        f'<li><a href="{slug}.html">تحت {money(lim)} جنيه</a></li>' for lim, slug, _i, _d in BANDS
-    ) + '<li><a href="compare-best-under-15000.html">تحت 15,000 جنيه (مقارنة كاملة)</a></li>'
+        f'<li><a href="/{slug}">تحت {money(lim)} جنيه</a></li>' for lim, slug, _i, _d in BANDS
+    ) + '<li><a href="/compare-best-under-15000">تحت 15,000 جنيه (مقارنة كاملة)</a></li>'
 
     for slug, (ar, brands, intro, desc) in BRANDS.items():
         rows = sorted([x for x in priced if (x[2].get("brand") or "").lower() in brands])
@@ -133,12 +133,12 @@ def build():
              f"أسعار موبايلات {ar} في مصر",
              intro, rows,
              "فئات سعرية",
-             [band_links] and [f'<li><a href="{s}.html">تحت {money(l)} جنيه</a></li>' for l, s, _i, _dd in BANDS]
-             + ['<li><a href="compare-best-under-15000.html">تحت 15,000 جنيه (مقارنة كاملة)</a></li>',
-                '<li><a href="index.html#phones">كل الموبايلات بأسعارها</a></li>'])
+             [band_links] and [f'<li><a href="/{s}">تحت {money(l)} جنيه</a></li>' for l, s, _i, _dd in BANDS]
+             + ['<li><a href="/compare-best-under-15000">تحت 15,000 جنيه (مقارنة كاملة)</a></li>',
+                '<li><a href="/#phones">كل الموبايلات بأسعارها</a></li>'])
         made.append(f"brand-{slug}")
 
-    brand_links = "".join(f'<li><a href="brand-{b}.html">{BRANDS[b][0]}</a></li>' for b in BRANDS
+    brand_links = "".join(f'<li><a href="/brand-{b}">{BRANDS[b][0]}</a></li>' for b in BRANDS
                           if any((x[2].get("brand") or "").lower() in BRANDS[b][1] for x in priced))
     for lim, slug, intro, desc in BANDS:
         rows = sorted([x for x in priced if x[0] < lim])
@@ -151,8 +151,8 @@ def build():
              f"موبايلات تحت {money(lim)} جنيه في مصر",
              intro, rows,
              "شوف كمان",
-             [brand_links, '<li><a href="compare-best-under-15000.html">مقارنة تحت 15,000 جنيه</a></li>',
-              '<li><a href="offers.html">عروض المتاجر</a></li>'])
+             [brand_links, '<li><a href="/compare-best-under-15000">مقارنة تحت 15,000 جنيه</a></li>',
+              '<li><a href="/offers">عروض المتاجر</a></li>'])
         made.append(slug)
     print("hubs built:", len(made), made)
 

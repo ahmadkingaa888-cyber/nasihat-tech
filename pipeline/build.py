@@ -882,7 +882,7 @@ def index(recs, extra=None):
     for sl, r in all_rows:
         by_brand.setdefault(BRANDS.get(r.get("brand"), r.get("brand") or ""), []).append((sl, r))
     hub_brands = "".join(
-        f'<li><a href="brand-{b}.html">{ar}</a></li>'
+        f'<li><a href="/brand-{b}">{ar}</a></li>'
         for b, (ar, brands, _i, _d) in {"samsung": ("سامسونج", ["samsung"], 0, 0),
                                         "xiaomi": ("شاومي وريدمي", ["xiaomi", "redmi"], 0, 0),
                                         "infinix": ("إنفينكس", ["infinix"], 0, 0),
@@ -894,10 +894,10 @@ def index(recs, extra=None):
     o.append('<section class="page" id="brands"><h2>أسعار الموبايلات حسب الماركة</h2>'
              '<p style="font-size:13.5px;color:var(--muted)">صفحة لكل ماركة، فيها كل موديل بنقدر نأكد سعره.</p>'
              f'<ul class="hub-links">{hub_brands}'
-             '<li><a href="mobiles-under-10000.html">تحت 10,000 جنيه</a></li>'
+             '<li><a href="/mobiles-under-10000">تحت 10,000 جنيه</a></li>'
              '<li><a href="compare-best-under-15000.html">تحت 15,000 جنيه</a></li>'
-             '<li><a href="mobiles-under-20000.html">تحت 20,000 جنيه</a></li>'
-             '<li><a href="mobiles-under-30000.html">تحت 30,000 جنيه</a></li></ul></section>')
+             '<li><a href="/mobiles-under-20000">تحت 20,000 جنيه</a></li>'
+             '<li><a href="/mobiles-under-30000">تحت 30,000 جنيه</a></li></ul></section>')
     o.append('<section class="page" id="all-phones"><h2>كل الموبايلات</h2>'
              '<p style="font-size:13.5px;color:var(--muted)">كل صفحة موبايل على الموقع، بالاسم والمتجر. '
              'الموبايلات اللي المتاجر شالتها من عندها لسه موجودة هنا بآخر سعر شوفناه.</p>')
@@ -949,7 +949,7 @@ def brand_link(r):
     ar = {"samsung": "سامسونج", "xiaomi": "شاومي", "redmi": "ريدمي", "infinix": "إنفينكس",
           "realme": "ريلمي", "tecno": "تكنو", "honor": "هونر", "oppo": "أوبو"}.get((r.get("brand") or "").lower(), "")
     label = f"كل موبايلات {ar} بأسعارها" if ar else "كل موبايلات الماركة دي"
-    return f'<li><a href="{hub}.html">{html.escape(label)}</a></li>'
+    return f'<li><a href="/{hub}">{html.escape(label)}</a></li>'
 
 def public_url(p):
     """The address the host actually serves. Cloudflare Pages redirects
