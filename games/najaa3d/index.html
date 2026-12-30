@@ -772,7 +772,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1205';
+var BUILD = 'nj3-2026-12-30-1215';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -5347,6 +5347,9 @@ function hutLoad() {
     if (!raw) return false;
     var s = JSON.parse(raw);
     if (!s || s.v !== 1) return false;
+    /* the zone was written to the save but never read back, so a continued run always
+       started again at the first level */
+    if (s.zone) G.zone = Math.max(0, Math.min(ZONES.length - 1, s.zone | 0));
     G.day = s.day || 1; G.wood = s.wood || 0; G.stone = s.stone || 0; G.meat = s.meat || 0;
     G.kills = s.kills || 0; G.gathered = s.gathered || 0;
     if (s.crafted) G.crafted = s.crafted;
