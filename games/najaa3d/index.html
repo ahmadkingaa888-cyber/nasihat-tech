@@ -775,7 +775,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1235';
+var BUILD = 'nj3-2026-12-30-1245';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -3460,6 +3460,9 @@ function startRun(resume) {
   G.day = 1; G.zone = 0; G.zoneNights = 0; G.zoneCleared = false; G.notesRead = [];
   G.wood = 0; G.stone = 0; G.kills = 0; G.gathered = 0; G.meat = 0;
   G.crafted = { pickaxe: false, sword: false, campfire: false };
+  /* one thing the player keeps for good: reach level three once and every new run starts
+     with the pickaxe already made */
+  if (REC.best >= 3) G.crafted.pickaxe = true;
   G.inv = { axe: 1, sword: 0, spear: 0, bow: 0 };
   G.store = { wood: 0, stone: 0, meat: 0 };
   G.built = [];
