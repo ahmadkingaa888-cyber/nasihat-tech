@@ -796,8 +796,8 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1520';
-var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
+var BUILD = 'nj3-2026-12-30-1545';
+var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
   var _o = JSON.parse(localStorage.getItem('najaa_opt') || '{}');
@@ -1133,6 +1133,7 @@ var TX = {
     bannerNight: 'الليل جه... الوحوش جاية',
     bannerDawn: 'الفجر طلع',
     transNext: 'المرحلة الجاية…',
+    autoQuality: 'قللت الجودة عشان اللعبة تبقى أسرع — تقدر تغيّرها من ⚙',
     bannerLevel: 'المرحلة %1: %2',
     bannerLevelRestart: 'المرحلة %1 من الأول',
     bannerNoteHint: 'دور على ورقة في المنطقة',
@@ -1207,6 +1208,7 @@ var TX = {
     bannerNight: 'Night falls... they are coming',
     bannerDawn: 'Dawn breaks',
     transNext: 'Next level…',
+    autoQuality: 'Quality lowered so the game runs faster - change it in ⚙',
     bannerLevel: 'Level %1: %2',
     bannerLevelRestart: 'Level %1, again',
     bannerNoteHint: 'Find the note in this area',
@@ -5871,7 +5873,7 @@ function init() {
   requestAnimationFrame(loop);
 }
 
-var lastT = 0, fpsAcc = 0, fpsN = 0, fpsHinted = false;
+var lastT = 0, fpsAcc = 0, fpsN = 0, fpsHinted = false, perfT = 0, perfFrames = 0, perfDone = false;
 function loop(ts) {
   if (!lastT) lastT = ts;
   if ((OPT.qv | 0) === 0 && ts - lastT < 32) { requestAnimationFrame(loop); return; }
@@ -5884,9 +5886,17 @@ function loop(ts) {
     fpsAcc += dt; fpsN++;
     if (fpsAcc >= 1.0) {
       var _fps = fpsN / fpsAcc; fpsAcc = 0; fpsN = 0;
-      if (_fps < 24 && !fpsHinted && (OPT.qv | 0) >= 2 && G.time > 3) {
-        fpsHinted = true;
-        showBanner('اللعبة بتتقل؟ خفف الجودة من الإعدادات', 3.6, 'pickup');
+      /* the first ten seconds of a run decide whether this phone can carry the preset:
+         below 24fps the game steps down to the light preset once and says so */
+      if (!perfDone && (OPT.qv | 0) > 0) {
+        perfT += 1.0; perfFrames += Math.round(_fps);
+        if (perfT >= 10) {
+          perfDone = true;
+          if (perfFrames / perfT < 24) {
+            OPT.qv = 0; OPT.q = 0; saveOpt(); applyOpt();
+            showBanner(t('autoQuality'), 4.0, 'pickup');
+          }
+        }
       }
     }
   }
