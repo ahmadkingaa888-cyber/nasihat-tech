@@ -787,7 +787,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1355';
+var BUILD = 'nj3-2026-12-30-1405';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -5181,11 +5181,12 @@ function drawSoftQuad(x, y, z, size, col, alpha, flat, yaw) {
 var HUT = { x: -5.6, z: 10.2, hw: 2.06, hd: 1.77, doorW: 0.55, wallH: 2.0,
             roof: { hw: 2.4, hd: 2.29, y0: 3.02, y1: 4.30 } };
 
-function hutExists() { return G.zone === 0 && !!G.hut; }
+/* the hut travels with the run: the store and the bed are the point of it, and the
+   nights are spent in every zone, not just the first one */
+function hutExists() { return !!G.hut; }
 
 function buildHut() {
   G.hut = null;
-  if (G.zone !== 0) return;
   var h = { x: HUT.x, z: HUT.z, hw: HUT.hw, hd: HUT.hd };
   h.chest = { x: HUT.x + 1.15, z: HUT.z + 0.8, label: 'hutChest' };
   h.bed = { x: HUT.x - 1.15, z: HUT.z + 0.75, label: 'hutBed' };
@@ -5225,7 +5226,6 @@ function buildHut() {
    one draw call per material instead of one per log */
 function addHutGeometry(B, BR) {
   var roofMode = false;
-  if (G.zone !== 0) return;
   var S = shapes();
   var h = { x: HUT.x, z: HUT.z, hw: HUT.hw, hd: HUT.hd };
   var y0 = groundAt(h.x, h.z);
