@@ -775,7 +775,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1255';
+var BUILD = 'nj3-2026-12-30-1305';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -2708,7 +2708,7 @@ var LANG = 'ar';
 try { if (localStorage.getItem('najaa_lang') !== 'ar') localStorage.setItem('najaa_lang', 'ar'); } catch (e) { }
 TX.ar.build = 'ابني'; TX.en.build = 'Build';
 TX.ar.cont = 'كمّل'; TX.en.cont = 'Continue';
-TX.ar.recLine = 'أحسن مرحلة %1 · %2 ليلة · متت %3 مرة'; TX.en.recLine = 'Best level %1 · %2 nights · %3 deaths';
+TX.ar.recLine = 'أحسن مرحلة %1 · %2 %3 · متت %4 %5'; TX.en.recLine = 'Best level %1 · %2 %3 · %4 %5';
 TX.ar.recPerk = ' · معاك معول'; TX.en.recPerk = ' · pickaxe kept';
 TX.ar.startFresh = 'ابدأ من الأول'; TX.en.startFresh = 'Start over';
 TX.ar.menuRepair = 'صلّح السور'; TX.en.menuRepair = 'Repair walls';
@@ -3434,9 +3434,17 @@ function recLoad() {
 function recSave() {
   try { localStorage.setItem('najaa_rec', JSON.stringify(REC)); } catch (e) { }
 }
+/* Arabic counts: one and two take the singular, three to ten the plural, eleven and up go
+   back to the singular */
+function pluralWord(n, few, one) {
+  var m = n % 100;
+  return (m >= 3 && m <= 10) ? few : one;
+}
 function recLine() {
   if (!REC.best && !REC.nights && !REC.deaths) return '';
-  var line = t('recLine', REC.best, REC.nights, REC.deaths);
+  var nl = (LANG === 'en') ? (REC.nights === 1 ? 'night' : 'nights') : pluralWord(REC.nights, 'ليالي', 'ليلة');
+  var dl = (LANG === 'en') ? (REC.deaths === 1 ? 'death' : 'deaths') : pluralWord(REC.deaths, 'مرات', 'مرة');
+  var line = t('recLine', REC.best, REC.nights, nl, REC.deaths, dl);
   /* the one unlock is part of the record: the player can see it is his for good */
   if (REC.best >= 3) line += t('recPerk');
   return line;
@@ -5628,7 +5636,9 @@ function uiModalOpen() {
 }
 
 function setHudVisible(on) {
-  var els = ['hud', 'stickZone', 'attackBtn', 'weaponBtn', 'craftBtn', 'buildBtn', 'musicBtn', 'gearBtn', 'bossBar', 'useBtn'];
+  /* the chips row, the level line and the compass sit outside #hud, so they stayed drawn
+     behind the death screen and read as a broken screen */
+  var els = ['hud', 'chips', 'zoneLine', 'compass', 'stickZone', 'attackBtn', 'weaponBtn', 'craftBtn', 'buildBtn', 'musicBtn', 'gearBtn', 'bossBar', 'useBtn'];
   var mp = document.getElementById('menuPanel'); if (mp) mp.classList.add('hidden');
   els.forEach(function (id) {
     var e = document.getElementById(id);
