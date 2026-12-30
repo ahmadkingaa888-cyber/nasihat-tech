@@ -806,7 +806,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1640';
+var BUILD = 'nj3-2026-12-30-1650';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -2862,7 +2862,7 @@ var RECIPES = [
     desc: { ar: 'يكسر حجر أسرع', en: 'Breaks stone faster' },
     svg: '<svg width="34" height="34" viewBox="0 0 32 32"><rect x="14" y="8" width="4" height="20" rx="1.5" fill="#8a5a2b"/><path d="M5 13 Q16 3 27 13" stroke="#d3dbe3" stroke-width="4.5" fill="none" stroke-linecap="round"/></svg>' },
   { id: 'sword', cost: { wood: 6, stone: 4 },
-    desc: { ar: 'سيف حديد — ضرر عالي', en: 'An iron sword — high damage' },
+    desc: { ar: 'ضرر أعلى من الفأس', en: 'Hits harder than the axe' },
     svg: '<svg width="34" height="34" viewBox="0 0 32 32"><rect x="14" y="3" width="4" height="19" rx="1" fill="#e6ecf2"/><rect x="9" y="21" width="14" height="3.5" rx="1.5" fill="#d8b25a"/><rect x="14" y="24" width="4" height="6" rx="1.5" fill="#7a5330"/></svg>' },
   { id: 'campfire', cost: { wood: 8, stone: 5 },
     desc: { ar: 'تشفيك في الليل', en: 'Heals you at night' },
@@ -2870,9 +2870,16 @@ var RECIPES = [
 ];
 var RNAME = {
   pickaxe: { ar: 'معول', en: 'Pickaxe' },
-  sword: { ar: 'سيف', en: 'Sword' },
+  sword: { ar: 'سيف صدئ', en: 'Rusty Sword' },
   campfire: { ar: 'نار', en: 'Campfire' }
 };
+/* the recipe row has to name the exact thing you get: a weapon's first-tier name is
+   the same string the weapon list shows, so the two can never drift apart */
+function recipeName(id) {
+  var w = WEAPONS[id];
+  if (w && w.names) return w.names[LANG][0];
+  return RNAME[id][LANG];
+}
 function canAfford(r) {
   return G.wood >= (r.cost.wood || 0) && G.stone >= (r.cost.stone || 0);
 }
@@ -2889,7 +2896,7 @@ function buildRecipes() {
     if (r.cost.stone) costTxt.push(r.cost.stone + ' ' + (LANG === 'en' ? 'stone' : 'حجر'));
     row.innerHTML =
       '<div class="ricon">' + r.svg + '</div>' +
-      '<div class="rinfo"><b>' + RNAME[r.id][LANG] + '</b><span data-cost>' + costTxt.join(' + ') + ' · ' + r.desc[LANG] + '</span></div>' +
+      '<div class="rinfo"><b>' + recipeName(r.id) + '</b><span data-cost>' + costTxt.join(' + ') + ' · ' + r.desc[LANG] + '</span></div>' +
       '<button class="rbtn" data-craft="' + r.id + '">' + t('doCraft') + '</button>';
     host.appendChild(row);
   });
@@ -3830,6 +3837,9 @@ function startWave() {
   var n = Math.min(2 + Math.floor(G.zone * 0.8), 8);
   for (var i = 0; i < n; i++) spawnEnemy();
   showBanner(t('bannerNight'), 2.4);
+  /* the caption already says the night came: the teaching line waits it out so the
+     player is never told the same thing twice at once */
+  G.nightBannerT = G.time + 2.8;
   beep(90, 0.5, 'sawtooth', 0.05, 55);
 }
 
@@ -5241,7 +5251,7 @@ function tickHints() {
     TAUGHT.arrow = 1; taughtSave(); showHintLine(t('hintArrow'), 4);
     return;
   }
-  if (!TAUGHT.night && G.phase === 'night') {
+  if (!TAUGHT.night && G.phase === 'night' && G.time > (G.nightBannerT || 0)) {
     TAUGHT.night = 1; taughtSave(); showHintLine(t('hintNight'), 4);
   }
 }
