@@ -806,7 +806,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1700';
+var BUILD = 'nj3-2026-12-30-1710';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -1623,6 +1623,7 @@ function spawnBoss() {
   var p = G.player;
   var e = spawnEnemy('boss', clamp(p.x + (p.x < 0 ? 8 : -8), -CFG.ax + 2, CFG.ax - 2), clamp(p.z - 4, -CFG.az + 2, CFG.az - 2));
   G.boss = e; G.bossSpawned = true;
+  G.nightT = 0;   /* the ending's clock measures the fight, not the whole night */
   showBossBar();
   showBanner(t('bannerBoss'), 2.4);
   beep(70, 0.8, 'sawtooth', 0.06, 42);
@@ -4303,8 +4304,13 @@ function update(dt) {
   G.nightMix = (G.nightMix || 0) + (((G.phase === 'night') ? 1 : 0) - (G.nightMix || 0)) * Math.min(1, dt * 0.7);
   tickPhase(dt);
   if (G.zone === ZONES.length - 1 && G.phase === 'night' && !G.cutStarted) {
+    /* the father's sacrifice is the story, so the cinematic always comes - but the boss
+       gets a real fight first. it ends the moment the boss is nearly down (25% of its
+       health) or thirty seconds into the fight, whichever comes first; nightT restarts
+       when the boss spawns, so it counts the fight and not the night. */
     G.nightT += dt;
-    if (G.nightT > 6) startCut();
+    var bossLow = G.boss && G.boss.maxhp > 0 && G.boss.hp <= G.boss.maxhp * 0.25;
+    if (bossLow || G.nightT > 30) startCut();
   } else if (G.phase !== 'night') G.nightT = 0;
   if (!G.zoneCleared && zoneReady()) clearZone();
   if (G.portal) tickPortal(dt);
