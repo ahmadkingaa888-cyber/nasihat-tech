@@ -402,6 +402,14 @@ META = {
    blurb='القلم اللي مش بيكتب أو مش بيتشحن.'),
  'charger-adapter': dict(en='ADAPTER', code='ADAPTER', names='محول الطاقة الشاحن charger adapter',
    blurb='مكثف منتفخ وكابل مقطوع، والشاحن بيسخن.'),
+ 'laptop-battery': dict(en='BAT PACK', code='BAT1', names='بطارية اللابتوب laptop battery',
+   blurb='مش بتشحن، ووقت قصير، وانتفاخ.'),
+ 'laptop-display': dict(en='LCD', code='LCD', names='شاشة اللابتوب laptop display',
+   blurb='شاشة سودة والجهاز شغال، والإضاءة.'),
+ 'edp-cable': dict(en='eDP CABLE', code='EDP', names='كابل الشاشة edp cable',
+   blurb='صورة بتقطع مع حركة الشاشة.'),
+ 'usb-port': dict(en='USB PORT', code='J · USB', names='منفذ usb لابتوب',
+   blurb='الفلاشة مش بتتعرف والمنفذ بيهز.'),
 }
 
 RELATED = {
@@ -1012,6 +1020,22 @@ RELATED = {
                      ('charging-ic', 'لو الشاحن بيغذي جهاز تاني طبيعي.'),
                      ('capacitor-electrolytic', 'المكثفات هي أشهر عطل في الشاحن.'),
                      ('fuse', 'أول حاجة تتشيك في الشاحن.')],
+ 'laptop-battery': [('battery', 'بطارية الموبايل، نفس الفكرة بحجم مختلف.'),
+                    ('battery-protection-ic', 'دايرة الحماية جوه الباك.'),
+                    ('charger-adapter', 'شاحن ضعيف بيدي نفس العَرَض.'),
+                    ('dc-jack', 'لو الجهد مش واصل للبوردة.')],
+ 'laptop-display': [('edp-cable', 'أرخص حاجة تتغير الأول.'),
+                    ('hinge', 'بتقطع الكابل مع الوقت.'),
+                    ('display', 'شاشة الموبايل، ونفس منهج الفصل بين البانل والكابل.'),
+                    ('backlight-ic', 'لو الصورة موجودة والضوء ناقص.')],
+ 'edp-cable': [('laptop-display', 'البانل نفسه، وبيتغير بعد الكابل.'),
+               ('hinge', 'سبب الشرخ في معظم الحالات.'),
+               ('display-flex', 'نفس الفكرة في الموبايل.'),
+               ('display-connector', 'المشط اللي الكابل بيدخل فيه.')],
+ 'usb-port': [('esd-array', 'بتحمي خطوط المنفذ.'),
+              ('dc-jack', 'منفذ تاني بوظيفة تغذية.'),
+              ('usb-switch', 'بيوجّه الخطوط جوه الجهاز.'),
+              ('connector', 'نفس فكرة المنافذ.')],
 }
 
 
@@ -1083,6 +1107,7 @@ PACK_SLUG = {
     'cmos-battery': 'p16', 'ram-slot': 'p18',
     'smartwatch-battery': 'p24', 'stylus': 'p30', 'charger-adapter': 'p03',
     'liquid-damage-indicator': 'p17',
+    'laptop-battery': 'p16', 'laptop-display': 'p12', 'edp-cable': 'p06', 'usb-port': 'p13',
 }
 
 
