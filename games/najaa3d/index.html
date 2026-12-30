@@ -796,7 +796,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1505';
+var BUILD = 'nj3-2026-12-30-1520';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -2347,7 +2347,7 @@ function buildRegionWorld() {
   }
   var i, p, n;
   var K = (CFG.ax * CFG.az) / (12.2 * 12.2);
-  var QK = ((OPT.qv | 0) >= 2) ? 1 : 0.6;   /* medium/light dress the map thinner */
+  var QK = ((OPT.qv | 0) >= 2) ? 1 : (((OPT.qv | 0) === 0) ? 0.38 : 0.6);   /* medium/light dress the map thinner */
   var treeN = Math.round(((R.id === 'forest') ? 15 : (R.id === 'snow' ? 12 : (R.id === 'swamp' ? 10 : 9))) * Math.min(2.6, K));
   for (n = 0; n < treeN; n++) {
     p = freeSpot(3.1); if (!p) continue;
@@ -4380,7 +4380,9 @@ function shadowProxy(x, y, z, r, h) {
   gl.drawElements(gl.TRIANGLES, S.cyl8.count, gl.UNSIGNED_SHORT, 0);
 }
 function shadowPass() {
-  if (!shadow.ok) return;
+  /* the light preset turns shadows off in the shader, but the depth pass still ran every
+     frame: on a weak phone that was the whole shadow map for nothing */
+  if (!shadow.ok || !OPT.q) return;
   gl.bindFramebuffer(gl.FRAMEBUFFER, shadow.fbo);
   gl.viewport(0, 0, shadow.size, shadow.size);
   gl.clearColor(1, 1, 1, 1);
@@ -5171,6 +5173,7 @@ function drawOverlay() {
 /* soft radial quad (alpha-blended), used for the lantern's light on the ground */
 /* additive glow: the cheap stand-in for a bloom pass, used only on the lantern and the target ring */
 function drawGlowAdd(x, y, z, size, col, alpha, vertical) {
+  if ((OPT.qv | 0) === 0) return;   /* additive glows are fill-rate, the light preset drops them */
   gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE); gl.depthMask(false);
   var m = m4model(x, y, z, vertical ? Math.atan2(G.cam.x - x, G.cam.z - z) : 0, size, size, 1);
   if (!vertical) m = m4mul(m, m4rx(-1.5708));
