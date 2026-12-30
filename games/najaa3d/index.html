@@ -771,7 +771,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-0935';
+var BUILD = 'nj3-2026-12-30-0945';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -2627,6 +2627,20 @@ function digBlock() { return false; }
 var WALL_HP = 100;
 function wallHp(w) { return (w.hp === undefined) ? WALL_HP : w.hp; }
 function wallMax(w) { return w.maxhp || WALL_HP; }
+/* the piece a mob is pressed against, looking towards the player: a mob that cannot get past
+   it should stop and break it instead of sliding around the end of the wall */
+function wallBlocking(e, p) {
+  var b = G.built || [], px = p.x - e.x, pz = p.z - e.z;
+  var pd = Math.sqrt(px * px + pz * pz) || 1;
+  for (var i = 0; i < b.length; i++) {
+    if (b[i].zone !== G.zone) continue;
+    var dx = b[i].x - e.x, dz = b[i].z - e.z;
+    var d = Math.sqrt(dx * dx + dz * dz) || 1;
+    if (d > 1.95) continue;
+    if ((dx * px + dz * pz) / (d * pd) > 0.3) return b[i];
+  }
+  return null;
+}
 function wallInReach(e) {
   var b = G.built || [], best = null, bd = 1e9;
   for (var i = 0; i < b.length; i++) {
@@ -4052,12 +4066,17 @@ function update(dt) {
       if (e.fireCd <= 0 && de < 14) { e.fireCd = 2.4 - Math.min(1, G.zone * 0.09); enemyBolt(e); e.atkT = 0.2; }
     } else {
       var touch = e.r + CFG.playerR + 0.15;
-      if (de > touch) {
+      var blockedBy = wallBlocking(e, p);
+      if (blockedBy) {
+        /* it cannot walk through the wall, so it stands there and breaks it down */
+        e.wallTarget = blockedBy;
+      } else if (de > touch) {
         var s2 = e.speed * (e.knock > 0 ? 0.35 : 1);
         e.x += (p.x - e.x) / de * s2 * dt; e.z += (p.z - e.z) / de * s2 * dt;
-      } else {
-        /* a melee hit now has a visible wind-up first, so a hit the player
-           never saw coming is not possible: the red ring is the warning */
+      }
+      /* the wind-up runs both when it is on the player and when it is stuck on a wall,
+         so a mob behind a fence keeps chipping at it */
+      if (de <= touch || blockedBy) {
         e.cd -= dt;
         if (e.cd <= 0 && !(e.windT > 0)) {
           e.cd = e.type === 'brute' ? 1.7 : (e.type === 'boss' ? 1.4 : 1.15);
@@ -4072,7 +4091,7 @@ function update(dt) {
             e.atkT = 0.26;
           } else {
             /* the player is out of reach, so the thing standing in the way takes the hit */
-            var wl = wallInReach(e);
+            var wl = (e.wallTarget && G.built.indexOf(e.wallTarget) >= 0) ? e.wallTarget : wallInReach(e);
             if (wl) { hitWall(wl, Math.round(e.dmg)); e.atkT = 0.26; }
           }
         }
