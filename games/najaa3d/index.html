@@ -239,6 +239,7 @@ body.lh #attackBtn{right:auto;left:30px}
 .linkbtn{background:none;border:none;color:#9d978a;font-family:inherit;font-size:14px;
   text-decoration:underline;padding:6px 10px}
 .screen small{font-size:13px;color:#9d978a;max-width:320px;line-height:1.7}
+.recline{font-size:13px;color:#b9b2a0;font-weight:700;line-height:1.6;letter-spacing:.2px}
 .score{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:4px 0}
 .score div{background:#ffffff10;border:1px solid #ffffff1a;border-radius:14px;
   padding:10px 16px;min-width:96px}
@@ -456,6 +457,7 @@ body.lowhp #hpFill{animation:hpLowPulse .8s ease-in-out infinite}
   <p id="titleP">أخوك دخل الغابة ومخرجش.<br>عشر مراحل، كل مرحلة أصعب من اللي قبلها.<br>اقطع خشب، اصنع سلاحك، وعدّي الليل... واقرا اللي تلاقيه.</p>
   <button class="big" id="startBtn">ابدأ</button>
   <button class="linkbtn" id="startFresh" style="display:none">ابدأ من الأول</button>
+  <div id="titleRec" class="recline" style="display:none"></div>
   <small id="titleSmall">اسحب على شمال الشاشة عشان تمشي<br>دوس على الزرار الأحمر عشان تضرب</small>
 </div>
 
@@ -467,6 +469,7 @@ body.lowhp #hpFill{animation:hpLowPulse .8s ease-in-out infinite}
     <div><b id="sKills">0</b><span id="sKillsL">وحش قتلتهم</span></div>
     <div><b id="sRes">0</b><span id="sResL">موارد جمعتها</span></div>
   </div>
+  <div id="deadRec" class="recline" style="display:none"></div>
   <button class="big" id="retryBtn">المرحلة من الأول</button>
   <button class="linkbtn" id="restartBtn">أو ابدأ اللعبة كلها من الأول</button>
 </div>
@@ -772,7 +775,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1215';
+var BUILD = 'nj3-2026-12-30-1235';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -2705,6 +2708,7 @@ var LANG = 'ar';
 try { if (localStorage.getItem('najaa_lang') !== 'ar') localStorage.setItem('najaa_lang', 'ar'); } catch (e) { }
 TX.ar.build = 'ابني'; TX.en.build = 'Build';
 TX.ar.cont = 'كمّل'; TX.en.cont = 'Continue';
+TX.ar.recLine = 'أحسن مرحلة %1 · %2 ليلة · متت %3 مرة'; TX.en.recLine = 'Best level %1 · %2 nights · %3 deaths';
 TX.ar.startFresh = 'ابدأ من الأول'; TX.en.startFresh = 'Start over';
 TX.ar.menuRepair = 'صلّح السور'; TX.en.menuRepair = 'Repair walls';
 TX.ar.wallBroken = 'السور اتكسر'; TX.en.wallBroken = 'A wall piece broke';
@@ -3129,6 +3133,7 @@ function applyLang(save) {
   document.getElementById('startBtn').textContent = hasSave ? t('cont') : t('start');
   var sfr = document.getElementById('startFresh');
   if (sfr) { sfr.textContent = t('startFresh'); sfr.style.display = hasSave ? '' : 'none'; }
+  if (typeof refreshRec === 'function') refreshRec();
   document.getElementById('titleSmall').innerHTML = t('titleSmall');
   document.getElementById('deadTitle').textContent = t('deadTitle');
   document.getElementById('deadLine').textContent = t('deadLine');
@@ -3416,6 +3421,29 @@ function showBanner(txt, secs, cls) {
   G.banner.until = performance.now() + G.banner.t * 1000;
 }
 
+/* the record a player carries between runs: the best level, the nights survived and the
+   number of deaths. it lives outside najaa_hut, so "start over" does not erase it */
+var REC = { best: 0, nights: 0, deaths: 0 };
+function recLoad() {
+  try {
+    var r = JSON.parse(localStorage.getItem('najaa_rec') || 'null');
+    if (r) { REC.best = r.best | 0; REC.nights = r.nights | 0; REC.deaths = r.deaths | 0; }
+  } catch (e) { }
+}
+function recSave() {
+  try { localStorage.setItem('najaa_rec', JSON.stringify(REC)); } catch (e) { }
+}
+function recLine() {
+  if (!REC.best && !REC.nights && !REC.deaths) return '';
+  return t('recLine', REC.best, REC.nights, REC.deaths);
+}
+function refreshRec() {
+  var line = recLine();
+  ['titleRec', 'deadRec'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) { el.textContent = line; el.style.display = line ? '' : 'none'; }
+  });
+}
 function hutHasSave() {
   try { return !!localStorage.getItem('najaa_hut'); } catch (e) { return false; }
 }
@@ -3743,6 +3771,7 @@ function tickPhase(dt) {
     startWave();
   } else {
     G.phase = 'day'; G.phaseT = CFG.dayLen; G.day++; G.zoneNights++;
+    REC.nights++; recSave(); refreshRec();
     for (var i = 0; i < G.enemies.length; i++) if (!G.enemies[i].dead) spark(G.enemies[i].x, 1, G.enemies[i].z, '#ffcf8a', 10);
     G.enemies = []; G.shots = [];
     if (G.boss) { G.boss = null; hideBossBar(); }
@@ -4213,6 +4242,7 @@ function update(dt) {
 
 function die() {
   G.state = 'dead'; G.paused = false; resetStick(); G.shots = []; hideVoice();
+  REC.deaths++; REC.best = Math.max(REC.best, levelNo()); recSave(); refreshRec();
   beep(120, 0.6, 'sawtooth', 0.07, 45);
   document.getElementById('sDays').textContent = G.day;
   document.getElementById('sKills').textContent = G.kills;
@@ -5555,6 +5585,7 @@ function goThroughPortal() {
 
 function nextZone() {
   G.zone++; G.zoneNights = 0; G.zoneCleared = false;
+  REC.best = Math.max(REC.best, G.zone + 1); recSave(); refreshRec();
   G.enemies = []; G.shots = []; G.paused = false;
   document.getElementById('zoneScreen').classList.add('hidden');
   G.player.x = 0; G.player.z = 7;
@@ -5694,6 +5725,7 @@ function init() {
   window.addEventListener('resize', function () { resize(); });
   window.addEventListener('orientationchange', function () { setTimeout(resize, 200); });
 
+  recLoad(); refreshRec();
   document.getElementById('startBtn').addEventListener('click', function () { startMusic(); startRun(true); });
   var sfb = document.getElementById('startFresh');
   if (sfb) sfb.addEventListener('click', function () { startMusic(); startRun(false); });
