@@ -771,7 +771,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-0845';
+var BUILD = 'nj3-2026-12-30-0905';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -2461,6 +2461,7 @@ function buildRegionWorld() {
   /* player-built pieces */
   for (i = 0; i < G.built.length; i++) {
     var bp = G.built[i];
+    if (bp.zone !== G.zone) continue;
     addWallSeg(B, S, R, bp.x, bp.z, bp.y, bp.ry, 1.5, 1.1, bp.mat);
   }
   /* edge treeline: a taller ring at the rim of the play area, so the horizon haze sits
@@ -2547,6 +2548,16 @@ function resolveSolids(p) {
 function buildWorld() {
   buildRegionWorld();
   if (typeof buildHut === 'function') buildHut();
+  builtProps();
+}
+/* what the player built is a real wall: the player cannot walk through it and neither can a
+   mob, otherwise the whole build button is decoration */
+function builtProps() {
+  var b = G.built || [];
+  for (var i = 0; i < b.length; i++) {
+    if (b[i].zone !== G.zone) continue;
+    G.props.push({ x: b[i].x, z: b[i].z, r: 0.72, built: 1 });
+  }
 }
 
 /* ---------- gathering + building ---------- */
@@ -2561,13 +2572,28 @@ function buildMat() {
 function placeBlock() {
   var p = G.player;
   if (!p || G.state !== 'playing' || G.paused) return false;
-  var m = buildMat();
-  if (!m) { showBanner(t('noBlocks'), 1.4); return false; }
   var bx2 = p.x + Math.cos(p.face) * 1.9, bz2 = p.z + Math.sin(p.face) * 1.9;
   if (Math.abs(bx2) > 11.5 || Math.abs(bz2) > 11.5) return false;
-  for (var i = 0; i < G.built.length; i++) if (dist2(bx2, bz2, G.built[i].x, G.built[i].z) < 1.0) return false;
+  /* the same button takes a piece back and gives the material back: nothing else can remove
+     one, and without it a wall built across the hut door locks the player in for good */
+  var i;
+  for (i = 0; i < G.built.length; i++) {
+    var bp0 = G.built[i];
+    if (bp0.zone !== G.zone) continue;
+    if (dist2(bx2, bz2, bp0.x, bp0.z) < 1.0) {
+      G.built.splice(i, 1);
+      if (bp0.mat === 'stone') G.stone++; else G.wood++;
+      buildWorld();
+      spark(bp0.x, groundAt(bp0.x, bp0.z) + 0.5, bp0.z, '#c8b48a', 6);
+      beep(250, 0.07, 'triangle', 0.035, 320);
+      refreshRecipes(); refreshHUD(true);
+      return true;
+    }
+  }
+  var m = buildMat();
+  if (!m) { showBanner(t('noBlocks'), 1.4); return false; }
   if (m.mat === 'stone') G.stone--; else G.wood--;
-  G.built.push({ x: bx2, z: bz2, y: groundAt(bx2, bz2), ry: p.face + Math.PI / 2, mat: m.mat });
+  G.built.push({ x: bx2, z: bz2, y: groundAt(bx2, bz2), ry: p.face + Math.PI / 2, mat: m.mat, zone: G.zone });
   buildWorld();
   spark(bx2, groundAt(bx2, bz2) + 0.6, bz2, '#c8b48a', 6);
   beep(340, 0.07, 'triangle', 0.04, 460);
@@ -3289,6 +3315,7 @@ function startRun() {
   G.crafted = { pickaxe: false, sword: false, campfire: false };
   G.inv = { axe: 1, sword: 0, spear: 0, bow: 0 };
   G.store = { wood: 0, stone: 0, meat: 0 };
+  G.built = [];
   try { localStorage.removeItem('najaa_hut'); } catch (e) { }
   G.equipped = 'axe';
   G.campfire = null;
@@ -3964,7 +3991,7 @@ function update(dt) {
       }
       for (var pp2 = 0; pp2 < G.props.length; pp2++) {
         var pobj = G.props[pp2];
-        if (pobj.r < 0.8) continue;
+        if (pobj.r < 0.8 && !pobj.built) continue;
         var pd2 = dist2(e.x, e.z, pobj.x, pobj.z), pmin2 = pobj.r + e.r * 0.7;
         if (pd2 < pmin2 && pd2 > 0.001) { e.x += (e.x - pobj.x) / pd2 * (pmin2 - pd2); e.z += (e.z - pobj.z) / pd2 * (pmin2 - pd2); }
       }
@@ -5153,7 +5180,7 @@ function hutSave() {
     localStorage.setItem('najaa_hut', JSON.stringify({
       v: 1, zone: G.zone, day: G.day, wood: G.wood, stone: G.stone, meat: G.meat,
       kills: G.kills, gathered: G.gathered, crafted: G.crafted, inv: G.inv,
-      equipped: G.equipped, store: G.store
+      equipped: G.equipped, store: G.store, built: G.built
     }));
   } catch (e) { }
 }
@@ -5169,6 +5196,7 @@ function hutLoad() {
     if (s.inv) G.inv = s.inv;
     if (s.equipped) G.equipped = s.equipped;
     if (s.store) G.store = s.store;
+    if (s.built) G.built = s.built;
     return true;
   } catch (e) { return false; }
 }
@@ -5418,7 +5446,7 @@ function openMenu() {
   var rows = [
     ['menuCraft', function () { document.getElementById('menuPanel').classList.add('hidden'); refreshRecipes(); renderWeaponList(); document.getElementById('craftPanel').classList.remove('hidden'); }],
     ['menuWeapon', function () { cycleWeapon(); refreshWeaponBtn(); }],
-    ['menuBuild', function () { placeBlock(); }],
+    ['menuBuild', function () { if (placeBlock()) document.getElementById('menuPanel').classList.add('hidden'); }],
     ['menuJump', function () { doJump(); document.getElementById('menuPanel').classList.add('hidden'); }],
     ['menuSound', function () { toggleMusic(); buildSettings(); }],
     ['menuSettings', function () { document.getElementById('menuPanel').classList.add('hidden'); buildSettings(); document.getElementById('setPanel').classList.remove('hidden'); }]
