@@ -55,7 +55,7 @@ OFFERS = {
  "xiaomi-redmi-note-15-4g": [("نون مصر", "256 جيجا / 8 جيجا رام", 17826, N+"redmi%20note%2015%204g")],
  "samsung-galaxy-a17-5g": [
    ("جوميا مصر", "256 جيجا / 8 جيجا رام", 18999, "https://www.jumia.com.eg/mlp-samsung-a17/"),
-   ("B.TECH", "256 جيجا / 8 جيجا رام", 19178, "https://btech.com/ar/p/06c3506c-6ec1-4190-8914-3cabaf71ebb3"),
+   ("B.TECH", "256 جيجا / 8 جيجا رام", 21599, "https://btech.com/ar/p/samsung-galaxy-a17-256-gb-8-gb-5g-dual-sim-gray-42?offering_id=f6a0d915-703b-4e24-9704-399718924665"),
    ("نون مصر", "128 جيجا / 6 جيجا رام، 5G", 15777, N+"samsung%20galaxy%20a17%205g"),
  ],
  "redmi-note-15-pro-5g": [("نون مصر", "12 جيجا رام / 256 جيجا، 5G", 23688, N+"redmi%20note%2015%20pro")],
