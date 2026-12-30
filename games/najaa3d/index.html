@@ -230,6 +230,9 @@ body.lh #attackBtn{right:auto;left:30px}
   align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;
   background:radial-gradient(circle at 50% 30%,#16221aee,#070b08fa 75%)}
 .screen.hidden{display:none}
+/* the death screen sat on a translucent gradient, so the last frame of the world - damage
+   numbers, sparks, the hut's boxes - showed through and read as leftover HUD panels */
+#deadScreen{background:radial-gradient(circle at 50% 30%,#16221a,#070b08 75%)}
 .screen h1{font-size:44px;margin:0;letter-spacing:2px;text-shadow:0 4px 14px #000}
 .screen p{margin:0;font-size:17px;line-height:1.6;color:#d8d2c4;max-width:340px}
 .screen .big{width:100%;max-width:320px;height:66px;border-radius:18px;border:none;
@@ -784,7 +787,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1345';
+var BUILD = 'nj3-2026-12-30-1355';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -4278,7 +4281,9 @@ function update(dt) {
 }
 
 function die() {
-  G.state = 'dead'; G.paused = false; resetStick(); G.shots = []; hideVoice();
+  G.state = 'dead'; G.paused = false; resetStick();
+  /* nothing from the last frame may stay frozen on screen behind the death panel */
+  G.shots = []; G.texts = []; G.sparks = []; hideVoice();
   REC.deaths++; REC.best = Math.max(REC.best, levelNo()); recSave(); refreshRec();
   beep(120, 0.6, 'sawtooth', 0.07, 45);
   document.getElementById('sDays').textContent = G.day;
@@ -5136,7 +5141,7 @@ function drawOverlay() {
     fxc.fillStyle = 'rgba(' + regionNightTint() + ',' + dark + ')';
     fxc.fillRect(0, 0, W, H);
   }
-  if (G.state === 'title') return;
+  if (G.state === 'title' || G.state === 'dead') return;
   for (var i = 0; i < G.texts.length; i++) {
     var tx = G.texts[i];
     var q = project(tx.x, tx.y, tx.z);
