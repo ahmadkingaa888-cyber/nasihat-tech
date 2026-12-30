@@ -41,7 +41,7 @@ BRANDS = {
         "كل موديل هنا له صفحة فيها المواصفات كاملة والنسخة اللي السعر عليها.",
         "أسعار موبايلات تكنو في مصر، سبارك وكامون، بأقل سعر على متجر مصري وتاريخ كل قراءة."),
     "honor": ("هونر", ["honor"],
-        "هونر رجعت للسوق المصري بأجهزة X و 400 و 600. اللي عندنا دلوقتي هو الموديلات اللي لقينا لها سعر متأكد، "
+        "هونر رجعت للسوق المصري بأجهزة X و 400 و 600. اللي عندنا دلوقتي هي الموديلات اللي لقينا لها سعر متأكد، "
         "وبنضيف الباقي أول ما يظهر على متجر بسعر مقروء.",
         "أسعار موبايلات هونر في مصر، بأقل سعر على متجر مصري وتاريخ كل قراءة."),
     "oppo": ("أوبو", ["oppo"],
@@ -72,10 +72,12 @@ CSS = """<style>
 .hub-tbl th{font-size:12.5px;color:var(--muted);font-weight:600;background:rgba(255,255,255,.03)}
 .hub-tbl .amt{font-weight:700;color:#7fd6a4;white-space:nowrap}
 .hub-tbl .m{font-weight:600}
+.hub-tbl .mm{display:none}
 @media (max-width:640px){
  .hub-tbl th,.hub-tbl td{padding:7px 6px;font-size:12.5px}
  .hub-tbl th{font-size:11px}
  .hub-tbl .st,.hub-tbl .dt{display:none}
+ .hub-tbl .mm{display:block;font-size:11.5px;color:var(--muted);font-weight:400;margin-top:2px;white-space:normal}
 }
 .hub-links{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
 .hub-links a{display:inline-block;padding:7px 11px;border:1px solid var(--line);border-radius:9px;font-size:13px;color:var(--text)}
@@ -94,7 +96,9 @@ def page(slug, title, desc, h1, intro, rows, cross_title, cross):
         store = bo.get("retailer") or ""
         seller = bo.get("seller") or ""
         who = store + (f" · {seller}" if seller and seller != store else "")
-        tr.append(f'<tr><td class="m"><a href="phone-{s}.html">{html.escape(clean(r["name"]))}</a></td>'
+        meta = who + (f" · {dated(r)}" if dated(r) else "")
+        tr.append(f'<tr><td class="m"><a href="phone-{s}.html">{html.escape(clean(r["name"]))}</a>'
+                  f'<span class="mm">{html.escape(meta)}</span></td>'
                   f'<td class="amt">{money(price)} ج.م</td>'
                   f'<td class="st">{html.escape(who)}</td>'
                   f'<td class="dt">{html.escape(dated(r))}</td></tr>')

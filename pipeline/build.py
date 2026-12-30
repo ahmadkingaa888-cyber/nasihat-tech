@@ -13,10 +13,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Pages; the old GitHub Pages address is only a mirror now. Set SITE_BASE to
 # override (e.g. SITE_BASE=https://<project>.pages.dev/ for a preview host).
 SITE = os.environ.get("SITE_BASE", "https://nasihat-tech.pages.dev/")
-TODAY_AR = "6 ديسمبر 2026"
+import datetime as _dt
 AR_MONTHS = {"يناير":1,"فبراير":2,"مارس":3,"أبريل":4,"مايو":5,"يونيو":6,"يوليو":7,
              "أغسطس":8,"سبتمبر":9,"أكتوبر":10,"نوفمبر":11,"ديسمبر":12}
-import datetime as _dt
+_AR_NAMES = {v: k for k, v in AR_MONTHS.items()}
+try:
+    from zoneinfo import ZoneInfo as _ZoneInfo
+    _TODAY_D = _dt.datetime.now(_ZoneInfo("Africa/Cairo")).date()
+except Exception:
+    _TODAY_D = _dt.date.today()
+TODAY_AR = f"{_TODAY_D.day} {_AR_NAMES[_TODAY_D.month]} {_TODAY_D.year}"
 
 def ar_date(s):
     try:
