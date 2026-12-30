@@ -806,7 +806,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1660';
+var BUILD = 'nj3-2026-12-30-1670';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -4344,7 +4344,9 @@ function restartLevel() {
   G.day++;
   G.player.hp = G.player.maxhp; G.player.hunger = 100;
   if (G.hut) {
-    G.player.x = G.hut.door.x; G.player.z = G.hut.door.z;
+    /* stand him a couple of paces out from the door: right on the threshold the lens has
+       no room behind him and the level restarts on a screenful of his own back */
+    G.player.x = G.hut.door.x; G.player.z = G.hut.door.z - 2.2;
     G.player.face = Math.PI / 2;
     showBanner(t('hutBack'), 2.2);
   } else { G.player.x = 0; G.player.z = 7; }
