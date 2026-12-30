@@ -806,7 +806,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1620';
+var BUILD = 'nj3-2026-12-30-1630';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -5235,7 +5235,7 @@ function tickHints() {
   if (G.state !== 'playing' || G.zone !== 0) return;
   /* the brother's voice plays at six seconds and covers the top of the screen, so the
      teaching line waits for it to finish */
-  if (!TAUGHT.arrow && G.runT && !G.stranger && !G.cut && G.time - G.runT > 6 && G.note && !G.note.taken) {
+  if (!TAUGHT.arrow && G.runT && G.metStranger && !G.stranger && !G.cut && G.note && !G.note.taken) {
     TAUGHT.arrow = 1; taughtSave(); showHintLine(t('hintArrow'), 4);
     return;
   }
