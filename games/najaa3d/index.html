@@ -775,7 +775,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1245';
+var BUILD = 'nj3-2026-12-30-1255';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -2709,6 +2709,7 @@ try { if (localStorage.getItem('najaa_lang') !== 'ar') localStorage.setItem('naj
 TX.ar.build = 'ابني'; TX.en.build = 'Build';
 TX.ar.cont = 'كمّل'; TX.en.cont = 'Continue';
 TX.ar.recLine = 'أحسن مرحلة %1 · %2 ليلة · متت %3 مرة'; TX.en.recLine = 'Best level %1 · %2 nights · %3 deaths';
+TX.ar.recPerk = ' · معاك معول'; TX.en.recPerk = ' · pickaxe kept';
 TX.ar.startFresh = 'ابدأ من الأول'; TX.en.startFresh = 'Start over';
 TX.ar.menuRepair = 'صلّح السور'; TX.en.menuRepair = 'Repair walls';
 TX.ar.wallBroken = 'السور اتكسر'; TX.en.wallBroken = 'A wall piece broke';
@@ -3435,7 +3436,10 @@ function recSave() {
 }
 function recLine() {
   if (!REC.best && !REC.nights && !REC.deaths) return '';
-  return t('recLine', REC.best, REC.nights, REC.deaths);
+  var line = t('recLine', REC.best, REC.nights, REC.deaths);
+  /* the one unlock is part of the record: the player can see it is his for good */
+  if (REC.best >= 3) line += t('recPerk');
+  return line;
 }
 function refreshRec() {
   var line = recLine();
