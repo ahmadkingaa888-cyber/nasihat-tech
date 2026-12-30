@@ -771,7 +771,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1010';
+var BUILD = 'nj3-2026-12-30-1115';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 2, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -2627,7 +2627,7 @@ function digBlock() { return false; }
 /* a wall piece is meant to stand through the first night, be in danger on the second and
    fall on the third if nobody repairs it, so a mob hits it for 40% of what it hits the
    player for (measured over two nights behind a three-piece wall) */
-var WALL_HP = 175;
+var WALL_HP = 140;
 function wallHp(w) { return (w.hp === undefined) ? WALL_HP : w.hp; }
 function wallMax(w) { return w.maxhp || WALL_HP; }
 /* the piece a mob is pressed against, looking towards the player: a mob that cannot get past
@@ -2669,7 +2669,8 @@ function hitWall(w, dmg) {
     return;
   }
   /* the mesh is only rebuilt when the piece visibly drops a step, not on every hit */
-  var step = Math.ceil(w.hp / wallMax(w) * 4);
+  w.flash = 0.18;
+  var step = Math.ceil(w.hp / wallMax(w) * 6);
   if (step !== w.vstep) { w.vstep = step; buildWorld(); }
 }
 function damagedWalls() {
@@ -4032,6 +4033,7 @@ function update(dt) {
   }
   if (p.hitT > 0) p.hitT -= dt;
   if (G.punch && G.punch.t > 0) G.punch.t -= dt;
+  for (var wf = 0; wf < G.built.length; wf++) if (G.built[wf].flash > 0) G.built[wf].flash -= dt;
   tickHut(dt);
   if (G.hintAt && G.time > G.hintAt) { G.hintAt = 0; }
   if (!G._cmpT || G.time - G._cmpT > 0.12) { G._cmpT = G.time; tickCompass(); }
@@ -4613,6 +4615,32 @@ function drawPickupItem(pk) {
   part(SH.box, pk.x, y + 0.33 + bob * 0.35, pk.z, 0.35, 0.36, 0.045, 0.28, 'metal', hex('#d8b25a'));
   part(SH.box, pk.x, y + 0.17 + bob * 0.35, pk.z, 0.35, 0.055, 0.31, 0.27, 'metal', hex('#c09a48'));
 }
+/* a hit on a wall has to be visible from the player's distance: a bright flash when the
+   blow lands, splits in the piece as it weakens, and a slow warning pulse just before it falls */
+function drawBuiltWalls() {
+  var b = G.built || [];
+  for (var i = 0; i < b.length; i++) {
+    var w = b[i];
+    if (w.zone !== G.zone) continue;
+    var fr = Math.max(0.25, wallHp(w) / wallMax(w));
+    var hgt = 1.1 * (0.42 + 0.58 * fr);
+    var y = (w.y === undefined) ? groundAt(w.x, w.z) : w.y;
+    if (w.flash > 0) {
+      var fa = 0.5 * Math.min(1, w.flash / 0.18);
+      drawMesh(SH.box, m4model(w.x, y + hgt / 2, w.z, w.ry, 1.55, hgt * 1.03, 0.33), TEX.cloth, [1, 1, 1], fa);
+    }
+    var cracks = fr < 0.35 ? 3 : (fr < 0.68 ? 2 : 0);
+    for (var c = 0; c < cracks; c++) {
+      var off = (c - (cracks - 1) / 2) * 0.44;
+      var cx = w.x + Math.cos(w.ry) * off, cz = w.z + Math.sin(w.ry) * off;
+      drawMesh(SH.box, m4model(cx, y + hgt * 0.60, cz, w.ry, 0.075, hgt * 0.66, 0.345), TEX.cloth, [0.14, 0.10, 0.07], 0.9);
+    }
+    if (fr < 0.35) {
+      var pa = 0.16 + 0.13 * Math.sin(G.time * 6);
+      drawMesh(SH.box, m4model(w.x, y + 0.05, w.z, w.ry, 1.62, 0.07, 0.44), TEX.lava || TEX.cloth, [1, 0.35, 0.22], pa);
+    }
+  }
+}
 function drawCampfire() {
   var cf = G.campfire;
   if (!cf) return;
@@ -4939,6 +4967,7 @@ function render() {
   drawNote();
   for (i = 0; i < G.pickups.length; i++) drawPickupItem(G.pickups[i]);
   drawCampfire();
+  drawBuiltWalls();
   drawPortal();
   if (G.stranger) drawStrangerModel(G.stranger);
   /* an enemy that walks between the camera and the player must not turn into a wall:
