@@ -806,7 +806,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1670';
+var BUILD = 'nj3-2026-12-30-1680';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -1387,7 +1387,9 @@ var STRANGER_LINES = {
     'If you hear a voice call your name, do not look back. And if you find it... do not show it mercy.']
 };
 
-var CUT = {
+/* the ending's spoken lines. NOT "CUT": that name is the render-time view corridor and
+   it is reset to null every frame, which used to make the final scene throw and freeze */
+var CUTLINES = {
   father1: { ar: 'أنا مش هأذاك. أنا جيت أشوفك بس... وبعدين أمشي.',
              en: 'I will not hurt you. I only came to look at you... and then I will go.' },
   brother1: { ar: 'استنى يا كاين! أنا هنا... متسبنيش تاني!',
@@ -5588,9 +5590,9 @@ function tickCut(dt) {
     if (d > 3.2) {
       c.father.x += (p.x - c.father.x) / d * 1.6 * dt;
       c.father.z += (p.z - c.father.z) / d * 1.6 * dt;
-    } else { c.phase = 'speak'; c.t = 0; showVoice(say(CUT.father1), 'father'); }
+    } else { c.phase = 'speak'; c.t = 0; showVoice(say(CUTLINES.father1), 'father'); }
   } else if (c.phase === 'speak') {
-    if (c.t > 4.0) { c.phase = 'door'; c.t = 0; c.door = 1; showVoice(say(CUT.brother1), 'brother'); beep(520, 0.4, 'sine', 0.04, 700); }
+    if (c.t > 4.0) { c.phase = 'door'; c.t = 0; c.door = 1; showVoice(say(CUTLINES.brother1), 'brother'); beep(520, 0.4, 'sine', 0.04, 700); }
   } else if (c.phase === 'door') {
     c.brother.alpha = Math.min(1, c.brother.alpha + dt * 1.7);
     if (c.t > 2.6) { c.phase = 'lunge'; c.t = 0; c.beast.alpha = 1; }
@@ -5604,11 +5606,11 @@ function tickCut(dt) {
     c.father.z += (tz - c.father.z) * dt * 7;
     c.flash = Math.max(0, 1 - c.t * 1.7);
     if (c.t > 0.3) c.beast.alpha = Math.max(0, 1 - (c.t - 0.3) * 3.2);
-    if (c.t > 1.5) { c.phase = 'fall'; c.t = 0; showVoice(say(CUT.brother2), 'brother'); beep(110, 0.5, 'sawtooth', 0.05, 60); }
+    if (c.t > 1.5) { c.phase = 'fall'; c.t = 0; showVoice(say(CUTLINES.brother2), 'brother'); beep(110, 0.5, 'sawtooth', 0.05, 60); }
   } else if (c.phase === 'fall') {
     c.father.rot = Math.min(1, c.t * 1.1);
     c.father.smile = Math.min(1, c.t * 0.9);
-    if (c.t > 4.4) { c.phase = 'last'; c.t = 0; showVoice(say(CUT.father2), 'father'); }
+    if (c.t > 4.4) { c.phase = 'last'; c.t = 0; showVoice(say(CUTLINES.father2), 'father'); }
   } else if (c.phase === 'last') {
     if (c.t > 3.6) { c.phase = 'done'; c.t = 0; hideVoice(); }
   } else if (c.phase === 'done') {
