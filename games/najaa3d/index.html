@@ -30,14 +30,18 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
   font-size:11px;font-weight:900;color:#fff;opacity:.9;text-shadow:0 1px 2px #0009;pointer-events:none}
 .bar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   font-size:13px;font-weight:700;text-shadow:0 1px 2px #000b;letter-spacing:.3px}
-#hudTop{margin-top:7px;display:flex;flex-direction:column;align-items:flex-end;gap:9px;max-width:100%}
-#chips{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;font-size:13.5px;font-weight:700;max-width:100%}
+#hudTop{margin-top:7px;display:flex;flex-direction:column;align-items:flex-end;gap:9px;width:100%;max-width:100%}
+/* the chips used to size to their content (494px) with fixed 13.5px text, so on a laptop
+   or a landscape phone the whole HUD sat small in one corner: it takes the screen width
+   up to 720px now and the text grows with the viewport, never below today's 13.5px */
+#chips{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;font-weight:700;width:100%;max-width:720px;
+  font-size:clamp(13.5px,2.6vw,17px)}
 #zoneLine{display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:nowrap;width:100%;max-width:100%;overflow:hidden}
 #zoneLine>span:last-child{flex:0 0 auto}
 .chip{flex:0 0 auto;white-space:nowrap;background:#0d140fee;border:1px solid #ffffff1f;border-radius:9px;padding:3px 8px;
   display:flex;align-items:center;gap:5px;text-shadow:0 1px 2px #0008}
 .dot{width:10px;height:10px;border-radius:3px;display:inline-block}
-.chip .lbl{font-size:11.5px;font-weight:700;opacity:.85}
+.chip .lbl{font-size:clamp(11.5px,2.2vw,14px);font-weight:700;opacity:.85}
 /* context-adaptive HUD: low-urgency chrome steps back while a fight is on */
 #chips .chip,#buildBtn,#craftBtn{transition:opacity .3s ease}
 body.combat #chips .chip:not(#chipStatus){opacity:.58}
@@ -47,14 +51,14 @@ body.starving #hungerFill{animation:starvePulse .9s ease-in-out infinite}
 body.starving #hungerTxt{color:#ffd08a}
 @keyframes starvePulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.8)}}
 .dot.wood{background:var(--wood)} .dot.stone{background:var(--stone)} .dot.kill{background:#d0574f}
-#zoneLabel{font-size:11.5px;color:#c9a06a;letter-spacing:.4px;opacity:.9;text-shadow:0 1px 2px #000a;background:#0d140faa;border-radius:7px;padding:1px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0}
+#zoneLabel{font-size:clamp(11.5px,2.2vw,14px);color:#c9a06a;letter-spacing:.4px;opacity:.9;text-shadow:0 1px 2px #000a;background:#0d140faa;border-radius:7px;padding:1px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0}
 /* the day phase and what the zone still needs were two chips that wrapped onto a ragged
    second row on a 360 phone: they are one full-width status bar now, phase on the reading
    edge and the remaining task opposite, with the day timer as its underline */
 #chipStatus{position:relative;overflow:hidden;flex:1 1 100%;width:100%;justify-content:space-between;
   gap:8px;padding-bottom:9px;background:#0d140fee}
-#chipStatus #phaseTxt{font-size:13.5px;font-weight:900;letter-spacing:.2px}
-#chipStatus #goalTxt{font-size:13.5px;font-weight:700;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#chipStatus #phaseTxt{font-size:1em;font-weight:900;letter-spacing:.2px}
+#chipStatus #goalTxt{font-size:1em;font-weight:700;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 #chipStatus.night{background:#241436ee;border-color:#8b6cff55;color:#d8c8ff}
 #chipStatus.done{background:#0f1d12ee;border-color:#5fa06a66;color:#bfe6c6}
 #chipStatus::after{content:'';position:absolute;left:0;bottom:0;height:3px;width:var(--pp,0%);background:#ffd48a;opacity:.95;border-radius:0 2px 2px 0;transition:width .3s linear}
@@ -256,6 +260,12 @@ body.lh #attackBtn{right:auto;left:30px}
 /* small labels keep a 12px floor: at 11-11.5px the Arabic dots merge into the stroke and
    «متت» reads as «منت» */
 #zoneLabel,.chip .lbl,#buildStamp,#voiceBox .who,.score div span{font-size:12px}
+/* wide screens: the block belongs on the reading edge, with the level line under it
+   instead of flying to the far side of a 1600px row */
+@media (min-width:700px){
+  #hudTop{align-items:flex-start}
+  #zoneLine{max-width:720px;justify-content:flex-start}
+}
 @media (max-width:400px){
   .screen{padding:20px 14px}
   .score{gap:8px}
@@ -823,7 +833,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1960';
+var BUILD = 'nj3-2026-12-30-1970';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
