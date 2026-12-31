@@ -812,7 +812,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1780';
+var BUILD = 'nj3-2026-12-30-1790';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -1596,7 +1596,7 @@ var MT = {
   /* the boss's health is tuned to the axe the player actually carries at the gate:
      twelve hits take him to 25%, so the cinematic's health trigger is reachable in a
      real fight and not only by the thirty second clock */
-  boss:   { hp: 1.9, spd: 0.8, dmg: 1.9, r: 0.9, h: 2.9 }
+  boss:   { hp: 1.5, spd: 0.8, dmg: 1.9, r: 0.9, h: 2.9 }
 };
 
 function spawnEnemy(type, x, z) {
