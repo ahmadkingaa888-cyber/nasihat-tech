@@ -817,7 +817,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1840';
+var BUILD = 'nj3-2026-12-30-1850';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -5077,7 +5077,7 @@ function render() {
     var hfE = document.getElementById('hutFade');
     if (hfE) {
       var inH = Math.abs(p.x - HUT.x) < HUT.hw && Math.abs(p.z - HUT.z) < HUT.hd;
-      var wantOp = inH ? '0.32' : '0';
+      var wantOp = inH ? '0.2' : '0';
       if (hfE.style.opacity !== wantOp) hfE.style.opacity = wantOp;
     }
   }
@@ -5167,6 +5167,13 @@ function render() {
     gl.uniform3f(U.lightPos, 0, -999, 0);
     gl.uniform3f(U.lightCol, 0, 0, 0);
     gl.uniform1f(U.lightR, 1);
+  }
+  /* the hut interior had no light of its own, so the room read as a black box even at
+     noon. a soft warm lamp over the room keeps the walls and the chest visible. */
+  if (typeof HUT !== 'undefined' && Math.abs(p.x - HUT.x) < HUT.hw && Math.abs(p.z - HUT.z) < HUT.hd) {
+    gl.uniform3f(U.lightPos, HUT.x, (G.hut && G.hut.floor ? G.hut.floor : p.y) + 1.55, HUT.z);
+    gl.uniform3f(U.lightCol, 0.95, 0.80, 0.58);
+    gl.uniform1f(U.lightR, 4.6);
   }
   gl.uniform1i(U.tex, 0);
   gl.uniform1i(U.shadow, 1);
