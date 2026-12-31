@@ -817,7 +817,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1850';
+var BUILD = 'nj3-2026-12-30-1900';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -5419,7 +5419,9 @@ function buildHut() {
     wallProp(h.x + h.hw, h.z + i);                     // right wall
   }
   for (i = -h.hw; i <= h.hw + 0.01; i += 0.66) {
-    if (Math.abs(i) < HUT.doorW + 0.15) continue;      // doorway
+    /* the doorway skip has to clear a whole prop plus the player's own radius (0.42+0.42),
+       or the opening is a 30cm slot the stick cannot thread: the hut became a prison */
+    if (Math.abs(i) < HUT.doorW + 0.62) continue;      // doorway
     wallProp(h.x + i, h.z - h.hd);                     // front wall
   }
 }
