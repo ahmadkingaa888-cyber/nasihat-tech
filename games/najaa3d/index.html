@@ -833,7 +833,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1980';
+var BUILD = 'nj3-2026-12-30-1990';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -5655,6 +5655,7 @@ function hutSave() {
     localStorage.setItem('najaa_hut', JSON.stringify({
       v: 1, zone: G.zone, day: G.day, wood: G.wood, stone: G.stone, meat: G.meat,
       kills: G.kills, gathered: G.gathered, crafted: G.crafted, inv: G.inv,
+      notesRead: G.notesRead,
       equipped: G.equipped, store: G.store, built: G.built
     }));
   } catch (e) { }
@@ -5671,6 +5672,9 @@ function hutLoad() {
     G.day = s.day || 1; G.wood = s.wood || 0; G.stone = s.stone || 0; G.meat = s.meat || 0;
     G.kills = s.kills || 0; G.gathered = s.gathered || 0;
     if (s.crafted) G.crafted = s.crafted;
+    /* the notes counter was never saved, so a continued run showed 3/10 at the ending
+       however many notes the player had actually read */
+    if (s.notesRead) G.notesRead = s.notesRead;
     resetCampfire();
     if (s.inv) G.inv = s.inv;
     if (s.equipped) G.equipped = s.equipped;
