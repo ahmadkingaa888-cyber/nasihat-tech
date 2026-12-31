@@ -392,7 +392,7 @@ def r_low(offers):
 
 BRAND_AR = {"xiaomi": "شاومي", "redmi": "شاومي", "samsung": "سامسونج", "infinix": "إنفينكس",
             "honor": "هونر", "realme": "ريلمي", "tecno": "تكنو", "vivo": "فيفو",
-            "apple": "أبل", "iphone": "أبل"}
+            "oppo": "أوبو", "apple": "أبل", "iphone": "أبل"}
 
 
 def model_label(slug, brand=None):

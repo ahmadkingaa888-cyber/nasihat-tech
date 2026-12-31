@@ -199,5 +199,35 @@
  "_excluded": {
   "xiaomi-redmi-15-5g": "page image is a Redmi Note 15, wrong phone",
   "tecno-camon-40": "first image is a spec-sheet graphic, not a product render"
+ },
+ "oppo-a6x-4g": {
+  "front": "https://www.oppo.com/content/dam/oppo/common/mkt/v2-2/a6-series/b4/specs/a6x/taipurple-blue.png",
+  "source": "https://www.oppo.com/eg-en/smartphones/series-a/a6x/specs/",
+  "_crop": "front cropped from OPPO's official product picture (the picture also shows the backs)"
+ },
+ "oppo-a6-4g": {
+  "front": "https://www.oppo.com/content/dam/oppo/common/mkt/v2-2/a6-series/b4/specs/a6/blue-gold.png",
+  "source": "https://www.oppo.com/eg/smartphones/series-a/a6/specs/",
+  "_crop": "front cropped from OPPO's official product picture"
+ },
+ "oppo-a6-pro-5g": {
+  "front": "https://www.oppo.com/content/dam/oppo/common/mkt/v2-2/a6-pro-series/specs/blue-red.png",
+  "source": "https://www.oppo.com/eg-en/smartphones/series-a/a6-pro-5g/specs/",
+  "_crop": "front cropped from OPPO's official product picture"
+ },
+ "honor-600": {
+  "front": "https://www-file.honor.com/content/dam/honor/common/product-list/product-series/honor-600/honor-600-id-orange-front.png",
+  "back": "https://www-file.honor.com/content/dam/honor/common/product-list/product-series/honor-600/honor-600-id-orange-back.png",
+  "source": "https://www.honor.com/global/phones/honor-600/"
+ },
+ "honor-600-lite": {
+  "front": "https://www-file.honor.com/content/dam/honor/common/product-list/product-series/honor-600-lite/honor-600-lite-id-green-front.png",
+  "back": "https://www-file.honor.com/content/dam/honor/common/product-list/product-series/honor-600-lite/honor-600-lite-id-green-back.png",
+  "source": "https://www.honor.com/global/phones/honor-600-lite/"
+ },
+ "honor-600-pro": {
+  "front": "https://www-file.honor.com/content/dam/honor/common/product-list/product-series/honor-600-pro/honor-600-pro-id-white-front.png",
+  "back": "https://www-file.honor.com/content/dam/honor/common/product-list/product-series/honor-600-pro/honor-600-pro-id-white-back.png",
+  "source": "https://www.honor.com/global/phones/honor-600-pro/"
  }
 }

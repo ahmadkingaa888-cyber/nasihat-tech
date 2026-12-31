@@ -147,11 +147,18 @@ def build():
             continue
         intro_use = intro
         if slug == "honor":
-            # say the 400/600 lines have no price yet only while that is true
-            has_hi = any(("400" in (x[2].get("name") or "")) or ("600" in (x[2].get("name") or ""))
-                         for x in rows)
-            if not has_hi:
-                intro_use = intro + " سلسلة 400 و600 لسه مفيش عليها سعر عندنا."
+            # one sentence per series, and only while it is true: the 400 line is
+            # out of stock at Jumia, so it has no price here yet; the 600 line now
+            # has models in the table, so nothing is said about it.
+            has400 = any("400" in (x[2].get("name") or "") for x in rows)
+            has600 = any("600" in (x[2].get("name") or "") for x in rows)
+            extra = []
+            if not has400:
+                extra.append("سلسلة 400 مش متوفرة على جوميا دلوقتي، فمفيش عليها سعر عندنا.")
+            if not has600:
+                extra.append("سلسلة 600 لسه مفيش عليها سعر عندنا.")
+            if extra:
+                intro_use = intro + " " + " ".join(extra)
         page(f"brand-{slug}",
              f"أسعار موبايلات {ar} في مصر ({MONTH}) | نصيحة تك",
              desc,

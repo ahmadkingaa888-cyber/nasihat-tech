@@ -1,35 +1,39 @@
 {
 "https://nasihat-tech.pages.dev/": {
-"d": "2026-12-30",
-"h": "8539434e444b59274b01fe55c4c037eba7235734"
+"d": "2026-12-31",
+"h": "6bec093cc52939dae32a03503d35c0ba1620c5d3"
 },
 "https://nasihat-tech.pages.dev/brand-honor": {
-"d": "2026-12-30",
-"h": "939968cdbe0151532ec448555ffc2236efae47c4"
+"d": "2026-12-31",
+"h": "ac301e778efbd5b98b8833ee7aa9aa96153f4bbd"
 },
 "https://nasihat-tech.pages.dev/brand-infinix": {
-"d": "2026-12-30",
-"h": "e175229acb6c7783a12d5468fddebb6735949dd4"
+"d": "2026-12-31",
+"h": "f6c7caa9540509056f3703a9be673abd9ee380d9"
+},
+"https://nasihat-tech.pages.dev/brand-oppo": {
+"d": "2026-12-31",
+"h": "b84e6bc4741b62cd00602ee048cbb0d39192b9c9"
 },
 "https://nasihat-tech.pages.dev/brand-realme": {
-"d": "2026-12-30",
-"h": "186b6bb3e568110fafdfa490393a56e716071954"
+"d": "2026-12-31",
+"h": "da04d2ea65cea172fea8485b6309f448823979b9"
 },
 "https://nasihat-tech.pages.dev/brand-samsung": {
-"d": "2026-12-30",
-"h": "30b8d7012a1c0a8e546e0b391d23ab058371c934"
+"d": "2026-12-31",
+"h": "7b5dccd572d505222f73cb52dad3f9befc4e8366"
 },
 "https://nasihat-tech.pages.dev/brand-tecno": {
-"d": "2026-12-30",
-"h": "da974a07b6d9185808835c171e3733b614d1a01e"
+"d": "2026-12-31",
+"h": "8904d502cc49a33f065be5f9e0fe9b93467b8be8"
 },
 "https://nasihat-tech.pages.dev/brand-xiaomi": {
-"d": "2026-12-30",
-"h": "f3dfa9a06465c4ba4cf3fde262b1ace220b7c6ee"
+"d": "2026-12-31",
+"h": "dd6494aa3d62b990f9a956d76d56ce72b83c1fb1"
 },
 "https://nasihat-tech.pages.dev/compare-best-under-15000": {
-"d": "2026-12-30",
-"h": "b657bd954736c593b2f7a6028bab2a3100a446a6"
+"d": "2026-12-31",
+"h": "0c546b003c237e65e7433c6c6a14a7b25fe05103"
 },
 "https://nasihat-tech.pages.dev/components/": {
 "d": "2026-12-30",
@@ -756,240 +760,264 @@
 "h": "92c3841271cb9464c92752afad1d58ed464eb16c"
 },
 "https://nasihat-tech.pages.dev/mobiles-under-10000": {
-"d": "2026-12-30",
-"h": "e71ebf1c0f30a1c279c3bd40960c0024f796fb88"
+"d": "2026-12-31",
+"h": "4b72b9dadd5b8ee3d80dc5945eb151eee02dbb64"
 },
 "https://nasihat-tech.pages.dev/mobiles-under-20000": {
-"d": "2026-12-30",
-"h": "e4091c6047593cabbdbe661a2a900673f69992d4"
+"d": "2026-12-31",
+"h": "4a227420fcf1ef5e242aead9800f749560217cc6"
 },
 "https://nasihat-tech.pages.dev/mobiles-under-30000": {
-"d": "2026-12-30",
-"h": "6ceeb4cc03e3d80aa29c85648be23a2d9c594126"
+"d": "2026-12-31",
+"h": "8c23f68f760056b1e73be9b1414069808fa98a92"
 },
 "https://nasihat-tech.pages.dev/offers": {
-"d": "2026-12-30",
-"h": "e3021e80354f8719ae603d31f7793fe449bdc487"
+"d": "2026-12-31",
+"h": "87585337d7b4c90b56ba1ad45bda7ab20fade150"
 },
 "https://nasihat-tech.pages.dev/phone-apple-iphone-17": {
-"d": "2026-12-30",
-"h": "94c3b0aeffb5fe8c28377bf70a51850f2af65711"
+"d": "2026-12-31",
+"h": "028f2eb8f5c0480e61651fa8f8caff0a69e18848"
 },
 "https://nasihat-tech.pages.dev/phone-apple-iphone-17-pro": {
-"d": "2026-12-30",
-"h": "99d391999ced8c41d9fcb645581d72d91414a595"
+"d": "2026-12-31",
+"h": "18f0c9962425d1db3910f19170678a78b4aa4ccd"
 },
 "https://nasihat-tech.pages.dev/phone-apple-iphone-17-pro-max": {
 "d": "2026-12-30",
 "h": "5acce703c11b5cb1e74c31cd05c0c2fa5a4013df"
 },
 "https://nasihat-tech.pages.dev/phone-apple-iphone-18-pro": {
-"d": "2026-12-30",
-"h": "592dcd1edf639ce8a3fc211a9461517d441551a8"
+"d": "2026-12-31",
+"h": "7250b09fd5470b3105d13bf086f0d6fa20277cbb"
+},
+"https://nasihat-tech.pages.dev/phone-honor-600": {
+"d": "2026-12-31",
+"h": "e8e278f586cba45899d705e344fddbb8c2f19cee"
+},
+"https://nasihat-tech.pages.dev/phone-honor-600-lite": {
+"d": "2026-12-31",
+"h": "4d586c3112ee95d8c57ad176496499aa8e0913ee"
+},
+"https://nasihat-tech.pages.dev/phone-honor-600-pro": {
+"d": "2026-12-31",
+"h": "cfa40deae72000d2ae0934b967ca5e911751d51a"
 },
 "https://nasihat-tech.pages.dev/phone-honor-x6c": {
 "d": "2026-12-30",
 "h": "3381289e9a621925dac5eee458e02d8705ebb9ad"
 },
 "https://nasihat-tech.pages.dev/phone-honor-x7d-4g": {
-"d": "2026-12-30",
-"h": "556288a625404442f0bbc4e4aa4a572360458ed9"
+"d": "2026-12-31",
+"h": "6f406aef43e5635cbfe45ed3e7338c7aca273cf2"
 },
 "https://nasihat-tech.pages.dev/phone-honor-x7d-5g": {
 "d": "2026-12-30",
 "h": "9cdb736a478946b8a9115873b0eee8d3fa2046b7"
 },
 "https://nasihat-tech.pages.dev/phone-honor-x7e-4g": {
-"d": "2026-12-30",
-"h": "ef4e3fda26b693e9537a0dc7a316fe3116420e75"
+"d": "2026-12-31",
+"h": "280d5ed9394fb6ec9705c823bdb46876bcc16218"
 },
 "https://nasihat-tech.pages.dev/phone-infinix-hot-60": {
-"d": "2026-12-30",
-"h": "09ffd03fb82b6cb9da7ce59d7dc51fadd19a2645"
+"d": "2026-12-31",
+"h": "2a5b9a58f118362873f4431edfca51058cfe68f0"
 },
 "https://nasihat-tech.pages.dev/phone-infinix-hot-60-pro-4g": {
-"d": "2026-12-30",
-"h": "3299b71049973eb87a2cba09fa459814dcc5f899"
+"d": "2026-12-31",
+"h": "a7549c4cbf824998c5945795bc80d7e70d5f2757"
 },
 "https://nasihat-tech.pages.dev/phone-infinix-hot-60-pro-plus": {
-"d": "2026-12-30",
+"d": "2026-12-31",
 "h": "015547b4ab343ca6061911394b864e64605cd823"
 },
 "https://nasihat-tech.pages.dev/phone-infinix-hot-60i": {
-"d": "2026-12-30",
-"h": "20a80b45e04f55f36af9647d370a4dff8d22dfa2"
+"d": "2026-12-31",
+"h": "240075e2aa2a0c4b8392b67099ff3a86a7561459"
 },
 "https://nasihat-tech.pages.dev/phone-infinix-hot-70": {
-"d": "2026-12-30",
-"h": "fe19bf7322db355718753c3c3f226e8f50c5703c"
+"d": "2026-12-31",
+"h": "35233f309a7fcc0471e9602ed53f70575de0004a"
 },
 "https://nasihat-tech.pages.dev/phone-infinix-note-50s": {
-"d": "2026-12-30",
-"h": "e5f4a66593e364e4993663d63bfe305b08c11cb3"
+"d": "2026-12-31",
+"h": "d7f69ab1b1745880fba1bf3e6a9535e117330cc6"
 },
 "https://nasihat-tech.pages.dev/phone-infinix-note-60": {
-"d": "2026-12-30",
-"h": "b80c03f996484d2b8fcd9b61e447c8c398731e66"
+"d": "2026-12-31",
+"h": "e8fb0b625114cff9d43e82d3b79d968ea0865b96"
 },
 "https://nasihat-tech.pages.dev/phone-infinix-note-60-pro": {
-"d": "2026-12-30",
-"h": "67a3df31aacb512d977a981af9b75a9ecccfe152"
+"d": "2026-12-31",
+"h": "64714498bfef03a007f1a62616ccb3137c3c1e89"
 },
 "https://nasihat-tech.pages.dev/phone-iphone-15": {
 "d": "2026-12-30",
 "h": "a5b5b9e459c16f1571daeaf63ba1ea0714688bec"
 },
+"https://nasihat-tech.pages.dev/phone-oppo-a6-4g": {
+"d": "2026-12-31",
+"h": "76f319d32e286ad757b5e502c3ff7ed25202eb63"
+},
+"https://nasihat-tech.pages.dev/phone-oppo-a6-pro-5g": {
+"d": "2026-12-31",
+"h": "62d61c9a7f745bbbf2170c88b37af6613984df4a"
+},
+"https://nasihat-tech.pages.dev/phone-oppo-a6x-4g": {
+"d": "2026-12-31",
+"h": "78e97d20ed820b98c0874a4e6c3608e792290cac"
+},
 "https://nasihat-tech.pages.dev/phone-realme-15-pro": {
-"d": "2026-12-30",
+"d": "2026-12-31",
 "h": "2e1803fc55d3f2c95f5ec2a9d1dc6e687b9b66bd"
 },
 "https://nasihat-tech.pages.dev/phone-realme-c100": {
-"d": "2026-12-30",
+"d": "2026-12-31",
 "h": "444f22666b02176b76d44016ae8fb4b683649b64"
 },
 "https://nasihat-tech.pages.dev/phone-realme-c100i": {
-"d": "2026-12-30",
-"h": "040995b05ddcbfd4dea08ce4febdc507547be66b"
+"d": "2026-12-31",
+"h": "17b4ac691cab80b49cfa34d692285fc424d4c9d5"
 },
 "https://nasihat-tech.pages.dev/phone-realme-c75x-4g": {
-"d": "2026-12-30",
-"h": "323e7a5cc944d4e9ff4ccba5502a2514f0348be1"
+"d": "2026-12-31",
+"h": "287b29b3867f0163e000970a6959938e6dd1184f"
 },
 "https://nasihat-tech.pages.dev/phone-realme-c85": {
-"d": "2026-12-30",
-"h": "eba3db335c4e0c704e4147a6a1dab91303c229c7"
+"d": "2026-12-31",
+"h": "b8df7b484ca1c82503dbd1a94e929963d94f7e0b"
 },
 "https://nasihat-tech.pages.dev/phone-realme-c85-pro": {
-"d": "2026-12-30",
-"h": "a83155d3115fff825cf7e09e7d6b64da0bac8a13"
+"d": "2026-12-31",
+"h": "90e35b4422aeecbc9ebacf8dba77061308bfb736"
 },
 "https://nasihat-tech.pages.dev/phone-realme-note-70": {
-"d": "2026-12-30",
-"h": "9b585ff8465c357b90d134971917ec03361b9f33"
+"d": "2026-12-31",
+"h": "3c0bc505d5fa1e2eeb47199e4e2f61b48218bbdc"
 },
 "https://nasihat-tech.pages.dev/phone-redmi-note-15-pro-5g": {
-"d": "2026-12-30",
-"h": "047a358f048c4e3c4fcc7a2ebf902c947ccbc46a"
+"d": "2026-12-31",
+"h": "0b69ea2b0040c61561d5eca353b9dfb4db060548"
 },
 "https://nasihat-tech.pages.dev/phone-samsung-galaxy-a07": {
-"d": "2026-12-30",
+"d": "2026-12-31",
 "h": "85734535ddc179bdad18bd461fb8035416c23891"
 },
 "https://nasihat-tech.pages.dev/phone-samsung-galaxy-a08-4g": {
-"d": "2026-12-30",
-"h": "b0b6ec6bf49f27a4de1a55b702f2aed452291aeb"
+"d": "2026-12-31",
+"h": "7a10d5ddfec8e4ec43d4633b02aecd1ff4a94213"
 },
 "https://nasihat-tech.pages.dev/phone-samsung-galaxy-a16-4g": {
-"d": "2026-12-30",
-"h": "25dc608fe3b2c4f9da0a6c70451c2ef9f77becfd"
+"d": "2026-12-31",
+"h": "7354340dad5bd40d2fbd280b1e385d6f7035085c"
 },
 "https://nasihat-tech.pages.dev/phone-samsung-galaxy-a17-4g": {
-"d": "2026-12-30",
-"h": "7622197f5b6b576c541869cd856a4d08b413162c"
+"d": "2026-12-31",
+"h": "89f0074c9546664a2fd19430a4331dc415102540"
 },
 "https://nasihat-tech.pages.dev/phone-samsung-galaxy-a17-5g": {
-"d": "2026-12-30",
-"h": "a243155d67a79d4ce869d23e72e99a4af0870570"
+"d": "2026-12-31",
+"h": "e2c591ec97a62827145bf1527f4142881930511f"
 },
 "https://nasihat-tech.pages.dev/phone-samsung-galaxy-a18": {
-"d": "2026-12-30",
-"h": "02bda73173d45a2284f408ae6de23f915b4a7689"
+"d": "2026-12-31",
+"h": "cc5305e257abf004e3c05abaa07014f8495cd949"
 },
 "https://nasihat-tech.pages.dev/phone-samsung-galaxy-a26-5g": {
-"d": "2026-12-30",
-"h": "aff4f9219e9db8753c1256b6d13681f3da724719"
+"d": "2026-12-31",
+"h": "896efeee70eb804c52aa77abd68ad78d143ad521"
 },
 "https://nasihat-tech.pages.dev/phone-samsung-galaxy-a27-5g": {
-"d": "2026-12-30",
-"h": "351b479b74a9d4039ebc34ad0a6b0eb6e24ce9ff"
+"d": "2026-12-31",
+"h": "bd9744f4dc2f2854580039b5aa92e3e779b90126"
 },
 "https://nasihat-tech.pages.dev/phone-samsung-galaxy-a36-5g": {
-"d": "2026-12-30",
-"h": "227b421c0f51f79e6198b2beb8aa4ccd6197782e"
+"d": "2026-12-31",
+"h": "8805789d79cc40d62fd40b7057a5202051b1061a"
 },
 "https://nasihat-tech.pages.dev/phone-samsung-galaxy-a37": {
-"d": "2026-12-30",
-"h": "15585a6988b5c551c96f254dc7eadf06d388cac0"
+"d": "2026-12-31",
+"h": "95804dad5da459d8449e26b6820a4a0fad48ec97"
 },
 "https://nasihat-tech.pages.dev/phone-samsung-galaxy-a56-5g": {
-"d": "2026-12-30",
-"h": "255616a7803ef8120537a19f512a9100c9ca37df"
+"d": "2026-12-31",
+"h": "6e9e3742f1d20d2a2b64f403b000eb6221d86ca8"
 },
 "https://nasihat-tech.pages.dev/phone-samsung-galaxy-s25-fe-5g": {
 "d": "2026-12-30",
 "h": "0d6d80857e36489e8ce21ac09df533b0f9e86bc3"
 },
 "https://nasihat-tech.pages.dev/phone-samsung-galaxy-s25-ultra": {
-"d": "2026-12-30",
-"h": "bfd49116cc007fb8952511b5753298e67775d8c5"
+"d": "2026-12-31",
+"h": "a89b299606070f1d2f9a72dc5216cd52e8179f7f"
 },
 "https://nasihat-tech.pages.dev/phone-samsung-galaxy-s26": {
-"d": "2026-12-30",
-"h": "906d6030b87dc791d3df8825cd0c828a9294a274"
+"d": "2026-12-31",
+"h": "207f53c45097b73621c7d92b7432f944bd4f8248"
 },
 "https://nasihat-tech.pages.dev/phone-samsung-galaxy-s26-fe": {
-"d": "2026-12-30",
-"h": "8cc7b8b90a5c644698ad85c9169b1b3d2c0b1447"
+"d": "2026-12-31",
+"h": "50e67fd1bda41e945a62c020e64d373b784ffdbc"
 },
 "https://nasihat-tech.pages.dev/phone-samsung-galaxy-s26-plus": {
-"d": "2026-12-30",
-"h": "a07dd76c5a978a294ad24d3cacc9ee33bfdf9e90"
+"d": "2026-12-31",
+"h": "98625796d5489093a82e75453ef51289408f3f90"
 },
 "https://nasihat-tech.pages.dev/phone-samsung-galaxy-s26-ultra": {
-"d": "2026-12-30",
-"h": "9c16fc0b11728986fc756bdd53f7f9efcfc00394"
+"d": "2026-12-31",
+"h": "32fd1808e5afceca12229caf57c8102b39a15ed9"
 },
 "https://nasihat-tech.pages.dev/phone-samsung-galaxy-z-fold-8-ultra": {
-"d": "2026-12-30",
-"h": "bca825a957d7b9808ca1956961ed8e7a796b18e5"
+"d": "2026-12-31",
+"h": "a68dfaf3f33a45384f37e2e66df97ad2d9c20ed6"
 },
 "https://nasihat-tech.pages.dev/phone-tecno-camon-40": {
-"d": "2026-12-30",
-"h": "6bcab73d03ebcb70c1d5306c6888d45c19d83187"
+"d": "2026-12-31",
+"h": "b272cce54ce24f04e67e3bc0b7a93c44c2885261"
 },
 "https://nasihat-tech.pages.dev/phone-tecno-spark-40-pro": {
-"d": "2026-12-30",
-"h": "f84e24612a5a459d9174d6af2a9ff82ba52e066d"
+"d": "2026-12-31",
+"h": "45c987d9c6cb6554dced06751900adb6ad0ac4b6"
 },
 "https://nasihat-tech.pages.dev/phone-tecno-spark-50": {
-"d": "2026-12-30",
-"h": "bf1b8949a6ab5f020755a27aca81008bc6a58f95"
+"d": "2026-12-31",
+"h": "695a44bb75b28b98c0332993d08828c883ca37fd"
 },
 "https://nasihat-tech.pages.dev/phone-tecno-spark-slim": {
-"d": "2026-12-30",
-"h": "6c665eb6e375a2e2ae668bfd9d05f8dd740ecce0"
+"d": "2026-12-31",
+"h": "1af328ff4fc47a70a8eccb8aceed384a72461fa6"
 },
 "https://nasihat-tech.pages.dev/phone-vivo-y11d": {
-"d": "2026-12-30",
-"h": "00d8253b64c91bb08724e4e565cca88c711fadf8"
+"d": "2026-12-31",
+"h": "a43b4b87b4efa5bf3205c07f7938db42a36d6393"
 },
 "https://nasihat-tech.pages.dev/phone-vivo-y31d": {
-"d": "2026-12-30",
-"h": "5b63a9800b60374380552189c6394fe77a2e65f8"
+"d": "2026-12-31",
+"h": "42a21b142dd1d680f843f103fe7079437ddc4c70"
 },
 "https://nasihat-tech.pages.dev/phone-xiaomi-poco-x7-pro": {
-"d": "2026-12-30",
-"h": "2989cc031536ec8e30aa99791280e6f01b78c0ee"
+"d": "2026-12-31",
+"h": "184b986c22c54403a774909a39a932919e73b624"
 },
 "https://nasihat-tech.pages.dev/phone-xiaomi-poco-x8-pro": {
-"d": "2026-12-30",
+"d": "2026-12-31",
 "h": "0e8dbc7f1bbc0948503bae7666d2da49ce08f467"
 },
 "https://nasihat-tech.pages.dev/phone-xiaomi-redmi-15-4g": {
-"d": "2026-12-30",
-"h": "88db11b2ff02e2b95f3b6cbaa15f58a90c459218"
+"d": "2026-12-31",
+"h": "5a332dff75d9df6fcc4d56fa7b1cd2e80780f3b9"
 },
 "https://nasihat-tech.pages.dev/phone-xiaomi-redmi-15-5g": {
 "d": "2026-12-30",
 "h": "b187dc514760b630477f2279780234812d78a460"
 },
 "https://nasihat-tech.pages.dev/phone-xiaomi-redmi-15c-4g": {
-"d": "2026-12-30",
-"h": "468f900d85caf65e4a2c1e394db1bc98b3f5a2ba"
+"d": "2026-12-31",
+"h": "fb57cdadd390ba92ade603b42dd454ce03f90d90"
 },
 "https://nasihat-tech.pages.dev/phone-xiaomi-redmi-17-4g": {
-"d": "2026-12-30",
-"h": "b0811d016f617d8f5e149d62d7652101e9de3d8e"
+"d": "2026-12-31",
+"h": "ff8e0f85409745e0d260c2bec0bdb111265ada26"
 },
 "https://nasihat-tech.pages.dev/phone-xiaomi-redmi-17-5g": {
 "d": "2026-12-30",
@@ -1004,12 +1032,12 @@
 "h": "16b46121bfdff5f6a098c99891debef76d33d404"
 },
 "https://nasihat-tech.pages.dev/phone-xiaomi-redmi-note-17-4g": {
-"d": "2026-12-30",
-"h": "07b094ed5e503432e0197e94abb56827422e0c79"
+"d": "2026-12-31",
+"h": "93b224cd701f3118c780d9a4b7f1946215f001f3"
 },
 "https://nasihat-tech.pages.dev/phone-xiaomi-redmi-note-17-5g": {
-"d": "2026-12-30",
-"h": "9c1b0f08fade0835af67d30b9d1551fefe829ea2"
+"d": "2026-12-31",
+"h": "807d20ee85c56e9781025156e48a2f0798fd0127"
 },
 "https://nasihat-tech.pages.dev/privacy-guide/": {
 "d": "2026-12-28",

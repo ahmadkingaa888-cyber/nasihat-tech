@@ -151,6 +151,35 @@ OFFERS = {
  # القرار: الصف بيفضل على لينك البحث، ومش بنطارده كل رن؛ نرجعله لو نون نزّلت صفحة منتج.
  "xiaomi-redmi-note-15-pro-plus": [("نون مصر", "256 جيجا / 12 جيجا رام، 5G", 29402, N+"redmi%20note%2015%20pro%20plus")],
  "iphone-15": [("نون مصر", "128 جيجا", 50555, N+"iphone%2015")],
+ # أوبو وهونر: قراءة جوميا في المتصفح 30 ديسمبر 2026 (صفحات المنتج، ld+json)
+ "oppo-a6x-4g": [
+   ("جوميا مصر", "64 جيجا / 4 جيجا رام", 9999, "https://www.jumia.com.eg/catalog/?q=oppo+a6x",
+    None, None, "https://www.jumia.com.eg/oppo-a6x-dual-sim-4g-4gb-64gb-plum-purple-135405905.html"),
+ ],
+ "oppo-a6-4g": [
+   ("جوميا مصر", "128 جيجا / 4 جيجا رام", 15999, "https://www.jumia.com.eg/catalog/?q=oppo+a6",
+    None, None, "https://www.jumia.com.eg/oppo-a6-dual-sim-4g-4gb-128gb-sapphire-blue-135405923.html"),
+   ("جوميا مصر", "256 جيجا / 8 جيجا رام", 17499, "https://www.jumia.com.eg/catalog/?q=oppo+a6",
+    None, None, "https://www.jumia.com.eg/oppo-a6-dual-sim-4g-8gb-256gb-aurora-gold-135270327.html"),
+ ],
+ "oppo-a6-pro-5g": [
+   ("جوميا مصر", "256 جيجا / 8 جيجا رام", 23940, "https://www.jumia.com.eg/catalog/?q=oppo+a6+pro",
+    None, None, "https://www.jumia.com.eg/oppo-oppoa6-pro-8256-5g-134385525.html"),
+ ],
+ "honor-600": [
+   ("جوميا مصر", "256 جيجا / 8 جيجا رام", 29390, "https://www.jumia.com.eg/catalog/?q=honor+600",
+    None, None, "https://www.jumia.com.eg/honor-600-5g-dual-sim-8gb-ram-256gb-golden-white-middle-east-version-134845915.html"),
+   ("جوميا مصر", "256 جيجا / 12 جيجا رام", 34999, "https://www.jumia.com.eg/catalog/?q=honor+600",
+    None, None, "https://www.jumia.com.eg/honor-mobile-600-dual-sim-256gb-12gb-ram-5g-golden-white-134533628.html"),
+ ],
+ "honor-600-lite": [
+   ("جوميا مصر", "128 جيجا / 8 جيجا رام", 19888, "https://www.jumia.com.eg/catalog/?q=honor+600+lite",
+    None, None, "https://www.jumia.com.eg/honor-600-lite-8gb-ram-128gb-velvet-black-135280412.html"),
+ ],
+ "honor-600-pro": [
+   ("جوميا مصر", "512 جيجا / 12 جيجا رام", 52222, "https://www.jumia.com.eg/catalog/?q=honor+600+pro",
+    None, None, "https://www.jumia.com.eg/honor-600-pro-dual-sim-5g-512gb12gb-black-fit-active-free-135009289.html"),
+ ],
 }
 
 if __name__ == "__main__":
