@@ -823,7 +823,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1940';
+var BUILD = 'nj3-2026-12-30-1950';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -5808,11 +5808,41 @@ function clearZone() {
   }
   beep(440, 0.3, 'triangle', 0.06, 660);
 }
+/* a spot is clear when the player can stand there and walk to it: no tree, rock, edge
+   block or hut wall within a body's reach, inside the map, on real ground */
+function portalClear(x, z) {
+  if (x < -CFG.ax + 1.2 || x > CFG.ax - 1.2 || z < -CFG.az + 1.8 || z > CFG.az - 1.2) return false;
+  var i, s, sr;
+  for (i = 0; i < (G.solids || []).length; i++) {
+    s = G.solids[i];
+    sr = (s.r || Math.max(s.hw || 0, s.hd || 0)) + 0.85;
+    if (dist2(x, z, s.x, s.z) < sr) return false;
+  }
+  for (i = 0; i < (G.props || []).length; i++) {
+    s = G.props[i];
+    if (dist2(x, z, s.x, s.z) < s.r + 1.0) return false;
+  }
+  return groundAt(x, z) >= 1;
+}
+
 function spawnPortal() {
   var p = G.player;
   var ang = p.face;
-  var px = clamp(p.x + Math.cos(ang) * 3.0, -CFG.ax + 2, CFG.ax - 2);
-  var pz = clamp(p.z + Math.sin(ang) * 3.0, -CFG.az + 2, CFG.az - 2);
+  /* the portal used to drop three units straight ahead with no look at the world: ending
+     the night beside the hut put it inside the hut's walls, so the only way on was to
+     walk round to the door, and a portal inside a rock could not be reached at all */
+  var px = null, pz = null, i, a, r;
+  for (i = 0; i < 24; i++) {
+    a = ang + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 0.42;
+    r = 3.0 - Math.floor(i / 8) * 0.6;
+    var cx = clamp(p.x + Math.cos(a) * r, -CFG.ax + 2, CFG.ax - 2);
+    var cz = clamp(p.z + Math.sin(a) * r, -CFG.az + 2, CFG.az - 2);
+    if (portalClear(cx, cz)) { px = cx; pz = cz; ang = a; break; }
+  }
+  if (px === null) {
+    var spot = placeAway(3.0, null, null, 0);
+    px = spot.x; pz = spot.z;
+  }
   G.portal = { x: px, z: pz, y: groundAt(px, pz), t: 0, up: 0, open: 0, ang: ang, done: false };
   showBanner(t('bannerPortal'), 2.4);
   beep(180, 0.5, 'sine', 0.05, 420);
