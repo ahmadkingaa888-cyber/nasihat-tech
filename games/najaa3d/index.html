@@ -817,7 +817,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1900';
+var BUILD = 'nj3-2026-12-30-1910';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -2570,7 +2570,11 @@ function rebuildSolids() {
               (VOXEL_MODE && typeof HUT !== 'undefined');
   if (hutOn) {
     var h = (typeof G.hut !== 'undefined' && G.hut) ? G.hut : HUT, w = 0.22;
-    out.push({ x: h.x, z: h.z - h.hd, hw: h.hw + w, hd: w });
+    /* the front wall carries the doorway: one full box sealed it and the hut could never
+       be entered. two segments leave a gap wide enough for the player's own radius. */
+    var dg = Math.max(h.doorW, 0.9), segL = (h.hw + w) - dg;
+    out.push({ x: h.x - dg - segL / 2, z: h.z - h.hd, hw: segL / 2, hd: w });
+    out.push({ x: h.x + dg + segL / 2, z: h.z - h.hd, hw: segL / 2, hd: w });
     /* the back wall was missing: the camera (and the player) went straight through it */
     out.push({ x: h.x, z: h.z + h.hd, hw: h.hw + w, hd: w });
     out.push({ x: h.x - h.hw, z: h.z, hw: w, hd: h.hd });
