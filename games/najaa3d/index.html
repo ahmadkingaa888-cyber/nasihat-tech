@@ -842,7 +842,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-2010';
+var BUILD = 'nj3-2026-12-30-2020';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -3367,7 +3367,8 @@ function tickCompass() {
   }
   if (!show || !G.player) return;
   var p = G.player, t = null, lbl = '';
-  if (G.note && !G.note.taken) { t = G.note; lbl = '\u062a\u0644\u0645\u064a\u062d'; }
+  /* the arrow points at the note: saying "hint" left the player guessing what it points at */
+  if (G.note && !G.note.taken) { t = G.note; lbl = '\u0627\u0644\u0648\u0631\u0642\u0629'; }
   else if (G.portal) { t = G.portal; lbl = '\u0627\u0644\u0628\u0648\u0627\u0628\u0629'; }
   else { t = { x: 0, z: -CFG.az + 1.6 }; lbl = '\u0627\u0644\u0628\u0648\u0627\u0628\u0629'; }
   var dx = t.x - p.x, dz = t.z - p.z;
@@ -5428,8 +5429,12 @@ function tickHints() {
   if (G.state !== 'playing' || G.zone !== 0) return;
   /* the brother's voice plays at six seconds and covers the top of the screen, so the
      teaching line waits for it to finish */
-  if (!TAUGHT.arrow && G.runT && G.metStranger && !G.stranger && !G.cut && G.note && !G.note.taken) {
-    TAUGHT.arrow = 1; taughtSave(); showHintLine(t('hintArrow'), 4);
+  /* one four-second line was the only thing that told a new player what the arrow means: it
+     comes back up to three times, spaced out, until the note is picked up */
+  if ((TAUGHT.arrow | 0) < 3 && G.runT && G.metStranger && !G.stranger && !G.cut && G.note && !G.note.taken && G.time > (G.arrowHintAt || 0)) {
+    TAUGHT.arrow = (TAUGHT.arrow | 0) + 1; taughtSave();
+    G.arrowHintAt = G.time + 22;
+    showHintLine(t('hintArrow'), 5);
     return;
   }
   /* the campfire is the one thing that decides whether the first night kills you, and the
