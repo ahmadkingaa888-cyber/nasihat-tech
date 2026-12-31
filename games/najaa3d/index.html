@@ -817,7 +817,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1830';
+var BUILD = 'nj3-2026-12-30-1835';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -4106,12 +4106,19 @@ function update(dt) {
         }
       }
       if (!slid && hs < 2.6) {
-        /* the corridor fade already clears trunks, walls and roof out of the sight line,
-           so the boom only shortens when something is right on the lens - and then it
-           shortens along its own angle, never straight down onto the player's head. */
         var d0 = free;
-        free = Math.max(2.2, hs - 0.18);
-        wantY = p.y + Math.max(2.1, (wantY - p.y) * free / Math.max(0.001, d0));
+        if (blkS && blkS.hut) {
+          /* the hut shell is opaque: pressing the lens against the logs filled the whole
+             screen with dark wood. lift it over the roof and keep the distance instead. */
+          wantY = Math.max(wantY, (typeof HUT !== 'undefined' && HUT.roof ? HUT.roof.y1 + 0.75 : p.y + 3.2));
+          free = Math.max(2.4, hs + 0.7);
+        } else {
+          /* the corridor fade already clears trunks out of the sight line, so the boom
+             only shortens when something is right on the lens. it has to be allowed to go
+             shorter than 2.2m: clamping it there pushed the lens through the wall. */
+          free = Math.max(0.85, hs - 0.22);
+          wantY = p.y + Math.max(1.9, (wantY - p.y) * free / Math.max(0.001, d0));
+        }
       }
     }
     if (!slid) {
