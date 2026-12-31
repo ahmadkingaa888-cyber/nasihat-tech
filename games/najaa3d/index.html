@@ -812,7 +812,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1790';
+var BUILD = 'nj3-2026-12-30-1800';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -1479,6 +1479,7 @@ function resize() {
   fxc.setTransform(fs, 0, 0, fs, 0, 0);
   gl.viewport(0, 0, cv.width, cv.height);
   if (G.state === 'title') buildWorld();
+  if (typeof placeVoiceBox === 'function') placeVoiceBox();
 }
 
 /* ---------- world: voxel (default) or the earlier box world ---------- */
@@ -1596,7 +1597,10 @@ var MT = {
   /* the boss's health is tuned to the axe the player actually carries at the gate:
      twelve hits take him to 25%, so the cinematic's health trigger is reachable in a
      real fight and not only by the thirty second clock */
-  boss:   { hp: 1.5, spd: 0.8, dmg: 1.9, r: 0.9, h: 2.9 }
+  /* the boss is a fight, not a mob: 266 hp puts 25% at about seventeen axe hits, which is
+     ten to fifteen seconds of real fighting with the adds on you - long enough to feel him,
+     short enough that the 25% trigger is reachable before the thirty second clock */
+  boss:   { hp: 3.6, spd: 0.8, dmg: 1.9, r: 0.9, h: 2.9 }
 };
 
 function spawnEnemy(type, x, z) {
@@ -3099,12 +3103,27 @@ function speakNow(txt, who) {
     return true;
   } catch (e) { return false; }
 }
+/* the bubble never covers the top rows: it starts under the chips, the zone line and the
+   compass, whatever those measure on this screen (58px on a phone used to sit over them) */
+function placeVoiceBox() {
+  var vb = document.getElementById('voiceBox');
+  if (!vb) return;
+  var maxB = 0, ids = ['chips', 'zoneLine', 'compass'];
+  for (var i = 0; i < ids.length; i++) {
+    var e = document.getElementById(ids[i]);
+    if (!e) continue;
+    var r = e.getBoundingClientRect();
+    if (r.height > 0 && r.bottom > maxB) maxB = r.bottom;
+  }
+  vb.style.top = Math.round(Math.max(maxB + 10, 58)) + 'px';
+}
 function showVoice(txt, who) {
   voice.last = txt;
   var box = document.getElementById('voiceBox');
+  box.classList.remove('hidden');
+  placeVoiceBox();
   document.getElementById('voiceWho').textContent = who === 'brother' ? t('voiceBrother') : t('voiceWho');
   document.getElementById('voiceLine').textContent = txt;
-  box.classList.remove('hidden');
   speakNow(txt, who);
 }
 function hideVoice() {
