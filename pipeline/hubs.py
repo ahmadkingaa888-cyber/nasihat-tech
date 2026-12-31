@@ -104,6 +104,17 @@ def dated_short(r):
     return d
 
 
+_AR_M = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+         "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+
+
+def _dkey(d):
+    p = (d or "").split()
+    if len(p) == 3 and p[1] in _AR_M:
+        return (int(p[2]), _AR_M.index(p[1]), int(p[0]))
+    return (0, 0, 0)
+
+
 def page(slug, title, desc, h1, intro, rows, cross_title, cross):
     tr = []
     for price, s, r in rows:
@@ -116,9 +127,13 @@ def page(slug, title, desc, h1, intro, rows, cross_title, cross):
                   f'<td class="amt">{money(price)} ج.م</td>'
                   f'<td class="st">{html.escape(store)}<span class="sel">{html.escape(tail)}</span></td>'
                   f'<td class="dt">{html.escape(dated_short(r))}</td></tr>')
+    # the conservative date: the oldest reading in the table, so the header never
+    # claims a fresher day than the least recently read row actually has
+    _ds = [dated(r) for _p, _s, r in rows if dated(r)]
+    newest = min(_ds, key=_dkey) if _ds else ""
     body = (f'<section class="hero"><h1>{html.escape(h1)}</h1><p>{html.escape(intro)}</p></section>'
             f'<section class="page"><h2>الأجهزة والأسعار</h2>'
-            f'<p style="font-size:13.5px;color:var(--muted)">مرتب من الأرخص للأغلى. السعر أقل سعر لقيناه على متجر مصري يوم {html.escape(TODAY_AR)}.</p>'
+            f'<p style="font-size:13.5px;color:var(--muted)">مرتب من الأرخص للأغلى. السعر أقل سعر لقيناه على متجر مصري يوم {html.escape(newest or TODAY_AR)}.</p>'
             f'<table class="hub-tbl"><thead><tr><th>الموبايل</th><th>أقل سعر</th>'
             f'<th class="st">المتجر</th><th class="dt">آخر قراءة</th></tr></thead>'
             f'<tbody>{"".join(tr)}</tbody></table>'
