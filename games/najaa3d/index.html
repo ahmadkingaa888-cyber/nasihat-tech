@@ -809,7 +809,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1750';
+var BUILD = 'nj3-2026-12-30-1760';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -1590,7 +1590,10 @@ var MT = {
   dog:    { hp: 0.55, spd: 1.95, dmg: 0.65, r: 0.4, h: 0.9 },
   brute:  { hp: 2.7, spd: 0.55, dmg: 2.3, r: 0.7, h: 2.1 },
   flyer:  { hp: 0.7, spd: 1.05, dmg: 0.7, r: 0.45, h: 1.0, fly: 1.7 },
-  boss:   { hp: 8, spd: 0.8, dmg: 1.9, r: 0.9, h: 2.9 }
+  /* the boss's health is tuned to the axe the player actually carries at the gate:
+     twelve hits take him to 25%, so the cinematic's health trigger is reachable in a
+     real fight and not only by the thirty second clock */
+  boss:   { hp: 2.4, spd: 0.8, dmg: 1.9, r: 0.9, h: 2.9 }
 };
 
 function spawnEnemy(type, x, z) {
@@ -3695,7 +3698,7 @@ function resolveAttack(a) {
     return 0;
   }
   beep(220, 0.07, 'square', 0.035, 140);
-  var hits = 0;
+  var hits = 0, bossHit = false;
   for (var i = 0; i < G.nodes.length; i++) {
     var n = G.nodes[i];
     if (n.dead) continue;
@@ -3711,6 +3714,17 @@ function resolveAttack(a) {
     if (de > st.range + e.r) continue;
     if (Math.abs(angDiff(Math.atan2(e.z - p.z, e.x - p.x), p.face)) > st.arc / 2) continue;
     hitEnemy(e, Math.round(st.dmg * (a.mult || 1))); hits++;
+    if (e === G.boss) bossHit = true;
+  }
+  /* the boss is the whole point of the last fight: when the arc went to the crowd around
+     him, he still takes half. Without this a player ringed by adds can never bring him to
+     25%, and the ending always has to wait for the thirty second clock. */
+  if (G.boss && !G.boss.dead && !bossHit) {
+    var dbs = dist2(G.boss.x, G.boss.z, p.x, p.z);
+    if (dbs <= st.range + G.boss.r) {
+      hitEnemy(G.boss, Math.max(1, Math.round(st.dmg * (a.mult || 1) * 0.5)));
+      hits++;
+    }
   }
   if (!hits) {
     if (VOXEL_MODE) { if (!digBlock()) beep(140, 0.05, 'sine', 0.02, 90); }
@@ -4313,7 +4327,8 @@ function update(dt) {
        when the boss spawns, so it counts the fight and not the night. */
     G.nightT += dt;
     var bossLow = G.boss && G.boss.maxhp > 0 && G.boss.hp <= G.boss.maxhp * 0.25;
-    if (bossLow || G.nightT > 30) startCut();
+    var bossDown = G.bossSpawned && !G.boss;   /* killed outright: the fight is over */
+    if (bossLow || bossDown || G.nightT > 30) startCut();
   } else if (G.phase !== 'night') G.nightT = 0;
   if (!G.zoneCleared && zoneReady()) clearZone();
   if (G.portal) tickPortal(dt);
