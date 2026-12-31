@@ -410,6 +410,14 @@ META = {
    blurb='صورة بتقطع مع حركة الشاشة.'),
  'usb-port': dict(en='USB PORT', code='J · USB', names='منفذ usb لابتوب',
    blurb='الفلاشة مش بتتعرف والمنفذ بيهز.'),
+ 'laptop-webcam': dict(en='WEBCAM', code='CAM', names='كاميرا اللابتوب webcam',
+   blurb='الكاميرا مش موجودة والفليكس.'),
+ 'laptop-speaker': dict(en='SPK', code='J · SPK', names='سماعة اللابتوب laptop speaker',
+   blurb='ناحية ساكتة وصوت واطي.'),
+ 'laptop-power-button': dict(en='PWR BTN', code='J · PWR', names='زرار باور اللابتوب power button',
+   blurb='الزرار اللي مش بيفتح أو بيفصل لوحده.'),
+ 'smartwatch-display': dict(en='OLED · W', code='OLED', names='شاشة الساعة الذكية smartwatch display',
+   blurb='خط أخضر ولمس مش مستجيب.'),
 }
 
 RELATED = {
@@ -1036,6 +1044,22 @@ RELATED = {
               ('dc-jack', 'منفذ تاني بوظيفة تغذية.'),
               ('usb-switch', 'بيوجّه الخطوط جوه الجهاز.'),
               ('connector', 'نفس فكرة المنافذ.')],
+ 'laptop-webcam': [('camera', 'كاميرا الموبايل، نفس فكرة السنسور.'),
+                   ('edp-cable', 'في نفس المسار جوه المفصلة.'),
+                   ('microphone', 'المايك اللي جنب العدسة.'),
+                   ('camera-lens', 'العدسة والسطح الشفاف.')],
+ 'laptop-speaker': [('speaker', 'سماعة الموبايل، نفس الفكرة.'),
+                    ('audio-amplifier', 'لو الاتنين ساكتين.'),
+                    ('speaker-box', 'الغرفة الصوتية والجلدة.'),
+                    ('speaker-contact', 'الملامس اللي بتوصلها.')],
+ 'laptop-power-button': [('tactile-switch', 'الزرار نفسه على البوردة.'),
+                         ('buttons-flex', 'مجموعة أزرار على فليكس واحد.'),
+                         ('battery', 'فصل الجهاز لوحده مش زرار باور.'),
+                         ('voltage-detector', 'خط الريست اللي الزرار بيأثر فيه.')],
+ 'smartwatch-display': [('display', 'شاشة الموبايل بحجم أكبر.'),
+                        ('oled-panel', 'نفس تقنية البانل.'),
+                        ('smartwatch-battery', 'شاشة طالعة من الحواف = انتفاخ.'),
+                        ('touch', 'طبقة اللمس.')],
 }
 
 
@@ -1108,6 +1132,8 @@ PACK_SLUG = {
     'smartwatch-battery': 'p24', 'stylus': 'p30', 'charger-adapter': 'p03',
     'liquid-damage-indicator': 'p17',
     'laptop-battery': 'p16', 'laptop-display': 'p12', 'edp-cable': 'p06', 'usb-port': 'p13',
+    'laptop-webcam': 'p08', 'laptop-speaker': 'p07', 'laptop-power-button': 'p09',
+    'smartwatch-display': 'p06',
 }
 
 
