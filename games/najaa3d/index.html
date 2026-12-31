@@ -40,7 +40,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:var(--in
 .chip .lbl{font-size:11.5px;font-weight:700;opacity:.85}
 /* context-adaptive HUD: low-urgency chrome steps back while a fight is on */
 #chips .chip,#buildBtn,#craftBtn{transition:opacity .3s ease}
-body.combat #chips .chip:not(#chipPhase){opacity:.58}
+body.combat #chips .chip:not(#chipStatus){opacity:.58}
 body.combat #buildBtn,body.combat #craftBtn{opacity:.38}
 /* starvation is rare but urgent, so it earns a loud cue instead of a permanent one */
 body.starving #hungerFill{animation:starvePulse .9s ease-in-out infinite}
@@ -48,11 +48,18 @@ body.starving #hungerTxt{color:#ffd08a}
 @keyframes starvePulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.8)}}
 .dot.wood{background:var(--wood)} .dot.stone{background:var(--stone)} .dot.kill{background:#d0574f}
 #zoneLabel{font-size:11.5px;color:#c9a06a;letter-spacing:.4px;opacity:.9;text-shadow:0 1px 2px #000a;background:#0d140faa;border-radius:7px;padding:1px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0}
-#chipPhase.night{background:#241436ee;border-color:#8b6cff55;color:#d8c8ff}
-#chipNotes.done{background:#0f1d12ee;border-color:#5fa06a66;color:#bfe6c6}
-#chipPhase{position:relative;overflow:hidden;padding-bottom:8px}
-#chipPhase::after{content:'';position:absolute;left:0;bottom:0;height:3px;width:var(--pp,100%);background:#ffd48a;opacity:.95;border-radius:0 2px 2px 0;transition:width .3s linear}
-#chipPhase.night::after{background:#a98bff}
+/* the day phase and what the zone still needs were two chips that wrapped onto a ragged
+   second row on a 360 phone: they are one full-width status bar now, phase on the reading
+   edge and the remaining task opposite, with the day timer as its underline */
+#chipStatus{position:relative;overflow:hidden;flex:1 1 100%;width:100%;justify-content:space-between;
+  gap:8px;padding-bottom:9px;background:#0d140fee}
+#chipStatus #phaseTxt{font-size:13.5px;font-weight:900;letter-spacing:.2px}
+#chipStatus #goalTxt{font-size:13.5px;font-weight:700;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#chipStatus.night{background:#241436ee;border-color:#8b6cff55;color:#d8c8ff}
+#chipStatus.done{background:#0f1d12ee;border-color:#5fa06a66;color:#bfe6c6}
+#chipStatus::after{content:'';position:absolute;left:0;bottom:0;height:3px;width:var(--pp,0%);background:#ffd48a;opacity:.95;border-radius:0 2px 2px 0;transition:width .3s linear}
+#chipStatus.night::after{background:#a98bff}
+#chipStatus.done::after{background:#6fb87d}
 
 /* boss bar */
 body.lh #stickZone{left:auto;right:0}
@@ -388,8 +395,7 @@ body.panelUp #voiceBox,body.panelUp #hintLine,body.panelUp #banner{opacity:0!imp
     <span class="chip"><i class="dot wood"></i><b id="woodTxt">0</b><span class="lbl" id="woodLbl">خشب</span></span>
     <span class="chip"><i class="dot stone"></i><b id="stoneTxt">0</b><span class="lbl" id="stoneLbl">حجر</span></span>
     <span class="chip"><i class="dot kill"></i><b id="killTxt">0</b><span class="lbl" id="killLbl">قتل</span></span>
-    <span class="chip" id="chipNotes">ورق 0/4</span>
-    <span class="chip" id="chipPhase">نهار</span>
+    <span class="chip" id="chipStatus"><b id="phaseTxt">نهار</b><span id="goalTxt">لسه الورقة والليلة</span></span>
   </div>
   <div id="zoneLine"><span id="zoneLabel">الغابة السودة</span></div>
   </div>
@@ -817,7 +823,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1930';
+var BUILD = 'nj3-2026-12-30-1940';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -1108,7 +1114,7 @@ var TX = {
     titleSmall: 'اسحب على شمال الشاشة عشان تمشي<br>دوس على الزرار الأحمر عشان تضرب',
     day: 'اليوم %1', phaseDay: 'نهار', phaseNight: 'ليل',
     notesChip: 'ملاحظات %1/%2', levelLbl: 'المرحلة %1/%2 · %3',
-    goalBoth: 'فاضل: الورقة', goalNote: 'فاضل: الورقة', goalNight: 'فاضل: الليلة', goalDone: 'خلصت ✓',
+    goalBoth: 'لسه الورقة والليلة', goalNote: 'لسه الورقة', goalNight: 'لسه الليلة', goalDone: 'خلصت ✓',
     attack: 'اضرب', craft: 'صناعة',
     deadTitle: 'متت',
     deadLine: 'المرحلة هتبدأ من الأول، وكل اللي جمعته معاك.',
@@ -1185,7 +1191,7 @@ var TX = {
     titleSmall: 'Drag on the left of the screen to walk<br>Tap the red button to strike',
     day: 'Day %1', phaseDay: 'Daytime', phaseNight: 'Night',
     notesChip: 'Notes %1/%2', levelLbl: 'Level %1/%2 · %3',
-    goalBoth: 'next: the note', goalNote: 'next: the note', goalNight: 'next: the night', goalDone: 'cleared ✓',
+    goalBoth: 'note + night left', goalNote: 'note left', goalNight: 'night left', goalDone: 'cleared ✓',
     attack: 'Strike', craft: 'Craft',
     deadTitle: 'You died',
     deadLine: 'The level starts over, and everything you gathered stays with you.',
@@ -3487,7 +3493,7 @@ function hudState() {
     if (crit && !_hudCrit) { _hudCrit = true; lastHitCue(); }
     else if (!crit && (p.hp / p.maxhp) > 0.26) _hudCrit = false;
   }
-  var phEl = document.getElementById('chipPhase');
+  var phEl = document.getElementById('chipStatus');
   if (phEl && G.state === 'playing') {
     var len = (G.phase === 'night') ? CFG.nightLen : CFG.dayLen;
     var f = Math.max(0, Math.min(1, G.phaseT / len));
@@ -5942,8 +5948,9 @@ function openMenu() {
 function cacheUI() {
   ui.hpFill = document.getElementById('hpFill'); ui.hpTxt = document.getElementById('hpTxt');
   ui.hungerFill = document.getElementById('hungerFill'); ui.hungerTxt = document.getElementById('hungerTxt');
-  ui.chipDay = document.getElementById('chipDay'); ui.chipPhase = document.getElementById('chipPhase');
-  ui.chipNotes = document.getElementById('chipNotes'); ui.zoneLabel = document.getElementById('zoneLabel');
+  ui.chipDay = document.getElementById('chipDay'); ui.chipStatus = document.getElementById('chipStatus');
+  ui.phaseTxt = document.getElementById('phaseTxt'); ui.goalTxt = document.getElementById('goalTxt');
+  ui.zoneLabel = document.getElementById('zoneLabel');
   ui.wood = document.getElementById('woodTxt'); ui.stone = document.getElementById('stoneTxt');
   ui.kill = document.getElementById('killTxt');
   ui.regionTag = null;
@@ -5968,15 +5975,15 @@ function refreshHUD(force) {
   ui.hungerTxt.textContent = Math.round(p.hunger);
   ui.chipDay.textContent = t('day', G.day);
   ui.wood.textContent = G.wood; ui.stone.textContent = G.stone; ui.kill.textContent = G.kills;
-  ui.chipNotes.textContent = goalChipText();
-  ui.chipNotes.classList.toggle('done', !!(G.note && G.note.taken) && G.zoneNights >= 1);
+  ui.goalTxt.textContent = goalChipText();
+  ui.chipStatus.classList.toggle('done', !!(G.note && G.note.taken) && G.zoneNights >= 1);
   if (ui.zoneLabel) ui.zoneLabel.textContent = t('levelLbl', levelNo(), ZONES.length, zName());
   if (ui.regionTag) { ui.regionTag.textContent = regionTag(); ui.regionTag.style.color = region().tagCol; }
   var bm = document.getElementById('buildMat');
   if (bm) bm.textContent = G.stone > 0 ? t('stoneWord') : t('woodWord');
   var night = G.phase === 'night';
-  ui.chipPhase.textContent = night ? t('phaseNight') : t('phaseDay');
-  ui.chipPhase.classList.toggle('night', night);
+  ui.phaseTxt.textContent = night ? t('phaseNight') : t('phaseDay');
+  ui.chipStatus.classList.toggle('night', night);
   if (force) refreshRecipes();
 }
 
@@ -6212,7 +6219,7 @@ window.__dbg = {
   },
   screenText: function () {
     var o = {};
-    ['titleH1', 'startBtn', 'attackLbl', 'craftTitle', 'setTitle', 'chipDay', 'chipPhase', 'chipNotes', 'zoneLabel', 'weaponName', 'bossName', 'noteTitle'].forEach(function (id) {
+    ['titleH1', 'startBtn', 'attackLbl', 'craftTitle', 'setTitle', 'chipDay', 'phaseTxt', 'goalTxt', 'zoneLabel', 'weaponName', 'bossName', 'noteTitle'].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) o[id] = el.textContent;
     });
