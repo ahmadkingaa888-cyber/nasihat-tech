@@ -92,6 +92,11 @@ body.lh #attackBtn{right:auto;left:30px}
 #gearBtn{position:fixed;z-index:8;left:18px;width:54px;height:54px;border-radius:12px;
   border:1px solid #ffffff26;background:#101710dd;color:#cfe6cf;font-size:19px;font-family:inherit;line-height:1}
 #gearBtn{top:calc(142px + env(safe-area-inset-top))}
+/* the craft button is never shown during play, so its "!" badge never reached a player:
+   the gear is the only door to the craft panel, so the nudge lives on the gear */
+#gearBtn.ready::after{content:'!';position:absolute;top:-6px;inset-inline-start:-6px;width:20px;height:20px;
+  border-radius:50%;background:#e0a13f;color:#1a1206;font-size:13px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px #0009}
 #musicBtn.off{color:#6d756d;text-decoration:line-through}
 #stickZone{position:fixed;left:0;bottom:0;width:60%;height:50%;touch-action:none;z-index:5}
 #stickBase{opacity:.62;transition:opacity .15s}
@@ -837,7 +842,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-2000';
+var BUILD = 'nj3-2026-12-30-2010';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -1177,6 +1182,7 @@ var TX = {
     transNext: 'المرحلة الجاية…',
     hintArrow: 'امشي ورا السهم — الورقة هناك.',
     hintNight: 'الليل جه. استحمل لحد الفجر — الوحوش بتطلع دلوقتي.',
+    hintCraft: 'معاك خشب وحجر كفاية لنار. افتح ⚙ ← صناعة، والنار بتشفي في الليل.',
     autoQuality: 'قللت الجودة عشان اللعبة تبقى أسرع — تقدر تغيّرها من ⚙',
     bannerLevel: 'المرحلة %1: %2',
     bannerLevelRestart: 'المرحلة %1 من الأول',
@@ -1255,6 +1261,7 @@ var TX = {
     transNext: 'Next level…',
     hintArrow: 'Follow the arrow - the note is there.',
     hintNight: 'Night is here. Hold out until dawn - the beasts come out now.',
+    hintCraft: 'You have wood and stone for a fire. Open the menu, craft the campfire: it heals at night.',
     autoQuality: 'Quality lowered so the game runs faster - change it in ⚙',
     bannerLevel: 'Level %1: %2',
     bannerLevelRestart: 'Level %1, again',
@@ -2819,6 +2826,8 @@ TX.ar.notesShort = 'ملاحظات'; TX.en.notesShort = 'notes';
 TX.ar.noBlocks = 'معندكش بلوك تحطه'; TX.en.noBlocks = 'No blocks to place';
 TX.ar.titleP = 'أخوك دخل الغابة ومخرجش.<br>عشر مناطق، كل واحدة عالم تاني.<br>اقطع خشب، احفر حجر، ابني، اصنع سلاحك، وعدّي الليل... واقرا اللي تلاقيه.';
 TX.en.titleP = 'Your brother walked into the forest and never came out.<br>Ten regions, each one its own world.<br>Cut wood, dig stone, build, make your weapon, survive the night... and read what you find.';
+TX.ar.hintCraft = 'معاك خشب وحجر كفاية لنار. افتح ⚙ ← صناعة، والنار بتشفي في الليل.';
+TX.en.hintCraft = 'You have wood and stone for a fire. Open the menu, craft the campfire: it heals at night.';
 TX.ar.titleSmall = 'اسحب على شمال الشاشة عشان تمشي<br>دوس الأحمر عشان تضرب أو تحفر، وافتح ⚙ عشان تبني بلوك أو تصنع أو تقفز';
 TX.ar.titleGoal = 'هدفك في كل مرحلة: اقرا الورقة وعدّي ليلة، والبوابة تفتح لوحدها.';
 TX.en.titleSmall = 'Drag on the left of the screen to walk<br>Tap the red button to strike or dig, and Build to place a block';
@@ -2987,6 +2996,8 @@ function refreshRecipes() {
   var any = RECIPES.some(function (r) { return !G.crafted[r.id] && canAfford(r); });
   var cb = document.getElementById('craftBtn');
   if (cb) cb.classList.toggle('ready', any);
+  var gb = document.getElementById('gearBtn');
+  if (gb) gb.classList.toggle('ready', any);
 }
 function craft(id) {
   var r = null;
@@ -5420,6 +5431,13 @@ function tickHints() {
   if (!TAUGHT.arrow && G.runT && G.metStranger && !G.stranger && !G.cut && G.note && !G.note.taken) {
     TAUGHT.arrow = 1; taughtSave(); showHintLine(t('hintArrow'), 4);
     return;
+  }
+  /* the campfire is the one thing that decides whether the first night kills you, and the
+     only route to it is the gear menu: say so the first time the player can afford it */
+  if (!TAUGHT.craft && G.phase === 'day' && !G.crafted.campfire) {
+    var fireR = null;
+    for (var ri = 0; ri < RECIPES.length; ri++) if (RECIPES[ri].id === 'campfire') fireR = RECIPES[ri];
+    if (fireR && canAfford(fireR)) { TAUGHT.craft = 1; taughtSave(); showHintLine(t('hintCraft'), 5.5); return; }
   }
   if (!TAUGHT.night && G.phase === 'night' && G.time > (G.nightBannerT || 0)) {
     TAUGHT.night = 1; taughtSave(); showHintLine(t('hintNight'), 4);
