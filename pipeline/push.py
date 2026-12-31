@@ -120,7 +120,24 @@ def push(tok, paths):
     return "\n".join(lines)
 
 
+def refuse_foreign_paths(paths):
+    """This repo also carries other work (the /games/ pages among it). A push from
+    this pipeline must never touch a path outside the phones site: refuse loudly
+    before the token is even read, instead of relying on the caller's list."""
+    bad = []
+    for p in paths:
+        rel = p.replace(os.sep, "/").lstrip("!")
+        while rel.startswith("./"):
+            rel = rel[2:]
+        if rel == "games" or rel.startswith("games/"):
+            bad.append(p)
+    if bad:
+        sys.exit("REFUSED: this pipeline does not push under games/ — "
+                 + ", ".join(bad) + "\nNothing was uploaded. Remove those paths and run again.")
+
+
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         sys.exit("usage: GH_TOKEN_FILE=<path> python3 pipeline/push.py <path> [<path> ...]")
+    refuse_foreign_paths(sys.argv[1:])
     print(push(token(), sys.argv[1:]), flush=True)
