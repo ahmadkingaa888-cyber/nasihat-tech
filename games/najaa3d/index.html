@@ -244,8 +244,11 @@ body.lh #attackBtn{right:auto;left:30px}
 .linkbtn{background:none;border:none;color:#9d978a;font-family:inherit;font-size:14px;
   text-decoration:underline;padding:6px 10px}
 .screen small{font-size:13px;color:#9d978a;max-width:320px;line-height:1.7}
-.recline{font-size:13px;color:#b9b2a0;font-weight:700;line-height:1.6;letter-spacing:.2px}
+.recline{font-size:14px;color:#b9b2a0;font-weight:700;line-height:1.6;letter-spacing:.2px}
 .recpart{display:inline-block;white-space:nowrap;margin-inline-end:.42em}
+/* small labels keep a 12px floor: at 11-11.5px the Arabic dots merge into the stroke and
+   «متت» reads as «منت» */
+#zoneLabel,.chip .lbl,#buildStamp,#voiceBox .who,.score div span{font-size:12px}
 @media (max-width:400px){
   .screen{padding:20px 14px}
   .score{gap:8px}
@@ -314,7 +317,7 @@ body.lowhp #hpFill{animation:hpLowPulse .8s ease-in-out infinite}
 #rotateHint.show{display:block}
 @media (orientation:landscape) and (max-height:560px){
   #hud{top:4px;left:6px;right:6px;gap:4px}
-  #hud .chip,#hud .bar{font-size:10px}
+  #hud .chip,#hud .bar{font-size:11.5px}
   #hud .bar{height:12px}
   #stickZone{left:12px;bottom:12px;width:112px;height:112px}
   #stickKnob{width:58px;height:58px;left:36px;top:36px}
@@ -814,7 +817,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1820';
+var BUILD = 'nj3-2026-12-30-1830';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -2769,7 +2772,7 @@ try { if (localStorage.getItem('najaa_lang') !== 'ar') localStorage.setItem('naj
 TX.ar.build = 'ابني'; TX.en.build = 'Build';
 TX.ar.cont = 'كمّل'; TX.en.cont = 'Continue';
 TX.ar.recBest = 'أحسن مرحلة %1'; TX.en.recBest = 'Best level %1';
-TX.ar.recDeaths = 'متت %1 %2'; TX.en.recDeaths = '%1 %2';
+TX.ar.recDeaths = 'مات %1 %2'; TX.en.recDeaths = '%1 %2';
 TX.ar.recPerk = 'معاك معول'; TX.en.recPerk = 'pickaxe kept';
 TX.ar.startFresh = 'ابدأ من الأول'; TX.en.startFresh = 'Start over';
 TX.ar.menuRepair = 'صلّح السور'; TX.en.menuRepair = 'Repair walls';
@@ -4141,6 +4144,20 @@ function update(dt) {
       fy = Math.max(groundAt(fx, fz) + 0.9, p.y + 1.6);
     }
     tx = fx; tz = fz; wantY = fy;
+    /* the lens may never sit inside the hut shell: push it out to the nearest face (or
+       lift it over the roof) so the walls can never fill the screen */
+    if (typeof HUT !== 'undefined' && HUT.roof) {
+      var hm = 0.45;
+      var hx0 = HUT.x - HUT.hw - hm, hx1 = HUT.x + HUT.hw + hm;
+      var hz0 = HUT.z - HUT.hd - hm, hz1 = HUT.z + HUT.hd + hm;
+      if (tx > hx0 && tx < hx1 && tz > hz0 && tz < hz1 && wantY < HUT.roof.y1 + 0.4) {
+        var dW = tx - hx0, dE = hx1 - tx, dS = tz - hz0, dN = hz1 - tz;
+        var mnf = Math.min(dW, dE, dS, dN);
+        if (mnf === dW) tx = hx0 - 0.02; else if (mnf === dE) tx = hx1 + 0.02;
+        else if (mnf === dS) tz = hz0 - 0.02; else tz = hz1 + 0.02;
+        wantY = Math.max(wantY, groundAt(tx, tz) + 1.1);
+      }
+    }
   } else {
     /* pull the camera in when a trunk, rock or wall sits between it and the player,
        so the view never ends up inside a canopy */
@@ -5047,6 +5064,16 @@ function render() {
   if (!vigEl) vigEl = document.getElementById('vignette');
   var p = G.player;
   if (!p) return;
+  /* the veil is for standing indoors only: a light 32% dim, never a black screen, and
+     nothing at all while the player is out in the open */
+  if (typeof HUT !== 'undefined' && !G.sleepFade) {
+    var hfE = document.getElementById('hutFade');
+    if (hfE) {
+      var inH = Math.abs(p.x - HUT.x) < HUT.hw && Math.abs(p.z - HUT.z) < HUT.hd;
+      var wantOp = inH ? '0.32' : '0';
+      if (hfE.style.opacity !== wantOp) hfE.style.opacity = wantOp;
+    }
+  }
   var R = region();
   CUT = [p.x, p.y, p.z, 1.25];
   var nm = G.nightMix || 0;
@@ -5558,14 +5585,14 @@ function hutSleep() {
   }
   if (danger) { showBanner(t('hutSleepNo'), 2.0); beep(150, 0.14, 'square', 0.04, 90); return; }
   var fade = document.getElementById('hutFade');
-  if (fade) { fade.style.opacity = '1'; }
+  if (fade) { G.sleepFade = true; fade.style.opacity = '1'; }
   setTimeout(function () {
     G.phase = 'day'; G.phaseT = CFG.dayLen; G.day++;
     G.enemies = []; G.shots = []; G.boss = null; G.bossSpawned = false;
     p.hp = p.maxhp; p.hunger = Math.min(100, p.hunger + 35);
     refreshHUD(true);
     hutSave();
-    if (fade) fade.style.opacity = '0';
+    if (fade) { fade.style.opacity = '0'; G.sleepFade = false; }
     showBanner(t('hutSlept'), 2.4);
   }, 420);
 }
