@@ -251,7 +251,10 @@ body.lh #attackBtn{right:auto;left:30px}
   .score{gap:8px}
   .score div{min-width:88px;padding:9px 8px}
   /* the record line fits one row at 360 instead of dropping its last part alone */
-  .recline{font-size:12px}
+  /* the record line is the one place the player reads "مرحلة/ليلة" at a glance: at 12px
+     the two dots of the ة blur into the stroke and it reads ه. 13px keeps it on one row
+     at 360 and leaves the dots visible without zooming. */
+  .recline{font-size:13px}
   .recpart{margin-inline-end:.3em}
 }
 .score{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:4px 0}
@@ -809,7 +812,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1760';
+var BUILD = 'nj3-2026-12-30-1770';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -1593,7 +1596,7 @@ var MT = {
   /* the boss's health is tuned to the axe the player actually carries at the gate:
      twelve hits take him to 25%, so the cinematic's health trigger is reachable in a
      real fight and not only by the thirty second clock */
-  boss:   { hp: 2.4, spd: 0.8, dmg: 1.9, r: 0.9, h: 2.9 }
+  boss:   { hp: 2.2, spd: 0.8, dmg: 1.9, r: 0.9, h: 2.9 }
 };
 
 function spawnEnemy(type, x, z) {
