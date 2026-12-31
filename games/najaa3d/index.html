@@ -817,7 +817,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1910';
+var BUILD = 'nj3-2026-12-30-1920';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -2572,7 +2572,7 @@ function rebuildSolids() {
     var h = (typeof G.hut !== 'undefined' && G.hut) ? G.hut : HUT, w = 0.22;
     /* the front wall carries the doorway: one full box sealed it and the hut could never
        be entered. two segments leave a gap wide enough for the player's own radius. */
-    var dg = Math.max(h.doorW, 0.9), segL = (h.hw + w) - dg;
+    var dg = Math.max(h.doorW, 1.0), segL = (h.hw + w) - dg;
     out.push({ x: h.x - dg - segL / 2, z: h.z - h.hd, hw: segL / 2, hd: w });
     out.push({ x: h.x + dg + segL / 2, z: h.z - h.hd, hw: segL / 2, hd: w });
     /* the back wall was missing: the camera (and the player) went straight through it */
@@ -5414,7 +5414,7 @@ function buildHut() {
   G.store = G.store || { wood: 0, stone: 0, meat: 0 };
   /* walls stop the player: one prop per wall piece, the doorway stays open */
   var y0 = h.floor, i;
-  function wallProp(x, z) { G.props.push({ x: x, z: z, r: 0.42, hut: 1 }); }
+  function wallProp(x, z, rr) { G.props.push({ x: x, z: z, r: rr || 0.42, hut: 1 }); }
   for (i = -h.hw; i <= h.hw + 0.01; i += 0.66) {
     wallProp(h.x + i, h.z + h.hd);                     // back wall
   }
@@ -5426,7 +5426,9 @@ function buildHut() {
     /* the doorway skip has to clear a whole prop plus the player's own radius (0.42+0.42),
        or the opening is a 30cm slot the stick cannot thread: the hut became a prison */
     if (Math.abs(i) < HUT.doorW + 0.62) continue;      // doorway
-    wallProp(h.x + i, h.z - h.hd);                     // front wall
+    /* the two posts either side of the door are slimmer, so the walkable corridor clears
+       a full metre instead of a 96cm squeeze */
+    wallProp(h.x + i, h.z - h.hd, (Math.abs(i) < HUT.doorW + 1.35) ? 0.30 : 0.42); // front wall
   }
 }
 
