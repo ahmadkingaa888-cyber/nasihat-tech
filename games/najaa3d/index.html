@@ -814,7 +814,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1810';
+var BUILD = 'nj3-2026-12-30-1820';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -1602,7 +1602,7 @@ var MT = {
   /* the boss is a fight, not a mob: 266 hp puts 25% at about seventeen axe hits, which is
      ten to fifteen seconds of real fighting with the adds on you - long enough to feel him,
      short enough that the 25% trigger is reachable before the thirty second clock */
-  boss:   { hp: 3.6, spd: 0.8, dmg: 1.9, r: 0.9, h: 2.9 }
+  boss:   { hp: 8, spd: 0.8, dmg: 1.9, r: 0.9, h: 2.9 }
 };
 
 function spawnEnemy(type, x, z) {
@@ -1637,6 +1637,9 @@ function spawnEnemy(type, x, z) {
 function spawnBoss() {
   var p = G.player;
   var e = spawnEnemy('boss', clamp(p.x + (p.x < 0 ? 8 : -8), -CFG.ax + 2, CFG.ax - 2), clamp(p.z - 4, -CFG.az + 2, CFG.az - 2));
+  /* only the last night is the story fight: 266 hp puts 25% at about seventeen axe hits.
+     the earlier night bosses keep the old curve, they are not the ending's boss. */
+  if (G.zone === ZONES.length - 1) { e.hp = 266; e.maxhp = 266; }
   G.boss = e; G.bossSpawned = true;
   G.nightT = 0;   /* the ending's clock measures the fight, not the whole night */
   showBossBar();
@@ -5014,6 +5017,31 @@ function camLook() {
   return { x: lx, y: p.y + 1.15, z: lz };
 }
 
+/* one node's own meshes, with the wear/shrink transform of the moment */
+function drawNodeMeshes(nd2) {
+  var p = G.player;
+  var shk = 0;
+  if (nd2.shake > 0) {
+    var sk = Math.min(1, nd2.shake / 0.18);
+    shk = Math.sin(G.time * 62) * 0.055 * sk;
+  }
+  var hpK = nd2.maxHp ? Math.max(0, nd2.hp / nd2.maxHp) : 1;
+  var wear = 1 - hpK;
+  var sxz = 1 - 0.18 * wear, syy = 1 - 0.34 * wear;
+  var nm2 = IDENTM;
+  if (shk || wear > 0.001) {
+    var nToO = m4model(-nd2.x, -nd2.y, -nd2.z, 0, 1, 1, 1);
+    var nSc = m4model(shk, -0.03 * wear, shk * 0.6, 0, sxz, syy, sxz);
+    var nBk = m4model(nd2.x, nd2.y, nd2.z, 0, 1, 1, 1);
+    nm2 = m4mul(m4mul(nBk, nSc), nToO);
+  }
+  for (var mi = 0; mi < nd2.mesh.length; mi++) {
+    var mm = nd2.mesh[mi];
+    var ml2 = MAT_LIGHT[mm.mat] || null;
+    drawMesh(mm.mesh, nm2, mm.tex, mm.tint, 1, 0, ml2 ? ml2.spec : 0.14, ml2 ? ml2.shine : 22, ml2 ? ml2.bump : 0.5, 0, mm.mat === 'leaf');
+  }
+}
+
 function render() {
   if (!gl || !prog) return;
   if (!vigEl) vigEl = document.getElementById('vignette');
@@ -5128,37 +5156,30 @@ function render() {
       drawMesh(wr.mesh, IDENTM, wr.tex, wr.tint, 1, 0, mlr ? mlr.spec : 0.14, mlr ? mlr.shine : 22, mlr ? mlr.bump : 0.5, wr.tint[3] || 0, wr.mat === 'leaf');
     }
   }
-  /* resource nodes live in their own meshes, so a depleted one can leave the world */
+  /* resource nodes live in their own meshes, so a depleted one can leave the world.
+     They go out in two passes: the far ones opaque, the ones close enough to stand between
+     the lens and the player with blending on, so the corridor fade in the shader can really
+     cut them out. Opaque geometry ignored that alpha, and a tree you were chopping filled
+     half the screen with a dark wedge. */
+  var nearNodes = [];
   for (i = 0; i < G.nodes.length; i++) {
     var nd2 = G.nodes[i];
     if (nd2.dead || !nd2.mesh) continue;
     var ddx = nd2.x - p.x, ddz = nd2.z - p.z;
     if (ddx * ddx + ddz * ddz > ((OPT.qv | 0) >= 2 ? 1156 : 484)) continue;
-    /* a hit knocks the node about for a moment, so chopping reads as progress */
-    var shk = 0;
-    if (nd2.shake > 0) {
-      var sk = Math.min(1, nd2.shake / 0.18);
-      shk = Math.sin(G.time * 62) * 0.055 * sk;
-    }
-    /* a node wears down in front of the player: every landed hit shrinks it, so it reads as being cut, not vanishing */
-    var hpK = nd2.maxHp ? Math.max(0, nd2.hp / nd2.maxHp) : 1;
-    var wear = 1 - hpK;
-    var sxz = 1 - 0.18 * wear, syy = 1 - 0.34 * wear;
-    /* node meshes are baked in world space, so the shrink has to happen around the
-       node's own base: a plain scale about the origin slid the tree toward the map
-       centre while it was being chopped */
-    var nm2 = IDENTM;
-    if (shk || wear > 0.001) {
-      var nToO = m4model(-nd2.x, -nd2.y, -nd2.z, 0, 1, 1, 1);
-      var nSc = m4model(shk, -0.03 * wear, shk * 0.6, 0, sxz, syy, sxz);
-      var nBk = m4model(nd2.x, nd2.y, nd2.z, 0, 1, 1, 1);
-      nm2 = m4mul(m4mul(nBk, nSc), nToO);
-    }
-    for (var mi = 0; mi < nd2.mesh.length; mi++) {
-      var mm = nd2.mesh[mi];
-      var ml2 = MAT_LIGHT[mm.mat] || null;
-      drawMesh(mm.mesh, nm2, mm.tex, mm.tint, 1, 0, ml2 ? ml2.spec : 0.14, ml2 ? ml2.shine : 22, ml2 ? ml2.bump : 0.5, 0, mm.mat === 'leaf');
-    }
+    if (ddx * ddx + ddz * ddz < 64) { nearNodes.push(nd2); continue; }
+    drawNodeMeshes(nd2);
+  }
+  if (nearNodes.length) {
+    /* furthest first, so the nearer trunk paints over the one behind it */
+    nearNodes.sort(function (a, b) {
+      var da = (a.x - p.x) * (a.x - p.x) + (a.z - p.z) * (a.z - p.z);
+      var db = (b.x - p.x) * (b.x - p.x) + (b.z - p.z) * (b.z - p.z);
+      return db - da;
+    });
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+    for (i = 0; i < nearNodes.length; i++) drawNodeMeshes(nearNodes[i]);
+    gl.depthMask(true); gl.disable(gl.BLEND);
   }
   drawHut();
   if (G.torches) for (var tg = 0; tg < G.torches.length; tg++) {
