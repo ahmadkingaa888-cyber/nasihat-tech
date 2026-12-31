@@ -273,10 +273,12 @@ body.lh #attackBtn{right:auto;left:30px}
 .noteCard button{width:100%;height:52px;border-radius:14px;border:none;font-family:inherit;
   font-size:18px;font-weight:800;background:#3f7a45;color:#fff}
 #voiceBox{position:fixed;left:14px;right:14px;top:calc(170px + env(safe-area-inset-top));
+  /* the bubble is a caption, never a lid: every on-screen button stays above it */
   margin:0 auto;max-width:330px;background:#0d1310f4;border:1px solid #ffffff26;border-radius:14px;
   padding:9px 13px 11px;z-index:12;box-shadow:0 8px 22px #0009;transition:opacity .3s;text-align:start;
   pointer-events:none}
 #voiceBox.hidden{display:none}
+#gearBtn,#musicBtn,#attackBtn,#stickZone,#weaponBtn,#craftBtn,#buildBtn,#useBtn,#jumpBtn{z-index:13}
 #voiceBox .who{font-size:11px;color:#9c8fd0;letter-spacing:1px;margin-bottom:3px}
 #voiceBox #voiceLine{font-size:15.5px;line-height:1.55;color:#efe9dc}
 #banner{position:fixed;left:0;right:0;top:38%;z-index:15;text-align:center;
@@ -812,7 +814,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1800';
+var BUILD = 'nj3-2026-12-30-1810';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -3108,12 +3110,20 @@ function speakNow(txt, who) {
 function placeVoiceBox() {
   var vb = document.getElementById('voiceBox');
   if (!vb) return;
-  var maxB = 0, ids = ['chips', 'zoneLine', 'compass'];
+  var maxB = 0, ids = ['chips', 'zoneLine', 'compass', 'musicBtn', 'gearBtn'];
   for (var i = 0; i < ids.length; i++) {
     var e = document.getElementById(ids[i]);
     if (!e) continue;
+    if (getComputedStyle(e).display === 'none') continue;
     var r = e.getBoundingClientRect();
     if (r.height > 0 && r.bottom > maxB) maxB = r.bottom;
+  }
+  /* the level title flashes for a couple of seconds right where the bubble sits: the bubble
+     starts under it instead of cutting its letters in half */
+  var bn = document.getElementById('banner');
+  if (bn && bn.className.indexOf('show') >= 0) {
+    var br = bn.getBoundingClientRect();
+    if (br.height > 0 && br.bottom > maxB) maxB = br.bottom;
   }
   vb.style.top = Math.round(Math.max(maxB + 10, 58)) + 'px';
 }
