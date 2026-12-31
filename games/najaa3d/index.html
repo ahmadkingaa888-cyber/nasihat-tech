@@ -252,9 +252,12 @@ body.lh #attackBtn{right:auto;left:30px}
   font-family:inherit;font-size:23px;font-weight:900;background:#3f7a45;color:#fff;
   box-shadow:0 8px 20px #0008}
 .screen .big:active{transform:scale(.97)}
-.linkbtn{background:none;border:none;color:#9d978a;font-family:inherit;font-size:14px;
+.linkbtn{background:none;border:none;color:#c0b9a8;font-family:inherit;font-size:14px;
   text-decoration:underline;padding:6px 10px}
-.screen small{font-size:13px;color:#9d978a;max-width:320px;line-height:1.7}
+/* a first-time player had the story and the buttons, but nothing said what a level
+   actually asks for: this line does, in the warm colour the game uses for goals */
+#titleGoal{font-size:13.5px;color:#e8c98f;font-weight:700;max-width:320px;line-height:1.6}
+.screen small{font-size:13px;color:#b3ac9c;max-width:320px;line-height:1.7}
 .recline{font-size:14px;color:#b9b2a0;font-weight:700;line-height:1.6;letter-spacing:.2px}
 .recpart{display:inline-block;white-space:nowrap;margin-inline-end:.42em}
 /* small labels keep a 12px floor: at 11-11.5px the Arabic dots merge into the stroke and
@@ -516,6 +519,7 @@ body.panelUp #voiceBox,body.panelUp #hintLine,body.panelUp #banner{opacity:0!imp
   <button class="big" id="startBtn">ابدأ</button>
   <button class="linkbtn" id="startFresh" style="display:none">ابدأ من الأول</button>
   <div id="titleRec" class="recline" style="display:none"></div>
+  <small id="titleGoal">هدفك في كل مرحلة: اقرا الورقة وعدّي ليلة، والبوابة تفتح لوحدها.</small>
   <small id="titleSmall">اسحب على شمال الشاشة عشان تمشي<br>دوس على الزرار الأحمر عشان تضرب</small>
 </div>
 
@@ -833,7 +837,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1990';
+var BUILD = 'nj3-2026-12-30-2000';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -1122,6 +1126,7 @@ var TX = {
     titleP: 'أخوك دخل الغابة ومخرجش.<br>عشر مراحل، كل مرحلة أصعب من اللي قبلها.<br>اقطع خشب، اصنع سلاحك، وعدّي الليل... واقرا اللي تلاقيه.',
     start: 'ابدأ',
     titleSmall: 'اسحب على شمال الشاشة عشان تمشي<br>دوس على الزرار الأحمر عشان تضرب',
+    titleGoal: 'هدفك في كل مرحلة: اقرا الورقة وعدّي ليلة، والبوابة تفتح لوحدها.',
     day: 'اليوم %1', phaseDay: 'نهار', phaseNight: 'ليل',
     notesChip: 'ملاحظات %1/%2', levelLbl: 'المرحلة %1/%2 · %3',
     goalBoth: 'لسه الورقة والليلة', goalNote: 'لسه الورقة', goalNight: 'لسه الليلة', goalDone: 'خلصت ✓',
@@ -1199,6 +1204,7 @@ var TX = {
     titleP: 'Your brother walked into the forest and never came out.<br>Ten levels, each one harder than the last.<br>Cut wood, make your weapon, survive the night... and read what you find.',
     start: 'Start',
     titleSmall: 'Drag on the left of the screen to walk<br>Tap the red button to strike',
+    titleGoal: 'Every level: read the note and survive one night. The gate opens on its own.',
     day: 'Day %1', phaseDay: 'Daytime', phaseNight: 'Night',
     notesChip: 'Notes %1/%2', levelLbl: 'Level %1/%2 · %3',
     goalBoth: 'note + night left', goalNote: 'note left', goalNight: 'night left', goalDone: 'cleared ✓',
@@ -2814,7 +2820,9 @@ TX.ar.noBlocks = 'معندكش بلوك تحطه'; TX.en.noBlocks = 'No blocks t
 TX.ar.titleP = 'أخوك دخل الغابة ومخرجش.<br>عشر مناطق، كل واحدة عالم تاني.<br>اقطع خشب، احفر حجر، ابني، اصنع سلاحك، وعدّي الليل... واقرا اللي تلاقيه.';
 TX.en.titleP = 'Your brother walked into the forest and never came out.<br>Ten regions, each one its own world.<br>Cut wood, dig stone, build, make your weapon, survive the night... and read what you find.';
 TX.ar.titleSmall = 'اسحب على شمال الشاشة عشان تمشي<br>دوس الأحمر عشان تضرب أو تحفر، وافتح ⚙ عشان تبني بلوك أو تصنع أو تقفز';
+TX.ar.titleGoal = 'هدفك في كل مرحلة: اقرا الورقة وعدّي ليلة، والبوابة تفتح لوحدها.';
 TX.en.titleSmall = 'Drag on the left of the screen to walk<br>Tap the red button to strike or dig, and Build to place a block';
+TX.en.titleGoal = 'Every level: read the note and survive one night. The gate opens on its own.';
 TX.ar.digHint = 'دوس الأحمر وانت باصص على شجرة أو حجر عشان تحفر';
 TX.en.digHint = 'Face a tree or a rock and tap the red button to dig';
 
@@ -3257,6 +3265,8 @@ function applyLang(save) {
   var sfr = document.getElementById('startFresh');
   if (sfr) { sfr.textContent = t('startFresh'); sfr.style.display = hasSave ? '' : 'none'; }
   if (typeof refreshRec === 'function') refreshRec();
+  var tg = document.getElementById('titleGoal');
+  if (tg) tg.textContent = t('titleGoal');
   document.getElementById('titleSmall').innerHTML = t('titleSmall');
   document.getElementById('deadTitle').textContent = t('deadTitle');
   document.getElementById('deadLine').textContent = t('deadLine');
