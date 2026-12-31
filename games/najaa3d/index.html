@@ -817,7 +817,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1835';
+var BUILD = 'nj3-2026-12-30-1840';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -4153,7 +4153,7 @@ function update(dt) {
     tx = fx; tz = fz; wantY = fy;
     /* the lens may never sit inside the hut shell: push it out to the nearest face (or
        lift it over the roof) so the walls can never fill the screen */
-    if (typeof HUT !== 'undefined' && HUT.roof) {
+    if (!G.inHutCam && typeof HUT !== 'undefined' && HUT.roof) {
       var hm = 0.45;
       var hx0 = HUT.x - HUT.hw - hm, hx1 = HUT.x + HUT.hw + hm;
       var hz0 = HUT.z - HUT.hd - hm, hz1 = HUT.z + HUT.hd + hm;
