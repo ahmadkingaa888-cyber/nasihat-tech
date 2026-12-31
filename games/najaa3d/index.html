@@ -823,7 +823,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-1950';
+var BUILD = 'nj3-2026-12-30-1960';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -1546,7 +1546,10 @@ function freeSpot(minD, taken) {
       if (dist2(x, z, taken[j].x, taken[j].z) < minD + taken[j].r) { ok = false; break; }
     }
     if (ok && G.player && dist2(x, z, G.player.x, G.player.z) < 3.2) ok = false;
-    if (ok && groundAt(x, z) >= 1) return { x: x, z: z };
+    /* this terrain only ever runs about -0.04 to 0.72, so a >= 1 ground check never
+       passed: both loops below skipped every careful test and fell through to the blind
+       fallback, which is how notes, pickups, trees and rocks landed inside each other */
+    if (ok && isFinite(groundAt(x, z))) return { x: x, z: z };
   }
   return { x: rnd(-CFG.ax + 2, CFG.ax - 2), z: rnd(-CFG.az + 3, CFG.az - 3) };
 }
@@ -1572,7 +1575,10 @@ function placeAway(minD, taken, forbid, angOff) {
       var sd = G.solids[v], sr = (sd.r || Math.max(sd.hw || 0, sd.hd || 0)) + 0.9;
       if (dist2(x, z, sd.x, sd.z) < sr) ok = false;
     }
-    if (ok && groundAt(x, z) >= 1) return { x: x, z: z };
+    /* this terrain only ever runs about -0.04 to 0.72, so a >= 1 ground check never
+       passed: both loops below skipped every careful test and fell through to the blind
+       fallback, which is how notes, pickups, trees and rocks landed inside each other */
+    if (ok && isFinite(groundAt(x, z))) return { x: x, z: z };
   }
   /* fallback: walk toward the map centre in small steps so a clamp can never pull it back onto the player */
   var ca = Math.atan2(-p.z, -p.x) + (angOff || 0);
@@ -5822,7 +5828,7 @@ function portalClear(x, z) {
     s = G.props[i];
     if (dist2(x, z, s.x, s.z) < s.r + 1.0) return false;
   }
-  return groundAt(x, z) >= 1;
+  return isFinite(groundAt(x, z));
 }
 
 function spawnPortal() {
