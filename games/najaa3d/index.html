@@ -842,7 +842,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-2030';
+var BUILD = 'nj3-2026-12-30-2040';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -5665,11 +5665,15 @@ function hutSleep() {
     if (!e.dead && dist2(e.x, e.z, p.x, p.z) < 9) danger++;
   }
   if (danger) { showBanner(t('hutSleepNo'), 2.0); beep(150, 0.14, 'square', 0.04, 90); return; }
+  /* sleeping through the night is surviving it: without this the night never counted, so a
+     player who slept instead of fighting never opened the zone and nothing told them why */
+  var wasNight = G.phase === 'night';
   var fade = document.getElementById('hutFade');
   if (fade) { G.sleepFade = true; fade.style.opacity = '1'; }
   setTimeout(function () {
     G.phase = 'day'; G.phaseT = CFG.dayLen; G.day++;
-    G.enemies = []; G.shots = []; G.boss = null; G.bossSpawned = false;
+    G.enemies = []; G.shots = []; G.boss = null; G.bossSpawned = false; hideBossBar();
+    if (wasNight) { G.zoneNights++; REC.nights++; recSave(); refreshRec(); }
     p.hp = p.maxhp; p.hunger = Math.min(100, p.hunger + 35);
     refreshHUD(true);
     hutSave();
