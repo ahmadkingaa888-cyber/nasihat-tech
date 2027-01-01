@@ -418,6 +418,12 @@ META = {
    blurb='الزرار اللي مش بيفتح أو بيفصل لوحده.'),
  'smartwatch-display': dict(en='OLED · W', code='OLED', names='شاشة الساعة الذكية smartwatch display',
    blurb='خط أخضر ولمس مش مستجيب.'),
+ 'keyboard-backlight': dict(en='KBD LED', code='KBD · BL', names='إضاءة الكيبورد keyboard backlight',
+   blurb='الكيبورد شغال والضوء ميت.'),
+ 'tablet-keyboard': dict(en='POGO KBD', code='SMART CONN', names='كيبورد التابلت tablet keyboard',
+   blurb='الكيبورد مش متعرف والملامس.'),
+ 'watch-charger': dict(en='WATCH CHG', code='CHG · W', names='شاحن الساعة الذكية watch charger',
+   blurb='الشحن بيقطع والسخونة.'),
 }
 
 RELATED = {
@@ -1060,6 +1066,18 @@ RELATED = {
                         ('oled-panel', 'نفس تقنية البانل.'),
                         ('smartwatch-battery', 'شاشة طالعة من الحواف = انتفاخ.'),
                         ('touch', 'طبقة اللمس.')],
+ 'keyboard-backlight': [('keyboard-membrane', 'مسارات الأزرار نفسها.'),
+                        ('backlight-ic', 'دايرة تغذية الإضاءة.'),
+                        ('notification-led', 'ليد واحد للتنبيهات.'),
+                        ('led-backlight', 'مصدر ضوء الشاشة.')],
+ 'tablet-keyboard': [('pogo-pin', 'نفس فكرة الملامس الزنبركي.'),
+                     ('usb-port', 'توصيل أجهزة خارجية.'),
+                     ('keyboard-membrane', 'كيبورد اللابتوب المتوصل دايمًا.'),
+                     ('connector', 'الكونكتورات والملامس.')],
+ 'watch-charger': [('smartwatch-battery', 'بطارية ميتة بتشحن ببطء.'),
+                   ('wireless-coil', 'كويل الشحن اللاسلكي في الموبايل.'),
+                   ('pogo-pin', 'ملامس الشحن في الأجهزة.'),
+                   ('charging-ic', 'دايرة الشحن جوه الساعة.')],
 }
 
 
@@ -1134,6 +1152,7 @@ PACK_SLUG = {
     'laptop-battery': 'p16', 'laptop-display': 'p12', 'edp-cable': 'p06', 'usb-port': 'p13',
     'laptop-webcam': 'p08', 'laptop-speaker': 'p07', 'laptop-power-button': 'p09',
     'smartwatch-display': 'p06',
+    'keyboard-backlight': 'p09', 'tablet-keyboard': 'p30', 'watch-charger': 'p24',
 }
 
 
