@@ -842,7 +842,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-2090';
+var BUILD = 'nj3-2026-12-30-2100';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -4312,6 +4312,7 @@ function update(dt) {
   tickHut(dt);
   tickHints();
   tickStoneHints();
+  tickHintQueue();
   if (G.hintAt && G.time > G.hintAt) { G.hintAt = 0; }
   if (!G._cmpT || G.time - G._cmpT > 0.12) { G._cmpT = G.time; tickCompass(); }
 
@@ -5438,12 +5439,40 @@ var TAUGHT = {};
 try { TAUGHT = JSON.parse(localStorage.getItem('najaa_taught') || '{}') || {}; } catch (e) { TAUGHT = {}; }
 function taughtSave() { try { localStorage.setItem('najaa_taught', JSON.stringify(TAUGHT)); } catch (e) { } }
 var hintLineT = 0;
-function showHintLine(txt, secs) {
+/* one box on the screen at a time: the teaching line used to print itself on top of the
+   brother's dialogue, so a hint that arrives while something else is up waits its turn */
+var hintQueue = [];
+function hintScreenBusy() {
+  var hl = document.getElementById('hintLine');
+  if (hl && hl.classList.contains('on')) return true;
+  var vb = document.getElementById('voiceBox');
+  if (vb && vb.className.indexOf('hidden') < 0) return true;
+  var bn = document.getElementById('banner');
+  if (bn && bn.className.indexOf('show') >= 0) return true;
+  return false;
+}
+function showHintLineNow(txt, secs) {
   var host = document.getElementById('hintLine');
   if (!host) return;
   host.firstChild.textContent = txt;
   host.classList.add('on');
   hintLineT = G.time + (secs || 4);
+}
+function showHintLine(txt, secs) {
+  if (hintScreenBusy()) {
+    for (var i = 0; i < hintQueue.length; i++) if (hintQueue[i][0] === txt) return;
+    hintQueue.push([txt, secs]);
+    if (hintQueue.length > 4) hintQueue.shift();
+    return;
+  }
+  showHintLineNow(txt, secs);
+}
+function tickHintQueue() {
+  if (!hintQueue.length) return;
+  if (G.state !== 'playing' || G.paused || uiModalOpen()) return;
+  if (hintScreenBusy()) return;
+  var it = hintQueue.shift();
+  showHintLineNow(it[0], it[1]);
 }
 function tickHints() {
   var host = document.getElementById('hintLine');
