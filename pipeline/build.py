@@ -570,7 +570,7 @@ def page(slug, r):
     elif oldest:
         desc = f"آخر سعر شوفناه لـ{name_ar} في مصر {money(oldest['price'])} جنيه بتاريخ {oldest['date']}، ومحتاج تأكيد من صفحة المتجر."
     else:
-        desc = f"مواصفات {name_ar} في مصر. المتجر مش عارض الموبايل دلوقتي، فمفيش سعر حالي على الصفحة."
+        desc = f"مواصفات {name_ar} في مصر، ومفيش سعر متأكد على الصفحة دلوقتي لأن مفيش صفحة منتج على المتجر نشوف منها السعر."
     o = [HEAD.format(title=html.escape(title), desc=html.escape(desc[:160]),
                       canon=public_url(f"phone-{slug}.html"))]
     o.append(f'<div class="crumbs"><a href="index.html">الرئيسية</a><span>›</span>{html.escape(brand)}<span>›</span>{html.escape(name)}</div>')
@@ -582,7 +582,7 @@ def page(slug, r):
     if not offers:
         o.append('<section class="page"><h2>السعر في مصر</h2>')
         lp = unlisted.get("last_price") if unlisted else None
-        msg = "المتجر مش عارض الموبايل ده دلوقتي، فمفيش سعر حالي على الصفحة."
+        msg = "مفيش صفحة منتج على المتجر نشوف منها السعر دلوقتي، فمفيش سعر متأكد على الصفحة."
         if lp:
             msg += f" آخر سعر شوفناه كان {money(lp)} جنيه بتاريخ {unlisted['date']}، وده مش سعر حالي."
         o.append(f'<p class="note">{html.escape(msg)}</p>')
