@@ -842,7 +842,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-2040';
+var BUILD = 'nj3-2026-12-30-2050';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -3627,7 +3627,7 @@ function startRun(resume) {
   if (resuming) {
     hutLoad();
     G.voxZone = -1;
-    G.zoneNights = 0; G.zoneCleared = false;
+    G.zoneCleared = false;   /* the portal itself is not saved: it respawns when the zone is ready */
   } else {
   G.day = 1; G.zone = 0; G.zoneNights = 0; G.zoneCleared = false; G.notesRead = [];
   G.wood = 0; G.stone = 0; G.kills = 0; G.gathered = 0; G.meat = 0;
@@ -5695,7 +5695,7 @@ function hutSave() {
     localStorage.setItem('najaa_hut', JSON.stringify({
       v: 1, zone: G.zone, day: G.day, wood: G.wood, stone: G.stone, meat: G.meat,
       kills: G.kills, gathered: G.gathered, crafted: G.crafted, inv: G.inv,
-      notesRead: G.notesRead,
+      notesRead: G.notesRead, zoneNights: G.zoneNights,
       equipped: G.equipped, store: G.store, built: G.built
     }));
   } catch (e) { }
@@ -5715,6 +5715,9 @@ function hutLoad() {
     /* the notes counter was never saved, so a continued run showed 3/10 at the ending
        however many notes the player had actually read */
     if (s.notesRead) G.notesRead = s.notesRead;
+    /* the night the player survived was not in the save and the resume path reset it to
+       zero, so closing the tab after a night undid it */
+    G.zoneNights = s.zoneNights | 0;
     resetCampfire();
     if (s.inv) G.inv = s.inv;
     if (s.equipped) G.equipped = s.equipped;
