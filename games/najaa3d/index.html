@@ -842,7 +842,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-2060';
+var BUILD = 'nj3-2026-12-30-2070';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -3655,7 +3655,14 @@ function startRun(resume) {
   G.cam = { yaw: -Math.PI / 2, x: 0, y: 4.2, z: 14 };
   buildWorld();
   G.player.y = groundAt(0, 7); G.player.gy = G.player.y;
-  spawnNote(); spawnPickup();
+  /* coming back to a saved run used to spawn the note again even after he had read it, so
+     the status line went back to "still the note" and the gate stayed shut, and the level's
+     weapon was never placed at all: the note comes back only while it is unread, the pickup
+     only while he does not already carry it */
+  if (G.notesRead.indexOf(G.zone) < 0) spawnNote();
+  else G.note = { x: 999, z: 999, taken: true, bob: 0 };
+  var _pk0 = PICKUP_BY_ZONE[G.zone];
+  if (_pk0 && !(G.inv[_pk0] > 0)) spawnPickup();
   hideBossBar(); setPlayControlsDim(false); setHudVisible(true);
   ['titleScreen', 'deadScreen', 'zoneScreen', 'endScreen', 'notePanel', 'craftPanel', 'setPanel'].forEach(function (id) {
     var el = document.getElementById(id); if (el) el.classList.add('hidden');
