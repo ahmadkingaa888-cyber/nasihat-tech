@@ -842,7 +842,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-2080';
+var BUILD = 'nj3-2026-12-30-2090';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -1183,6 +1183,8 @@ var TX = {
     hintArrow: 'امشي ورا السهم — الورقة هناك.',
     hintNight: 'الليل جه. استحمل لحد الفجر — الوحوش بتطلع دلوقتي.',
     hintCraft: 'معاك خشب وحجر كفاية لنار. افتح ⚙ ← صناعة، والنار بتشفي في الليل.',
+    hintStone: 'محتاج حجر — اضرب الصخور.',
+    hintStone2: 'الحجر من الصخور اللي جانبك.',
     autoQuality: 'قللت الجودة عشان اللعبة تبقى أسرع — تقدر تغيّرها من ⚙',
     bannerLevel: 'المرحلة %1: %2',
     bannerLevelRestart: 'المرحلة %1 من الأول',
@@ -1262,6 +1264,8 @@ var TX = {
     hintArrow: 'Follow the arrow - the note is there.',
     hintNight: 'Night is here. Hold out until dawn - the beasts come out now.',
     hintCraft: 'You have wood and stone for a fire. Open the menu, craft the campfire: it heals at night.',
+    hintStone: 'You need stone - hit the rocks.',
+    hintStone2: 'The stone comes from the rocks beside you.',
     autoQuality: 'Quality lowered so the game runs faster - change it in ⚙',
     bannerLevel: 'Level %1: %2',
     bannerLevelRestart: 'Level %1, again',
@@ -1460,6 +1464,8 @@ var CFG = {
 var G = {
   state: 'title', time: 0, paused: false, zone: 0, zoneNights: 0, zoneCleared: false,
   notesRead: [], note: null, pickups: [],
+  /* the two stone lines: once per run, kept in the save so a reload does not repeat them */
+  stoneHint: 0, stoneHint2: 0, stoneHintT: 0, stoneHintX: 0, stoneHintZ: 0,
   day: 1, phase: 'day', phaseT: CFG.dayLen,
   wood: 0, stone: 0, kills: 0, gathered: 0, meat: 0,
   crafted: { pickaxe: false, sword: false, campfire: false },
@@ -2828,6 +2834,10 @@ TX.ar.titleP = 'أخوك دخل الغابة ومخرجش.<br>عشر مناطق�
 TX.en.titleP = 'Your brother walked into the forest and never came out.<br>Ten regions, each one its own world.<br>Cut wood, dig stone, build, make your weapon, survive the night... and read what you find.';
 TX.ar.hintCraft = 'معاك خشب وحجر كفاية لنار. افتح ⚙ ← صناعة، والنار بتشفي في الليل.';
 TX.en.hintCraft = 'You have wood and stone for a fire. Open the menu, craft the campfire: it heals at night.';
+TX.ar.hintStone = 'محتاج حجر — اضرب الصخور.';
+TX.en.hintStone = 'You need stone - hit the rocks.';
+TX.ar.hintStone2 = 'الحجر من الصخور اللي جانبك.';
+TX.en.hintStone2 = 'The stone comes from the rocks beside you.';
 TX.ar.titleSmall = 'اسحب على شمال الشاشة عشان تمشي<br>دوس الأحمر عشان تضرب أو تحفر، وافتح ⚙ عشان تبني بلوك أو تصنع أو تقفز';
 TX.ar.titleGoal = 'هدفك في كل مرحلة: اقرا الورقة وعدّي ليلة، والبوابة تفتح لوحدها.';
 TX.en.titleSmall = 'Drag on the left of the screen to walk<br>Tap the red button to strike or dig, and Build to place a block';
@@ -3630,6 +3640,7 @@ function startRun(resume) {
     G.zoneCleared = false;   /* the portal itself is not saved: it respawns when the zone is ready */
   } else {
   G.day = 1; G.zone = 0; G.zoneNights = 0; G.zoneCleared = false; G.notesRead = [];
+  G.stoneHint = 0; G.stoneHint2 = 0; G.stoneHintT = 0;
   G.wood = 0; G.stone = 0; G.kills = 0; G.gathered = 0; G.meat = 0;
   G.crafted = { pickaxe: false, sword: false, campfire: false };
   /* one thing the player keeps for good: reach level three once and every new run starts
@@ -4300,6 +4311,7 @@ function update(dt) {
   for (var wf = 0; wf < G.built.length; wf++) if (G.built[wf].flash > 0) G.built[wf].flash -= dt;
   tickHut(dt);
   tickHints();
+  tickStoneHints();
   if (G.hintAt && G.time > G.hintAt) { G.hintAt = 0; }
   if (!G._cmpT || G.time - G._cmpT > 0.12) { G._cmpT = G.time; tickCompass(); }
 
@@ -5459,6 +5471,45 @@ function tickHints() {
   }
 }
 
+/* the campfire hint only lands on a player who already gathered both wood and stone, so a
+   player who chops trees and never thinks of stone hears nothing at all - and the fire is
+   the one thing that decides whether the first night kills him. two lines, once each in a
+   run: the first the moment he has the wood but not the stone, the second only if he is
+   still standing in the same spot a full minute later with nothing dug */
+function campfireCost() {
+  for (var i = 0; i < RECIPES.length; i++) if (RECIPES[i].id === 'campfire') return RECIPES[i].cost;
+  return null;
+}
+function tickStoneHints() {
+  if (G.state !== 'playing' || G.paused || uiModalOpen()) return;
+  if (G.crafted && G.crafted.campfire) return;
+  var cc = campfireCost();
+  if (!cc) return;
+  var p = G.player;
+  if (!p) return;
+  if (!G.stoneHint && G.stoneHint2) return;
+  if (!G.stoneHint) {
+    if (G.wood >= cc.wood && G.stone < cc.stone) {
+      G.stoneHint = 1; G.stoneHintT = G.time;
+      G.stoneHintX = p.x; G.stoneHintZ = p.z;
+      showHintLine(t('hintStone'), 5);
+      hutSave();
+    }
+    return;
+  }
+  if (G.stoneHint2 || G.stone >= cc.stone) return;
+  /* he moved: the minute starts again from wherever he stopped */
+  if (dist2(p.x, p.z, G.stoneHintX, G.stoneHintZ) > 9) {
+    G.stoneHintX = p.x; G.stoneHintZ = p.z; G.stoneHintT = G.time;
+    return;
+  }
+  if (G.time - G.stoneHintT >= 60) {
+    G.stoneHint2 = 1;
+    showHintLine(t('hintStone2'), 5);
+    hutSave();
+  }
+}
+
 function buildHut() {
   G.hut = null;
   var h = { x: HUT.x, z: HUT.z, hw: HUT.hw, hd: HUT.hd };
@@ -5703,6 +5754,7 @@ function hutSave() {
       v: 1, zone: G.zone, day: G.day, wood: G.wood, stone: G.stone, meat: G.meat,
       kills: G.kills, gathered: G.gathered, crafted: G.crafted, inv: G.inv,
       notesRead: G.notesRead, zoneNights: G.zoneNights,
+      stoneHint: G.stoneHint | 0, stoneHint2: G.stoneHint2 | 0,
       equipped: G.equipped, store: G.store, built: G.built
     }));
   } catch (e) { }
@@ -5725,6 +5777,7 @@ function hutLoad() {
     /* the night the player survived was not in the save and the resume path reset it to
        zero, so closing the tab after a night undid it */
     G.zoneNights = s.zoneNights | 0;
+    G.stoneHint = s.stoneHint | 0; G.stoneHint2 = s.stoneHint2 | 0;
     resetCampfire();
     if (s.inv) G.inv = s.inv;
     if (s.equipped) G.equipped = s.equipped;
@@ -5956,14 +6009,15 @@ function goThroughPortal() {
   setTimeout(function () {
     G.portal = null;
     nextZone();
-    /* hold the black just long enough to read the line, then hand the screen back */
+    /* the world rebuild costs about thirteen milliseconds; the black was held for a
+       second of dead time on top of it, so both waits are trimmed */
     setTimeout(function () {
       if (f) f.classList.remove('on');
       if (tl) tl.classList.remove('on');
       G.transition = false;
       setHudVisible(true);
-    }, 620);
-  }, 480);
+    }, 340);
+  }, 260);
 }
 
 function nextZone() {
