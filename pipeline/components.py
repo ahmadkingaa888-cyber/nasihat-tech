@@ -34,6 +34,7 @@ FAMILIES = [
     ('sensors', 'الحساسات', 'بتقرا حاجة من العالم: مسافة، ضوء، حركة، أو بصمة. أعطالها أغلبها فتحات مسدودة أو حشوات ناقصة.'),
     ('laptop', 'اللابتوب والكمبيوتر', 'قطع الكمبيوتر المحمول: الشحن والكيبورد والمفصلات والتخزين والتبريد.'),
     ('wear', 'الساعات والأقلام', 'ملحقات بتتفك وتتفصل وليها بطارياتها: الساعة الذكية والقلم الرقمي.'),
+    ('tv', 'التلفزيون', 'بوردات التلفزيون اللي بتتبدل في الورش: الباور والرئيسية وT-con وشرايط الإضاءة.'),
 ]
 FAM_TITLE = {f[0]: f[1] for f in FAMILIES}
 FAM_LEAD = {f[0]: f[2] for f in FAMILIES}
@@ -424,6 +425,18 @@ META = {
    blurb='الكيبورد مش متعرف والملامس.'),
  'watch-charger': dict(en='WATCH CHG', code='CHG · W', names='شاحن الساعة الذكية watch charger',
    blurb='الشحن بيقطع والسخونة.'),
+ 'tv-power-board': dict(en='PSU', code='PSU', names='باور سبلاي التلفزيون tv power board',
+   blurb='مفيش ستاندم باي، وبينور ويطفي.'),
+ 'tv-main-board': dict(en='MAIN', code='MAIN', names='البوردة الرئيسية للتلفزيون main board',
+   blurb='لوجو وبيقف، ومنفذ HDMI مش شغال.'),
+ 'tv-tcon-board': dict(en='T-CON', code='T-CON', names='بوردة t-con تلفزيون',
+   blurb='نص الشاشة وخطوط رأسية.'),
+ 'tv-backlight-strips': dict(en='BL STRIP', code='BL', names='شرايط إضاءة التلفزيون tv backlight',
+   blurb='صوت من غير صورة وبقع داكنة.'),
+ 'tv-ir-board': dict(en='IR BOARD', code='IR', names='بوردة استقبال الريموت tv ir board',
+   blurb='الريموت مش بيشتغل واللمبة.'),
+ 'tv-hdmi-port': dict(en='HDMI', code='HDMI', names='منفذ hdmi تلفزيون',
+   blurb='منفذ واحد مش شغال.'),
 }
 
 RELATED = {
@@ -1078,6 +1091,30 @@ RELATED = {
                    ('wireless-coil', 'كويل الشحن اللاسلكي في الموبايل.'),
                    ('pogo-pin', 'ملامس الشحن في الأجهزة.'),
                    ('charging-ic', 'دايرة الشحن جوه الساعة.')],
+ 'tv-power-board': [('tv-backlight-strips', 'دايرة الإضاءة على نفس البورد في أجهزة كتير.'),
+                    ('capacitor-electrolytic', 'أشهر عطل في البورد.'),
+                    ('fuse', 'أول حاجة تتشيك.'),
+                    ('charger-adapter', 'نفس فكرة السويتشنج.')],
+ 'tv-main-board': [('tv-power-board', 'لو التغذية مش واصلة.'),
+                   ('tv-tcon-board', 'لو الصورة فيها خطوط.'),
+                   ('tv-hdmi-port', 'منفذ مش شغال.'),
+                   ('emmc', 'ذاكرة النظام اللي بتوقف الإقلاع.')],
+ 'tv-tcon-board': [('tv-main-board', 'لو الإشارة مش واصلة أصلًا.'),
+                   ('tv-backlight-strips', 'لو الصورة مش موجودة والضوء كمان.'),
+                   ('edp-cable', 'نفس فكرة كابلات الصورة.'),
+                   ('display-ic', 'متحكم البانل في الموبايل.')],
+ 'tv-backlight-strips': [('tv-power-board', 'فيه دايرة الإضاءة.'),
+                         ('led-backlight', 'نفس الفكرة في الموبايل.'),
+                         ('tv-tcon-board', 'لو الإضاءة شغالة والصورة مش موجودة.'),
+                         ('backlight-ic', 'درايفر الإضاءة.')],
+ 'tv-ir-board': [('ir-receiver', 'المستقبل نفسه على البوردة.'),
+                 ('tactile-switch', 'زرار الباور.'),
+                 ('tv-main-board', 'لو التغذية واصلة والأوامر مش بتتنفذ.'),
+                 ('buttons-flex', 'أزرار على فليكس.')],
+ 'tv-hdmi-port': [('usb-port', 'منفذ بيانات تاني.'),
+                  ('tv-main-board', 'لو كل المنافذ مش شغالة.'),
+                  ('esd-array', 'بتحمي خطوط المنفذ.'),
+                  ('connector', 'نفس فكرة المنافذ.')],
 }
 
 
@@ -1107,7 +1144,7 @@ PACK_FAMILY = {
     'power': 'p16', 'display': 'p06', 'res': 'p18', 'caps': 'p18', 'mag': 'p18',
     'diodes': 'p18', 'trans': 'p18', 'ics': 'p18', 'protect': 'p18', 'conn': 'p13',
     'timing': 'p18', 'audio': 'p07', 'mech': 'p14', 'rf': 'p20', 'sensors': 'p15',
-    'laptop': 'p18', 'wear': 'p24',
+    'laptop': 'p18', 'wear': 'p24', 'tv': 'p18',
 }
 
 PACK_SLUG = {
@@ -1153,6 +1190,8 @@ PACK_SLUG = {
     'laptop-webcam': 'p08', 'laptop-speaker': 'p07', 'laptop-power-button': 'p09',
     'smartwatch-display': 'p06',
     'keyboard-backlight': 'p09', 'tablet-keyboard': 'p30', 'watch-charger': 'p24',
+    'tv-power-board': 'p18', 'tv-main-board': 'p18', 'tv-tcon-board': 'p18',
+    'tv-backlight-strips': 'p12', 'tv-ir-board': 'p15', 'tv-hdmi-port': 'p13',
 }
 
 
