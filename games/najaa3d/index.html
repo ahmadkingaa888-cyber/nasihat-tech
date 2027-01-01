@@ -842,7 +842,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-2070';
+var BUILD = 'nj3-2026-12-30-2080';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -6200,6 +6200,8 @@ function init() {
 }
 
 var lastT = 0, fpsAcc = 0, fpsN = 0, fpsHinted = false, perfT = 0, perfFrames = 0, perfDone = false;
+/* the step down to the light preset is silent; its notice waits for a quiet screen */
+var qualityNotePending = false;
 function loop(ts) {
   if (!lastT) lastT = ts;
   if ((OPT.qv | 0) === 0 && ts - lastT < 32) { requestAnimationFrame(loop); return; }
@@ -6220,7 +6222,11 @@ function loop(ts) {
           perfDone = true;
           if (perfFrames / perfT < 24) {
             OPT.qv = 0; OPT.q = 0; saveOpt(); applyOpt();
-            showBanner(t('autoQuality'), 4.0, 'pickup');
+            /* the quality itself steps down at once, but the notice waits for a quiet
+               screen: at ten seconds the brother's voice is on screen, and a technical
+               line printed over the first story beat is the one moment a new player
+               cannot afford to miss */
+            qualityNotePending = true;
           }
         }
       }
@@ -6231,6 +6237,14 @@ function loop(ts) {
      always requested. errors are kept for us to read, capped so a broken frame cannot
      grow the log forever */
   if (G.state === 'playing') { try { update(dt); } catch (e) { logErr('update', e); } }
+  if (qualityNotePending) {
+    var _vb = document.getElementById('voiceBox');
+    var _voiceUp = !!_vb && _vb.className.indexOf('hidden') < 0;
+    if (!_voiceUp && !G.paused) {
+      qualityNotePending = false;
+      showBanner(t('autoQuality'), 4.0, 'pickup');
+    }
+  }
   try { hudState(); } catch (e) { logErr('hud', e); }
   try { render(); } catch (e) { logErr('render', e); }
   requestAnimationFrame(loop);
