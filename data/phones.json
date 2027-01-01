@@ -1920,26 +1920,17 @@
     "volatile_date": "28 ديسمبر 2026",
     "volatile_price": 18799.0,
     "volatile_window": "من 23 إلى 27 ديسمبر"
-   },
-   {
-    "retailer": "نون مصر",
-    "variant": "256 جيجا / 8+8 جيجا رام، 4G",
-    "price": 19999.0,
-    "url": "https://www.noon.com/egypt-ar/search/?q=infinix%20hot%2060%20pro",
-    "date": "30 ديسمبر 2026",
-    "product_url": "https://www.noon.com/egypt-ar/infinix-note-60-smartphone-dual-sim-256gb-storage-8-8gb-ram-4g-mist-titanium/N70375691V/p/",
-    "seller": "اي او اس"
    }
   ],
   "best_offer": {
-   "price": 19999.0,
+   "price": 22499.0,
    "retailer": "نون مصر",
-   "seller": "اي او اس",
+   "seller": "نون",
    "returnable": null,
    "code": null,
-   "url": "https://www.noon.com/egypt-ar/infinix-note-60-smartphone-dual-sim-256gb-storage-8-8gb-ram-4g-mist-titanium/N70375691V/p/"
+   "url": "https://www.noon.com/egypt-ar/note-60-ai-dual-sim-mist-titanium-16gb-8-8-ram-256gb-5g-middle-east-version/N70371628V/p/"
   },
-  "retailer_price": 19999.0
+  "retailer_price": 22499.0
  },
  "samsung-galaxy-a07": {
   "slug": "samsung-galaxy-a07",
@@ -4324,15 +4315,6 @@
   "offers": [
    {
     "retailer": "نون مصر",
-    "variant": "256 جيجا / 8 جيجا رام، 5G",
-    "price": 18129.8,
-    "url": "https://www.noon.com/egypt-ar/search/?q=redmi%20note%2017%205g",
-    "date": "19 ديسمبر 2026",
-    "old_price": 21000,
-    "product_url": "https://www.noon.com/egypt-ar/redmi-note-17-dual-sim-black-8gb-ram-256gb-5g-middle-east-version/N72965091V/p/"
-   },
-   {
-    "retailer": "نون مصر",
     "variant": "256 جيجا / 8 جيجا رام، 5G — أسود",
     "price": 18125,
     "url": "https://www.noon.com/egypt-ar/search/?q=redmi%20note%2017%205g",
@@ -4736,20 +4718,13 @@
   "source_price": 12000,
   "spec_source": "https://mobilemasr.com/guide/honor-x6c",
   "fetched": "2026-12-06",
-  "offers": [
-   {
-    "retailer": "نون مصر",
-    "variant": "256 جيجا / 6 جيجا رام",
-    "price": 15759.0,
-    "url": "https://www.noon.com/egypt-ar/search/?q=honor%20x6c",
-    "date": "30 ديسمبر 2026",
-    "product_url": "https://www.noon.com/egypt-ar/x6c-dual-sim-4g-moonlight-white-6gb-ram-256gb-middle-east-version/N70189260V/p/",
-    "unavailable": "30 ديسمبر 2026",
-    "seller": "زوني ستور"
-   }
-  ],
+  "offers": [],
   "best_offer": null,
-  "retailer_price": null
+  "retailer_price": null,
+  "unlisted": {
+   "last_price": 15759,
+   "date": "6 ديسمبر 2026"
+  }
  },
  "xiaomi-redmi-15-4g": {
   "slug": "xiaomi-redmi-15-4g",
@@ -6121,24 +6096,13 @@
   "source_price": null,
   "spec_source": "https://mobilemasr.com/guide/xiaomi-redmi-note-15-pro-plus",
   "fetched": "2026-12-06",
-  "offers": [
-   {
-    "retailer": "نون مصر",
-    "variant": "256 جيجا / 12 جيجا رام، 5G",
-    "price": 29402,
-    "url": "https://www.noon.com/egypt-ar/search/?q=redmi%20note%2015%20pro%20plus",
-    "date": "6 ديسمبر 2026"
-   }
-  ],
-  "best_offer": {
-   "price": 29402,
-   "retailer": "نون مصر",
-   "seller": null,
-   "returnable": null,
-   "code": null,
-   "url": null
-  },
-  "retailer_price": 29402
+  "offers": [],
+  "best_offer": null,
+  "retailer_price": null,
+  "unlisted": {
+   "last_price": 29402,
+   "date": "6 ديسمبر 2026"
+  }
  },
  "iphone-15": {
   "slug": "iphone-15",

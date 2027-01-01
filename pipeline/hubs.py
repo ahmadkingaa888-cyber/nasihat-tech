@@ -127,10 +127,17 @@ def page(slug, title, desc, h1, intro, rows, cross_title, cross):
                   f'<td class="amt">{money(price)} ج.م</td>'
                   f'<td class="st">{html.escape(store)}<span class="sel">{html.escape(tail)}</span></td>'
                   f'<td class="dt">{html.escape(dated_short(r))}</td></tr>')
-    # the conservative date: the oldest reading in the table, so the header never
-    # claims a fresher day than the least recently read row actually has
+    # The header states the date most rows in the table were read on (ties go to
+    # the older day). One stuck row must not make a fresh table look months old;
+    # that row still shows its own date in its own column.
     _ds = [dated(r) for _p, _s, r in rows if dated(r)]
-    newest = min(_ds, key=_dkey) if _ds else ""
+    if _ds:
+        from collections import Counter as _C
+        _cnt = _C(_ds)
+        _top = max(_cnt.values())
+        newest = min([d for d, c in _cnt.items() if c == _top], key=_dkey)
+    else:
+        newest = ""
     body = (f'<section class="hero"><h1>{html.escape(h1)}</h1><p>{html.escape(intro)}</p></section>'
             f'<section class="page"><h2>الأجهزة والأسعار</h2>'
             f'<p style="font-size:13.5px;color:var(--muted)">مرتب من الأرخص للأغلى. السعر أقل سعر لقيناه على متجر مصري يوم {html.escape(newest or TODAY_AR)}.</p>'
