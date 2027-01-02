@@ -846,7 +846,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2027-01-02-2180';
+var BUILD = 'nj3-2027-01-02-2190';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -3222,6 +3222,9 @@ function showVoice(txt, who) {
   placeVoiceBox();
   document.getElementById('voiceWho').textContent = who === 'brother' ? t('voiceBrother') : t('voiceWho');
   document.getElementById('voiceLine').textContent = txt;
+  /* the box has no height until the new line is in it, so the button is only moved clear
+     once the text is set (placing the box alone measured the previous, empty line) */
+  nudgeUseBtn();
   speakNow(txt, who);
 }
 function hideVoice() {
