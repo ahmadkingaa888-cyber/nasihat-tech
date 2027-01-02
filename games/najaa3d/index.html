@@ -309,9 +309,13 @@ body.lh #attackBtn{right:auto;left:30px}
 #gearBtn,#musicBtn,#attackBtn,#stickZone,#weaponBtn,#craftBtn,#buildBtn,#useBtn,#jumpBtn{z-index:13}
 #voiceBox .who{font-size:11px;color:#9c8fd0;letter-spacing:1px;margin-bottom:3px}
 #voiceBox #voiceLine{font-size:15.5px;line-height:1.55;color:#efe9dc}
-#banner{position:fixed;left:0;right:0;top:38%;z-index:15;text-align:center;
+#banner{position:fixed;left:50%;transform:translateX(-50%);top:38%;z-index:15;text-align:center;
   font-size:26px;font-weight:900;color:#ffd9a0;text-shadow:0 3px 12px #000,0 0 24px #ff8a2a88;
-  pointer-events:none;opacity:0;transition:opacity .4s;padding:0 16px}
+  pointer-events:none;opacity:0;transition:opacity .4s;padding:9px 18px;border-radius:14px;
+  /* the same line has to read on the dark forest and on the white fog ground: the text used
+     to sit bare on the scene, and over the snow zone it disappeared */
+  width:max-content;max-width:calc(100% - 36px);box-sizing:border-box;
+  background:rgba(10,16,12,.62);border:1px solid #ffffff1f;box-shadow:0 8px 22px #00000055}
 #banner.show{opacity:1}
 #banner.pickup{top:11.5%;font-size:19px;color:#ffe0b0}
 #jumpBtn{background:radial-gradient(circle at 45% 35%,#3a3126,#1a1510);border-color:#4a3a26}
@@ -842,7 +846,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2027-01-02-2140';
+var BUILD = 'nj3-2027-01-02-2150';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -4574,6 +4578,9 @@ function regionLight() {
   if (id === 'forest') day = { sun: [0.62, 0.67, 0.74], sky: [0.38, 0.44, 0.52], gnd: [0.22, 0.21, 0.19] };
   if (id === 'village') day = { sun: [0.98, 0.9, 0.82], sky: [0.46, 0.44, 0.44], gnd: [0.26, 0.24, 0.22] };
   var night = { sun: [0.58, 0.66, 0.90], sky: [0.26, 0.30, 0.44], gnd: [0.15, 0.16, 0.20] };
+  /* the snow zone is drawn on white ground: the shared night palette left it reading like
+     daylight, so this one region gets its own darker night and the others stay untouched */
+  if (id === 'snow') night = { sun: [0.30, 0.34, 0.48], sky: [0.12, 0.15, 0.24], gnd: [0.08, 0.09, 0.13] };
   function mix3(a, b, t) { return [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t]; }
   return { sun: mix3(day.sun, night.sun, nm), sky: mix3(day.sky, night.sky, nm), gnd: mix3(day.gnd, night.gnd, nm) };
 }
@@ -5399,6 +5406,9 @@ function drawOverlay() {
   var dark = 0;
   if (G.phase === 'night') dark = 0.30 * Math.min(1, 0.5 + (CFG.nightLen - G.phaseT) / 6);
   else dark = 0.20 * Math.max(0, (5 - G.phaseT) / 5);
+  /* white ground swallows the shared veil: the snow zone gets a heavier one so night reads
+     as night there, and no other zone changes */
+  if (region().id === 'snow') dark *= 1.8;
   if (dark > 0.01) {
     fxc.fillStyle = 'rgba(' + regionNightTint() + ',' + dark + ')';
     fxc.fillRect(0, 0, W, H);
