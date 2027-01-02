@@ -43,8 +43,7 @@ UNLISTED = {
 OFFERS = {
  "samsung-galaxy-a17-4g": [
    ("نون مصر", "128 جيجا / 4 جيجا رام", 13499, N+"samsung%20galaxy%20a17%204g"),
-   ("جوميا مصر", "128 جيجا / 6 جيجا رام", 14299, "https://www.jumia.com.eg/mlp-samsung-a17/"),
-   ("نون مصر", "128 جيجا / 6 جيجا رام", 14420, N+"samsung%20galaxy%20a17%204g"),
+    ("نون مصر", "128 جيجا / 6 جيجا رام", 14420, N+"samsung%20galaxy%20a17%204g"),
    ("نون مصر", "256 جيجا / 8 جيجا رام", 16815, N+"samsung%20galaxy%20a17%204g"),
  ],
  "samsung-galaxy-a56-5g": [("نون مصر", "128 جيجا / 8 جيجا رام", 26400, N+"samsung%20galaxy%20a56")],
@@ -57,8 +56,7 @@ OFFERS = {
  "honor-x7e-4g": [("نون مصر", "128 جيجا / 6 جيجا رام، أزرق فاتح", 12348, N+"honor%20x7e")],
  "xiaomi-redmi-note-15-4g": [("نون مصر", "256 جيجا / 8 جيجا رام", 17826, N+"redmi%20note%2015%204g")],
  "samsung-galaxy-a17-5g": [
-   ("جوميا مصر", "256 جيجا / 8 جيجا رام", 18999, "https://www.jumia.com.eg/mlp-samsung-a17/"),
-   ("B.TECH", "256 جيجا / 8 جيجا رام", 21599, "https://btech.com/ar/p/samsung-galaxy-a17-256-gb-8-gb-5g-dual-sim-gray-42?offering_id=f6a0d915-703b-4e24-9704-399718924665"),
+    ("B.TECH", "256 جيجا / 8 جيجا رام", 21599, "https://btech.com/ar/p/samsung-galaxy-a17-256-gb-8-gb-5g-dual-sim-gray-42?offering_id=f6a0d915-703b-4e24-9704-399718924665"),
    ("نون مصر", "128 جيجا / 6 جيجا رام، 5G", 15777, N+"samsung%20galaxy%20a17%205g"),
  ],
  "redmi-note-15-pro-5g": [("نون مصر", "12 جيجا رام / 256 جيجا، 5G", 23688, N+"redmi%20note%2015%20pro")],
@@ -163,8 +161,6 @@ OFFERS = {
  "oppo-a6-4g": [
    ("جوميا مصر", "128 جيجا / 4 جيجا رام", 15999, "https://www.jumia.com.eg/catalog/?q=oppo+a6",
     None, None, "https://www.jumia.com.eg/oppo-a6-dual-sim-4g-4gb-128gb-sapphire-blue-135405923.html"),
-   ("جوميا مصر", "256 جيجا / 8 جيجا رام", 17499, "https://www.jumia.com.eg/catalog/?q=oppo+a6",
-    None, None, "https://www.jumia.com.eg/oppo-a6-dual-sim-4g-8gb-256gb-aurora-gold-135270327.html"),
  ],
  "oppo-a6-pro-5g": [
    ("جوميا مصر", "256 جيجا / 8 جيجا رام", 23940, "https://www.jumia.com.eg/catalog/?q=oppo+a6+pro",
@@ -173,8 +169,6 @@ OFFERS = {
  "honor-600": [
    ("جوميا مصر", "256 جيجا / 8 جيجا رام", 29390, "https://www.jumia.com.eg/catalog/?q=honor+600",
     None, None, "https://www.jumia.com.eg/honor-600-5g-dual-sim-8gb-ram-256gb-golden-white-middle-east-version-134845915.html"),
-   ("جوميا مصر", "256 جيجا / 12 جيجا رام", 34999, "https://www.jumia.com.eg/catalog/?q=honor+600",
-    None, None, "https://www.jumia.com.eg/honor-mobile-600-dual-sim-256gb-12gb-ram-5g-golden-white-134533628.html"),
  ],
  "honor-600-lite": [
    ("جوميا مصر", "128 جيجا / 8 جيجا رام", 19888, "https://www.jumia.com.eg/catalog/?q=honor+600+lite",
