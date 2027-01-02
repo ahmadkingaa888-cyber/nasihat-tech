@@ -114,7 +114,7 @@ body.lh #attackBtn{right:auto;left:30px}
   border:3px solid #ffffff2e;background:radial-gradient(circle at 45% 35%,#6b4f2c,#2e2214);
   color:#fff;font-size:13px;font-weight:800;font-family:inherit;display:none;
   flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  box-shadow:0 6px 18px #0009;touch-action:none}
+  box-shadow:0 6px 18px #0009;touch-action:none;transition:bottom .18s ease}
 #useBtn:active{transform:scale(.94)}
 #wpnPill{position:fixed;z-index:6;right:calc(26px + env(safe-area-inset-right));
   bottom:calc(168px + env(safe-area-inset-bottom));width:118px;height:40px;border-radius:14px;
@@ -846,7 +846,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2027-01-02-2160';
+var BUILD = 'nj3-2027-01-02-2170';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -3187,14 +3187,27 @@ function placeVoiceBox() {
     var r = e.getBoundingClientRect();
     if (r.height > 0 && r.bottom > maxB) maxB = r.bottom;
   }
-  /* the level title flashes for a couple of seconds right where the bubble sits: the bubble
-     starts under it instead of cutting its letters in half */
-  var bn = document.getElementById('banner');
-  if (bn && bn.className.indexOf('show') >= 0) {
-    var br = bn.getBoundingClientRect();
-    if (br.height > 0 && br.bottom > maxB) maxB = br.bottom;
-  }
+  /* the level title used to push the bubble down under itself, and on a phone that landed the
+     bubble's last line under the hut's «نام» button: the banner now waits for the line to end
+     (one box at a time), so the bubble keeps its place under the top rows and stays readable */
   vb.style.top = Math.round(Math.max(maxB + 10, 58)) + 'px';
+  nudgeUseBtn();
+}
+/* the hut's «نام» button sat on the bottom of this box and cut the start of its last line (the
+   right edge is where an arabic line begins): while a line is up the button steps down, as far
+   as the attack button below it allows, and goes back when the line ends */
+function nudgeUseBtn() {
+  var ub = document.getElementById('useBtn'), vb = document.getElementById('voiceBox');
+  if (!ub || !vb) return;
+  ub.style.bottom = '';
+  if (vb.className.indexOf('hidden') >= 0 || getComputedStyle(ub).display === 'none') return;
+  var vr = vb.getBoundingClientRect(), ur = ub.getBoundingClientRect();
+  var over = Math.round(vr.bottom + 8 - ur.top);
+  if (over <= 0) return;
+  var room = 60, ab = document.getElementById('attackBtn');
+  if (ab && getComputedStyle(ab).display !== 'none') room = Math.round(ab.getBoundingClientRect().top - 8 - ur.bottom);
+  var d = Math.min(over, Math.max(0, room));
+  if (d > 0) ub.style.bottom = 'calc(' + (220 - d) + 'px + env(safe-area-inset-bottom, 0px))';
 }
 function showVoice(txt, who) {
   voice.last = txt;
@@ -3207,6 +3220,7 @@ function showVoice(txt, who) {
 }
 function hideVoice() {
   document.getElementById('voiceBox').classList.add('hidden');
+  nudgeUseBtn();
   try { if (synth) synth.cancel(); } catch (e) { }
   voice.speaking = false;
 }
@@ -3566,7 +3580,21 @@ function tickBanner() {
   if (performance.now() >= G.banner.until) { G.banner.t = 0; G.banner.until = 0; G.banner.el.classList.remove('show'); }
 }
 
+var bannerPending = null;
 function showBanner(txt, secs, cls) {
+  /* one box at a time: a banner that arrived while a voice line was up pushed the line down
+     under the level title and onto the hut's «نام» button, which covered the start of its last
+     line (the right edge is where an arabic line begins). the banner waits for the line to go,
+     and is dropped if the line is still up 8s later: by then it is old news */
+  var vb0 = document.getElementById('voiceBox');
+  if (vb0 && vb0.className.indexOf('hidden') < 0) {
+    bannerPending = { txt: txt, secs: secs, cls: cls, at: performance.now() };
+    return;
+  }
+  bannerShowNow(txt, secs, cls);
+}
+
+function bannerShowNow(txt, secs, cls) {
   G.banner.el.textContent = txt;
   G.banner.el.style.opacity = '';
   G.banner.el.className = (cls ? cls + ' ' : '') + 'show';
@@ -5739,6 +5767,7 @@ function tickHut(dt) {
   if (el.style.display === 'none' || el.dataset.k !== near.label) {
     el.style.display = 'flex'; el.dataset.k = near.label;
     document.getElementById('useLbl').textContent = lbl;
+    nudgeUseBtn();
   }
 }
 
@@ -6383,6 +6412,14 @@ function loop(ts) {
     if (!_voiceUp && !G.paused) {
       qualityNotePending = false;
       showBanner(t('autoQuality'), 4.0, 'pickup');
+    }
+  }
+  if (bannerPending) {
+    var _vb2 = document.getElementById('voiceBox');
+    var _voiceStill = !!_vb2 && _vb2.className.indexOf('hidden') < 0;
+    if (!_voiceStill || performance.now() - bannerPending.at > 8000) {
+      var _p = bannerPending; bannerPending = null;
+      if (!_voiceStill) bannerShowNow(_p.txt, _p.secs, _p.cls);
     }
   }
   try { hudState(); } catch (e) { logErr('hud', e); }
