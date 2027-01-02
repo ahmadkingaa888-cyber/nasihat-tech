@@ -449,6 +449,10 @@ META = {
    blurb='الفلاشة مش بتتعرف.'),
  'tv-power-socket': dict(en='INLET', code='INLET', names='مقبس الكهرباء inlet',
    blurb='مفيش كهربا وفصل مع الحركة.'),
+ 'tv-av-ports': dict(en='AV', code='AV', names='منافذ av component تلفزيون',
+   blurb='مفيش صورة على AV وصوت ناحية.'),
+ 'antenna-socket': dict(en='RF IN', code='RF IN', names='مقبس الهوائي antenna socket',
+   blurb='نواة مكسورة وإشارة ضعيفة.'),
 }
 
 RELATED = {
@@ -1152,6 +1156,14 @@ RELATED = {
                      ('charger-adapter', 'نفس فكرة الحماية.'),
                      ('temperature-fuse', 'بيفصل بالحرارة مش بالتيار.'),
                      ('fuse', 'نفس فكرة الحماية بالتيار.')],
+ 'tv-av-ports': [('tv-hdmi-port', 'رقمي وبيشيل الصوت مع الصورة.'),
+                 ('tv-main-board', 'لو كل المصادر مش شغالة.'),
+                 ('connector', 'نفس فكرة المنافذ.'),
+                 ('audio-jack', 'مقبس صوت بنفس فكرة الأطراف.')],
+ 'antenna-socket': [('tv-tuner', 'لو المقبس سليم والإشارة مش موجودة.'),
+                    ('antenna', 'الهوائي أو الطبق نفسه.'),
+                    ('antenna-cable', 'كابل الهوائي.'),
+                    ('antenna-spring-contact', 'ملامس الهوائي في الأجهزة الصغيرة.')],
 }
 
 
@@ -1231,6 +1243,7 @@ PACK_SLUG = {
     'tv-backlight-strips': 'p12', 'tv-ir-board': 'p15', 'tv-hdmi-port': 'p13',
     'tv-tuner': 'p18', 'tv-speakers': 'p07', 'tv-wifi-module': 'p21',
     'tv-led-driver': 'p12', 'tv-usb-port': 'p13', 'tv-power-socket': 'p18',
+    'tv-av-ports': 'p13', 'antenna-socket': 'p13',
 }
 
 
