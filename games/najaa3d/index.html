@@ -842,7 +842,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2027-01-02-2130';
+var BUILD = 'nj3-2027-01-02-2140';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -4478,6 +4478,10 @@ function update(dt) {
 }
 
 function die() {
+  /* one death, one count: an enemy swing kills the player inside the frame loop, and the
+     loop's own hp check right after it used to run die() a second time, so the death screen
+     told a player who died once that he had died twice */
+  if (G.state === 'dead') return;
   G.state = 'dead'; G.paused = false; resetStick();
   /* nothing from the last frame may stay frozen on screen behind the death panel */
   G.shots = []; G.texts = []; G.sparks = []; hideVoice();
