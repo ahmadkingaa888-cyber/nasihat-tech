@@ -1530,9 +1530,10 @@ for p in EXISTING:
     s2, n = re.subn(r'<aside class="side" id="side">.*?</aside>', sidebar(p['family'], p['family']), s, flags=re.S)
     if n == 1:
         new_cta = cta_for(p['slug'], p['family'])
-        s2, ncta = re.subn(r'<div class="packcta">.*?</div>\s*</div>', new_cta, s2, count=1, flags=re.S)
-        if ncta == 0:
-            s2 = s2.replace('</main>', new_cta + '</main>', 1)
+        # drop every existing pack CTA block, then add exactly one
+        s2 = re.sub(r'<div class="packcta">\s*<div>.*?</div>\s*<a class="btn"[^>]*>.*?</a>\s*</div>',
+                    '', s2, flags=re.S)
+        s2 = s2.replace('</main>', new_cta + '</main>', 1)
         s2 = fix_hrefs(s2)
         open(path, 'w', encoding='utf-8').write(s2)
     else:
