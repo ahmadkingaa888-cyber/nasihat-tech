@@ -437,6 +437,18 @@ META = {
    blurb='الريموت مش بيشتغل واللمبة.'),
  'tv-hdmi-port': dict(en='HDMI', code='HDMI', names='منفذ hdmi تلفزيون',
    blurb='منفذ واحد مش شغال.'),
+ 'tv-tuner': dict(en='TUNER', code='TUNER', names='التيونر tuner تلفزيون',
+   blurb='مفيش قنوات وإشارة ضعيفة.'),
+ 'tv-speakers': dict(en='SPK', code='SPK', names='سماعات التلفزيون tv speakers',
+   blurb='ناحية ساكتة وشرشرة.'),
+ 'tv-wifi-module': dict(en='WIFI', code='WIFI', names='موديول واي فاي التلفزيون wifi module',
+   blurb='الواي فاي مش بيفتح والقطع.'),
+ 'tv-led-driver': dict(en='LED DRV', code='LED DRV', names='درايفر إضاءة التلفزيون led driver',
+   blurb='صوت من غير صورة وحماية الإضاءة.'),
+ 'tv-usb-port': dict(en='USB', code='USB', names='منفذ usb تلفزيون',
+   blurb='الفلاشة مش بتتعرف.'),
+ 'tv-power-socket': dict(en='INLET', code='INLET', names='مقبس الكهرباء inlet',
+   blurb='مفيش كهربا وفصل مع الحركة.'),
 }
 
 RELATED = {
@@ -1115,6 +1127,31 @@ RELATED = {
                   ('tv-main-board', 'لو كل المنافذ مش شغالة.'),
                   ('esd-array', 'بتحمي خطوط المنفذ.'),
                   ('connector', 'نفس فكرة المنافذ.')],
+ 'tv-tuner': [('tv-main-board', 'لو التغذية مش واصلة للتيونر.'),
+              ('antenna', 'الهوائي والمقبس.'),
+              ('rf-filter', 'فلترة على مسار الاستقبال.'),
+              ('tv-wifi-module', 'لقنوات الإنترنت.'),
+              ],
+ 'tv-speakers': [('audio-amplifier', 'لو الاتنين ساكتين.'),
+                 ('laptop-speaker', 'نفس الفكرة بحجم مختلف.'),
+                 ('speaker-box', 'الغرفة الصوتية والجلدة.'),
+                 ('speaker-mesh', 'شبكة السماعة.')],
+ 'tv-wifi-module': [('wifi-chip', 'نفس الوظيفة ملحومة على البوردة.'),
+                    ('tv-main-board', 'لو التغذية مش واصلة.'),
+                    ('antenna-cable', 'هوائي الموديول.'),
+                    ('emi-shield', 'التشويش بيقطع الاتصال.')],
+ 'tv-led-driver': [('tv-backlight-strips', 'أشهر سبب للفصل، وبتتفحص الأول.'),
+                   ('tv-power-board', 'فيه دايرة الإضاءة في أجهزة كتير.'),
+                   ('backlight-ic', 'درايفر الإضاءة في الموبايل.'),
+                   ('boost-converter', 'نفس فكرة رفع الجهد.')],
+ 'tv-usb-port': [('usb-port', 'نفس الفكرة على بوردة اللابتوب.'),
+                 ('tv-main-board', 'لو كل المنافذ مش شغالة.'),
+                 ('tv-hdmi-port', 'منفذ بيانات تاني على نفس البوردة.'),
+                 ('esd-array', 'حماية خطوط المنفذ.')],
+ 'tv-power-socket': [('tv-power-board', 'لو الكهربا واصلة والبورد مش بتطلع جهد.'),
+                     ('charger-adapter', 'نفس فكرة الحماية.'),
+                     ('temperature-fuse', 'بيفصل بالحرارة مش بالتيار.'),
+                     ('fuse', 'نفس فكرة الحماية بالتيار.')],
 }
 
 
@@ -1192,6 +1229,8 @@ PACK_SLUG = {
     'keyboard-backlight': 'p09', 'tablet-keyboard': 'p30', 'watch-charger': 'p24',
     'tv-power-board': 'p18', 'tv-main-board': 'p18', 'tv-tcon-board': 'p18',
     'tv-backlight-strips': 'p12', 'tv-ir-board': 'p15', 'tv-hdmi-port': 'p13',
+    'tv-tuner': 'p18', 'tv-speakers': 'p07', 'tv-wifi-module': 'p21',
+    'tv-led-driver': 'p12', 'tv-usb-port': 'p13', 'tv-power-socket': 'p18',
 }
 
 
