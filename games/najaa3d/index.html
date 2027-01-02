@@ -116,6 +116,9 @@ body.lh #attackBtn{right:auto;left:30px}
   flex-direction:column;align-items:center;justify-content:center;gap:2px;
   box-shadow:0 6px 18px #0009;touch-action:none;transition:bottom .18s ease}
 #useBtn:active{transform:scale(.94)}
+/* a sheet on screen owns the tap: the play controls used to sit half under the menu
+   sheet (the attack button lost its top edge at 360), so they step out while one is up */
+body.modalhud #stickZone,body.modalhud #attackBtn,body.modalhud #craftBtn,body.modalhud #weaponBtn,body.modalhud #useBtn{opacity:0 !important;pointer-events:none}
 #wpnPill{position:fixed;z-index:6;right:calc(26px + env(safe-area-inset-right));
   bottom:calc(168px + env(safe-area-inset-bottom));width:118px;height:40px;border-radius:14px;
   border:1px solid #6b5432;background:#1c1710dd;color:#e9d9b6;font-family:inherit;font-weight:800;
@@ -846,7 +849,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2027-01-02-2210';
+var BUILD = 'nj3-2027-01-02-2220';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -4095,7 +4098,9 @@ function update(dt) {
   var p = G.player;
   if (G.hitStop > 0) { G.hitStop -= dt; dt *= 0.16; }
   G.time += dt;
-  if (G.paused || uiModalOpen()) {
+  var modalUp = uiModalOpen();
+  if (document.body.classList.contains('modalhud') !== modalUp) document.body.classList.toggle('modalhud', modalUp);
+  if (G.paused || modalUp) {
     if (G.cut) tickCut(dt);
     tickBanner();
     /* the frame stops here while a panel is up, so the use button never got the chance to
