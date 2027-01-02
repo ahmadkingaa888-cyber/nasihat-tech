@@ -846,7 +846,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2027-01-02-2170';
+var BUILD = 'nj3-2027-01-02-2180';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -3188,8 +3188,14 @@ function placeVoiceBox() {
     if (r.height > 0 && r.bottom > maxB) maxB = r.bottom;
   }
   /* the level title used to push the bubble down under itself, and on a phone that landed the
-     bubble's last line under the hut's «نام» button: the banner now waits for the line to end
-     (one box at a time), so the bubble keeps its place under the top rows and stays readable */
+     bubble's last line under the hut's «نام» button. one box at a time: a line arriving while a
+     title is up takes the spot (the title is the short-lived one and steps aside), and a title
+     arriving while a line is up waits for it, so the two never share the same pixels */
+  var bn = document.getElementById('banner');
+  if (bn && bn.className.indexOf('show') >= 0) {
+    bn.classList.remove('show');
+    G.banner.t = 0; G.banner.until = 0;
+  }
   vb.style.top = Math.round(Math.max(maxB + 10, 58)) + 'px';
   nudgeUseBtn();
 }
