@@ -1392,9 +1392,11 @@
    "retailer": "جوميا مصر",
    "variant": "128 جيجا / 4 جيجا رام، أسود",
    "product_url": "https://www.jumia.com.eg/galaxy-a16-6.7-128gb4gb-dual-sim-4g-mobile-phone-black-samsung-mpg3850499.html",
-   "unavailable": "26 ديسمبر 2026",
+   "unavailable": "2 يناير 2027",
    "old_price": null,
-   "discount": null
+   "discount": null,
+   "price": 10899.0,
+   "date": "2 يناير 2027"
   }
  ],
  "samsung-galaxy-a17-4g": [
@@ -3837,7 +3839,8 @@
    "product_url": "https://www.jumia.com.eg/oppo-a6x-dual-sim-4g-4gb-64gb-plum-purple-135405905.html",
    "price": 9799.0,
    "date": "2 يناير 2027",
-   "read_in": "browser"
+   "read_in": "browser",
+   "unavailable": "2 يناير 2027"
   }
  ],
  "oppo-a6-4g": [
