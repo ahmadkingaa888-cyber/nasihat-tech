@@ -842,7 +842,7 @@ function initShadow() {
 var WSEED = 1;
 function wrnd() { WSEED = (WSEED * 1664525 + 1013904223) >>> 0; return WSEED / 4294967296; }
 
-var BUILD = 'nj3-2026-12-30-2121';
+var BUILD = 'nj3-2027-01-02-2130';
 var OPT = { fog: 1, grain: 1, debris: 1, far: 1, q: 1, qv: 1, lh: 0 };
 var MESH_A = null; /* temporary alpha override for drawMesh while an enemy is too close to the camera */
 try {
@@ -5468,21 +5468,29 @@ function showHintLineNow(txt, secs) {
   host.classList.add('on');
   hintLineT = G.time + (secs || 4);
 }
-function showHintLine(txt, secs) {
+function showHintLine(txt, secs, when) {
   if (hintScreenBusy()) {
     for (var i = 0; i < hintQueue.length; i++) if (hintQueue[i][0] === txt) return;
-    hintQueue.push([txt, secs]);
+    hintQueue.push([txt, secs, when]);
     if (hintQueue.length > 4) hintQueue.shift();
     return;
   }
+  if (when && !when()) return;
   showHintLineNow(txt, secs);
 }
 function tickHintQueue() {
   if (!hintQueue.length) return;
   if (G.state !== 'playing' || G.paused || uiModalOpen()) return;
   if (hintScreenBusy()) return;
-  var it = hintQueue.shift();
-  showHintLineNow(it[0], it[1]);
+  /* a line that waited its turn can go stale: the stone line was still telling the player
+     to hit rocks while he already had twenty-five in the bar. drop it instead of showing
+     something the screen proves wrong */
+  while (hintQueue.length) {
+    var it = hintQueue.shift();
+    if (it[2] && !it[2]()) continue;
+    showHintLineNow(it[0], it[1]);
+    return;
+  }
 }
 function tickHints() {
   var host = document.getElementById('hintLine');
@@ -5495,7 +5503,7 @@ function tickHints() {
   if ((TAUGHT.arrow | 0) < 3 && G.runT && G.metStranger && !G.stranger && !G.cut && G.note && !G.note.taken && G.time > (G.arrowHintAt || 0)) {
     TAUGHT.arrow = (TAUGHT.arrow | 0) + 1; taughtSave();
     G.arrowHintAt = G.time + 22;
-    showHintLine(t('hintArrow'), 5);
+    showHintLine(t('hintArrow'), 5, function () { return !!(G.note && !G.note.taken); });
     return;
   }
   /* the campfire is the one thing that decides whether the first night kills you, and the
@@ -5531,7 +5539,9 @@ function tickStoneHints() {
     if (G.wood >= cc.wood && G.stone < cc.stone) {
       G.stoneHint = 1; G.stoneHintT = G.time;
       G.stoneHintX = p.x; G.stoneHintZ = p.z;
-      showHintLine(t('hintStone'), 5);
+      showHintLine(t('hintStone'), 5, function () {
+        return !(G.crafted && G.crafted.campfire) && G.wood >= cc.wood && G.stone < cc.stone;
+      });
       hutSave();
     }
     return;
@@ -5544,7 +5554,9 @@ function tickStoneHints() {
   }
   if (G.time - G.stoneHintT >= 60) {
     G.stoneHint2 = 1;
-    showHintLine(t('hintStone2'), 5);
+    showHintLine(t('hintStone2'), 5, function () {
+      return !(G.crafted && G.crafted.campfire) && G.stone < cc.stone;
+    });
     hutSave();
   }
 }
